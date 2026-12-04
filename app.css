@@ -106,6 +106,20 @@ body:has(.signin) {
   padding-top: 14px;
   border-top: 1px dotted #d5dde3;
 }
+.signin button.switch {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0;
+  font-size: 13px;
+  line-height: 19.5px;
+}
+.signin button.switch:hover { color: var(--accent-press); }
+.signin p:has(> .switch) {
+  margin: 12px 0 0;
+  text-align: center;
+}
 .back {
   position: fixed;
   top: 28px;

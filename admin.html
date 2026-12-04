@@ -15,13 +15,25 @@
     <button type="button" role="tab" id="tab-research" aria-selected="false" aria-controls="panel-research" tabindex="-1">ResearchCourse</button>
   </div>
   <div class="method" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin">
-    <form id="admin-form">
-      <label>Email or username<br><input class="search" name="user" required style="width:100%;margin-top:6px"></label>
-      <label style="display:block;margin-top:14px">Password<br><input class="search" name="password" type="password" required style="width:100%;margin-top:6px"></label>
-      <p><a href="forgot.html">Forgot password?</a></p>
-      <p><button class="open" type="submit" style="border:0;cursor:pointer">Sign in</button></p>
-    </form>
-    <p><button type="button" id="symbion" style="border:0;background:none;color:var(--accent);cursor:pointer;padding:0">Use your Symbion account instead</button></p>
+    <div id="admin-neoschool">
+      <form id="admin-form">
+        <label>Email or username<br><input class="search" name="user" required style="width:100%;margin-top:6px"></label>
+        <label style="display:block;margin-top:14px">Password<br><input class="search" name="password" type="password" required style="width:100%;margin-top:6px"></label>
+        <p><a href="forgot.html">Forgot password?</a></p>
+        <p><button class="open" type="submit" style="border:0;cursor:pointer">Sign in</button></p>
+      </form>
+      <p><button type="button" class="switch" id="symbion">Use your Symbion account instead</button></p>
+    </div>
+    <div id="admin-symbion" hidden>
+      <p class="sub">Sign in with your Symbion email and password below.</p>
+      <form id="symbion-form">
+        <label>Symbion email<br><input class="search" name="email" type="email" autocomplete="username" placeholder="Symbion email address" required style="width:100%;margin-top:6px"></label>
+        <label style="display:block;margin-top:14px">Password<br><input class="search" name="password" type="password" autocomplete="current-password" required style="width:100%;margin-top:6px"></label>
+        <p><a href="forgot.html">Forgot password?</a></p>
+        <p><button class="open" type="submit" style="border:0;cursor:pointer">Sign in with Symbion</button></p>
+      </form>
+      <p><button type="button" class="switch" id="neoschool">Use an existing NeoSchool password</button></p>
+    </div>
     <p class="status" id="admin-status"></p>
   </div>
   <div class="method" id="panel-research" role="tabpanel" aria-labelledby="tab-research" hidden>
@@ -35,29 +47,38 @@
   </div>
 </main>
 <script>
+var adminStatus = document.getElementById("admin-status");
 function reject(event) {
   event.preventDefault();
-  document.getElementById("admin-status").textContent = "This administrator account is not in the local course list.";
+  adminStatus.textContent = "This administrator account is not in the local course list.";
 }
 document.getElementById("admin-form").addEventListener("submit", reject);
+document.getElementById("symbion-form").addEventListener("submit", reject);
 document.getElementById("rc-form").addEventListener("submit", reject);
-document.getElementById("symbion").addEventListener("click", function () {
-  document.getElementById("admin-status").textContent = "Symbion account sign-in stays on this page.";
-});
+var neoSchoolView = document.getElementById("admin-neoschool");
+var symbionView = document.getElementById("admin-symbion");
+function showSymbion(useSymbion) {
+  neoSchoolView.hidden = useSymbion;
+  symbionView.hidden = !useSymbion;
+  adminStatus.textContent = "";
+}
+document.getElementById("symbion").addEventListener("click", function () { showSymbion(true); });
+document.getElementById("neoschool").addEventListener("click", function () { showSymbion(false); });
 var adminTab = document.getElementById("tab-admin");
 var researchTab = document.getElementById("tab-research");
 var adminPanel = document.getElementById("panel-admin");
 var researchPanel = document.getElementById("panel-research");
-function showAdmin(isAdmin) {
+function showAdminTab(isAdmin) {
   adminTab.setAttribute("aria-selected", isAdmin ? "true" : "false");
   researchTab.setAttribute("aria-selected", isAdmin ? "false" : "true");
   adminTab.tabIndex = isAdmin ? 0 : -1;
   researchTab.tabIndex = isAdmin ? -1 : 0;
   adminPanel.hidden = !isAdmin;
   researchPanel.hidden = isAdmin;
+  if (isAdmin) showSymbion(false);
 }
-adminTab.addEventListener("click", function () { showAdmin(true); });
-researchTab.addEventListener("click", function () { showAdmin(false); });
+adminTab.addEventListener("click", function () { showAdminTab(true); });
+researchTab.addEventListener("click", function () { showAdminTab(false); });
 </script>
 </body>
 </html>
