@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forgot password · NeoSchool</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="chooser">
+  <h1>Forgot password?</h1>
+  <p class="sub">Enter the email or username for this local account.</p>
+  <form id="forgot">
+    <input class="search" required style="width:100%" aria-label="Email or username">
+    <p><button class="open" type="submit" style="border:0;cursor:pointer">Continue</button></p>
+    <p class="status" id="forgot-status"></p>
+  </form>
+  <p><a href="admin.html">← Back</a></p>
+</main>
+<script>
+document.getElementById("forgot").addEventListener("submit", function (event) {
+  event.preventDefault();
+  document.getElementById("forgot-status").textContent = "Password reset stays on this copy. No message is sent to the live site.";
+});
+</script>
+</body>
+</html>

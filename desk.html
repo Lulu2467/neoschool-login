@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoSchool</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="panel" id="desk"></main>
+<script src="courses-data.js"></script>
+<script>
+(function () {
+  if (!sessionStorage.getItem("neoschool-session")) {
+    location.replace("index.html");
+    return;
+  }
+  var view = new URLSearchParams(location.search).get("view") || "overview";
+  var root = document.getElementById("desk");
+  var back = "<p><a href='student.html'>My Courses</a></p>";
+  if (view === "overview") {
+    root.innerHTML = back + "<h1>Overall progress</h1><p>CO005811 Student 3 · 4 courses this term · 8 not started</p><div class='stats'><div><strong>4</strong><span>Active this term</span></div><div><strong>0</strong><span>In progress</span></div><div><strong>8</strong><span>Need start</span></div></div>";
+  } else if (view === "professors") {
+    root.innerHTML = back + "<h1>Professor Twin</h1><p>CO006008 · enrico.pajer@gmail.com, cassiel_gcr@icloud.com (Co)</p><p>CO005811 · 测试普通课程 · CO005811 Teacher</p>";
+  } else if (view === "planner") {
+    root.innerHTML = back + "<h1>Planner</h1><p>测试10-1晚上 · CO005811 · Week 1 · due 10/1/2026 · not started</p><p>QA-1003-提交限制复验 · due 10/3/2026 · not started</p><p>QA-1008-Content入口复测 · due 10/9/2026 · not started</p><p>QA-1008-Content混合与定时复测 · due 10/9/2026 · not started</p><p>9 · due 10/10/2026 · not started</p><p>64天天儿天天 · due 10/10/2026 · not started</p><p>QA-1012-第二窗口未交与延期验收 · due 10/12/2026 · not started</p><p>QA-1012-提交规则验收 · due 10/12/2026 · not started</p>";
+  } else if (view === "journal") {
+    root.innerHTML = back + "<h1>My learning journal</h1><form id='journal'><textarea id='entry' style='width:100%;min-height:120px'></textarea><p><button class='ghost' type='submit'>Save</button></p></form>";
+    var entry = document.getElementById("entry");
+    entry.value = localStorage.getItem("neoschool-journal") || "";
+    document.getElementById("journal").addEventListener("submit", function (event) {
+      event.preventDefault();
+      localStorage.setItem("neoschool-journal", entry.value);
+    });
+  } else if (view === "register") {
+    root.innerHTML = back + "<h1>Find or join courses</h1><div id='join'></div>";
+    var join = document.getElementById("join");
+    COURSES.forEach(function (course) {
+      var p = document.createElement("p");
+      p.textContent = course.heading + " · already joined";
+      join.appendChild(p);
+    });
+  } else if (view === "research") {
+    root.innerHTML = back + "<h1>NeoScholar</h1><p>Phase 2 · Research</p><p><a href='course.html?course=symbion_1c0436a1bbf623d966397c8f&tab=content'>An introduction to Exoplanets and Cosmology</a></p>";
+  } else if (view === "inbox") {
+    root.innerHTML = back + "<h1>Message integrations</h1><p>No messages are loaded into this copy.</p>";
+  } else if (view === "documents") {
+    root.innerHTML = back + "<h1>Documents</h1><p>No documents are loaded into this copy.</p>";
+  } else if (view === "history") {
+    root.innerHTML = back + "<h1>History search</h1><form id='history'><input class='search' id='q' aria-label='Search history'><p class='status' id='history-result'></p></form>";
+    document.getElementById("history").addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("history-result").textContent = "No history rows are stored for “" + document.getElementById("q").value + "”.";
+    });
+  } else if (view === "automation") {
+    root.innerHTML = back + "<h1>Scheduled tasks</h1><p>No scheduled tasks are stored in this copy.</p>";
+  } else {
+    location.replace("student.html");
+  }
+})();
+</script>
+</body>
+</html>

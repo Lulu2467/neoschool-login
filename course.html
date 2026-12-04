@@ -21,12 +21,12 @@
     <button type="button" id="account" aria-expanded="false">张3</button>
     <div class="menu" id="account-menu" hidden>
       <p class="who">Account<br>张3<br>Institution<br>Symbion</p>
-      <a href="https://neoschool.symbionspace.com/onboard/student">Update profile</a>
-      <a href="https://neoschool.symbionspace.com/student/settings">Settings</a>
-      <a href="https://neoschool.symbionspace.com/inbox">Message integrations</a>
-      <a href="https://neoschool.symbionspace.com/documents">Documents</a>
-      <a href="https://neoschool.symbionspace.com/history">History search</a>
-      <a href="https://neoschool.symbionspace.com/automation">Scheduled tasks</a>
+      <a href="settings.html#profile">Update profile</a>
+      <a href="settings.html">Settings</a>
+      <a href="desk.html?view=inbox">Message integrations</a>
+      <a href="desk.html?view=documents">Documents</a>
+      <a href="desk.html?view=history">History search</a>
+      <a href="desk.html?view=automation">Scheduled tasks</a>
       <button type="button" id="signout">Sign out</button>
     </div>
   </div>
@@ -88,7 +88,7 @@
   var panel = document.getElementById("panel");
   var live = LIVE[course.id] || [];
   if (tab === "live") {
-    panel.innerHTML = '<h1>Course Live</h1><section class="card"><h2>Classrooms</h2><div id="rooms"></div><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=live">Choose a classroom</a> <a class="ghost" href="https://www.neoschool.com/login" target="_blank" rel="noreferrer">Open course portal in a new tab</a></p></section><section class="card"><h2>No live class right now</h2><p>Check the Content tab for class materials and recordings.</p><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=content">View course Content</a></p></section>';
+    panel.innerHTML = '<h1>Course Live</h1><section class="card"><h2>Classrooms</h2><div id="rooms"></div><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=live">Choose a classroom</a> <a class="ghost" href="index.html">Open course portal in a new tab</a></p></section><section class="card"><h2>No live class right now</h2><p>Check the Content tab for class materials and recordings.</p><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=content">View course Content</a></p></section>';
     var rooms = document.getElementById("rooms");
     if (!live.length) {
       rooms.innerHTML = "<p>No classrooms listed for this course.</p>";
@@ -96,7 +96,7 @@
     live.forEach(function (room) {
       var row = document.createElement("div");
       row.className = "row";
-      var href = "https://neoschool.symbionspace.com/api/integrations/researchcourse/live-entry?courseId=" + encodeURIComponent(course.id) + "&lectureRef=" + encodeURIComponent(room.ref);
+      var href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(room.lecture);
       row.innerHTML = "<div><p class='meta'></p><h3></h3><p class='meta'></p></div><a class='ghost'>Enter classroom</a>";
       row.querySelector(".meta").textContent = room.week;
       row.querySelector("h3").textContent = room.lecture + " · Classroom";
@@ -123,10 +123,10 @@
       });
     });
   } else {
-    panel.innerHTML = "<p class='meta'>" + course.heading + " " + course.code + "</p><h1>Course Content</h1><p><a href='https://neoschool.symbionspace.com/research'>Phase 2 · Go to Research →</a></p><section class='card'><h2>Course roadmap</h2><p>Past / 已结束 · Sessions 1-7</p><p>Current · Session 8</p><p>Upcoming · Sessions 9-10</p></section><section class='card'><h2>Sessions 1-7 · Past · 7 sessions</h2><p>Session 1 · 1 item</p><p>Session 2 · 1 item</p><p>Sessions 3-7 · No course materials have been released for this week.</p></section><section class='card'><h2>Session 8 · Current</h2><p>No course materials have been released for this week.</p><div class='row'><div><h3>Lecture 8 · Classroom</h3><p class='meta'>2026-12-04 19:00:00</p></div><a class='ghost' id='enter'>Enter classroom</a></div></section><section class='card'><h2>Sessions 9-10 · Upcoming · 2 sessions</h2><p>Sessions 9-10 · No course materials have been released for this week.</p><p>Sessions 11-15 · No visible materials for this week.</p></section>";
+    panel.innerHTML = "<p class='meta'>" + course.heading + " " + course.code + "</p><h1>Course Content</h1><p><a href='desk.html?view=research'>Phase 2 · Go to Research →</a></p><section class='card'><h2>Course roadmap</h2><p>Past / 已结束 · Sessions 1-7</p><p>Current · Session 8</p><p>Upcoming · Sessions 9-10</p></section><section class='card'><h2>Sessions 1-7 · Past · 7 sessions</h2><p>Session 1 · 1 item</p><p>Session 2 · 1 item</p><p>Sessions 3-7 · No course materials have been released for this week.</p></section><section class='card'><h2>Session 8 · Current</h2><p>No course materials have been released for this week.</p><div class='row'><div><h3>Lecture 8 · Classroom</h3><p class='meta'>2026-12-04 19:00:00</p></div><a class='ghost' id='enter'>Enter classroom</a></div></section><section class='card'><h2>Sessions 9-10 · Upcoming · 2 sessions</h2><p>Sessions 9-10 · No course materials have been released for this week.</p><p>Sessions 11-15 · No visible materials for this week.</p></section>";
     var room = live[0];
     if (room) {
-      document.getElementById("enter").href = "https://neoschool.symbionspace.com/api/integrations/researchcourse/live-entry?courseId=" + encodeURIComponent(course.id) + "&lectureRef=" + encodeURIComponent(room.ref);
+      document.getElementById("enter").href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(room.lecture);
     }
   }
 })();

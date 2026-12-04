@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Sign In · NeoSchool</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="chooser">
+  <h1>Admin Sign In</h1>
+  <form id="admin-form">
+    <label>Email or username<br><input class="search" name="user" required style="width:100%;margin-top:6px"></label>
+    <label style="display:block;margin-top:14px">Password<br><input class="search" name="password" type="password" required style="width:100%;margin-top:6px"></label>
+    <p><a href="forgot.html">Forgot password?</a></p>
+    <p><button class="open" type="submit" style="border:0;cursor:pointer">Sign in</button></p>
+  </form>
+  <p><button type="button" id="symbion" style="border:0;background:none;color:var(--accent);cursor:pointer;padding:0">Use your Symbion account instead</button></p>
+  <p><a href="index.html">← Back</a></p>
+  <h2>ResearchCourse administrator</h2>
+  <p>Use your original 研课 username and password. Your account must already have administrator access here.</p>
+  <form id="rc-form">
+    <label>ResearchCourse username<br><input class="search" required style="width:100%;margin-top:6px"></label>
+    <label style="display:block;margin-top:14px">ResearchCourse password<br><input class="search" type="password" required style="width:100%;margin-top:6px"></label>
+    <p><button class="open" type="submit" style="border:0;cursor:pointer">Sign in</button></p>
+    <p class="sub">Use your institution administrator account.</p>
+    <p class="status" id="admin-status"></p>
+  </form>
+</main>
+<script>
+function reject(event) {
+  event.preventDefault();
+  document.getElementById("admin-status").textContent = "This administrator account is not in the local course list.";
+}
+document.getElementById("admin-form").addEventListener("submit", reject);
+document.getElementById("rc-form").addEventListener("submit", reject);
+document.getElementById("symbion").addEventListener("click", function () {
+  document.getElementById("admin-status").textContent = "Symbion account sign-in stays on this page.";
+});
+</script>
+</body>
+</html>

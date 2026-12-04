@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom · NeoSchool</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="panel">
+  <p><a href="student.html">My Courses</a></p>
+  <h1 id="title">Classroom</h1>
+  <p id="when" class="meta"></p>
+  <p>You are in this classroom on the local copy. The live class site is not opened.</p>
+</main>
+<script src="courses-data.js"></script>
+<script>
+(function () {
+  if (!sessionStorage.getItem("neoschool-session")) {
+    location.replace("index.html");
+    return;
+  }
+  var params = new URLSearchParams(location.search);
+  var course = COURSES.filter(function (item) { return item.id === params.get("course"); })[0];
+  var lecture = params.get("lecture") || "Classroom";
+  var rooms = course ? (LIVE[course.id] || []) : [];
+  var room = rooms.filter(function (item) { return item.lecture === lecture; })[0];
+  document.getElementById("title").textContent = (course ? course.code + " · " : "") + lecture;
+  document.getElementById("when").textContent = room ? room.week + " · " + room.time : "";
+})();
+</script>
+</body>
+</html>

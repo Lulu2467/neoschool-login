@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faculty &amp; TA sign-in · NeoSchool</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="chooser">
+  <p class="kicker">Faculty &amp; TA sign-in</p>
+  <h1>Sign in to NeoSchool</h1>
+  <p class="sub">Enter your username and password to continue to your courses.</p>
+  <form id="faculty-form">
+    <label>Username<br><input class="search" name="username" required style="width:100%;margin-top:6px"></label>
+    <label style="display:block;margin-top:14px">Password<br><input class="search" name="password" type="password" required style="width:100%;margin-top:6px"></label>
+    <p><button class="open" type="submit" style="border:0;cursor:pointer">Sign in</button></p>
+    <p class="status" id="faculty-status"></p>
+  </form>
+  <p class="links">
+    <a href="index.html">Student sign-in</a>
+    <a href="other.html">Other sign-in options</a>
+    <button type="button" id="sms" style="border:0;background:none;color:var(--accent);cursor:pointer;padding:0">Sign in with a text message</button>
+  </p>
+  <form id="sms-form" hidden>
+    <label>Phone number<br><input class="search" name="phone" required style="width:100%;margin-top:6px"></label>
+    <p><button class="open" type="submit" style="border:0;cursor:pointer">Send code</button></p>
+  </form>
+</main>
+<script>
+document.getElementById("sms").addEventListener("click", function () {
+  document.getElementById("sms-form").hidden = false;
+});
+document.getElementById("faculty-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  document.getElementById("faculty-status").textContent = "This faculty account is not in the local course list.";
+});
+document.getElementById("sms-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  document.getElementById("faculty-status").textContent = "The text-message code stays on this page. It is not sent to the live site.";
+});
+</script>
+</body>
+</html>
