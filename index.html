@@ -6,7 +6,7 @@
 <title>NeoSchool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,560&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,650;1,650&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #09090b;
@@ -60,53 +60,56 @@
     position: relative;
     z-index: 1;
     min-height: 100dvh;
-    display: grid;
-    grid-template-columns: minmax(280px, 1fr) 420px;
-    align-items: stretch;
-    column-gap: 64px;
-    padding: 48px 72px 36px;
-  }
-  .pitch {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-height: 100%;
-    padding: 18vh 0 0;
-    text-align: left;
+    align-items: center;
+    padding: 36px 56px 32px;
   }
+  .pair {
+    width: min(920px, 100%);
+    margin-top: auto;
+    margin-bottom: auto;
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 420px;
+    align-items: center;
+    column-gap: 56px;
+  }
+  .pitch { text-align: left; }
   .pitch-title {
     margin: 0;
-    font-family: "Source Serif 4", Georgia, serif;
-    font-size: 40px;
-    font-weight: 500;
-    line-height: 1.15;
+    font-size: 26px;
+    font-weight: 650;
+    line-height: 31.2px;
     letter-spacing: -0.03em;
-    color: #1c1c1c;
+    color: var(--ink);
   }
   .pitch-title em {
     font-style: italic;
-    font-weight: 560;
-    color: #6d28d9;
+    font-weight: 650;
+    color: var(--ink);
   }
   .pitch-sub {
-    margin: 18px 0 0;
-    color: #5c656c;
-    font-size: 16px;
-    line-height: 1.5;
+    margin: 8px 0 0;
+    color: #52525b;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21.7px;
   }
   .pitch-legal {
-    margin: 48px 0 0;
+    width: min(920px, 100%);
+    margin: 0;
     padding: 0;
     list-style: none;
-    color: #5c656c;
-    font-size: 14px;
-    line-height: 1.8;
+    color: var(--secondary);
+    font-size: 13px;
+    line-height: 19.5px;
   }
+  .pitch-legal li + li { margin-top: 6px; }
   .pitch-legal a {
-    color: #5c656c;
+    color: var(--secondary);
     text-decoration: none;
   }
-  .pitch-legal a:hover { color: #1c1c1c; }
+  .pitch-legal a:hover { color: var(--ink); }
 
   .sheet {
     width: min(420px, 100%);
@@ -379,30 +382,25 @@
   .other { display: inline-block; margin-top: 6px; }
 
   @media (max-width: 960px) {
-    .stage {
+    .stage { padding: 28px 16px 32px; }
+    .pair {
       grid-template-columns: 1fr;
       row-gap: 28px;
-      padding: 28px 16px 32px;
+      margin: 0 0 28px;
     }
-    .pitch { min-height: 0; padding: 8px 0 0; order: 2; }
-    .sheet { justify-self: center; order: 1; }
-    .sheet { padding: 32px 20px 24px; }
+    .pitch { order: 2; }
+    .sheet { justify-self: center; order: 1; padding: 32px 20px 24px; }
+    .pitch-legal { width: min(420px, 100%); }
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#sign-in">Skip to content</a>
 <div class="stage">
+  <div class="pair">
   <aside class="pitch">
-    <div>
-      <p class="pitch-title">Your learning,<br><em>all in one place.</em></p>
-      <p class="pitch-sub">Your courses and community, in one place.</p>
-    </div>
-    <ul class="pitch-legal">
-      <li><a href="https://neoschool.symbionspace.com/legal/privacy">Privacy</a></li>
-      <li>Course portals: <a href="https://www.neoschool.com/">Student portal</a> · <a href="https://teacher.neoschool.com/">Faculty portal</a></li>
-      <li>© 2026 NeoSchool</li>
-    </ul>
+    <p class="pitch-title">Your learning,<br><em>all in one place.</em></p>
+    <p class="pitch-sub">Your courses and community, in one place.</p>
   </aside>
   <main class="sheet" id="sign-in">
     <a class="brand" href="https://neoschool.symbionspace.com/login">
@@ -483,6 +481,12 @@
     </div>
     </div>
   </main>
+  </div>
+  <ul class="pitch-legal">
+    <li><a href="https://neoschool.symbionspace.com/legal/privacy">Privacy</a></li>
+    <li>Course portals: <a href="https://www.neoschool.com/">Student portal</a> · <a href="https://teacher.neoschool.com/">Faculty portal</a></li>
+    <li>© 2026 NeoSchool</li>
+  </ul>
 </div>
 <script>
 (function () {
