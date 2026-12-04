@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Courses · NeoSchool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#panel">Skip to content</a>
+<header class="top">
+  <a class="home" href="student.html">My Courses</a>
+  <span class="crumb">/</span>
+  <div class="course-switch">
+    <button type="button" id="switch" aria-expanded="false">Switch course</button>
+    <ul class="menu" id="switch-menu" hidden></ul>
+  </div>
+  <p class="instructors" id="instructors"></p>
+  <div class="account">
+    <button type="button" id="account" aria-expanded="false">张3</button>
+    <div class="menu" id="account-menu" hidden>
+      <p class="who">Account<br>张3<br>Institution<br>Symbion</p>
+      <a href="https://neoschool.symbionspace.com/onboard/student">Update profile</a>
+      <a href="https://neoschool.symbionspace.com/student/settings">Settings</a>
+      <a href="https://neoschool.symbionspace.com/inbox">Message integrations</a>
+      <a href="https://neoschool.symbionspace.com/documents">Documents</a>
+      <a href="https://neoschool.symbionspace.com/history">History search</a>
+      <a href="https://neoschool.symbionspace.com/automation">Scheduled tasks</a>
+      <button type="button" id="signout">Sign out</button>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Course"></nav>
+<main class="panel" id="panel"></main>
+<script src="courses-data.js"></script>
+<script>
+(function () {
+  if (!sessionStorage.getItem("neoschool-session")) {
+    location.replace("index.html");
+    return;
+  }
+  var params = new URLSearchParams(location.search);
+  var id = params.get("course") || COURSES[0].id;
+  var tab = params.get("tab") || "content";
+  var course = COURSES.filter(function (item) { return item.id === id; })[0] || COURSES[0];
+  var tabs = ["content", "live", "assignments", "announcements", "grades", "discussions"];
+
+  document.getElementById("switch").textContent = course.code;
+  document.getElementById("switch").setAttribute("aria-label", "Switch course (currently " + course.code + ")");
+  document.getElementById("instructors").textContent = course.instructors;
+  document.getElementById("account").setAttribute("aria-label", "Account menu for 张3");
+
+  var switchMenu = document.getElementById("switch-menu");
+  COURSES.forEach(function (item) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "course.html?course=" + encodeURIComponent(item.id) + "&tab=" + encodeURIComponent(tab);
+    a.textContent = item.heading;
+    li.appendChild(a);
+    switchMenu.appendChild(li);
+  });
+
+  var nav = document.getElementById("tabs");
+  tabs.forEach(function (name) {
+    var a = document.createElement("a");
+    a.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=" + name;
+    a.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+    if (name === "announcements") a.textContent = "Announcements 2";
+    if (name === tab) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  });
+
+  function toggle(button, menu) {
+    button.addEventListener("click", function () {
+      var open = menu.hidden;
+      menu.hidden = !open;
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  toggle(document.getElementById("switch"), switchMenu);
+  toggle(document.getElementById("account"), document.getElementById("account-menu"));
+  document.getElementById("signout").addEventListener("click", function () {
+    sessionStorage.removeItem("neoschool-session");
+    location.href = "index.html";
+  });
+
+  var panel = document.getElementById("panel");
+  var live = LIVE[course.id] || [];
+  if (tab === "live") {
+    panel.innerHTML = '<h1>Course Live</h1><section class="card"><h2>Classrooms</h2><div id="rooms"></div><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=live">Choose a classroom</a> <a class="ghost" href="https://www.neoschool.com/login" target="_blank" rel="noreferrer">Open course portal in a new tab</a></p></section><section class="card"><h2>No live class right now</h2><p>Check the Content tab for class materials and recordings.</p><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=content">View course Content</a></p></section>';
+    var rooms = document.getElementById("rooms");
+    if (!live.length) {
+      rooms.innerHTML = "<p>No classrooms listed for this course.</p>";
+    }
+    live.forEach(function (room) {
+      var row = document.createElement("div");
+      row.className = "row";
+      var href = "https://neoschool.symbionspace.com/api/integrations/researchcourse/live-entry?courseId=" + encodeURIComponent(course.id) + "&lectureRef=" + encodeURIComponent(room.ref);
+      row.innerHTML = "<div><p class='meta'></p><h3></h3><p class='meta'></p></div><a class='ghost'>Enter classroom</a>";
+      row.querySelector(".meta").textContent = room.week;
+      row.querySelector("h3").textContent = room.lecture + " · Classroom";
+      row.querySelectorAll(".meta")[1].textContent = room.time;
+      row.querySelector("a").href = href;
+      rooms.appendChild(row);
+    });
+  } else if (tab === "assignments") {
+    panel.innerHTML = "<h1>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p>";
+  } else if (tab === "announcements") {
+    panel.innerHTML = '<p class="meta">Updates 2 · Latest session —</p><div class="thread-tools"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div><article class="notice"><h2>关于调整Lecture 8上课时间 <span class="badge">NEW</span></h2><p>各位同学：大家好~ 因为教授需要参加学术会议，原定12月4日的Lecture 8课程改为12月5日同时间段（北京时间19:00-21:15）进行，平台时间已修改。请知晓！</p><p>Dear students, due to the professor’s attendance at an academic conference, Lecture 8 originally scheduled for December 4 will be rescheduled to December 5, at the same time slot (19:00–21:15, Beijing Time). The time on the platform has been updated accordingly.</p><p class="meta">NOV 4, 2026, 11:00 AM GMT+8 (ASIA/SHANGHAI)</p></article><article class="notice"><h2>【课程注意事项】Course Notification_2026年秋季 <span class="badge">NEW</span></h2><p>请大家对照课表按时上课，海外同学注意转换时差。课程期间的课件、作业、考试都会发布在平台上。学术问题可以填写在平台“在线答疑”板块，助教 48 小时内回复。</p><p class="meta">OCT 15, 2026, 10:17 AM GMT+8 (ASIA/SHANGHAI)</p></article>';
+    document.getElementById("read").addEventListener("click", function () {
+      document.querySelectorAll(".badge").forEach(function (badge) { badge.remove(); });
+      document.querySelector(".tabs a[aria-current='page']").textContent = "Announcements";
+    });
+  } else if (tab === "grades") {
+    panel.innerHTML = "<h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p><section class='card'><p class='meta'>Current standing — not final</p><h2>No grades posted yet</h2><div class='stats'><div><strong>0</strong><span>of 0 assignments graded</span></div><div><strong>0</strong><span>awaiting grade</span></div></div><p>No grades posted yet. Released assignments will appear here after you begin or submit work.</p></section>";
+  } else if (tab === "discussions") {
+    panel.innerHTML = "<div class='thread-tools'><h1>Discussions</h1><button class='ghost' type='button'>New thread</button></div><p>Course questions and peer explanations shared with everyone who has access to this course.</p><div class='thread-tools'><input class='search' type='search' aria-label='Search threads' placeholder='Search threads'><div class='filters'><button type='button' aria-pressed='true'>All</button><button type='button' aria-pressed='false'>Open</button><button type='button' aria-pressed='false'>Closed</button></div></div><section class='card'><h2>No discussions yet</h2><p>No discussion threads yet.</p><p>Be the first to ask a question — your classmates and teaching team can answer here.</p><button class='ghost' type='button'>Start a thread</button></section>";
+    document.querySelectorAll(".filters button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        document.querySelectorAll(".filters button").forEach(function (item) { item.setAttribute("aria-pressed", "false"); });
+        button.setAttribute("aria-pressed", "true");
+      });
+    });
+  } else {
+    panel.innerHTML = "<p class='meta'>" + course.heading + " " + course.code + "</p><h1>Course Content</h1><p><a href='https://neoschool.symbionspace.com/research'>Phase 2 · Go to Research →</a></p><section class='card'><h2>Course roadmap</h2><p>Past / 已结束 · Sessions 1-7</p><p>Current · Session 8</p><p>Upcoming · Sessions 9-10</p></section><section class='card'><h2>Sessions 1-7 · Past · 7 sessions</h2><p>Session 1 · 1 item</p><p>Session 2 · 1 item</p><p>Sessions 3-7 · No course materials have been released for this week.</p></section><section class='card'><h2>Session 8 · Current</h2><p>No course materials have been released for this week.</p><div class='row'><div><h3>Lecture 8 · Classroom</h3><p class='meta'>2026-12-04 19:00:00</p></div><a class='ghost' id='enter'>Enter classroom</a></div></section><section class='card'><h2>Sessions 9-10 · Upcoming · 2 sessions</h2><p>Sessions 9-10 · No course materials have been released for this week.</p><p>Sessions 11-15 · No visible materials for this week.</p></section>";
+    var room = live[0];
+    if (room) {
+      document.getElementById("enter").href = "https://neoschool.symbionspace.com/api/integrations/researchcourse/live-entry?courseId=" + encodeURIComponent(course.id) + "&lectureRef=" + encodeURIComponent(room.ref);
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a course · NeoSchool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#courses">Skip to content</a>
+<main class="chooser" id="courses">
+  <header class="chooser-brand">
+    <span class="mark" aria-hidden="true">N</span>
+    NeoSchool
+  </header>
+  <p class="kicker">Your courses</p>
+  <h1>Choose a course</h1>
+  <p class="sub">Choose a course to open its Content.</p>
+  <ul class="course-list" id="course-list"></ul>
+  <footer class="chooser-foot">
+    <p>Need another way to continue?</p>
+    <p class="links">
+      <a href="student.html">Course home</a>
+      <a href="https://neoschool.symbionspace.com/professor">Faculty home</a>
+      <a href="index.html">Sign in</a>
+      <a href="https://neoschool.symbionspace.com/login/faculty">Faculty &amp; TA sign-in</a>
+      <a href="https://neoschool.symbionspace.com/login?method=account">Other sign-in options</a>
+    </p>
+  </footer>
+</main>
+<script src="courses-data.js"></script>
+<script>
+(function () {
+  if (!sessionStorage.getItem("neoschool-session")) {
+    location.replace("index.html");
+    return;
+  }
+  var list = document.getElementById("course-list");
+  COURSES.forEach(function (course) {
+    var item = document.createElement("li");
+    item.innerHTML =
+      '<div><p class="code"></p><h2></h2><p class="when"></p></div>' +
+      '<a class="open">Open course →</a>';
+    item.querySelector(".code").textContent = course.codeLine;
+    item.querySelector("h2").textContent = course.heading;
+    item.querySelector(".when").textContent = course.schedule;
+    var link = item.querySelector(".open");
+    link.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
+    link.setAttribute("aria-label", "Open course: " + course.heading);
+    list.appendChild(item);
+  });
+})();
+</script>
+</body>
+</html>

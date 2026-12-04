@@ -545,12 +545,8 @@
     button.disabled = true;
     button.textContent = "Signing in…";
     window.setTimeout(function () {
-      button.disabled = false;
-      button.textContent = "Sign in";
-      document.getElementById("title").textContent = "Signed in";
-      document.getElementById("lede").textContent = account;
-      document.getElementById("gate").hidden = true;
-      document.getElementById("signed").hidden = false;
+      sessionStorage.setItem("neoschool-session", account);
+      location.href = "courses.html";
     }, 400);
   });
 
