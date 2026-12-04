@@ -10,22 +10,29 @@
 <a class="back" href="index.html" aria-label="Back"><svg width="22" height="20" viewBox="0 0 1107 1024" aria-hidden="true"><path d="M76.31202 450.126793a36.197108 36.197108 0 0 0 0 51.272139l439.134796 439.134796a36.197108 36.197108 0 0 0 61.918347-25.721239c0-9.368663-3.406787-18.652157-10.561038-25.721239L189.758015 512.04514h811.666913a36.282278 36.282278 0 1 0 0-72.649725h-811.666913L566.804125 62.349305a36.111938 36.111938 0 0 0 10.561038-25.721239 36.197108 36.197108 0 0 0-61.918347-25.721239L76.31202 450.041623z" fill="currentColor"></path></svg></a>
 <main class="chooser signin">
   <h1>Admin Sign In</h1>
-  <form id="admin-form">
-    <label>Email or username<br><input class="search" name="user" required style="width:100%;margin-top:6px"></label>
-    <label style="display:block;margin-top:14px">Password<br><input class="search" name="password" type="password" required style="width:100%;margin-top:6px"></label>
-    <p><a href="forgot.html">Forgot password?</a></p>
-    <p><button class="open" type="submit" style="border:0;cursor:pointer">Sign in</button></p>
-  </form>
-  <p><button type="button" id="symbion" style="border:0;background:none;color:var(--accent);cursor:pointer;padding:0">Use your Symbion account instead</button></p>
-  <h2>ResearchCourse administrator</h2>
-  <p>Use your original 研课 username and password. Your account must already have administrator access here.</p>
-  <form id="rc-form">
-    <label>ResearchCourse username<br><input class="search" required style="width:100%;margin-top:6px"></label>
-    <label style="display:block;margin-top:14px">ResearchCourse password<br><input class="search" type="password" required style="width:100%;margin-top:6px"></label>
-    <p><button class="open" type="submit" style="border:0;cursor:pointer">Sign in</button></p>
-    <p class="sub">Use your institution administrator account.</p>
+  <div class="methods" role="tablist" aria-label="Administrator sign-in">
+    <button type="button" role="tab" id="tab-admin" aria-selected="true" aria-controls="panel-admin">Admin</button>
+    <button type="button" role="tab" id="tab-research" aria-selected="false" aria-controls="panel-research" tabindex="-1">ResearchCourse</button>
+  </div>
+  <div class="method" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin">
+    <form id="admin-form">
+      <label>Email or username<br><input class="search" name="user" required style="width:100%;margin-top:6px"></label>
+      <label style="display:block;margin-top:14px">Password<br><input class="search" name="password" type="password" required style="width:100%;margin-top:6px"></label>
+      <p><a href="forgot.html">Forgot password?</a></p>
+      <p><button class="open" type="submit" style="border:0;cursor:pointer">Sign in</button></p>
+    </form>
+    <p><button type="button" id="symbion" style="border:0;background:none;color:var(--accent);cursor:pointer;padding:0">Use your Symbion account instead</button></p>
     <p class="status" id="admin-status"></p>
-  </form>
+  </div>
+  <div class="method" id="panel-research" role="tabpanel" aria-labelledby="tab-research" hidden>
+    <p class="sub">Use your original 研课 username and password. Your account must already have administrator access here.</p>
+    <form id="rc-form">
+      <label>ResearchCourse username<br><input class="search" required style="width:100%;margin-top:6px"></label>
+      <label style="display:block;margin-top:14px">ResearchCourse password<br><input class="search" type="password" required style="width:100%;margin-top:6px"></label>
+      <p><button class="open" type="submit" style="border:0;cursor:pointer">Sign in</button></p>
+      <p class="sub">Use your institution administrator account.</p>
+    </form>
+  </div>
 </main>
 <script>
 function reject(event) {
@@ -37,6 +44,20 @@ document.getElementById("rc-form").addEventListener("submit", reject);
 document.getElementById("symbion").addEventListener("click", function () {
   document.getElementById("admin-status").textContent = "Symbion account sign-in stays on this page.";
 });
+var adminTab = document.getElementById("tab-admin");
+var researchTab = document.getElementById("tab-research");
+var adminPanel = document.getElementById("panel-admin");
+var researchPanel = document.getElementById("panel-research");
+function showAdmin(isAdmin) {
+  adminTab.setAttribute("aria-selected", isAdmin ? "true" : "false");
+  researchTab.setAttribute("aria-selected", isAdmin ? "false" : "true");
+  adminTab.tabIndex = isAdmin ? 0 : -1;
+  researchTab.tabIndex = isAdmin ? -1 : 0;
+  adminPanel.hidden = !isAdmin;
+  researchPanel.hidden = isAdmin;
+}
+adminTab.addEventListener("click", function () { showAdmin(true); });
+researchTab.addEventListener("click", function () { showAdmin(false); });
 </script>
 </body>
 </html>

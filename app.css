@@ -66,6 +66,33 @@ body:has(.signin) {
   margin: 0;
 }
 .signin .sub { margin: 8px 0 28px; }
+.signin .methods {
+  display: flex;
+  margin: 22px 0 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: #eef3f6;
+}
+.signin .methods button {
+  flex: 1;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--secondary);
+  padding: 1px 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+.signin .methods button:hover { color: var(--ink); }
+.signin .methods button[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.signin .methods button[aria-selected="true"]:hover { color: #fff; }
+.signin .method { margin-top: 14px; }
+.signin .method[hidden] { display: none; }
 .signin form > p { margin: 12px 0 0; }
 .signin form > p:has(.open) { margin-top: 18px; }
 .signin button.open {
