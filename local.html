@@ -66,6 +66,20 @@
       0 8px 20px -12px rgba(62, 112, 156, .16);
     text-align: left;
   }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    margin: 0 0 16px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #eef3f6;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .back:hover { background: #e7eef3; color: var(--ink); }
   .kicker {
     margin: 0 0 10px;
     color: #52525b;
@@ -176,6 +190,7 @@
 <a class="skip" href="#sign-in">Skip to content</a>
 <div class="stage">
   <main class="sheet" id="sign-in">
+    <a class="back" href="index.html">← Back</a>
     <p class="kicker">Student sign-in</p>
     <h1>Welcome back.</h1>
     <p class="lede">Use your institution email or username and password.</p>

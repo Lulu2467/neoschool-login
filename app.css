@@ -79,6 +79,20 @@ body:has(.signin) {
   padding-top: 14px;
   border-top: 1px dotted #d5dde3;
 }
+.signin .back {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  margin: 0 0 16px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #eef3f6;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.signin .back:hover { background: #e7eef3; color: var(--ink); }
 .chooser-brand, .mark { display: none; }
 h1, .chooser h1, .panel h1 {
   margin: 0;
