@@ -61,7 +61,7 @@
     z-index: 1;
     min-height: 100dvh;
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: 1fr auto;
     justify-items: center;
     align-items: center;
     padding: 28px 24px 32px;
@@ -80,41 +80,28 @@
   }
 
   .brand {
-    justify-self: start;
-    align-self: start;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--ink);
+    display: block;
+    text-align: left;
+    color: #000;
     text-decoration: none;
-    margin: 0 0 12px;
+    margin: 0 0 28px;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 22.5px;
   }
-  .brand svg { display: block; width: 20px; height: 20px; }
-  .mark {
-    width: 52px;
-    height: 52px;
-    margin: 4px auto 18px;
-    display: grid;
-    place-items: center;
-    border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 8px 18px rgba(80, 120, 160, .12);
-  }
 
   h1 {
     margin: 0;
+    text-align: left;
     font-size: 26px;
     font-weight: 650;
     line-height: 31.2px;
     letter-spacing: -0.03em;
   }
   .lede {
-    margin: 8px auto 22px;
-    max-width: 32ch;
+    margin: 8px 0 28px;
+    text-align: left;
     color: #52525b;
     font-size: 14px;
     font-weight: 400;
@@ -336,6 +323,7 @@
     justify-content: center;
     gap: 6px 14px;
     width: min(400px, 100%);
+    align-self: end;
     margin: 28px 0 0;
     padding: 0;
     list-style: none;
@@ -356,27 +344,9 @@
 <body>
 <a class="skip" href="#sign-in">Skip to content</a>
 <div class="stage">
-  <a class="brand" href="https://neoschool.symbionspace.com/login">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="4" y="5" width="16" height="14" rx="3.2"></rect>
-      <path d="M8 10h8"></path>
-      <path d="M8 14h5"></path>
-      <path d="M6.8 5.2 12 2.8l5.2 2.4"></path>
-      <path d="M17 17.5h1.4"></path>
-    </svg>
-    NeoSchool
-  </a>
   <main class="sheet" id="sign-in">
-    <div class="mark" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="5" width="16" height="14" rx="3.2"></rect>
-        <path d="M8 10h8"></path>
-        <path d="M8 14h5"></path>
-        <path d="M6.8 5.2 12 2.8l5.2 2.4"></path>
-        <path d="M17 17.5h1.4"></path>
-      </svg>
-    </div>
-    <h1 id="title">Sign in to NeoSchool</h1>
+    <a class="brand" href="https://neoschool.symbionspace.com/login">NeoSchool</a>
+    <h1 id="title">Sign in</h1>
     <p class="lede" id="lede">Use your existing NeoSchool account.</p>
 
     <section id="signed" hidden>
@@ -596,7 +566,7 @@
   });
 
   document.getElementById("signout").addEventListener("click", function () {
-    document.getElementById("title").textContent = "Sign in to NeoSchool";
+    document.getElementById("title").textContent = "Sign in";
     document.getElementById("lede").textContent = "Use your existing NeoSchool account.";
     document.getElementById("signed").hidden = true;
     document.getElementById("gate").hidden = false;
