@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoSchool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,650;1,650&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #09090b;
+    --secondary: #656d76;
+    --label: #18181b;
+    --accent: #3c7a94;
+    --accent-press: #316479;
+    --line: #e6e8ec;
+    --sheet: #ffffff;
+    --danger: #d93025;
+    --font: Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: linear-gradient(180deg, #d7eefb 0%, #eef7fc 46%, #f8fbfe 100%);
+    caret-color: var(--ink);
+  }
+  ::selection { background: #ebf5fa; color: #000; }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-press); }
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    padding: 8px 12px;
+    background: var(--sheet);
+    border-radius: 8px;
+    transform: translateY(-140%);
+  }
+  .skip:focus { transform: none; }
+  .stage {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+  }
+  .sheet {
+    width: min(420px, 100%);
+    padding: 32px 32px 28px;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow:
+      0 30px 70px -28px rgba(62, 112, 156, .38),
+      0 8px 20px -12px rgba(62, 112, 156, .16);
+    text-align: left;
+  }
+  .kicker {
+    margin: 0 0 10px;
+    color: #52525b;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 19.5px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 650;
+    line-height: 31.2px;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    margin: 8px 0 28px;
+    color: #52525b;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21.7px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field + .field { margin-top: 14px; }
+  .label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  label {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 19.5px;
+    color: var(--label);
+  }
+  .forgot { font-size: 13px; font-weight: 500; line-height: 19.5px; }
+  input {
+    width: 100%;
+    height: 48px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #eef3f6;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  input:hover { background: #e7eef3; }
+  input:focus, input:focus-visible {
+    border-color: transparent;
+    box-shadow: none;
+    outline: none;
+  }
+  input.is-invalid { border-color: var(--danger); }
+  .hint {
+    margin: 0;
+    font-size: 13px;
+    line-height: 19.5px;
+    color: var(--danger);
+  }
+  .hint:empty { display: none; }
+  .primary {
+    width: 100%;
+    height: 48px;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .primary:hover { background: #18181b; }
+  .primary:disabled { background: var(--ink); }
+  .switch {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22.5px;
+  }
+  .switch:hover { color: var(--accent-press); }
+  .status {
+    margin: 10px 0 0;
+    color: var(--danger);
+    font-size: 13px;
+    line-height: 19.5px;
+  }
+  .status:empty { display: none; }
+  .notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px dotted #d5dde3;
+    color: #52525b;
+    font-size: 13px;
+    line-height: 19.5px;
+  }
+  @media (max-width: 960px) {
+    .stage { padding: 32px 16px; }
+    .sheet { padding: 32px 20px 24px; }
+    .notes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#sign-in">Skip to content</a>
+<div class="stage">
+  <main class="sheet" id="sign-in">
+    <p class="kicker">Student sign-in</p>
+    <h1>Welcome back.</h1>
+    <p class="lede">Use your institution email or username and password.</p>
+    <form id="local" novalidate>
+      <div class="field">
+        <label for="username">Email or username</label>
+        <input id="username" name="username" type="text" autocomplete="username" value="123456789@qq3.com" required>
+        <p class="hint" id="username-hint"></p>
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="password">Password</label>
+          <a class="forgot" href="forgot.html?from=local">Forgot?</a>
+        </div>
+        <input id="password" name="password" type="password" autocomplete="current-password" value="123456" required>
+        <p class="hint" id="password-hint"></p>
+      </div>
+      <button class="primary" type="submit">Sign in</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+    <a class="switch" href="index.html">Use your Symbion account instead</a>
+    <div class="notes">
+      <p>Use the account created by your institution administrator.</p>
+      <p>New Symbion users should accept their invitation before signing in.</p>
+    </div>
+  </main>
+</div>
+<script>
+(function () {
+  var username = document.getElementById("username");
+  var password = document.getElementById("password");
+  document.getElementById("local").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var userError = username.value.trim() ? "" : "Enter your email or username.";
+    var passError = password.value ? "" : "Enter your password.";
+    document.getElementById("username-hint").textContent = userError;
+    document.getElementById("password-hint").textContent = passError;
+    username.classList.toggle("is-invalid", !!userError);
+    password.classList.toggle("is-invalid", !!passError);
+    var status = document.getElementById("status");
+    status.textContent = "";
+    if (userError) { username.focus(); return; }
+    if (passError) { password.focus(); return; }
+    var account = "123456789@qq3.com";
+    if (username.value.trim().toLowerCase() !== account || password.value !== "123456") {
+      status.textContent = "The account or password is incorrect.";
+      password.focus();
+      return;
+    }
+    var button = event.currentTarget.querySelector(".primary");
+    button.disabled = true;
+    button.textContent = "Signing in…";
+    window.setTimeout(function () {
+      sessionStorage.setItem("neoschool-session", account);
+      sessionStorage.setItem("neoschool-role", "student");
+      location.href = "courses.html";
+    }, 400);
+  });
+})();
+</script>
+</body>
+</html>

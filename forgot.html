@@ -15,9 +15,11 @@
     <p><button class="open" type="submit" style="border:0;cursor:pointer">Continue</button></p>
     <p class="status" id="forgot-status"></p>
   </form>
-  <p><a href="admin.html">← Back</a></p>
+  <p><a id="back" href="admin.html">← Back</a></p>
 </main>
 <script>
+var back = document.getElementById("back");
+if (new URLSearchParams(location.search).get("from") === "local") back.href = "local.html";
 document.getElementById("forgot").addEventListener("submit", function (event) {
   event.preventDefault();
   document.getElementById("forgot-status").textContent = "Password reset stays on this copy. No message is sent to the live site.";
