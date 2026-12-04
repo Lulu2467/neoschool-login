@@ -20,6 +20,10 @@
     location.replace("index.html");
     return;
   }
+  if (sessionStorage.getItem("neoschool-role") === "ta") {
+    location.replace("instructor.html");
+    return;
+  }
   var params = new URLSearchParams(location.search);
   var course = COURSES.filter(function (item) { return item.id === params.get("course"); })[0];
   var lecture = params.get("lecture") || "Classroom";

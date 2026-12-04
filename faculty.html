@@ -33,7 +33,17 @@ document.getElementById("sms").addEventListener("click", function () {
 });
 document.getElementById("faculty-form").addEventListener("submit", function (event) {
   event.preventDefault();
-  document.getElementById("faculty-status").textContent = "This faculty account is not in the local course list.";
+  var data = new FormData(event.currentTarget);
+  var username = String(data.get("username") || "").trim().toLowerCase();
+  var password = String(data.get("password") || "");
+  var status = document.getElementById("faculty-status");
+  if (username === "ta123456789@qq1.com" && password === "123456") {
+    sessionStorage.setItem("neoschool-session", "TA123456789@qq1.com");
+    sessionStorage.setItem("neoschool-role", "ta");
+    location.href = "instructor.html";
+    return;
+  }
+  status.textContent = "This faculty account is not in the local course list.";
 });
 document.getElementById("sms-form").addEventListener("submit", function (event) {
   event.preventDefault();

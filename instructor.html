@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructor · NeoSchool</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <strong>Instructor Workspace</strong>
+  <div class="account">
+    <button type="button" id="account" aria-expanded="false" aria-haspopup="menu">TA · TA123456789@qq1.com</button>
+    <ul class="menu" id="account-menu" role="menu" hidden>
+      <li><a role="menuitem" href="ta-tool.html?view=profile">Update profile</a></li>
+      <li><a role="menuitem" href="ta-tool.html?view=settings">Settings</a></li>
+      <li><a role="menuitem" href="ta-tool.html?view=inbox">Message integrations</a></li>
+      <li><a role="menuitem" href="ta-tool.html?view=documents">Documents</a></li>
+      <li><a role="menuitem" href="ta-tool.html?view=history">History search</a></li>
+      <li><a role="menuitem" href="ta-tool.html?view=automation">Scheduled tasks</a></li>
+      <li><button type="button" id="signout" role="menuitem">Sign out</button></li>
+    </ul>
+  </div>
+</header>
+<main class="panel wide">
+  <p class="kicker">TA123456789@qq1.com · Teaching 1 course this term</p>
+  <p class="links">
+    <a href="ta-tool.html?view=advising">Academic advising</a>
+    <a href="ta-tool.html?view=office">Faculty admin</a>
+    <a href="ta-tool.html?view=work">Agent work</a>
+    <a href="ta-tool.html?view=research">NeoScholar</a>
+  </p>
+  <h2 style="margin-top:22px">Active Courses</h2>
+  <ul class="course-list">
+    <li>
+      <div>
+        <p class="code">CO005811 · 测试普通课程</p>
+        <h2><a href="ta-course.html">CO005811 · 测试普通课程</a></h2>
+        <p class="when">Known lecture times: 2026-09-30 19:30 – 2026-10-28 17:35 · Beijing time</p>
+        <p class="when" id="team"></p>
+        <p class="when">Week 1 of 15 · 10 students</p>
+        <p class="links">
+          <a href="ta-course.html?tab=live">Live</a>
+          <a href="ta-course.html?tab=content">Content</a>
+          <a href="ta-course.html?tab=students">Students</a>
+        </p>
+      </div>
+      <a class="open" href="ta-course.html">Open course</a>
+    </li>
+  </ul>
+  <h2 style="margin-top:28px">Recent Activity</h2>
+  <p class="meta">No recent activity on this account.</p>
+</main>
+<script src="ta-data.js"></script>
+<script>
+if (guardTa()) {
+  document.getElementById("team").textContent = "Teaching team: " + TA_TEAM;
+  bindAccount();
+}
+</script>
+</body>
+</html>

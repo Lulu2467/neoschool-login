@@ -46,6 +46,10 @@
     location.replace("index.html");
     return;
   }
+  if (sessionStorage.getItem("neoschool-role") === "ta") {
+    location.replace("instructor.html");
+    return;
+  }
   var key = "neoschool-settings";
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (error) { saved = {}; }

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CO005811 · Instructor</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="home" href="instructor.html">← My Cosmo</a>
+  <span class="crumb">CO005811 · 测试普通课程</span>
+  <div class="account">
+    <button type="button" id="account" aria-expanded="false">TA · TA123456789@qq1.com</button>
+    <ul class="menu" id="account-menu" hidden>
+      <li><a href="ta-tool.html?view=profile">Update profile</a></li>
+      <li><a href="ta-tool.html?view=settings">Settings</a></li>
+      <li><a href="ta-tool.html?view=inbox">Message integrations</a></li>
+      <li><a href="ta-tool.html?view=documents">Documents</a></li>
+      <li><a href="ta-tool.html?view=history">History search</a></li>
+      <li><a href="ta-tool.html?view=automation">Scheduled tasks</a></li>
+      <li><button type="button" id="signout">Sign out</button></li>
+    </ul>
+  </div>
+</header>
+<nav class="tabs wide" id="tabs"></nav>
+<main class="panel wide" id="panel"></main>
+<script src="ta-data.js"></script>
+<script>
+if (!guardTa()) throw new Error("redirect");
+bindAccount();
+var tab = new URLSearchParams(location.search).get("tab") || "overview";
+var names = ["overview", "live", "content", "assignments", "announcements", "submissions", "discussions", "gradebook", "students"];
+if (names.indexOf(tab) < 0) tab = "overview";
+var labels = {
+  overview: "Course",
+  live: "Live",
+  content: "Content",
+  assignments: "Assignments",
+  announcements: "Announcements",
+  submissions: "Submissions",
+  discussions: "Discussions",
+  gradebook: "Gradebook",
+  students: "Students"
+};
+var nav = document.getElementById("tabs");
+["live", "content", "assignments", "announcements", "submissions", "discussions", "gradebook"].forEach(function (name) {
+  var a = document.createElement("a");
+  a.href = "ta-course.html?tab=" + name;
+  a.textContent = labels[name];
+  if (name === "assignments") a.textContent = "Assignments 32";
+  if (name === "announcements") a.textContent = "Announcements 31";
+  if (name === "submissions") a.textContent = "Submissions 3";
+  if (name === tab) a.setAttribute("aria-current", "page");
+  nav.appendChild(a);
+});
+if (tab === "overview" || tab === "students") {
+  var back = document.createElement("a");
+  back.href = tab === "students" ? "ta-course.html?tab=students" : "ta-course.html";
+  back.textContent = tab === "students" ? "Students" : "Course";
+  back.setAttribute("aria-current", "page");
+  nav.insertBefore(back, nav.firstChild);
+}
+
+function el(tag, text, className) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+var panel = document.getElementById("panel");
+
+function overview() {
+  panel.appendChild(el("p", "1 draft waiting", "kicker"));
+  panel.appendChild(el("h1", "CO005811 · 测试普通课程"));
+  panel.appendChild(el("p", "Clear the review queue, then check delivery health below.", "lede"));
+  var links = el("p", "", "links");
+  var grade = document.createElement("a");
+  grade.href = "ta-course.html?tab=submissions";
+  grade.textContent = "待批阅 1";
+  var students = document.createElement("a");
+  students.href = "ta-course.html?tab=students";
+  students.textContent = "All students";
+  links.appendChild(grade);
+  links.appendChild(students);
+  panel.appendChild(links);
+  var release = el("section", "", "card");
+  release.appendChild(el("h2", "This session's release"));
+  release.appendChild(el("p", "Session 2 · Lecture plan not drafted · Assignment not drafted", "meta"));
+  var check = document.createElement("a");
+  check.href = "ta-tool.html?view=automation";
+  check.textContent = "Schedule readiness check";
+  release.appendChild(check);
+  panel.appendChild(release);
+  var start = el("section", "", "card");
+  start.appendChild(el("h2", "Start class"));
+  start.appendChild(el("p", "Open the pre-class cockpit for roster pulse, attendance, poll launch, and slide sync.", "meta"));
+  start.appendChild(el("p", "10 students in roster", "meta"));
+  var go = document.createElement("a");
+  go.className = "open";
+  go.href = "ta-course.html?tab=live";
+  go.textContent = "Start class";
+  start.appendChild(go);
+  panel.appendChild(start);
+  var plan = el("section", "", "card");
+  plan.appendChild(el("h2", "Semester plan"));
+  plan.appendChild(el("p", "Week unavailable", "meta"));
+  TA_SESSIONS.forEach(function (row) {
+    plan.appendChild(el("p", [row[0], row[1], row[2], row[3]].filter(Boolean).join(" · "), "meta"));
+  });
+  panel.appendChild(plan);
+  panel.appendChild(el("p", "Semester at a glance · snapshot refreshed Dec 3, 7:44 PM. S1–S15 are marked missing.", "meta"));
+  var info = el("section", "", "card");
+  info.appendChild(el("h2", "Course details"));
+  info.appendChild(el("p", "Course code — · Term — · Title —", "meta"));
+  info.appendChild(el("p", "NeoSchool workspace for CO005811 · 测试普通课程", "meta"));
+  info.appendChild(el("p", "No learning goals defined yet.", "meta"));
+  panel.appendChild(info);
+  panel.appendChild(el("p", "No publish projection has been verified yet. No recent delivery targets yet.", "meta"));
+  panel.appendChild(el("p", "No open-work or low-grade signals right now. 0 of 15 sessions are currently released. 5 announcements are live.", "meta"));
+  ["ANNOUNCEMENT DDDDDD · Released Nov 20", "ANNOUNCEMENT TESTTTTTTTTT · Released Nov 20", "RELEASE lecture_note · Recorded Nov 10"].forEach(function (line) {
+    panel.appendChild(el("p", line, "notice"));
+  });
+}
+
+function live() {
+  panel.appendChild(el("h1", "Classrooms"));
+  panel.appendChild(el("p", "No ongoing or upcoming classroom is shown. Ended classes and recordings remain in Content.", "lede"));
+  var manage = document.createElement("a");
+  manage.className = "open";
+  manage.href = "ta-tool.html?view=sessions";
+  manage.textContent = "Manage class activities";
+  panel.appendChild(manage);
+}
+
+function content() {
+  panel.appendChild(el("h1", "Course content"));
+  panel.appendChild(el("p", "Published 81 · Drafts 34 · All 115", "lede"));
+  panel.appendChild(el("h2", "Unassigned recordings"));
+  var room = TA_ROOMS[0];
+  panel.appendChild(el("p", room[0] + " · " + room[1] + " · " + room[3] + " · " + room[4], "meta"));
+  panel.appendChild(el("h2", "Session 1 · current · 67 items"));
+  TA_ROOMS.slice(1).forEach(function (item) {
+    panel.appendChild(el("p", item[0] + " · " + item[1] + " · " + item[3] + " · " + item[4], "row"));
+  });
+  TA_CONTENT.forEach(function (item) {
+    panel.appendChild(el("p", item[0] + " · " + item[1] + " · " + item[2], "row"));
+  });
+  panel.appendChild(el("h2", "Upcoming · 42 items"));
+  TA_LATER.forEach(function (item) {
+    panel.appendChild(el("p", item[0] + " · " + item[1], "row"));
+  });
+  panel.appendChild(el("p", "Course-wide resources · 6 items. Those six titles were not expanded.", "meta"));
+}
+
+function assignments() {
+  panel.appendChild(el("h1", "Assignments"));
+  panel.appendChild(el("p", "Course average 69.9% · 45 in flight · 24 awaiting · 1 grading draft · 3 late", "lede"));
+  TA_ASSIGNMENTS.forEach(function (item) {
+    var block = el("section", "", "notice");
+    block.appendChild(el("h2", item[4]));
+    block.appendChild(el("p", [item[0], item[1], item[2], item[3], item[5], item[6]].filter(Boolean).join(" · "), "meta"));
+    panel.appendChild(block);
+  });
+}
+
+function announcements() {
+  panel.appendChild(el("h1", "Announcements"));
+  panel.appendChild(el("p", "32 announcements · 31 published · 0 scheduled · 1 draft", "lede"));
+  TA_ANNOUNCEMENTS.forEach(function (item) {
+    var block = el("section", "", "notice");
+    block.appendChild(el("h2", item[1]));
+    block.appendChild(el("p", item[0] + " · " + item[4], "meta"));
+    block.appendChild(el("p", item[2]));
+    block.appendChild(el("p", item[3], "meta"));
+    if (item[5]) block.appendChild(el("p", item[5], "meta"));
+    panel.appendChild(block);
+  });
+}
+
+function submissions() {
+  panel.appendChild(el("h1", "Submissions"));
+  panel.appendChild(el("p", "To grade 25 · Late 2 · Ungraded 25 · 25 need review · 1 grading draft · 3 students with updates · 14 posted", "lede"));
+  var filters = el("div", "", "filters");
+  var buckets = ["awaiting", "drafted", "posted"];
+  var counts = { awaiting: 24, drafted: 1, posted: 14 };
+  var current = "awaiting";
+  var list = el("div");
+  var detail = el("section", "", "card");
+  function draw() {
+    list.textContent = "";
+    TA_QUEUE.filter(function (row) { return row[0] === current; }).forEach(function (row) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "ghost";
+      button.style.display = "flex";
+      button.style.width = "100%";
+      button.style.justifyContent = "space-between";
+      button.style.marginTop = "8px";
+      button.textContent = row[2] + " · " + row[1] + " · " + row[3] + " · " + row[5];
+      button.addEventListener("click", function () { show(row); });
+      list.appendChild(button);
+    });
+  }
+  function show(row) {
+    detail.textContent = "";
+    var key = row[1] + "|" + row[2];
+    var opened = TA_OPENED[key];
+    detail.appendChild(el("h2", row[2]));
+    detail.appendChild(el("p", row[1] + " · " + row[3] + " · " + row[4] + " · " + row[5], "meta"));
+    if (opened) {
+      detail.appendChild(el("p", opened.when, "meta"));
+      detail.appendChild(el("p", opened.text));
+      var grade = document.createElement("input");
+      grade.type = "text";
+      grade.placeholder = "Grade / " + opened.points;
+      grade.style.marginTop = "12px";
+      var feedback = document.createElement("textarea");
+      feedback.placeholder = "Feedback";
+      feedback.rows = 3;
+      var save = document.createElement("button");
+      save.className = "open";
+      save.type = "button";
+      save.textContent = "Save grading draft";
+      save.style.marginTop = "12px";
+      var note = el("p", "", "meta");
+      save.addEventListener("click", function () {
+        note.textContent = "The grading draft stays on this page. It is not posted to the live course.";
+      });
+      detail.appendChild(grade);
+      detail.appendChild(feedback);
+      detail.appendChild(save);
+      detail.appendChild(note);
+    } else if (row[6]) {
+      detail.appendChild(el("p", row[6], "meta"));
+    }
+  }
+  buckets.forEach(function (name) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name[0].toUpperCase() + name.slice(1) + " " + counts[name];
+    button.setAttribute("aria-pressed", name === current ? "true" : "false");
+    button.addEventListener("click", function () {
+      current = name;
+      Array.prototype.forEach.call(filters.children, function (child) {
+        child.setAttribute("aria-pressed", child === button ? "true" : "false");
+      });
+      draw();
+    });
+    filters.appendChild(button);
+  });
+  panel.appendChild(filters);
+  panel.appendChild(list);
+  panel.appendChild(detail);
+  detail.appendChild(el("h2", "Pick a submission to start grading."));
+  detail.appendChild(el("p", "Choose a row in the queue.", "meta"));
+  draw();
+}
+
+function discussions() {
+  panel.appendChild(el("h1", "Discussions"));
+  panel.appendChild(el("p", "Course questions and peer explanations shared with everyone who has access to this course.", "lede"));
+  var filters = el("div", "", "filters");
+  var mode = "all";
+  var list = el("div");
+  function draw() {
+    list.textContent = "";
+    TA_THREADS.filter(function (row) {
+      if (mode === "open") return !row[5];
+      if (mode === "closed") return row[5];
+      return true;
+    }).forEach(function (row) {
+      var block = el("section", "", "notice");
+      block.appendChild(el("h2", row[0]));
+      block.appendChild(el("p", row[1]));
+      block.appendChild(el("p", row[2] + " · " + row[3] + " replies · " + row[4] + (row[5] ? " · Closed" : ""), "meta"));
+      list.appendChild(block);
+    });
+  }
+  ["all", "open", "closed"].forEach(function (name) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name[0].toUpperCase() + name.slice(1);
+    button.setAttribute("aria-pressed", name === mode ? "true" : "false");
+    button.addEventListener("click", function () {
+      mode = name;
+      Array.prototype.forEach.call(filters.children, function (child) {
+        child.setAttribute("aria-pressed", child === button ? "true" : "false");
+      });
+      draw();
+    });
+    filters.appendChild(button);
+  });
+  panel.appendChild(filters);
+  panel.appendChild(list);
+  var reply = el("section", "", "card");
+  reply.appendChild(el("h2", "哦哦"));
+  reply.appendChild(el("p", "CO005811 Student 4 · original post · Nov 3 · Material: Week 1: Computing, Setup & Problem Solving (read online)", "meta"));
+  reply.appendChild(el("p", "No replies yet."));
+  var box = document.createElement("textarea");
+  box.rows = 3;
+  box.placeholder = "Add a reply";
+  var send = document.createElement("button");
+  send.className = "open";
+  send.type = "button";
+  send.textContent = "Reply";
+  send.style.marginTop = "12px";
+  var note = el("p", "", "meta");
+  send.addEventListener("click", function () {
+    note.textContent = box.value.trim() ? "The reply stays on this page. It is not posted to the live course." : "Enter a nonblank reply.";
+  });
+  reply.appendChild(box);
+  reply.appendChild(send);
+  reply.appendChild(note);
+  panel.appendChild(reply);
+  draw();
+}
+
+function gradebook() {
+  panel.appendChild(el("h1", "Gradebook"));
+  panel.appendChild(el("p", "Assessment standards · Course default · Updated 12/4/2026, 4:09 PM", "lede"));
+  panel.appendChild(el("p", "Teaching groups: All current students, A1, 甲组, 乙组", "meta"));
+  var table = document.createElement("table");
+  table.className = "grid";
+  table.innerHTML = "<thead><tr><th>Student</th><th>Group</th><th>Status</th><th>Posted rate</th><th>Posted</th><th>Missing</th><th>Pending</th></tr></thead>";
+  var body = document.createElement("tbody");
+  TA_GRADEBOOK.forEach(function (row) {
+    var tr = document.createElement("tr");
+    row.forEach(function (cell) {
+      var td = document.createElement("td");
+      td.textContent = cell;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  table.appendChild(body);
+  panel.appendChild(table);
+  panel.appendChild(el("p", "Live-session performance · 1 session · 10 students. CO005811 · 测试普通课程 live class · Sep 30 · 0 / 0 graded items.", "meta"));
+}
+
+function students() {
+  panel.appendChild(el("h1", "Students"));
+  var stats = el("div", "", "stats");
+  [["10", "Active student enrollments"], ["17", "Instructor and support roles"], ["9", "Students with more than two missing assignments"], ["8.9", "Average missing assignments"]].forEach(function (pair) {
+    var box = document.createElement("div");
+    box.appendChild(el("strong", pair[0]));
+    box.appendChild(el("span", pair[1]));
+    stats.appendChild(box);
+  });
+  panel.appendChild(stats);
+  panel.appendChild(el("h2", "Teaching team"));
+  var staff = document.createElement("table");
+  staff.className = "grid";
+  staff.innerHTML = "<thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>";
+  var staffBody = document.createElement("tbody");
+  TA_STAFF.forEach(function (row) {
+    var tr = document.createElement("tr");
+    row.forEach(function (cell) {
+      var td = document.createElement("td");
+      td.textContent = cell;
+      tr.appendChild(td);
+    });
+    staffBody.appendChild(tr);
+  });
+  staff.appendChild(staffBody);
+  panel.appendChild(staff);
+  panel.appendChild(el("h2", "Students"));
+  var table = document.createElement("table");
+  table.className = "grid";
+  table.innerHTML = "<thead><tr><th>Student</th><th>Email</th><th>Status</th><th>Missing</th><th>Submitted</th><th>Graded</th><th>Average</th><th>Last active</th></tr></thead>";
+  var body = document.createElement("tbody");
+  TA_STUDENTS.forEach(function (row) {
+    var tr = document.createElement("tr");
+    row.forEach(function (cell) {
+      var td = document.createElement("td");
+      td.textContent = cell;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  table.appendChild(body);
+  panel.appendChild(table);
+  panel.appendChild(el("p", "Showing 1–10 of 10", "meta"));
+  panel.appendChild(el("h2", "Voiceprint enrollment"));
+  panel.appendChild(el("p", "Enrolled 0/4 · Consented, no recording 0/4 · Not consented 4/4", "meta"));
+  TA_VOICE.forEach(function (row) {
+    panel.appendChild(el("p", row[0] + " · " + row[1], "row"));
+  });
+}
+
+({ overview: overview, live: live, content: content, assignments: assignments, announcements: announcements, submissions: submissions, discussions: discussions, gradebook: gradebook, students: students })[tab]();
+</script>
+</body>
+</html>

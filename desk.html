@@ -15,6 +15,10 @@
     location.replace("index.html");
     return;
   }
+  if (sessionStorage.getItem("neoschool-role") === "ta") {
+    location.replace("instructor.html");
+    return;
+  }
   var view = new URLSearchParams(location.search).get("view") || "overview";
   var root = document.getElementById("desk");
   var back = "<p><a href='student.html'>My Courses</a></p>";

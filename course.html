@@ -40,6 +40,10 @@
     location.replace("index.html");
     return;
   }
+  if (sessionStorage.getItem("neoschool-role") === "ta") {
+    location.replace("instructor.html");
+    return;
+  }
   var params = new URLSearchParams(location.search);
   var id = params.get("course") || COURSES[0].id;
   var tab = params.get("tab") || "content";
@@ -82,6 +86,7 @@
   toggle(document.getElementById("account"), document.getElementById("account-menu"));
   document.getElementById("signout").addEventListener("click", function () {
     sessionStorage.removeItem("neoschool-session");
+    sessionStorage.removeItem("neoschool-role");
     location.href = "index.html";
   });
 

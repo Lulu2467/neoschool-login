@@ -36,6 +36,10 @@
     location.replace("index.html");
     return;
   }
+  if (sessionStorage.getItem("neoschool-role") === "ta") {
+    location.replace("instructor.html");
+    return;
+  }
   var list = document.getElementById("course-list");
   COURSES.forEach(function (course) {
     var item = document.createElement("li");
