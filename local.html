@@ -171,21 +171,20 @@
   }
   .status:empty { display: none; }
   .notes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
     margin: 16px 0 0;
     padding-top: 14px;
     border-top: 1px dotted #d5dde3;
     color: #52525b;
     font-size: 13px;
     line-height: 19.5px;
+    text-align: center;
   }
+  .notes p { margin: 0; }
+  .notes p + p { margin-top: 4px; }
   @media (max-width: 960px) {
     .stage { padding: 32px 16px; }
     .sheet { padding: 32px 20px 24px; }
     .back { top: 20px; left: 16px; }
-    .notes { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -216,8 +215,8 @@
     </form>
     <a class="switch" href="index.html">Use your Symbion account instead</a>
     <div class="notes">
-      <p>Use the account created by your institution administrator.</p>
-      <p>New Symbion users should accept their invitation before signing in.</p>
+      <p>Use your institution account.</p>
+      <p>Accept the invitation first.</p>
     </div>
   </main>
 </div>
