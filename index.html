@@ -63,7 +63,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 36px 56px 32px;
+    padding: 72px 56px 32px;
   }
   .pair {
     width: min(920px, 100%);
@@ -126,23 +126,17 @@
   }
 
   .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-align: left;
+    position: absolute;
+    top: 28px;
+    left: 56px;
+    z-index: 2;
+    margin: 0;
     color: #000;
     text-decoration: none;
-    margin: 0 0 28px;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 22.5px;
-  }
-  .brand svg {
-    display: block;
-    width: 28px;
-    height: 20px;
-    flex: none;
   }
 
   h1 {
@@ -382,7 +376,8 @@
   .other { display: inline-block; margin-top: 6px; }
 
   @media (max-width: 960px) {
-    .stage { padding: 28px 16px 32px; }
+    .stage { padding: 64px 16px 32px; }
+    .brand { left: 16px; top: 20px; }
     .pair {
       grid-template-columns: 1fr;
       row-gap: 28px;
@@ -397,16 +392,13 @@
 <body>
 <a class="skip" href="#sign-in">Skip to content</a>
 <div class="stage">
+  <a class="brand" href="https://neoschool.symbionspace.com/login">NeoSchool</a>
   <div class="pair">
   <aside class="pitch">
     <p class="pitch-title">Your learning,<br><em>all in one place.</em></p>
     <p class="pitch-sub">Your courses and community, in one place.</p>
   </aside>
   <main class="sheet" id="sign-in">
-    <a class="brand" href="https://neoschool.symbionspace.com/login">
-      <svg viewBox="0 0 1393 1024" aria-hidden="true"><path d="M1387.725 307.369a70.835 70.835 0 0 0-40.017-91.994L725.37 6.09a151.33 151.33 0 0 0-94.753 3.22l-24.378 8.739L28.519 271.95a45.997 45.997 0 0 0-22.54 22.999 69.915 69.915 0 0 0 36.798 91.994l223.545 91.993v319.218a45.997 45.997 0 0 0 3.68 17.94s11.959 26.217 15.638 33.577c55.657 103.953 225.385 173.868 421.332 173.868s359.695-68.995 420.411-172.028c3.68-5.98 9.2-17.02 15.639-28.518a45.997 45.997 0 0 0 5.06-20.699V447.66l74.974-36.797v238.724a45.997 45.997 0 1 0 88.314 0V379.124l52.437-37.717a76.815 76.815 0 0 0 23.918-34.038zM632.917 102.223a155.93 155.93 0 0 1 50.596-13.34 285.64 285.64 0 0 1 58.876 15.18l545.523 177.548-563.921 275.98a33.578 33.578 0 0 1-28.978 2.76L126.03 325.769l505.966-223.085z m427.31 689.953l-8.279 15.179C1013.771 871.29 883.6 936.146 707.432 936.146s-309.56-63.936-343.597-126.951l-9.2-19.779V513.435l309.56 127.411a157.77 157.77 0 0 0 35.877 4.6 126.491 126.491 0 0 0 53.357-12.42l299.9-146.27v190.428l4.599 114.532z m207.906-23.459a45.997 45.997 0 0 0-45.996 45.997v43.237a45.997 45.997 0 0 0 88.313 0v-43.237a45.997 45.997 0 0 0-45.996-45.997z" fill="#2c2c2c"></path></svg>
-      NeoSchool
-    </a>
     <h1 id="title">Sign in</h1>
     <p class="lede" id="lede">Use your existing NeoSchool account.</p>
 
