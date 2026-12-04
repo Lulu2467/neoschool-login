@@ -21,17 +21,9 @@
   <p class="links">
     <a href="index.html">Student sign-in</a>
     <a href="other.html">Other sign-in options</a>
-    <button type="button" id="sms" style="border:0;background:none;color:var(--accent);cursor:pointer;padding:0">Sign in with a text message</button>
   </p>
-  <form id="sms-form" hidden>
-    <label>Phone number<br><input class="search" name="phone" required style="width:100%;margin-top:6px"></label>
-    <p><button class="open" type="submit" style="border:0;cursor:pointer">Send code</button></p>
-  </form>
 </main>
 <script>
-document.getElementById("sms").addEventListener("click", function () {
-  document.getElementById("sms-form").hidden = false;
-});
 document.getElementById("faculty-form").addEventListener("submit", function (event) {
   event.preventDefault();
   var data = new FormData(event.currentTarget);
@@ -45,10 +37,6 @@ document.getElementById("faculty-form").addEventListener("submit", function (eve
     return;
   }
   status.textContent = "This faculty account is not in the local course list.";
-});
-document.getElementById("sms-form").addEventListener("submit", function (event) {
-  event.preventDefault();
-  document.getElementById("faculty-status").textContent = "The text-message code stays on this page. It is not sent to the live site.";
 });
 </script>
 </body>
