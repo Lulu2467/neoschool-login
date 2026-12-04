@@ -6,7 +6,7 @@
 <title>NeoSchool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,560&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #09090b;
@@ -61,11 +61,52 @@
     z-index: 1;
     min-height: 100dvh;
     display: grid;
-    grid-template-rows: 1fr auto;
-    justify-items: center;
-    align-items: center;
-    padding: 28px 24px 32px;
+    grid-template-columns: minmax(280px, 1fr) 420px;
+    align-items: stretch;
+    column-gap: 64px;
+    padding: 48px 72px 36px;
   }
+  .pitch {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+    padding: 18vh 0 0;
+    text-align: left;
+  }
+  .pitch-title {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #1c1c1c;
+  }
+  .pitch-title em {
+    font-style: italic;
+    font-weight: 560;
+    color: #6d28d9;
+  }
+  .pitch-sub {
+    margin: 18px 0 0;
+    color: #5c656c;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .pitch-legal {
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+    color: #5c656c;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .pitch-legal a {
+    color: #5c656c;
+    text-decoration: none;
+  }
+  .pitch-legal a:hover { color: #1c1c1c; }
 
   .sheet {
     width: min(420px, 100%);
@@ -76,6 +117,8 @@
     box-shadow:
       0 30px 70px -28px rgba(62, 112, 156, .38),
       0 8px 20px -12px rgba(62, 112, 156, .16);
+    justify-self: end;
+    align-self: center;
     text-align: center;
   }
 
@@ -325,26 +368,14 @@
   }
   .other { display: inline-block; margin-top: 6px; }
 
-  .foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 14px;
-    width: min(400px, 100%);
-    align-self: end;
-    margin: 28px 0 0;
-    padding: 0;
-    list-style: none;
-    color: #3d4c57;
-    font-size: 13px;
-    line-height: 19.5px;
-    text-align: center;
-  }
-  .foot a { color: #3d4c57; text-decoration: none; }
-  .foot a:hover { color: var(--ink); }
-
-  @media (max-width: 480px) {
-    .stage { padding: 28px 16px; }
+  @media (max-width: 960px) {
+    .stage {
+      grid-template-columns: 1fr;
+      row-gap: 28px;
+      padding: 28px 16px 32px;
+    }
+    .pitch { min-height: 0; padding: 8px 0 0; order: 2; }
+    .sheet { justify-self: center; order: 1; }
     .sheet { padding: 32px 20px 24px; }
   }
 </style>
@@ -352,6 +383,17 @@
 <body>
 <a class="skip" href="#sign-in">Skip to content</a>
 <div class="stage">
+  <aside class="pitch">
+    <div>
+      <p class="pitch-title">Your learning,<br><em>all in one place.</em></p>
+      <p class="pitch-sub">Your courses and community, in one place.</p>
+    </div>
+    <ul class="pitch-legal">
+      <li><a href="https://neoschool.symbionspace.com/legal/privacy">Privacy</a></li>
+      <li>Course portals: <a href="https://www.neoschool.com/">Student portal</a> · <a href="https://teacher.neoschool.com/">Faculty portal</a></li>
+      <li>© 2026 NeoSchool</li>
+    </ul>
+  </aside>
   <main class="sheet" id="sign-in">
     <a class="brand" href="https://neoschool.symbionspace.com/login">
       <svg viewBox="0 0 1393 1024" aria-hidden="true"><path d="M1387.725 307.369a70.835 70.835 0 0 0-40.017-91.994L725.37 6.09a151.33 151.33 0 0 0-94.753 3.22l-24.378 8.739L28.519 271.95a45.997 45.997 0 0 0-22.54 22.999 69.915 69.915 0 0 0 36.798 91.994l223.545 91.993v319.218a45.997 45.997 0 0 0 3.68 17.94s11.959 26.217 15.638 33.577c55.657 103.953 225.385 173.868 421.332 173.868s359.695-68.995 420.411-172.028c3.68-5.98 9.2-17.02 15.639-28.518a45.997 45.997 0 0 0 5.06-20.699V447.66l74.974-36.797v238.724a45.997 45.997 0 1 0 88.314 0V379.124l52.437-37.717a76.815 76.815 0 0 0 23.918-34.038zM632.917 102.223a155.93 155.93 0 0 1 50.596-13.34 285.64 285.64 0 0 1 58.876 15.18l545.523 177.548-563.921 275.98a33.578 33.578 0 0 1-28.978 2.76L126.03 325.769l505.966-223.085z m427.31 689.953l-8.279 15.179C1013.771 871.29 883.6 936.146 707.432 936.146s-309.56-63.936-343.597-126.951l-9.2-19.779V513.435l309.56 127.411a157.77 157.77 0 0 0 35.877 4.6 126.491 126.491 0 0 0 53.357-12.42l299.9-146.27v190.428l4.599 114.532z m207.906-23.459a45.997 45.997 0 0 0-45.996 45.997v43.237a45.997 45.997 0 0 0 88.313 0v-43.237a45.997 45.997 0 0 0-45.996-45.997z" fill="#2c2c2c"></path></svg>
@@ -431,13 +473,6 @@
     </div>
     </div>
   </main>
-
-  <ul class="foot">
-    <li>Your learning, all in one place. Your courses and community, in one place.</li>
-    <li><a href="https://neoschool.symbionspace.com/legal/privacy">Privacy</a></li>
-    <li>Course portals: <a href="https://www.neoschool.com/">Student portal</a> · <a href="https://teacher.neoschool.com/">Faculty portal</a></li>
-    <li>© 2026 NeoSchool</li>
-  </ul>
 </div>
 <script>
 (function () {
