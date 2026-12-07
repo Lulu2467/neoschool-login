@@ -46,13 +46,13 @@
   }
   var params = new URLSearchParams(location.search);
   var id = params.get("course") || COURSES[0].id;
-  var tab = params.get("tab") || "content";
   var course = COURSES.filter(function (item) { return item.id === id; })[0] || COURSES[0];
+  var tab = params.get("tab") || (course.id === "symbion_7df8110335d8eaca7bb27886" ? "overview" : "content");
   var tabs = ["content", "live", "assignments", "announcements", "grades", "discussions"];
 
   document.getElementById("switch").textContent = course.code;
   document.getElementById("switch").setAttribute("aria-label", "Switch course (currently " + course.code + ")");
-  document.getElementById("instructors").textContent = course.instructors;
+  document.getElementById("instructors").textContent = course.heading;
   document.getElementById("account").setAttribute("aria-label", "Account menu for 张3");
 
   var switchMenu = document.getElementById("switch-menu");
@@ -70,7 +70,7 @@
     var a = document.createElement("a");
     a.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=" + name;
     a.textContent = name.charAt(0).toUpperCase() + name.slice(1);
-    if (name === "announcements") a.textContent = "Announcements 2";
+    if (name === "announcements") a.textContent = course.id === "symbion_7df8110335d8eaca7bb27886" ? "Announcements 5" : "Announcements 2";
     if (name === tab) a.setAttribute("aria-current", "page");
     nav.appendChild(a);
   });
@@ -92,7 +92,34 @@
 
   var panel = document.getElementById("panel");
   var live = LIVE[course.id] || [];
-  if (tab === "live") {
+  if (tab === "overview") {
+    panel.innerHTML = ""
+      + "<section class='facts'>"
+      + "<div><span>Course</span><strong></strong></div>"
+      + "<div><span>Term</span><strong>Term not set</strong></div>"
+      + "<div><span>Term dates</span><strong>Dates not set</strong></div>"
+      + "<div><span>Instructor</span><strong></strong></div>"
+      + "</section>"
+      + "<section class='card move'><span class='stat-label'>One more move</span><h1>No material released yet</h1><p>Your professor hasn't released any course content for this term. Check back soon.</p></section>"
+      + "<section class='card'><h2>Open assignments</h2><div class='stats'>"
+      + "<div><span class='stat-label'>Progress</span><strong>0/0</strong><span>No released assignments yet.</span></div>"
+      + "<div><span class='stat-label'>Due soon</span><strong>0</strong><span>Visible assignments due in the next 7 days.</span></div>"
+      + "<div><span class='stat-label'>Overdue</span><strong>0</strong><span>Assignments that still need a first start.</span></div>"
+      + "</div></section>"
+      + "<div class='split'>"
+      + "<section class='card'><span class='stat-label'>Released now</span><h2>What this course has unlocked for you</h2><p>The assistant will only use released topics, published assignments, and visible announcements.</p><span class='stat-label'>Covered so far</span><h2>Nothing yet</h2><p>No weeks released yet.</p></section>"
+      + "<section class='card'><h2>Priority assignments</h2><p>No released assignments yet. Check back after the next course release or ask the assistant what to study first.</p><h2>Newly released</h2><div class='row'><div><p class='meta'>Announcement</p><h3>11111</h3></div><p class='meta'>Added Oct 14</p></div><div class='row'><div><p class='meta'>Announcement</p><h3>A Test</h3></div><p class='meta'>Added Oct 13</p></div></section>"
+      + "</div>"
+      + "<section class='card'><h2>Recent announcements</h2>"
+      + "<div class='row'><div><h3>【期中考试提醒】Midterm Exam Reminder</h3></div><p class='meta'>Posted Nov 18</p></div>"
+      + "<div class='row'><div><h3>关于期中考试时间公布</h3></div><p class='meta'>Posted Nov 15</p></div>"
+      + "<div class='row'><div><h3>HW2已开发</h3></div><p class='meta'>Posted Nov 8</p></div>"
+      + "</section>"
+      + "<section class='card learn'><div><span class='stat-label'>How you learn best</span><h2>Preferred style</h2><p>Adaptive</p></div><div><span class='stat-label'>On track</span><h2>Study help</h2><p>Ask for a deadline check, an explanation of released topics, or a plan for your next assignment.</p></div><p class='meta'>Current session: 1 of 15 · Focus mode: Off</p></section>";
+    var facts = panel.querySelectorAll(".facts strong");
+    facts[0].textContent = course.heading;
+    facts[3].textContent = "chenjin@neoscholar.com, chenjin@symbionspace.com, Gunther Roland, John Zhang, YKID_1838498848023289858";
+  } else if (tab === "live") {
     panel.innerHTML = '<h1>Course Live</h1><section class="card"><h2>Classrooms</h2><div id="rooms"></div><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=live">Choose a classroom</a> <a class="ghost" href="index.html">Open course portal in a new tab</a></p></section><section class="card"><h2>No live class right now</h2><p>Check the Content tab for class materials and recordings.</p><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=content">View course Content</a></p></section>';
     var rooms = document.getElementById("rooms");
     if (!live.length) {
@@ -127,6 +154,8 @@
         button.setAttribute("aria-pressed", "true");
       });
     });
+  } else if (course.id === "symbion_7df8110335d8eaca7bb27886") {
+    panel.innerHTML = "<h1>Course Content</h1><p>Your professor hasn't released any course content for this term. Check back soon.</p>";
   } else {
     panel.innerHTML = "<p class='meta'>" + course.heading + " " + course.code + "</p><h1>Course Content</h1><p><a href='desk.html?view=research'>Phase 2 · Go to Research →</a></p><section class='card'><h2>Course roadmap</h2><p>Past / 已结束 · Sessions 1-7</p><p>Current · Session 8</p><p>Upcoming · Sessions 9-10</p></section><section class='card'><h2>Sessions 1-7 · Past · 7 sessions</h2><p>Session 1 · 1 item</p><p>Session 2 · 1 item</p><p>Sessions 3-7 · No course materials have been released for this week.</p></section><section class='card'><h2>Session 8 · Current</h2><p>No course materials have been released for this week.</p><div class='row'><div><h3>Lecture 8 · Classroom</h3><p class='meta'>2026-12-04 19:00:00</p></div><a class='ghost' id='enter'>Enter classroom</a></div></section><section class='card'><h2>Sessions 9-10 · Upcoming · 2 sessions</h2><p>Sessions 9-10 · No course materials have been released for this week.</p><p>Sessions 11-15 · No visible materials for this week.</p></section>";
     var room = live[0];
