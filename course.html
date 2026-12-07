@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=9">
+<link rel="stylesheet" href="app.css?v=10">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -85,12 +85,15 @@
   var params = new URLSearchParams(location.search);
   var id = params.get("course") || COURSES[0].id;
   var course = COURSES.filter(function (item) { return item.id === id; })[0] || COURSES[0];
-  var tab = params.get("tab") || (course.id === "symbion_7df8110335d8eaca7bb27886" ? "overview" : "content");
+  var tab = params.get("tab") || "overview";
   var tabs = ["content", "live", "assignments", "announcements", "grades", "discussions"];
 
   var cleanTitle = course.heading.indexOf(course.code + " · ") === 0
     ? course.heading.slice((course.code + " · ").length)
     : course.heading;
+
+  var machine = course.id === "symbion_7df8110335d8eaca7bb27886";
+  var testCourse = course.id === "symbion_215a0ea5115c2b53b82215be";
 
   document.getElementById("switch").textContent = course.code;
   document.getElementById("switch").setAttribute("aria-label", "Switch course (currently " + course.code + ")");
@@ -101,7 +104,7 @@
   COURSES.forEach(function (item) {
     var li = document.createElement("li");
     var a = document.createElement("a");
-    a.href = "course.html?course=" + encodeURIComponent(item.id) + "&tab=" + encodeURIComponent(tab);
+    a.href = "course.html?course=" + encodeURIComponent(item.id);
     a.textContent = item.heading;
     li.appendChild(a);
     switchMenu.appendChild(li);
@@ -112,9 +115,15 @@
     var a = document.createElement("a");
     a.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=" + name;
     a.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+    if (name === "assignments" && testCourse) {
+      a.insertAdjacentHTML("beforeend", "<span class='tab-badge' aria-label='32 open'>32</span>");
+    }
     if (name === "announcements") {
-      a.textContent = course.id === "symbion_7df8110335d8eaca7bb27886" ? "Announcements" : "Announcements 2";
-      if (course.id === "symbion_7df8110335d8eaca7bb27886") a.insertAdjacentHTML("beforeend", "<span class='pip' aria-label='5 unread'></span>");
+      if (machine) {
+        a.insertAdjacentHTML("beforeend", "<span class='pip' aria-label='5 unread'></span>");
+      } else {
+        a.insertAdjacentHTML("beforeend", "<span class='tab-badge' aria-label='2 unread'>2</span>");
+      }
     }
     if (name === tab) a.setAttribute("aria-current", "page");
     nav.appendChild(a);
@@ -137,12 +146,60 @@
 
   var panel = document.getElementById("panel");
   var live = LIVE[course.id] || [];
-  var machine = course.id === "symbion_7df8110335d8eaca7bb27886";
   panel.classList.add("board", "wide");
   document.getElementById("tabs").classList.add("wide");
-  if (tab === "overview" && machine) {
-    var contentHref = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
-    var assignHref = "course.html?course=" + encodeURIComponent(course.id) + "&tab=assignments";
+
+  var contentHref = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
+  var assignHref = "course.html?course=" + encodeURIComponent(course.id) + "&tab=assignments";
+
+  if (tab === "overview" && testCourse) {
+    panel.innerHTML = ""
+      + "<div class='dash'><div class='col'>"
+      + "<section class='card identity'><div class='title-line'><h1></h1><span class='code-badge'></span></div><a class='sublink'>Browse course content →</a>"
+      + "<div class='meta-row'><div><span class='kicker'>Term</span><strong>Term not set</strong></div>"
+      + "<div><span class='kicker'>Term dates</span><strong>Dates not set</strong></div>"
+      + "<div><span class='kicker'>Instructor</span><strong>chenjin@symbionspace.com (Co), John Zhang (Co), Joan Qiu, CO005811 Teacher</strong></div></div></section>"
+      + "<section class='card move'><div class='move-body'><h2>Continue Week 1 assignments</h2>"
+      + "<p>36 released assignments still need attention. Review overdue work or jump straight to your next open task.</p></div>"
+      + "<a class='open small-btn' href='" + assignHref + "'>Open Assignments</a></section>"
+      + "<div class='stats'>"
+      + "<div><span class='kicker'>Progress</span><strong>1/37</strong><span>Submitted 1 of 37 released assignment(s). 36 still need attention.</span></div>"
+      + "<div><span class='kicker'>Due soon</span><strong>0</strong><span>Visible assignments due in the next 7 days.</span></div>"
+      + "<div><span class='kicker'>Overdue</span><strong style='color:var(--danger)'>27</strong><span>Assignments that still need a first start.</span></div>"
+      + "</div>"
+      + "<section class='card'><h2 class='mark'>Priority assignments</h2><div class='feed'>"
+      + "<a class='note' style='text-decoration:none;color:inherit' href='" + assignHref + "'><span class='kicker'>Graded · 100 / 100</span><strong>Week 1 knowledge check (pilot)</strong><span>Submitted Sep 30</span></a>"
+      + "<a class='note' style='text-decoration:none;color:inherit' href='" + assignHref + "'><span class='kicker'>Open · Due TBD</span><strong>QA-1001-作业基础链路</strong><span>Not started</span></a>"
+      + "<a class='note' style='text-decoration:none;color:inherit' href='" + assignHref + "'><span class='kicker' style='color:var(--danger)'>Overdue · 66 day(s) late</span><strong>测试10-1晚上</strong><span>Due Oct 1, 2026, 10:27 PM UTC · 100 pts</span></a>"
+      + "<a class='note' style='text-decoration:none;color:inherit' href='" + assignHref + "'><span class='kicker'>Open · Due TBD</span><strong>QA-1003-混合作业验收</strong><span>Not started</span></a>"
+      + "</div></section>"
+      + "</div><div class='col'>"
+      + "<section class='card'><h2 class='mark'>Newly released</h2><div class='feed'>"
+      + "<div class='note'><span class='kicker'>Announcement</span><strong>DDDDDD</strong><span>Released recently</span></div>"
+      + "<div class='note'><span class='kicker'>Material</span><strong>TESTTTTTTTTT</strong><span>Week 1</span></div>"
+      + "<div class='note'><span class='kicker'>Material</span><strong>lecture_note</strong><span>Week 1</span></div>"
+      + "</div></section>"
+      + "<section class='card'><h2 class='mark'>Recent announcements</h2><div class='feed'>"
+      + "<div class='note'><strong>DDDDDD</strong><span>Posted recently</span></div>"
+      + "<div class='note'><strong>333</strong><span>Course notice</span></div>"
+      + "<div class='note'><strong>222</strong><span>Course notice</span></div>"
+      + "</div></section>"
+      + "<section class='card'><div class='learn-side'><h2 class='mark'>How you learn best</h2><span class='pill'>On track</span></div>"
+      + "<div class='pref'><span class='kicker'>Preferred style</span><strong>Adaptive</strong></div></section>"
+      + "<section class='card'><h2 class='mark'>Study help</h2>"
+      + "<p>Ask for a deadline check, an explanation of released topics, or a plan for your next assignment.</p>"
+      + "<div class='study-meta'><p class='note'>Current session: 1 of 15</p><p class='note'>Focus mode: Off</p></div></section>"
+      + "</div></div>";
+    panel.querySelector(".identity h1").textContent = cleanTitle;
+    panel.querySelector(".identity .code-badge").textContent = course.code;
+    panel.querySelector(".sublink").href = contentHref;
+  } else if (tab === "overview") {
+    var ovInstructors = machine
+      ? "chenjin@neoscholar.com, chenjin@symbionspace.com, Gunther Roland, John Zhang, YKID_1838498848023289858"
+      : (course.instructors || course.homeInstructor);
+    var ovRecent = machine
+      ? "<div class='note'><strong>【期中考试提醒】Midterm Exam Reminder</strong><span>Posted Nov 18</span></div><div class='note'><strong>关于期中考试时间公布</strong><span>Posted Nov 15</span></div><div class='note'><strong>HW2已开发</strong><span>Posted Nov 8</span></div>"
+      : "<div class='note'><strong>关于调整Lecture 8上课时间</strong><span>Posted Nov 4</span></div><div class='note'><strong>【课程注意事项】Course Notification_2026年秋季</strong><span>Posted Oct 15</span></div>";
     panel.innerHTML = ""
       + "<div class='dash'><div class='col'>"
       + "<section class='card identity'><div class='title-line'><h1></h1><span class='code-badge'></span></div><a class='sublink'>Browse course content →</a>"
@@ -167,11 +224,7 @@
       + "<div class='note'><span class='kicker'>Announcement</span><strong>11111</strong><span>Added Oct 14</span></div>"
       + "<div class='note'><span class='kicker'>Announcement</span><strong>A Test</strong><span>Added Oct 13</span></div>"
       + "</div></section>"
-      + "<section class='card'><h2 class='mark'>Recent announcements</h2><div class='feed'>"
-      + "<div class='note'><strong>【期中考试提醒】Midterm Exam Reminder</strong><span>Posted Nov 18</span></div>"
-      + "<div class='note'><strong>关于期中考试时间公布</strong><span>Posted Nov 15</span></div>"
-      + "<div class='note'><strong>HW2已开发</strong><span>Posted Nov 8</span></div>"
-      + "</div></section>"
+      + "<section class='card'><h2 class='mark'>Recent announcements</h2><div class='feed'>" + ovRecent + "</div></section>"
       + "<section class='card'><div class='learn-side'><h2 class='mark'>How you learn best</h2><span class='pill'>On track</span></div>"
       + "<div class='pref'><span class='kicker'>Preferred style</span><strong>Adaptive</strong></div></section>"
       + "<section class='card'><h2 class='mark'>Study help</h2>"
@@ -180,9 +233,8 @@
       + "</div></div>";
     panel.querySelector(".identity h1").textContent = cleanTitle;
     panel.querySelector(".identity .code-badge").textContent = course.code;
-    var sub = panel.querySelector(".sublink");
-    sub.href = contentHref;
-    panel.querySelectorAll(".meta-row strong")[2].textContent = "chenjin@neoscholar.com, chenjin@symbionspace.com, Gunther Roland, John Zhang, YKID_1838498848023289858";
+    panel.querySelector(".sublink").href = contentHref;
+    panel.querySelectorAll(".meta-row strong")[2].textContent = ovInstructors;
   } else if (tab === "live") {
     var nextLine = machine ? "Next class starts Oct 1, 2026, 20:36 (Asia/Shanghai)." : "Check the Content tab for class materials and recordings.";
     panel.innerHTML = '<h1>Course Live</h1><section class="card"><h2>Classrooms</h2><div id="rooms"></div><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=live">Choose a classroom</a> <a class="ghost" href="index.html" target="_blank" rel="noopener">Open course portal in a new tab</a></p></section><section class="card"><h2>No live class right now</h2><p></p><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=content">View course Content</a></p></section>';
@@ -202,6 +254,61 @@
       row.querySelector("a").href = href;
       rooms.appendChild(row);
     });
+  } else if (tab === "assignments" && testCourse) {
+    var extraReleased = [
+      ["QA-1008-Content入口复测", "Oct 9, 2026", "Overdue", "No submission"],
+      ["QA-1008-Content混合与定时复测", "Oct 9, 2026", "Overdue", "No submission"],
+      ["9", "Oct 10, 2026", "Overdue", "No submission"],
+      ["64天天儿天天", "Oct 10, 2026", "Overdue", "No submission"],
+      ["QA-1012-第二窗口未交与延期验收", "Oct 12, 2026", "Overdue", "No submission"],
+      ["QA-1012-提交规则验收", "Oct 12, 2026", "Overdue", "No submission"],
+      ["QA-1012-截止与未用次数边界", "Oct 12, 2026", "Overdue", "No submission"],
+      ["QA-1012-混合配图与评分验收", "Oct 12, 2026", "Overdue", "No submission"],
+      ["QA-1001-作业基础链路", "Due TBD", "Released", "No submission"],
+      ["QA-1003-混合作业验收", "Due TBD", "Released", "No submission"]
+    ];
+    panel.innerHTML = ""
+      + "<div class='head'><div><div class='title-line'><h1>Assignments and exams</h1><span class='code-badge'>CO005811</span></div><p class='page-sub'>测试普通课程 · Week 1 released work</p></div><a class='ghost' href='desk.html?view=planner'>Open Planner →</a></div>"
+      + "<div class='summary-strip'><span>37 released</span><span style='color:var(--danger)'>27 overdue</span><span class='meta'>0 due soon</span><span class='meta' style='margin-left:auto'>1 graded</span></div>"
+      + "<article class='assign-card'>"
+      + "  <div class='title-line' style='justify-content:space-between'><h3>测试10-1晚上</h3><span class='meta'>POINTS: 100</span></div>"
+      + "  <p class='meta' style='margin:6px 0 0'>ASSIGNMENT DEADLINE: OCT 1, 2026, 10:27 PM UTC</p>"
+      + "  <div class='assign-badges'><span class='badge-ok'>RELEASED</span><span class='state-pill state-soon'>OVERDUE</span><span class='badge-draft'>SUBMISSION: NO SUBMISSION</span></div>"
+      + "  <div class='material-box'><div><strong>Assignment materials</strong><div class='meta'>neoschool-quick-test-guide.zh-CN.docx</div></div><div style='display:flex;gap:8px'><button class='ghost' type='button' data-mat='read'>Read</button><button class='ghost' type='button' data-mat='dl'>Download</button></div></div>"
+      + "  <p class='meta' style='margin:12px 0 0'>Remaining submissions: <strong>3</strong> · The current submission deadline has passed. Ask your instructor for an extension.</p>"
+      + "  <details><summary>Assignment instructions</summary><p class='meta' style='margin:8px 0 0'>Review the attached guide and upload your completed answer document before the deadline.</p></details>"
+      + "  <p class='meta' id='mat-status' style='margin:8px 0 0'></p>"
+      + "</article>"
+      + "<article class='assign-card'>"
+      + "  <div class='title-line' style='justify-content:space-between'><h3>QA-1003-提交限制复验</h3><span class='meta'>POINTS: 100</span></div>"
+      + "  <p class='meta' style='margin:6px 0 0'>ASSIGNMENT DEADLINE: OCT 3, 2026, 11:59 PM UTC</p>"
+      + "  <div class='assign-badges'><span class='badge-ok'>RELEASED</span><span class='state-pill state-soon'>OVERDUE</span><span class='badge-draft'>SUBMISSION: NO SUBMISSION</span></div>"
+      + "  <p class='meta' style='margin:12px 0 0'>Remaining submissions: <strong>2</strong> · Past due. Ask your instructor for an extension.</p>"
+      + "</article>"
+      + "<article class='assign-card'>"
+      + "  <div class='title-line' style='justify-content:space-between'><h3>Week 1 knowledge check (pilot)</h3><span class='meta'>GRADE: 100 / 100</span></div>"
+      + "  <p class='meta' style='margin:6px 0 0'>SUBMITTED SEP 30, 2026</p>"
+      + "  <div class='assign-badges'><span class='badge-ok'>GRADED</span><span class='badge-ok'>100 / 100</span></div>"
+      + "</article>"
+      + "<h2 class='section-label'>More released assignments</h2>"
+      + "<div class='data-table-wrap'><table class='grid'><thead><tr><th>Assignment</th><th>Deadline</th><th>State</th><th>Submission</th></tr></thead><tbody id='more-assign'></tbody></table></div>";
+    var mBody = document.getElementById("more-assign");
+    extraReleased.forEach(function (item) {
+      var tr = document.createElement("tr");
+      var pill = item[2] === "Overdue" ? "<span class='state-pill state-soon'>Overdue</span>" : "<span class='badge-ok'>Released</span>";
+      tr.innerHTML = "<td><strong></strong></td><td class='meta'></td><td>" + pill + "</td><td class='meta'></td>";
+      tr.querySelector("strong").textContent = item[0];
+      tr.querySelectorAll("td")[1].textContent = item[1];
+      tr.querySelectorAll("td")[3].textContent = item[3];
+      mBody.appendChild(tr);
+    });
+    panel.querySelectorAll("[data-mat]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.getElementById("mat-status").textContent = btn.dataset.mat === "read"
+          ? "Previewing neoschool-quick-test-guide.zh-CN.docx in local copy."
+          : "Download stays local in this static preview.";
+      });
+    });
   } else if (tab === "assignments") {
     panel.innerHTML = "<section class='card'><h1>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p></section>";
   } else if (tab === "announcements" && machine) {
@@ -215,12 +322,30 @@
     document.getElementById("read").addEventListener("click", function () {
       document.querySelectorAll(".badge, .tabs .pip").forEach(function (badge) { badge.remove(); });
     });
+  } else if (tab === "announcements" && testCourse) {
+    panel.innerHTML = '<div class="stats pair"><div><span class="kicker">Updates</span><strong>3</strong></div><div><span class="kicker">Latest session</span><strong>Week 1</strong></div></div><div class="head" style="margin-top:18px"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div>'
+      + '<article class="card notice"><h2>DDDDDD <span class="badge">NEW</span></h2><p>Course update posted to CO005811 · 测试普通课程.</p><p class="meta">WEEK 1</p></article>'
+      + '<article class="card notice"><h2>333 <span class="badge">NEW</span></h2><p>Course notice posted by teaching team.</p><p class="meta">WEEK 1</p></article>'
+      + '<article class="card notice"><h2>222</h2><p>Course notice posted by teaching team.</p><p class="meta">WEEK 1</p></article>';
+    document.getElementById("read").addEventListener("click", function () {
+      document.querySelectorAll(".badge, .tabs .tab-badge").forEach(function (badge) { badge.remove(); });
+    });
   } else if (tab === "announcements") {
     panel.innerHTML = '<div class="stats pair"><div><span class="kicker">Updates</span><strong>2</strong></div><div><span class="kicker">Latest session</span><strong>—</strong></div></div><div class="head" style="margin-top:18px"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div><article class="card notice"><h2>关于调整Lecture 8上课时间 <span class="badge">NEW</span></h2><p>各位同学：大家好~ 因为教授需要参加学术会议，原定12月4日的Lecture 8课程改为12月5日同时间段（北京时间19:00-21:15）进行，平台时间已修改。请知晓！</p><p>Dear students, due to the professor’s attendance at an academic conference, Lecture 8 originally scheduled for December 4 will be rescheduled to December 5, at the same time slot (19:00–21:15, Beijing Time). The time on the platform has been updated accordingly.</p><p class="meta">NOV 4, 2026, 11:00 AM GMT+8 (ASIA/SHANGHAI)</p></article><article class="card notice"><h2>【课程注意事项】Course Notification_2026年秋季 <span class="badge">NEW</span></h2><p>请大家对照课表按时上课，海外同学注意转换时差。课程期间的课件、作业、考试都会发布在平台上。学术问题可以填写在平台“在线答疑”板块，助教 48 小时内回复。</p><p class="meta">OCT 15, 2026, 10:17 AM GMT+8 (ASIA/SHANGHAI)</p></article>';
     document.getElementById("read").addEventListener("click", function () {
-      document.querySelectorAll(".badge").forEach(function (badge) { badge.remove(); });
-      document.querySelector(".tabs a[aria-current='page']").textContent = "Announcements";
+      document.querySelectorAll(".badge, .tabs .tab-badge").forEach(function (badge) { badge.remove(); });
     });
+  } else if (tab === "grades" && testCourse) {
+    panel.innerHTML = ""
+      + "<section class='card'><h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p></section>"
+      + "<div class='stats'>"
+      + "  <div><span class='kicker'>Current standing — not final</span><strong style='color:var(--danger)'>3</strong><span>F</span></div>"
+      + "  <div><span class='kicker'>Graded</span><strong>1</strong><span>of 37 assignments</span></div>"
+      + "  <div><span class='kicker'>Pending</span><strong>0</strong><span>awaiting grade</span></div>"
+      + "</div>"
+      + "<div class='data-table-wrap'><table class='grid'><thead><tr><th>Assignment</th><th>Status</th><th>Grade</th><th>Submitted</th></tr></thead><tbody>"
+      + "  <tr><td><strong>Week 1 knowledge check (pilot)</strong></td><td><span class='badge-ok'>Graded</span></td><td><strong style='color:#0f5c41'>100</strong></td><td class='meta'>Sep 30</td></tr>"
+      + "</tbody></table></div>";
   } else if (tab === "grades") {
     panel.innerHTML = "<section class='card'><h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p></section><div class='stats'><div><span class='kicker'>Current standing — not final</span><h2>No grades posted yet</h2></div><div><span class='kicker'>Graded</span><strong>0</strong><span>of 0 assignments</span></div><div><span class='kicker'>Pending</span><strong>0</strong><span>awaiting grade</span></div></div><p class='note'>No grades posted yet. Released assignments will appear here after you begin or submit work.</p>";
   } else if (tab === "discussions" && machine) {
@@ -350,7 +475,7 @@
       ]}
     ] : [
       { id: "past", group: "Sessions 1–7", state: "Past", count: "7 sessions", rows: [
-        ["Session 1", "", "1 item", ""],
+        ["Session 1", "", testCourse ? "3 items" : "1 item", testCourse ? "DDDDDD · TESTTTTTTTTT · lecture_note" : ""],
         ["Session 2", "", "1 item", ""],
         ["Sessions 3–7", "", "0 items", "No course materials have been released for this week."]
       ]},

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Desk · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=9">
+<link rel="stylesheet" href="app.css?v=10">
 </head>
 <body class="course">
 <a class="skip" href="#desk">Skip to content</a>
@@ -63,11 +63,11 @@
   var tabs = document.getElementById("desk-tabs");
 
   var primaryViews = [
-    ["overview", "Overall progress"],
+    ["overview", "My Progress"],
     ["professors", "Professor Twin"],
     ["planner", "Planner"],
     ["journal", "Learning journal"],
-    ["register", "Find courses"],
+    ["register", "Course registration"],
     ["research", "NeoScholar"]
   ];
   var secondaryTitles = {
@@ -99,104 +99,393 @@
       : course.heading;
   }
 
-  var plannerItems = [
-    ["测试10-1晚上", "CO005811", "Week 1", "10/1/2026", "symbion_215a0ea5115c2b53b82215be"],
-    ["QA-1003-提交限制复验", "CO005811", "Week 1", "10/3/2026", "symbion_215a0ea5115c2b53b82215be"],
-    ["QA-1008-Content入口复测", "CO005811", "Week 1", "10/9/2026", "symbion_215a0ea5115c2b53b82215be"],
-    ["QA-1008-Content混合与定时复测", "CO005811", "Week 1", "10/9/2026", "symbion_215a0ea5115c2b53b82215be"],
-    ["9", "CO005811", "Week 1", "10/10/2026", "symbion_215a0ea5115c2b53b82215be"],
-    ["64天天儿天天", "CO005811", "Week 1", "10/10/2026", "symbion_215a0ea5115c2b53b82215be"],
-    ["QA-1012-第二窗口未交与延期验收", "CO005811", "Week 1", "10/12/2026", "symbion_215a0ea5115c2b53b82215be"],
-    ["QA-1012-提交规则验收", "CO005811", "Week 1", "10/12/2026", "symbion_215a0ea5115c2b53b82215be"]
+  var CO005811_ID = "symbion_215a0ea5115c2b53b82215be";
+
+  var upcomingAll = [
+    ["测试10-1晚上", "CO005811", "Week 1", "Oct 1"],
+    ["QA-1003-提交限制复验", "CO005811", "Week 1", "Oct 3"],
+    ["QA-1008-Content入口复测", "CO005811", "Week 1", "Oct 9"],
+    ["QA-1008-Content混合与定时复测", "CO005811", "Week 1", "Oct 9"],
+    ["9", "CO005811", "Week 1", "Oct 10"],
+    ["64天天儿天天", "CO005811", "Week 1", "Oct 10"],
+    ["QA-1012-第二窗口未交与延期验收", "CO005811", "Week 1", "Oct 12"],
+    ["QA-1012-提交规则验收", "CO005811", "Week 1", "Oct 12"],
+    ["QA-1012-截止与未用次数边界", "CO005811", "Week 1", "Oct 12"],
+    ["QA-1012-混合配图与评分验收", "CO005811", "Week 1", "Oct 12"]
+  ];
+
+  var plannerDatedGroups = [
+    ["Thu, Oct 1", [
+      { title: "测试10-1晚上", due: "Due Oct 1", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Sat, Oct 3", [
+      { title: "QA-1003-提交限制复验", due: "Due Oct 3", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Fri, Oct 9", [
+      { title: "QA-1008-Content入口复测", due: "Due Oct 9", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1008-Content混合与定时复测", due: "Due Oct 9", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Sat, Oct 10", [
+      { title: "9", due: "Due Oct 10", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "64天天儿天天", due: "Due Oct 10", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Mon, Oct 12", [
+      { title: "QA-1012-第二窗口未交与延期验收", due: "Due Oct 12", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1012-提交规则验收", due: "Due Oct 12", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1012-截止与未用次数边界", due: "Due Oct 12", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1012-混合配图与评分验收", due: "Due Oct 12", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Tue, Oct 13", [
+      { title: "QA-1013-迟交与草稿回归", due: "Due Oct 13", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1013-题干图片展示复测", due: "Due Oct 13", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Thu, Oct 15", [
+      { title: "QA-1015-多次提交分数取最高复测", due: "Due Oct 15", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1015-延期截止校验复测", due: "Due Oct 15", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1015-附件预览边界复测", due: "Due Oct 15", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Mon, Oct 19", [
+      { title: "QA-1019-评分发布与撤销复测", due: "Due Oct 19", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1019-批量批改状态同步", due: "Due Oct 19", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Fri, Oct 23", [
+      { title: "QA-1023-定时发布边界复测", due: "Due Oct 23", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1023-多文件上传大小限制", due: "Due Oct 23", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Wed, Oct 28", [
+      { title: "QA-1028-作业详情锚点跳转", due: "Due Oct 28", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1028-成绩导出字段校验", due: "Due Oct 28", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1028-学生端逾期提示文案", due: "Due Oct 28", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Tue, Nov 3", [
+      { title: "QA-1103-补交审批流复测", due: "Due Nov 3", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1103-成绩申诉回复验证", due: "Due Nov 3", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]],
+    ["Tue, Nov 10", [
+      { title: "QA-1110-综合回归检查A", due: "Due Nov 10", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1110-综合回归检查B", due: "Due Nov 10", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" },
+      { title: "QA-1110-最终提交锁定验证", due: "Due Nov 10", meta: "CO005811 · 测试普通课程 · Week 1 · Overdue" }
+    ]]
+  ];
+
+  var plannerUndated = [
+    "QA-1001-作业基础链路",
+    "QA-1003-原有文字附件作业回归",
+    "QA-1003-定时发布与截止验收",
+    "QA-1003-混合作业验收",
+    "QA-1004-修复综合复验",
+    "QA-1004-首次提交边界复验",
+    "QA-1013-人数与名单修复复测",
+    "QA-1014-返回列表刷新复测",
+    "QA-1016-待批改与零分草稿复测"
   ];
 
   if (view === "overview") {
     root.innerHTML = ""
-      + "<div class='head'><div><h1>Overall progress</h1><p>CO005811 Student 3 · 4 courses this term · 8 not started</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
-      + "<div class='stats'>"
-      + "  <div><span class='kicker'>Active this term</span><strong>4</strong><span>Enrolled courses</span></div>"
-      + "  <div><span class='kicker'>In progress</span><strong>0</strong><span>Assignments already underway</span></div>"
-      + "  <div><span class='kicker'>Need start</span><strong>8</strong><span>Upcoming items not started</span></div>"
+      + "<div class='head'><div><h1>My Progress</h1><p>CO005811 Student 3 · Symbion · 4 courses this term</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
+      + "<div class='stats stats-4'>"
+      + "  <div><span class='kicker'>Courses</span><strong>4</strong><span>Enrolled this term</span></div>"
+      + "  <div><span class='kicker'>Graded</span><strong>0</strong><span>assignments graded</span></div>"
+      + "  <div><span class='kicker'>In Progress</span><strong>0</strong><span>Assignments underway</span></div>"
+      + "  <div><span class='kicker'>Not Started</span><strong>0</strong><span>All assignments started</span></div>"
       + "</div>"
-      + "<h2 class='section-label'>Course progress</h2>"
-      + "<div class='data-table-wrap'><table class='grid'><thead><tr><th>Code</th><th>Course</th><th>Instructor</th><th>Progress</th><th></th></tr></thead><tbody id='ov-rows'></tbody></table></div>";
+      + "<h2 class='section-label'>Course Progress</h2>"
+      + "<div class='data-table-wrap'><table class='grid'><thead><tr><th>Course</th><th>Week</th><th>Completed</th><th>Grade Avg</th><th>Status</th><th></th></tr></thead><tbody id='ov-rows'></tbody></table></div>"
+      + "<h2 class='section-label'>Upcoming Across All Courses</h2>"
+      + "<section class='group-card' style='margin-top:0'><div class='group-head'><h2>Released deadlines</h2><span class='group-count'>10 items</span></div><div class='session-list' id='ov-upcoming'></div></section>";
+
     var tbody = document.getElementById("ov-rows");
     COURSES.forEach(function (course) {
       var tr = document.createElement("tr");
-      tr.innerHTML = "<td><span class='code-badge'></span></td><td><strong></strong></td><td class='meta'></td><td></td><td style='text-align:right'><a class='ghost'>Open course</a></td>";
+      tr.innerHTML = "<td><div style='display:flex;align-items:center;gap:8px;flex-wrap:wrap'><span class='code-badge'></span><strong></strong></div></td><td class='meta'>1 / 15</td><td>0% <span class='meta'>(0 of 0)</span></td><td class='meta'>—</td><td><span class='badge-ok'>On Track</span></td><td style='text-align:right'><a class='ghost'>Grades →</a></td>";
       tr.querySelector(".code-badge").textContent = course.code;
       tr.querySelector("strong").textContent = cleanTitle(course);
-      tr.querySelector(".meta").textContent = course.homeInstructor;
-      tr.querySelectorAll("td")[3].textContent = course.progress;
-      tr.querySelector("a").href = "course.html?course=" + encodeURIComponent(course.id);
+      tr.querySelector("a").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=grades";
       tbody.appendChild(tr);
+    });
+
+    var upWrap = document.getElementById("ov-upcoming");
+    upcomingAll.forEach(function (item) {
+      var row = document.createElement("a");
+      row.className = "session-row";
+      row.href = "course.html?course=" + encodeURIComponent(CO005811_ID) + "&tab=assignments";
+      row.innerHTML = "<div class='session-main'><span class='code-badge'></span><span class='session-name' style='min-width:0'></span><span class='session-note'></span></div><span class='session-count'></span>";
+      row.querySelector(".code-badge").textContent = item[1];
+      row.querySelector(".session-name").textContent = item[0];
+      row.querySelector(".session-note").textContent = item[2];
+      row.querySelector(".session-count").textContent = "Due " + item[3];
+      upWrap.appendChild(row);
     });
   } else if (view === "professors") {
     root.innerHTML = ""
-      + "<div class='head'><div><h1>Professor Twin</h1><p>Faculty avatars and course teaching teams available for your enrolled courses.</p></div></div>"
-      + "<div class='desk-grid' id='prof-grid'></div>";
-    var grid = document.getElementById("prof-grid");
-    COURSES.forEach(function (course) {
-      var card = document.createElement("section");
-      card.className = "card";
-      card.innerHTML = "<div class='title-line'><span class='code-badge'></span></div><h2 style='margin:10px 0 0;font-size:17px;font-weight:650'></h2><p></p><div class='action-row'><a class='ghost'>Open course workspace →</a></div>";
-      card.querySelector(".code-badge").textContent = course.code;
-      card.querySelector("h2").textContent = cleanTitle(course);
-      card.querySelector("p").textContent = course.instructors || course.homeInstructor;
-      card.querySelector("a").href = "course.html?course=" + encodeURIComponent(course.id);
-      grid.appendChild(card);
+      + "<div class='head'><div><h1>Professor digital twins</h1><p>Choose your course and professor to view Q&amp;A. Q&amp;A availability depends on the selected course's materials and current preparation.</p></div><button class='ghost' type='button' id='refresh-prof'>Refresh professors and courses</button></div>"
+      + "<div class='sub-nav' role='group' aria-label='Professor twin views'>"
+      + "  <span class='code-badge' style='margin-right:4px'>Symbion</span>"
+      + "  <a href='student.html'>Courses</a>"
+      + "  <button type='button' aria-pressed='true' data-ptab='twins'>Digital twins</button>"
+      + "  <button type='button' aria-pressed='false' data-ptab='messages'>Messages</button>"
+      + "</div>"
+      + "<div id='prof-body'></div>";
+
+    var profBody = document.getElementById("prof-body");
+    function renderProfView(mode) {
+      if (mode === "messages") {
+        profBody.innerHTML = "<section class='card'><h2>Messages</h2><p>No Q&amp;A message threads yet. Open a professor digital twin from your confirmed courses to start a question.</p></section>";
+        return;
+      }
+      profBody.innerHTML = "<h2 class='section-label' style='margin-top:0'>My professors <span class='meta' style='font-weight:450;text-transform:none;letter-spacing:0'>· Based on your confirmed course enrollments</span></h2><div class='desk-grid' id='prof-grid'></div>";
+      var grid = document.getElementById("prof-grid");
+      COURSES.forEach(function (course) {
+        var card = document.createElement("section");
+        card.className = "card";
+        card.innerHTML = ""
+          + "<div class='title-line' style='justify-content:space-between'><span class='code-badge'></span><span class='badge-ok'>Confirmed enrollment</span></div>"
+          + "<h3 style='margin:10px 0 0;font-size:17px;font-weight:650'></h3>"
+          + "<p style='margin-top:6px'></p>"
+          + "<div class='action-row'><a class='open small-btn'>Open course Q&amp;A →</a><a class='ghost'>Course workspace</a></div>";
+        card.querySelector(".code-badge").textContent = course.code;
+        card.querySelector("h3").textContent = course.homeInstructor;
+        card.querySelector("p").textContent = cleanTitle(course) + " · " + (course.instructors || course.homeInstructor);
+        var links = card.querySelectorAll("a");
+        links[0].href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=discussions";
+        links[1].href = "course.html?course=" + encodeURIComponent(course.id);
+        grid.appendChild(card);
+      });
+    }
+    renderProfView("twins");
+    root.querySelectorAll("[data-ptab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-ptab]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        renderProfView(btn.dataset.ptab);
+      });
+    });
+    document.getElementById("refresh-prof").addEventListener("click", function (e) {
+      e.target.textContent = "Refreshed just now";
+      setTimeout(function () { e.target.textContent = "Refresh professors and courses"; }, 1800);
     });
   } else if (view === "planner") {
+    var topFive = [
+      ["测试10-1晚上", "CO005811 · Week 1 · Due Oct 1 · 66 day(s) late"],
+      ["QA-1003-提交限制复验", "CO005811 · Week 1 · Due Oct 3 · 64 day(s) late"],
+      ["QA-1008-Content入口复测", "CO005811 · Week 1 · Due Oct 9 · 58 day(s) late"],
+      ["QA-1008-Content混合与定时复测", "CO005811 · Week 1 · Due Oct 9 · 58 day(s) late"],
+      ["9", "CO005811 · Week 1 · Due Oct 10 · 57 day(s) late"]
+    ];
+    var startedSet = {};
+    var reminders = [];
+    try { reminders = JSON.parse(localStorage.getItem("neoschool-reminders") || "[]"); } catch (e) { reminders = []; }
+
     root.innerHTML = ""
-      + "<div class='head'><div><h1>Planner</h1><p>Upcoming deadlines across your enrolled courses.</p></div><span class='badge-draft'>8 items</span></div>"
-      + "<div class='data-table-wrap'><table class='grid'><thead><tr><th>Assignment</th><th>Course</th><th>Week</th><th>Due date</th><th>Status</th><th></th></tr></thead><tbody id='plan-rows'></tbody></table></div>";
-    var ptbody = document.getElementById("plan-rows");
-    plannerItems.forEach(function (item) {
-      var tr = document.createElement("tr");
-      tr.innerHTML = "<td><strong></strong></td><td><span class='code-badge'></span></td><td class='meta'></td><td></td><td><span class='badge-draft'>Not started</span></td><td style='text-align:right'><a class='ghost'>Open</a></td>";
-      tr.querySelector("strong").textContent = item[0];
-      tr.querySelector(".code-badge").textContent = item[1];
-      tr.querySelector(".meta").textContent = item[2];
-      tr.querySelectorAll("td")[3].textContent = item[3];
-      tr.querySelector("a").href = "course.html?course=" + encodeURIComponent(item[4]) + "&tab=content";
-      ptbody.appendChild(tr);
+      + "<div class='head'><div><h1>Planner</h1><p>CO005811 Student 3 · Symbion · Cross-course priorities and open work</p></div><a class='ghost' href='course.html?course=" + CO005811_ID + "&tab=assignments'>Open CO005811 Assignments →</a></div>"
+      + "<div class='stats'>"
+      + "  <div><span class='kicker'>Due Today</span><strong>0</strong><span>Assignments due before tonight</span></div>"
+      + "  <div><span class='kicker'>Overdue</span><strong style='color:var(--danger)'>27</strong><span>Past due and still open</span></div>"
+      + "  <div><span class='kicker'>This Week</span><strong>0</strong><span>Open work due in 7 days</span></div>"
+      + "</div>"
+      + "<section class='group-card'>"
+      + "  <div class='group-head'><h2>Top Priorities · What to do next</h2><a class='ghost' href='student.html#roland'>Ask Citta LA</a></div>"
+      + "  <div id='top-priorities'></div>"
+      + "</section>"
+      + "<section class='group-card'>"
+      + "  <div class='group-head'><h2>Reminders · Saved study nudges</h2><span class='group-count' id='rem-count'>0 saved</span></div>"
+      + "  <div id='rem-list' style='padding:16px 18px'></div>"
+      + "</section>"
+      + "<div class='head' style='margin-top:24px;margin-bottom:12px'><div><h2 style='margin:0;font-size:17px;font-weight:650'>Plan by day · Complete, move, or dismiss</h2><p style='margin:4px 0 0;font-size:13.5px;color:var(--secondary)'>All Open Work · 36 open items across every course (27 dated, 9 no date)</p></div></div>"
+      + "<div class='sub-nav' role='group' aria-label='Filter planner by course'>"
+      + "  <button type='button' aria-pressed='true' data-pfilter='all'>All courses (36)</button>"
+      + "  <button type='button' aria-pressed='false' data-pfilter='co005811'>CO005811 · 测试普通课程 (36)</button>"
+      + "</div>"
+      + "<div id='day-plan'></div>";
+
+    function renderReminders() {
+      var list = document.getElementById("rem-list");
+      document.getElementById("rem-count").textContent = reminders.length + " saved";
+      if (!reminders.length) {
+        list.innerHTML = "<p class='meta' style='margin:0'>No reminders saved yet. Add one from a priority item to keep it in view.</p>";
+        return;
+      }
+      list.innerHTML = "";
+      reminders.forEach(function (title, idx) {
+        var row = document.createElement("div");
+        row.className = "session-row";
+        row.style.padding = "10px 0";
+        row.innerHTML = "<div class='session-main'><span class='code-badge'>Reminder</span><span class='session-name' style='min-width:0'></span></div><button class='ghost' type='button'>Dismiss</button>";
+        row.querySelector(".session-name").textContent = title;
+        row.querySelector("button").addEventListener("click", function () {
+          reminders.splice(idx, 1);
+          localStorage.setItem("neoschool-reminders", JSON.stringify(reminders));
+          renderReminders();
+        });
+        list.appendChild(row);
+      });
+    }
+    renderReminders();
+
+    var topWrap = document.getElementById("top-priorities");
+    topFive.forEach(function (item, idx) {
+      var row = document.createElement("div");
+      row.className = "priority-row";
+      row.innerHTML = ""
+        + "<div class='priority-left'>"
+        + "  <span class='rank-num'></span>"
+        + "  <div><div style='font-weight:600'></div><div class='meta' style='margin-top:2px'></div></div>"
+        + "</div>"
+        + "<div style='display:flex;align-items:center;gap:8px;flex-wrap:wrap'>"
+        + "  <button class='ghost' type='button' data-start>Mark started</button>"
+        + "  <button class='ghost' type='button' data-rem>Add reminder</button>"
+        + "  <a class='ghost' href='course.html?course=" + CO005811_ID + "&tab=assignments'>Open →</a>"
+        + "</div>";
+      row.querySelector(".rank-num").textContent = String(idx + 1);
+      row.querySelector(".priority-left > div > div:first-child").textContent = item[0];
+      row.querySelector(".meta").textContent = item[1];
+      var startBtn = row.querySelector("[data-start]");
+      startBtn.addEventListener("click", function () {
+        startedSet[item[0]] = !startedSet[item[0]];
+        startBtn.textContent = startedSet[item[0]] ? "In progress ✓" : "Mark started";
+      });
+      row.querySelector("[data-rem]").addEventListener("click", function () {
+        if (reminders.indexOf(item[0]) === -1) {
+          reminders.push(item[0]);
+          localStorage.setItem("neoschool-reminders", JSON.stringify(reminders));
+          renderReminders();
+        }
+      });
+      topWrap.appendChild(row);
+    });
+
+    var dayPlan = document.getElementById("day-plan");
+    plannerDatedGroups.forEach(function (grp) {
+      var sec = document.createElement("section");
+      sec.className = "group-card";
+      sec.innerHTML = "<div class='group-head'><h2></h2><span class='group-count'></span></div><div class='session-list'></div>";
+      sec.querySelector("h2").textContent = grp[0];
+      sec.querySelector(".group-count").textContent = grp[1].length + (grp[1].length === 1 ? " item" : " items");
+      var list = sec.querySelector(".session-list");
+      grp[1].forEach(function (task) {
+        var row = document.createElement("div");
+        row.className = "session-row";
+        row.innerHTML = ""
+          + "<div class='session-main'><span class='code-badge'>CO005811</span><span class='session-name' style='min-width:0'></span><span class='state-pill state-soon'>Overdue</span></div>"
+          + "<div style='display:flex;align-items:center;gap:6px'><button class='ghost' type='button' data-act='done'>Complete</button><button class='ghost' type='button' data-act='dismiss'>Dismiss</button></div>";
+        row.querySelector(".session-name").textContent = task.title;
+        row.querySelector("[data-act='done']").addEventListener("click", function (e) {
+          row.style.opacity = "0.52";
+          e.target.textContent = "Done ✓";
+        });
+        row.querySelector("[data-act='dismiss']").addEventListener("click", function () {
+          row.remove();
+        });
+        list.appendChild(row);
+      });
+      dayPlan.appendChild(sec);
+    });
+
+    var noDateSec = document.createElement("section");
+    noDateSec.className = "group-card";
+    noDateSec.innerHTML = "<div class='group-head'><h2>No date</h2><span class='group-count'>9 items · Due TBD</span></div><div class='session-list'></div>";
+    var noDateList = noDateSec.querySelector(".session-list");
+    plannerUndated.forEach(function (title) {
+      var row = document.createElement("div");
+      row.className = "session-row";
+      row.innerHTML = "<div class='session-main'><span class='code-badge'>CO005811</span><span class='session-name' style='min-width:0'></span><span class='badge-draft'>Due TBD</span></div><a class='ghost' href='course.html?course=" + CO005811_ID + "&tab=assignments'>Open →</a>";
+      row.querySelector(".session-name").textContent = title;
+      noDateList.appendChild(row);
+    });
+    dayPlan.appendChild(noDateSec);
+
+    root.querySelectorAll("[data-pfilter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-pfilter]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      });
     });
   } else if (view === "journal") {
+    var adaptOn = localStorage.getItem("neoschool-adapt") !== "false";
     root.innerHTML = ""
       + "<div class='narrow-stack'>"
-      + "  <div class='head' style='margin-bottom:0'><div><h1>My learning journal</h1><p>Private reflections and study notes stored locally in this browser.</p></div></div>"
+      + "  <div class='head' style='margin-bottom:0'><div><h1>Your learning journal</h1><p>What your Learning Assistant has noticed about how you learn. Updated automatically as you work through assignments and tutoring sessions.</p></div></div>"
       + "  <section class='card'>"
+      + "    <h2>Write in your journal</h2>"
       + "    <form id='journal'>"
-      + "      <div class='field-group' style='margin-top:0'>"
-      + "        <label for='entry'>Journal entry</label>"
-      + "        <textarea class='textarea-field' id='entry' rows='8' placeholder='Capture key takeaways, questions for office hours, or next study steps...'></textarea>"
+      + "      <div class='field-group' style='margin-top:12px'>"
+      + "        <label for='entry'>Reflect on a breakthrough, question, or study habit</label>"
+      + "        <textarea class='textarea-field' id='entry' maxlength='5000' rows='6' placeholder='Write what clicked today, what still feels unclear, or what you want Neo to keep in mind...'></textarea>"
       + "      </div>"
-      + "      <div class='action-row'>"
-      + "        <button class='open small-btn' type='submit'>Save note</button>"
-      + "        <span class='meta' id='journal-status'></span>"
+      + "      <div class='action-row' style='justify-content:space-between'>"
+      + "        <span class='meta' id='char-count'>0/5000 characters</span>"
+      + "        <div style='display:flex;align-items:center;gap:10px'><span class='meta' id='journal-status'></span><button class='open small-btn' type='submit'>Save entry</button></div>"
       + "      </div>"
       + "    </form>"
       + "  </section>"
+      + "  <section class='card' style='display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap'>"
+      + "    <div><h2>Career goals</h2><p style='margin-top:4px'>Share your target roles or academic directions so tutoring examples stay relevant to your path.</p></div>"
+      + "    <a class='ghost' href='settings.html#profile'>Edit →</a>"
+      + "  </section>"
+      + "  <div class='desk-grid'>"
+      + "    <section class='card'><h2>Breakthroughs</h2><p>Moments where a difficult concept clicked during tutoring or homework.</p><p class='meta' style='margin-top:10px'>No breakthroughs recorded yet. Work through a few problems with your Learning Assistant to start building this section.</p></section>"
+      + "    <section class='card'><h2>Closed gaps</h2><p>Topics you initially struggled with and later demonstrated mastery on.</p><p class='meta' style='margin-top:10px'>No closed gaps recorded yet.</p></section>"
+      + "    <section class='card'><h2>To revisit</h2><p>Concepts flagged for spaced review before upcoming assessments.</p><p class='meta' style='margin-top:10px'>Nothing queued to revisit right now.</p></section>"
+      + "    <section class='card'><h2>Still working on</h2><p>Active skills currently in progress across your enrolled courses.</p><p class='meta' style='margin-top:10px'>Active focus areas appear automatically after tutoring sessions.</p></section>"
+      + "  </div>"
+      + "  <section class='card' style='display:flex;align-items:center;justify-content:space-between;gap:16px'>"
+      + "    <div><h2>What Neo's learned about working with you</h2><p style='margin-top:4px'>Adaptive personalization lets your Learning Assistant tailor pacing, hints, and examples based on your journal.</p></div>"
+      + "    <div style='display:flex;align-items:center;gap:10px;flex:none'><span class='meta' id='adapt-label'></span><button class='toggle-btn' type='button' id='adapt-toggle' aria-label='Toggle adaptive personalization'></button></div>"
+      + "  </section>"
       + "</div>";
     var entry = document.getElementById("entry");
+    var charCount = document.getElementById("char-count");
     entry.value = localStorage.getItem("neoschool-journal") || "";
+    function syncCount() { charCount.textContent = entry.value.length + "/5000 characters"; }
+    syncCount();
+    entry.addEventListener("input", syncCount);
     document.getElementById("journal").addEventListener("submit", function (event) {
       event.preventDefault();
       localStorage.setItem("neoschool-journal", entry.value);
-      document.getElementById("journal-status").textContent = "Saved locally.";
+      document.getElementById("journal-status").textContent = "Entry saved.";
+    });
+    var toggle = document.getElementById("adapt-toggle");
+    var adaptLabel = document.getElementById("adapt-label");
+    function syncAdapt() {
+      toggle.setAttribute("aria-pressed", adaptOn ? "true" : "false");
+      adaptLabel.textContent = adaptOn ? "Adaptive on" : "Paused";
+    }
+    syncAdapt();
+    toggle.addEventListener("click", function () {
+      adaptOn = !adaptOn;
+      localStorage.setItem("neoschool-adapt", adaptOn ? "true" : "false");
+      syncAdapt();
     });
   } else if (view === "register") {
     root.innerHTML = ""
-      + "<div class='head'><div><h1>Find or join courses</h1><p>Your current semester enrollments and catalog availability.</p></div></div>"
-      + "<section class='group-card' style='margin-top:0'>"
-      + "  <div class='group-head'><h2>Enrolled courses</h2><span class='group-count'>4 courses</span></div>"
+      + "<div class='head'><div><h1>Course Registration</h1><p>Register for courses your account is allowed to see, or use a join code from an instructor.</p></div></div>"
+      + "<section class='card'>"
+      + "  <h2>Have a join code?</h2>"
+      + "  <p>Enter the enrollment code shared by your course instructor or teaching assistant.</p>"
+      + "  <form class='inline-form' id='join-form'>"
+      + "    <input class='input-field' id='join-code' type='text' placeholder='ABC2345' aria-label='Course join code'>"
+      + "    <button class='open small-btn' type='submit'>Join</button>"
+      + "  </form>"
+      + "  <p class='meta' id='join-msg' style='margin-top:10px'></p>"
+      + "</section>"
+      + "<section class='card' style='margin-top:16px'>"
+      + "  <h2>Available to you</h2>"
+      + "  <p>No courses are open for registration right now.</p>"
+      + "</section>"
+      + "<section class='group-card'>"
+      + "  <div class='group-head'><h2>Already enrolled</h2><span class='group-count'>4 courses</span></div>"
       + "  <div class='session-list' id='join'></div>"
       + "</section>";
+    document.getElementById("join-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var code = document.getElementById("join-code").value.trim().toUpperCase();
+      document.getElementById("join-msg").textContent = code
+        ? "Join code “" + code + "” was not found in this institution's active catalog."
+        : "Enter a join code first.";
+    });
     var join = document.getElementById("join");
     COURSES.forEach(function (course) {
       var row = document.createElement("div");
       row.className = "session-row";
-      row.innerHTML = "<div class='session-main'><span class='code-badge'></span><span class='session-name' style='min-width:0'></span><span class='badge-ok'>Already joined</span></div><a class='ghost'>Open course →</a>";
+      row.innerHTML = "<div class='session-main'><span class='code-badge'></span><span class='session-name' style='min-width:0'></span><span class='badge-ok'>Already enrolled</span></div><a class='ghost'>Open course →</a>";
       row.querySelector(".code-badge").textContent = course.code;
       row.querySelector(".session-name").textContent = cleanTitle(course);
       row.querySelector("a").href = "course.html?course=" + encodeURIComponent(course.id);
@@ -204,16 +493,46 @@
     });
   } else if (view === "research") {
     root.innerHTML = ""
-      + "<div class='narrow-stack'>"
-      + "  <div class='head' style='margin-bottom:0'><div><h1>NeoScholar</h1><p>Phase 2 · Research workspace linked to your active courses.</p></div><span class='state-pill state-current'>Phase 2</span></div>"
-      + "  <section class='group-card' style='margin-top:0'>"
-      + "    <div class='group-head'><h2>Research-linked courses</h2><span class='group-count'>2 courses</span></div>"
-      + "    <div class='session-list'>"
-      + "      <div class='session-row'><div class='session-main'><span class='code-badge'>CO006008</span><span class='session-name' style='min-width:0'>An introduction to Exoplanets and Cosmology</span></div><a class='ghost' href='course.html?course=symbion_1c0436a1bbf623d966397c8f&tab=content'>Open content →</a></div>"
-      + "      <div class='session-row'><div class='session-main'><span class='code-badge'>CO006017</span><span class='session-name' style='min-width:0'>Data Analysis and Machine Learning</span></div><a class='ghost' href='course.html?course=symbion_7df8110335d8eaca7bb27886&tab=content'>Open content →</a></div>"
-      + "    </div>"
-      + "  </section>"
-      + "</div>";
+      + "<div class='head'><div><h1>NeoScholar</h1><p>Focused research spaces for sources, notes, synthesis, and watch results.</p></div><button class='open small-btn' type='button' id='new-space'>+ New Space</button></div>"
+      + "<div class='sub-nav' role='group' aria-label='NeoScholar navigation'>"
+      + "  <button type='button' aria-pressed='true' data-ns='active'>Active</button>"
+      + "  <button type='button' aria-pressed='false' data-ns='archived'>Show archived</button>"
+      + "  <button type='button' aria-pressed='false' data-ns='search'>Cross-Space search</button>"
+      + "  <button type='button' aria-pressed='false' data-ns='quick'>Quick add</button>"
+      + "  <button type='button' aria-pressed='false' data-ns='profile'>Profile</button>"
+      + "</div>"
+      + "<section class='card'>"
+      + "  <h2>Start your research loop</h2>"
+      + "  <p>A Space holds the sources, notes, syntheses, and watches for one research line.</p>"
+      + "  <div class='desk-grid' style='margin-top:16px'>"
+      + "    <div class='card' style='background:#f9fbfd;box-shadow:none'><h3>Confirm directions</h3><p>Upload or review your CV directions so Citta can suggest focused Spaces and watches.</p><div class='action-row'><button class='ghost' type='button' data-ns-act='cv'>Upload CV</button></div></div>"
+      + "    <div class='card' style='background:#f9fbfd;box-shadow:none'><h3>Create manually</h3><p>Already know the project? Make a Space now and link directions later.</p><div class='action-row'><button class='open small-btn' type='button' data-ns-act='create'>Create Space</button></div></div>"
+      + "  </div>"
+      + "  <p class='meta' id='ns-status' style='margin-top:12px'></p>"
+      + "</section>"
+      + "<section class='group-card'>"
+      + "  <div class='group-head'><h2>Research-linked courses</h2><span class='group-count'>2 courses</span></div>"
+      + "  <div class='session-list'>"
+      + "    <div class='session-row'><div class='session-main'><span class='code-badge'>CO006008</span><span class='session-name' style='min-width:0'>An introduction to Exoplanets and Cosmology</span></div><a class='ghost' href='course.html?course=symbion_1c0436a1bbf623d966397c8f&tab=content'>Open content →</a></div>"
+      + "    <div class='session-row'><div class='session-main'><span class='code-badge'>CO006017</span><span class='session-name' style='min-width:0'>Data Analysis and Machine Learning</span></div><a class='ghost' href='course.html?course=symbion_7df8110335d8eaca7bb27886&tab=content'>Open content →</a></div>"
+      + "  </div>"
+      + "</section>";
+    var nsStatus = document.getElementById("ns-status");
+    document.getElementById("new-space").addEventListener("click", function () {
+      nsStatus.textContent = "New Space creation opens in the live NeoScholar workspace.";
+    });
+    root.querySelectorAll("[data-ns-act]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        nsStatus.textContent = btn.dataset.nsAct === "cv"
+          ? "CV upload is ready to attach research directions."
+          : "Manual Space creation is ready.";
+      });
+    });
+    root.querySelectorAll("[data-ns]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-ns]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      });
+    });
   } else if (view === "inbox") {
     root.innerHTML = "<div class='narrow-stack'><div class='head' style='margin-bottom:0'><div><h1>Message integrations</h1><p>Connected channels and course inbox messages.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div><section class='card'><h2>No messages loaded</h2><p>No messages are loaded into this copy.</p></section></div>";
   } else if (view === "documents") {
