@@ -5,35 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=7">
+<link rel="stylesheet" href="app.css?v=8">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
-<header class="top">
-  <a class="home" href="student.html">My Courses</a>
-  <span class="crumb">/</span>
-  <div class="course-switch">
-    <button type="button" id="switch" aria-expanded="false">Switch course</button>
-    <ul class="menu" id="switch-menu" hidden></ul>
-  </div>
-  <p class="instructors" id="instructors"></p>
-  <div class="account">
-    <button type="button" id="account" aria-expanded="false">张3</button>
-    <div class="menu" id="account-menu" hidden>
-      <p class="who"><span>Account</span><strong>张3</strong><span>Institution</span><strong>Symbion</strong></p>
-      <a href="student.html">Student workspace</a>
-      <a href="settings.html#profile">Update profile</a>
-      <a href="settings.html">Settings</a>
-      <a href="desk.html?view=inbox">Message integrations</a>
-      <a href="desk.html?view=documents">Documents</a>
-      <a href="desk.html?view=history">History search</a>
-      <a href="desk.html?view=automation">Scheduled tasks</a>
-      <button type="button" id="signout">Sign out</button>
+<header class="course-bar">
+  <div class="course-bar-inner">
+    <a class="home" href="student.html">My Courses</a>
+    <span class="crumb" aria-hidden="true">/</span>
+    <div class="course-switch">
+      <button type="button" id="switch" aria-expanded="false">Switch course</button>
+      <ul class="menu" id="switch-menu" hidden></ul>
+    </div>
+    <p class="instructors" id="instructors"></p>
+    <div class="account">
+      <button type="button" id="account" aria-expanded="false">张3</button>
+      <div class="menu" id="account-menu" hidden>
+        <p class="who"><span>Account</span><strong>张3</strong><span>Institution</span><strong>Symbion</strong></p>
+        <a href="student.html">Student workspace</a>
+        <a href="settings.html#profile">Update profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="desk.html?view=inbox">Message integrations</a>
+        <a href="desk.html?view=documents">Documents</a>
+        <a href="desk.html?view=history">History search</a>
+        <a href="desk.html?view=automation">Scheduled tasks</a>
+        <button type="button" id="signout">Sign out</button>
+      </div>
     </div>
   </div>
 </header>
-<nav class="tabs" id="tabs" aria-label="Course"></nav>
-<main class="panel" id="panel"></main>
+<div class="course-shell">
+  <nav class="tabs" id="tabs" aria-label="Course"></nav>
+  <main class="panel" id="panel"></main>
+</div>
 <button class="roland-launch" id="ask" type="button" aria-label="Ask Prof. Roland. Symbion"><img src="roland.png?v=2" alt=""></button>
 <div class="roland" id="roland" hidden>
   <div class="roland-top">
@@ -84,9 +88,13 @@
   var tab = params.get("tab") || (course.id === "symbion_7df8110335d8eaca7bb27886" ? "overview" : "content");
   var tabs = ["content", "live", "assignments", "announcements", "grades", "discussions"];
 
+  var cleanTitle = course.heading.indexOf(course.code + " · ") === 0
+    ? course.heading.slice((course.code + " · ").length)
+    : course.heading;
+
   document.getElementById("switch").textContent = course.code;
   document.getElementById("switch").setAttribute("aria-label", "Switch course (currently " + course.code + ")");
-  document.getElementById("instructors").textContent = course.heading;
+  document.getElementById("instructors").textContent = cleanTitle;
   document.getElementById("account").setAttribute("aria-label", "Account menu for 张3");
 
   var switchMenu = document.getElementById("switch-menu");
@@ -139,23 +147,23 @@
     var assignHref = "course.html?course=" + encodeURIComponent(course.id) + "&tab=assignments";
     panel.innerHTML = ""
       + "<div class='dash'><div class='col'>"
-      + "<section class='card identity'><span class='kicker'>Course</span><h1></h1><a class='sublink'></a>"
+      + "<section class='card identity'><div class='title-line'><h1></h1><span class='code-badge'></span></div><a class='sublink'>Browse course content →</a>"
       + "<div class='meta-row'><div><span class='kicker'>Term</span><strong>Term not set</strong></div>"
       + "<div><span class='kicker'>Term dates</span><strong>Dates not set</strong></div>"
       + "<div><span class='kicker'>Instructor</span><strong></strong></div></div></section>"
-      + "<section class='card move'><span class='kicker'>One more move</span><h2>No material released yet</h2>"
-      + "<p>Your professor hasn't released any course content for this term. Check back soon.</p>"
-      + "<p><a class='ghost' href='" + assignHref + "'>Open Assignments</a></p></section>"
+      + "<section class='card move'><div class='move-body'><h2>No material released yet</h2>"
+      + "<p>Your professor hasn't released any course content for this term. Check back soon.</p></div>"
+      + "<a class='ghost' href='" + assignHref + "'>Open Assignments</a></section>"
       + "<div class='stats'>"
       + "<div><span class='kicker'>Progress</span><strong>0/0</strong><span>No released assignments yet.</span></div>"
       + "<div><span class='kicker'>Due soon</span><strong>0</strong><span>Visible assignments due in the next 7 days.</span></div>"
       + "<div><span class='kicker'>Overdue</span><strong>0</strong><span>Assignments that still need a first start.</span></div>"
       + "</div>"
-      + "<section class='card released'><div><span class='kicker'>Released now</span><h2>What this course has unlocked for you</h2>"
+      + "<section class='card released'><div><h2>What this course has unlocked for you</h2>"
       + "<p>The assistant will only use released topics, published assignments, and visible announcements.</p></div>"
       + "<div class='chip'><span class='kicker'>Covered so far</span><strong>Nothing yet</strong></div></section>"
       + "<p class='note'>No weeks released yet.</p>"
-      + "<div><h2 class='mark'>Priority assignments</h2><p class='note'>No released assignments yet. Check back after the next course release or ask the assistant what to study first.</p></div>"
+      + "<section class='card'><h2 class='mark'>Priority assignments</h2><p class='note' style='margin-top:12px'>No released assignments yet. Check back after the next course release or ask the assistant what to study first.</p></section>"
       + "</div><div class='col'>"
       + "<section class='card'><h2 class='mark'>Newly released</h2><div class='feed'>"
       + "<div class='note'><span class='kicker'>Announcement</span><strong>11111</strong><span>Added Oct 14</span></div>"
@@ -166,16 +174,15 @@
       + "<div class='note'><strong>关于期中考试时间公布</strong><span>Posted Nov 15</span></div>"
       + "<div class='note'><strong>HW2已开发</strong><span>Posted Nov 8</span></div>"
       + "</div></section>"
-      + "<section class='card'><div class='learn-side'><h2 class='mark'>How you learn best</h2></div>"
-      + "<div class='pref'><span class='kicker'>Preferred style</span><strong>Adaptive</strong></div>"
-      + "<p><span class='pill'>On track</span></p></section>"
+      + "<section class='card'><div class='learn-side'><h2 class='mark'>How you learn best</h2><span class='pill'>On track</span></div>"
+      + "<div class='pref'><span class='kicker'>Preferred style</span><strong>Adaptive</strong></div></section>"
       + "<section class='card'><h2 class='mark'>Study help</h2>"
       + "<p>Ask for a deadline check, an explanation of released topics, or a plan for your next assignment.</p>"
-      + "<p class='note'>Current session: 1 of 15</p><p class='note'>Focus mode: Off</p></section>"
+      + "<div class='study-meta'><p class='note'>Current session: 1 of 15</p><p class='note'>Focus mode: Off</p></div></section>"
       + "</div></div>";
-    panel.querySelector(".identity h1").textContent = course.heading;
+    panel.querySelector(".identity h1").textContent = cleanTitle;
+    panel.querySelector(".identity .code-badge").textContent = course.code;
     var sub = panel.querySelector(".sublink");
-    sub.textContent = course.heading;
     sub.href = contentHref;
     panel.querySelectorAll(".meta-row strong")[2].textContent = "chenjin@neoscholar.com, chenjin@symbionspace.com, Gunther Roland, John Zhang, YKID_1838498848023289858";
   } else if (tab === "live") {
@@ -265,7 +272,7 @@
     function showDetail() {
       var thread = threads[current];
       var detail = document.getElementById("detail");
-      detail.innerHTML = "<p class='kicker'>Open</p><h2></h2><p class='meta'></p><div id='posts'></div><h3>Add a reply</h3><textarea id='reply' rows='4' placeholder='Share your answer or follow-up question...'></textarea><p class='meta'>Attach files · Up to 8 files, 20 MB each, 50 MB total</p><div class='composer'><span class='meta'>Enter a nonblank reply.</span><span><button class='ghost' type='button' id='clear'>Clear</button> <button class='open' type='button' id='send' disabled>Reply</button></span></div><p class='meta' id='reply-status'></p>";
+      detail.innerHTML = "<div class='detail-head'><h2></h2><span class='state-pill state-current'>Open</span></div><p class='meta'></p><div id='posts'></div><h3>Add a reply</h3><textarea id='reply' rows='4' placeholder='Share your answer or follow-up question...'></textarea><p class='meta'>Attach files · Up to 8 files, 20 MB each, 50 MB total</p><div class='reply-bar'><span class='meta'>Enter a nonblank reply.</span><span class='reply-actions'><button class='ghost' type='button' id='clear'>Clear</button><button class='open small-btn' type='button' id='send' disabled>Reply</button></span></div><p class='meta' id='reply-status'></p>";
       detail.querySelector("h2").textContent = thread.title;
       detail.querySelector(".meta").textContent = "Started by " + (thread.who || "a classmate") + (thread.when ? " · " + thread.when : "") + (thread.replies ? " · " + thread.replies : "");
       var posts = document.getElementById("posts");
@@ -323,7 +330,7 @@
     });
   } else if (machine) {
     var sessions = [
-      { group: "Sessions 1–8", state: "Past", count: "8 sessions", rows: [
+      { id: "past", group: "Sessions 1–8", state: "Past", count: "8 sessions", rows: [
         ["Session 1", "Regular week", "6 items", ""],
         ["Session 2", "", "4 items", ""],
         ["Session 3", "", "9 items", ""],
@@ -333,73 +340,135 @@
         ["Session 7", "", "0 items", "No course materials have been released for this week."],
         ["Session 8", "", "0 items", "No course materials have been released for this week."]
       ]},
-      { group: "Session 9", state: "Current", count: "1 session", rows: [
+      { id: "current", group: "Session 9", state: "Current", count: "1 session", rows: [
         ["Session 9", "Current session", "0 items", "No course materials have been released for this week."]
       ], lecture: live[0] },
-      { group: "Session 10", state: "Upcoming", count: "1 session", rows: [
+      { id: "upcoming", group: "Session 10", state: "Upcoming", count: "1 session", rows: [
         ["Session 10", "", "0 items", "No course materials have been released for this week."]
       ]},
-      { group: "", state: "", count: "", rows: [
+      { id: "final", group: "Final module", state: "", count: "1 session", rows: [
         ["Session 11", "Final Report", "0 items", "No visible materials for this week."]
       ]}
     ];
-    panel.innerHTML = "<div class='head'><div><h1></h1><p class='meta'>Course Content</p></div><a class='ghost' href='desk.html?view=research'>Phase 2 · Go to Research →</a></div><button class='fold' type='button' id='filters' aria-expanded='false'>Search and filters</button><div id='filter-box' hidden><input class='search' type='search' aria-label='Search course content' placeholder='Search course content'></div><section class='roadmap'><span class='kicker'>Course roadmap</span><div class='pills'><span class='pill'>Past / 已结束 · Sessions 1–8</span><span class='pill'>Current · Session 9</span><span class='pill'>Upcoming · Session 10</span></div></section><div id='weeks'></div><p class='fold'>Activity</p>";
-    panel.querySelector("h1").textContent = course.heading + "  " + course.code;
-    var weeks = document.getElementById("weeks");
-    sessions.forEach(function (block) {
-      var section = document.createElement("section");
-      section.className = "card group";
-      if (block.group) {
-        var heading = document.createElement("h2");
-        heading.className = "mark";
-        heading.textContent = block.group + "  " + block.state + "  " + block.count;
-        section.appendChild(heading);
-      }
-      var stack = document.createElement("div");
-      stack.className = "sessions";
-      block.rows.forEach(function (row) {
-        var line = document.createElement("div");
-        line.className = "session";
-        var text = document.createElement("p");
-        text.appendChild(document.createTextNode(row[0] + " "));
-        if (row[1]) {
-          var tag = document.createElement("span");
-          tag.className = "tag";
-          tag.textContent = row[1];
-          text.appendChild(tag);
-          text.appendChild(document.createTextNode(" "));
+    panel.innerHTML = ""
+      + "<div class='head'>"
+      + "  <div>"
+      + "    <div class='title-line'><h1></h1><span class='code-badge'></span></div>"
+      + "    <p class='page-sub'>Course Content</p>"
+      + "  </div>"
+      + "  <a class='ghost' href='desk.html?view=research'>Phase 2 · Go to Research →</a>"
+      + "</div>"
+      + "<div class='content-toolbar'>"
+      + "  <div class='search-wrap'>"
+      + "    <svg class='search-ico' viewBox='0 0 20 20' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M13.8 13.8 17 17M8.8 14.6a5.8 5.8 0 1 1 0-11.6 5.8 5.8 0 0 1 0 11.6Z'/></svg>"
+      + "    <input class='toolbar-search' id='content-search' type='search' aria-label='Search and filter sessions' placeholder='Search and filter sessions...'>"
+      + "  </div>"
+      + "  <div class='roadmap-strip' aria-label='Course roadmap'>"
+      + "    <span class='strip-label'>Roadmap</span>"
+      + "    <a class='road-chip is-past' href='#sec-past'><i aria-hidden='true'></i>Past / 已结束 · Sessions 1–8</a>"
+      + "    <a class='road-chip is-current' href='#sec-current'><i aria-hidden='true'></i>Current · Session 9</a>"
+      + "    <a class='road-chip is-upcoming' href='#sec-upcoming'><i aria-hidden='true'></i>Upcoming · Session 10</a>"
+      + "  </div>"
+      + "</div>"
+      + "<div id='weeks'></div>"
+      + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>";
+    panel.querySelector("h1").textContent = cleanTitle;
+    panel.querySelector(".code-badge").textContent = course.code;
+
+    function renderWeeks(query) {
+      var weeks = document.getElementById("weeks");
+      weeks.innerHTML = "";
+      var q = (query || "").trim().toLowerCase();
+      sessions.forEach(function (block) {
+        var matched = block.rows.filter(function (row) {
+          if (!q) return true;
+          return row.join(" ").toLowerCase().indexOf(q) >= 0;
+        });
+        if (!matched.length && q) return;
+        var section = document.createElement("section");
+        section.className = "group-card";
+        section.id = "sec-" + block.id;
+        if (block.group) {
+          var ghead = document.createElement("div");
+          ghead.className = "group-head";
+          var title = document.createElement("h2");
+          title.textContent = block.group;
+          ghead.appendChild(title);
+          if (block.state) {
+            var state = document.createElement("span");
+            state.className = "state-pill state-" + block.state.toLowerCase();
+            state.textContent = block.state;
+            ghead.appendChild(state);
+          }
+          var cnt = document.createElement("span");
+          cnt.className = "group-count";
+          cnt.textContent = block.count;
+          ghead.appendChild(cnt);
+          section.appendChild(ghead);
         }
-        text.appendChild(document.createTextNode(row[2] + (row[3] ? "  " + row[3] : "")));
-        line.appendChild(text);
-        stack.appendChild(line);
+        var stack = document.createElement("div");
+        stack.className = "session-list";
+        matched.forEach(function (row) {
+          var line = document.createElement("div");
+          line.className = "session-row";
+          var main = document.createElement("div");
+          main.className = "session-main";
+          var name = document.createElement("span");
+          name.className = "session-name";
+          name.textContent = row[0];
+          main.appendChild(name);
+          if (row[1]) {
+            var tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = row[1];
+            main.appendChild(tag);
+          }
+          if (row[3]) {
+            var note = document.createElement("span");
+            note.className = "session-note";
+            note.textContent = row[3];
+            main.appendChild(note);
+          }
+          var count = document.createElement("span");
+          count.className = row[2].indexOf("0 ") === 0 ? "session-count is-zero" : "session-count";
+          count.textContent = row[2];
+          line.appendChild(main);
+          line.appendChild(count);
+          stack.appendChild(line);
+        });
+        if (block.lecture && !q) {
+          var room = document.createElement("div");
+          room.className = "session-row is-classroom";
+          var copy = document.createElement("div");
+          copy.className = "classroom-info";
+          var label = document.createElement("strong");
+          label.textContent = block.lecture.lecture + " · Classroom";
+          var when = document.createElement("span");
+          when.className = "meta";
+          when.textContent = block.lecture.time;
+          copy.appendChild(label);
+          copy.appendChild(when);
+          var enter = document.createElement("a");
+          enter.className = "open small-btn";
+          enter.textContent = "Enter classroom";
+          enter.href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(block.lecture.lecture);
+          room.appendChild(copy);
+          room.appendChild(enter);
+          stack.appendChild(room);
+        }
+        section.appendChild(stack);
+        weeks.appendChild(section);
       });
-      if (block.lecture) {
-        var room = document.createElement("div");
-        room.className = "session";
-        var copy = document.createElement("div");
-        var name = document.createElement("strong");
-        name.textContent = block.lecture.lecture + " Classroom";
-        var when = document.createElement("p");
-        when.className = "meta";
-        when.textContent = block.lecture.time;
-        copy.appendChild(name);
-        copy.appendChild(when);
-        var enter = document.createElement("a");
-        enter.className = "ghost";
-        enter.textContent = "Enter classroom";
-        enter.href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(block.lecture.lecture);
-        room.appendChild(copy);
-        room.appendChild(enter);
-        stack.appendChild(room);
+      if (!weeks.children.length) {
+        var empty = document.createElement("p");
+        empty.className = "note";
+        empty.textContent = "No sessions match that search.";
+        weeks.appendChild(empty);
       }
-      section.appendChild(stack);
-      weeks.appendChild(section);
-    });
-    document.getElementById("filters").addEventListener("click", function () {
-      var box = document.getElementById("filter-box");
-      var open = box.hidden;
-      box.hidden = !open;
-      this.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    renderWeeks("");
+    document.getElementById("content-search").addEventListener("input", function () {
+      renderWeeks(this.value);
     });
   } else {
     panel.innerHTML = "<p class='meta'>" + course.heading + " " + course.code + "</p><h1>Course Content</h1><p><a href='desk.html?view=research'>Phase 2 · Go to Research →</a></p><section class='card'><h2>Course roadmap</h2><p>Past / 已结束 · Sessions 1-7</p><p>Current · Session 8</p><p>Upcoming · Sessions 9-10</p></section><section class='card'><h2>Sessions 1-7 · Past · 7 sessions</h2><p>Session 1 · 1 item</p><p>Session 2 · 1 item</p><p>Sessions 3-7 · No course materials have been released for this week.</p></section><section class='card'><h2>Session 8 · Current</h2><p>No course materials have been released for this week.</p><div class='row'><div><h3>Lecture 8 · Classroom</h3><p class='meta'>2026-12-04 19:00:00</p></div><a class='ghost' id='enter'>Enter classroom</a></div></section><section class='card'><h2>Sessions 9-10 · Upcoming · 2 sessions</h2><p>Sessions 9-10 · No course materials have been released for this week.</p><p>Sessions 11-15 · No visible materials for this week.</p></section>";
