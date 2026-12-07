@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Desk · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=10">
+<link rel="stylesheet" href="app.css?v=12">
 </head>
 <body class="course">
 <a class="skip" href="#desk">Skip to content</a>
@@ -31,7 +31,6 @@
   </div>
 </header>
 <div class="course-shell">
-  <nav class="tabs wide" id="desk-tabs" aria-label="Study desk sections"></nav>
   <main class="panel board wide" id="desk"></main>
 </div>
 <script src="courses-data.js"></script>
@@ -60,8 +59,6 @@
   var view = new URLSearchParams(location.search).get("view") || "overview";
   var root = document.getElementById("desk");
   var barTitle = document.getElementById("bar-title");
-  var tabs = document.getElementById("desk-tabs");
-
   var primaryViews = [
     ["overview", "My Progress"],
     ["professors", "Professor Twin"],
@@ -78,18 +75,10 @@
   };
 
   if (secondaryTitles[view]) {
-    tabs.hidden = true;
     barTitle.textContent = secondaryTitles[view];
   } else {
     primaryViews.forEach(function (pair) {
-      var a = document.createElement("a");
-      a.href = "desk.html?view=" + pair[0];
-      a.textContent = pair[1];
-      if (pair[0] === view) {
-        a.setAttribute("aria-current", "page");
-        barTitle.textContent = pair[1];
-      }
-      tabs.appendChild(a);
+      if (pair[0] === view) barTitle.textContent = pair[1];
     });
   }
 
@@ -197,7 +186,7 @@
     var tbody = document.getElementById("ov-rows");
     COURSES.forEach(function (course) {
       var tr = document.createElement("tr");
-      tr.innerHTML = "<td><div style='display:flex;align-items:center;gap:8px;flex-wrap:wrap'><span class='code-badge'></span><strong></strong></div></td><td class='meta'>1 / 15</td><td>0% <span class='meta'>(0 of 0)</span></td><td class='meta'>—</td><td><span class='badge-ok'>On Track</span></td><td style='text-align:right'><a class='ghost'>Grades →</a></td>";
+      tr.innerHTML = "<td><div style='display:flex;align-items:center;gap:8px;flex-wrap:wrap'><span class='code-badge'></span><strong></strong></div></td><td class='meta' style='white-space:nowrap'>1 / 15</td><td>0% <span class='meta'>(0 of 0)</span></td><td class='meta'>—</td><td><span class='badge-ok'>On Track</span></td><td style='text-align:right'><a class='ghost'>Grades →</a></td>";
       tr.querySelector(".code-badge").textContent = course.code;
       tr.querySelector("strong").textContent = cleanTitle(course);
       tr.querySelector("a").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=grades";
