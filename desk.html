@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Desk · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=15">
+<link rel="stylesheet" href="app.css?v=16">
 </head>
 <body class="course">
 <a class="skip" href="#desk">Skip to content</a>
@@ -495,38 +495,119 @@
       + "  <button type='button' aria-pressed='false' data-ns='quick'>Quick add</button>"
       + "  <button type='button' aria-pressed='false' data-ns='profile'>Profile</button>"
       + "</div>"
-      + "<section class='card'>"
-      + "  <h2>Start your research loop</h2>"
-      + "  <p>A Space holds the sources, notes, syntheses, and watches for one research line.</p>"
-      + "  <div class='desk-grid' style='margin-top:16px'>"
-      + "    <div class='card' style='background:#f9fbfd;box-shadow:none'><h3>Confirm directions</h3><p>Upload or review your CV directions so Citta can suggest focused Spaces and watches.</p><div class='action-row'><button class='ghost' type='button' data-ns-act='cv'>Upload CV</button></div></div>"
-      + "    <div class='card' style='background:#f9fbfd;box-shadow:none'><h3>Create manually</h3><p>Already know the project? Make a Space now and link directions later.</p><div class='action-row'><button class='open small-btn' type='button' data-ns-act='create'>Create Space</button></div></div>"
-      + "  </div>"
-      + "  <p class='meta' id='ns-status' style='margin-top:12px'></p>"
-      + "</section>"
-      + "<section class='group-card'>"
-      + "  <div class='group-head'><h2>Research-linked courses</h2><span class='group-count'>2 courses</span></div>"
-      + "  <div class='session-list'>"
-      + "    <div class='session-row'><div class='session-main'><span class='code-badge'>CO006008</span><span class='session-name' style='min-width:0'>An introduction to Exoplanets and Cosmology</span></div><a class='ghost' href='course.html?course=symbion_1c0436a1bbf623d966397c8f&tab=content'>Open content →</a></div>"
-      + "    <div class='session-row'><div class='session-main'><span class='code-badge'>CO006017</span><span class='session-name' style='min-width:0'>Data Analysis and Machine Learning</span></div><a class='ghost' href='course.html?course=symbion_7df8110335d8eaca7bb27886&tab=content'>Open content →</a></div>"
-      + "  </div>"
-      + "</section>";
-    var nsStatus = document.getElementById("ns-status");
-    document.getElementById("new-space").addEventListener("click", function () {
-      nsStatus.textContent = "New Space creation opens in the live NeoScholar workspace.";
-    });
-    root.querySelectorAll("[data-ns-act]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        nsStatus.textContent = btn.dataset.nsAct === "cv"
-          ? "CV upload is ready to attach research directions."
-          : "Manual Space creation is ready.";
+      + "<div id='ns-body'></div>";
+
+    var nsBody = document.getElementById("ns-body");
+    var allSpacesLink = "<a class='ghost' href='desk.html?view=research&amp;ns=active' data-ns-link='active'>All Spaces</a>";
+    var nsViews = {
+      active: function () {
+        return ""
+          + "<section class='card'>"
+          + "  <h2>Start your research loop</h2>"
+          + "  <p>A Space holds the sources, notes, syntheses, and watches for one research line.</p>"
+          + "  <div class='desk-grid' style='margin-top:16px'>"
+          + "    <div class='card' style='background:#f9fbfd;box-shadow:none'><h3>Confirm directions</h3><p>Upload or review your CV directions so Citta can suggest focused Spaces and watches.</p><div class='action-row'><button class='open small-btn' type='button' data-ns-act='cv'>Upload CV</button></div></div>"
+          + "    <div class='card' style='background:#f9fbfd;box-shadow:none'><h3>Create manually</h3><p>Already know the project? Make a Space now and link directions later.</p><div class='action-row'><button class='ghost' type='button' data-ns-act='create'>Create Space</button></div></div>"
+          + "  </div>"
+          + "  <p class='meta' id='ns-status' style='margin-top:12px'></p>"
+          + "</section>";
+      },
+      archived: function () {
+        return "<section class='card'><p style='margin:0'>No archived Spaces.</p></section>";
+      },
+      search: function () {
+        return ""
+          + "<section class='card'>"
+          + "  <div class='learn-side'><div><h2>Cross-Space Search</h2><p style='margin-top:4px'>Compare papers, notes, syntheses, and lab entries across selected Spaces.</p></div>" + allSpacesLink + "</div>"
+          + "</section>"
+          + "<section class='card' style='margin-top:16px'>"
+          + "  <div class='learn-side'><h2>Selected Spaces</h2><span class='badge-draft'>0</span></div>"
+          + "  <p style='margin-top:4px'>Create at least two active Spaces to search across them.</p>"
+          + "  <div class='field-group'>"
+          + "    <label for='ns-q'>Search across selected Spaces</label>"
+          + "    <input class='input-field' id='ns-q' type='search' disabled>"
+          + "  </div>"
+          + "  <div class='action-row'><button class='open small-btn' type='button' disabled>Search</button><button class='ghost' type='button' disabled>Chat across selected Spaces</button><span class='meta'>Select at least two Spaces.</span></div>"
+          + "  <p class='meta' style='margin-top:12px'>Select Spaces, enter a query, and run cross-Space search.</p>"
+          + "</section>";
+      },
+      quick: function () {
+        return ""
+          + "<section class='card'>"
+          + "  <div class='learn-side'><div><h2>Quick Add</h2><p style='margin-top:4px'>Save a paper, DOI, arXiv link, or ordinary web page into a research Space.</p></div>" + allSpacesLink + "</div>"
+          + "</section>"
+          + "<section class='card' style='margin-top:16px'><p style='margin:0'>Create a research Space before using Quick Add.</p></section>";
+      },
+      profile: function () {
+        return ""
+          + "<section class='card'>"
+          + "  <div class='learn-side'><div><h2>Research Profile</h2><p style='margin-top:4px'>Review what NeoScholar may remember about your research direction, methods, and workflow.</p></div>" + allSpacesLink + "</div>"
+          + "</section>"
+          + "<section class='card' style='margin-top:16px'><h2>尚未填写研究资料</h2><p style='margin-top:4px'>添加研究方向、方法偏好或合作者等资料，让 NeoScholar 更了解你的研究。</p></section>"
+          + "<section class='card' style='margin-top:16px'><h2>Assistant Context Preview</h2><p style='margin-top:4px'>No confirmed facts are currently sent to research-scoped assistant prompts.</p></section>"
+          + "<section class='card' style='margin-top:16px'>"
+          + "  <h2>Add Suggestion</h2>"
+          + "  <form id='ns-suggest'>"
+          + "    <div class='desk-grid' style='grid-template-columns:minmax(0,220px) minmax(0,1fr);margin-top:12px'>"
+          + "      <div class='field-group' style='margin-top:0'><label for='ns-kind'>Kind</label><select class='select-field' id='ns-kind'>"
+          + "        <option value='research_direction'>Research direction</option>"
+          + "        <option value='method_preference' selected>Method preference</option>"
+          + "        <option value='venue_preference'>Venue preference</option>"
+          + "        <option value='citation_style'>Citation style</option>"
+          + "        <option value='workflow_preference'>Workflow preference</option>"
+          + "        <option value='collaborator'>Collaborator</option>"
+          + "        <option value='blocked_topic'>Blocked topic</option>"
+          + "      </select></div>"
+          + "      <div class='field-group' style='margin-top:0'><label for='ns-fact'>Fact</label><input class='input-field' id='ns-fact' type='text'></div>"
+          + "    </div>"
+          + "    <div class='action-row'><button class='open small-btn' id='ns-add' type='submit' disabled>Add for Review</button><span class='meta' id='ns-add-status'></span></div>"
+          + "  </form>"
+          + "</section>";
+      }
+    };
+
+    function showNs(name) {
+      if (!nsViews[name]) name = "active";
+      root.querySelectorAll("[data-ns]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.ns === name ? "true" : "false"); });
+      nsBody.innerHTML = nsViews[name]();
+      history.replaceState(null, "", "desk.html?view=research" + (name === "active" ? "" : "&ns=" + name));
+
+      var nsStatus = document.getElementById("ns-status");
+      nsBody.querySelectorAll("[data-ns-act]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          nsStatus.textContent = btn.dataset.nsAct === "cv"
+            ? "CV upload is ready to attach research directions."
+            : "Manual Space creation is ready.";
+        });
       });
-    });
+      nsBody.querySelectorAll("[data-ns-link]").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          showNs(link.dataset.nsLink);
+        });
+      });
+      var fact = document.getElementById("ns-fact");
+      if (fact) {
+        var addBtn = document.getElementById("ns-add");
+        fact.addEventListener("input", function () { addBtn.disabled = !fact.value.trim(); });
+        document.getElementById("ns-suggest").addEventListener("submit", function (event) {
+          event.preventDefault();
+          var kind = document.getElementById("ns-kind");
+          document.getElementById("ns-add-status").textContent = "Added for review: " + kind.options[kind.selectedIndex].text + " · " + fact.value.trim();
+          fact.value = "";
+          addBtn.disabled = true;
+        });
+      }
+    }
+
     root.querySelectorAll("[data-ns]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        root.querySelectorAll("[data-ns]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      });
+      btn.addEventListener("click", function () { showNs(btn.dataset.ns); });
     });
+    document.getElementById("new-space").addEventListener("click", function () {
+      showNs("active");
+      document.getElementById("ns-status").textContent = "New Space creation opens in the live NeoScholar workspace.";
+    });
+    showNs(new URLSearchParams(location.search).get("ns") || "active");
   } else if (view === "inbox") {
     root.innerHTML = ""
       + "<div class='narrow-stack'>"
