@@ -46,11 +46,12 @@
       '<div><h2></h2><p class="when"></p><p class="code"></p></div>' +
       '<a class="open">Open course →</a>';
     item.querySelector("h2").textContent = course.heading;
-    item.querySelector(".when").textContent = course.schedule;
+    item.querySelector(".when").textContent = String(course.schedule || "")
+      .replace(/^Known lecture times:\s*/, "")
+      .replace(/\s*·\s*Beijing time$/, "");
     var code = item.querySelector(".code");
     if (course.codeLine === course.heading) code.remove();
     else code.textContent = course.codeLine;
-    item.querySelector(".when").textContent = course.schedule;
     var link = item.querySelector(".open");
     link.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
     link.setAttribute("aria-label", "Open course: " + course.heading);
