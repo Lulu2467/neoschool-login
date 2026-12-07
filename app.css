@@ -345,18 +345,37 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   padding: 16px 18px;
   margin: 14px 0 0;
 }
-.facts {
+.panel.board {
+  width: min(1120px, calc(100% - 48px));
+  margin-top: 16px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.tabs a .pip {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--danger);
+  vertical-align: 1px;
+}
+.board .dash {
   display: grid;
-  grid-template-columns: 1.4fr .8fr .8fr 1.4fr;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1.22fr) minmax(280px, .78fr);
+  gap: 16px;
+  align-items: start;
 }
-.facts div {
-  min-width: 0;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: #f8fbfe;
+.board .col { display: flex; flex-direction: column; gap: 16px; }
+.board .card {
+  margin: 0;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 16px 40px -28px rgba(62, 112, 156, .55);
 }
-.facts span {
+.board .kicker {
   display: block;
   color: var(--secondary);
   font-size: 12px;
@@ -364,27 +383,114 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.facts strong {
+.board .identity h1 { margin: 6px 0 0; font-size: 22px; letter-spacing: -0.03em; }
+.board .identity .sublink { display: inline-block; margin-top: 4px; font-size: 14px; }
+.board .meta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+.board .meta-row strong, .board .chip strong, .board .pref strong {
   display: block;
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 14px;
   font-weight: 650;
-  line-height: 1.4;
+  line-height: 1.45;
 }
-.card.move h1 { margin-top: 8px; }
-.card.move p, .card p { margin: 8px 0 0; color: var(--muted); }
-.split {
+.board .move { background: #f4faf7; }
+.board .move h2 { margin-top: 8px; font-size: 22px; letter-spacing: -0.03em; }
+.board .card p { margin: 8px 0 0; color: var(--muted); }
+.board .stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+  margin: 0;
 }
-.split .card { margin-top: 14px; }
-.learn {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 18px;
+.board .stats.pair { grid-template-columns: repeat(2, minmax(0, 280px)); }
+.board .stats > div {
+  min-width: 0;
+  padding: 16px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px -28px rgba(62, 112, 156, .55);
 }
-.learn .meta { grid-column: 1 / -1; margin: 0; }
+.board .stats strong { margin-top: 8px; font-size: 28px; }
+.board .released { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.board .chip, .board .pref, .board .note {
+  background: #f8fbfe;
+  border-radius: 14px;
+}
+.board .chip, .board .pref { padding: 14px 16px; }
+.board .chip { min-width: 116px; text-align: center; background: #eef7fc; }
+.board .chip strong { font-size: 20px; letter-spacing: -0.03em; }
+.board .note { margin: 0; padding: 12px 14px; color: var(--muted); font-size: 14px; }
+.board h2.mark { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 16px; }
+.board h2.mark::before {
+  content: "";
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.board .feed { display: flex; flex-direction: column; gap: 8px; }
+.board .feed .note strong { display: block; color: var(--ink); font-weight: 650; }
+.board .learn-side { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.board .head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.board .roadmap, .board .session, .board .fold {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px -28px rgba(62, 112, 156, .55);
+}
+.board .roadmap, .board .fold { padding: 14px 16px; }
+.board .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.board .sessions { display: flex; flex-direction: column; gap: 8px; }
+.board .session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.board .session p { margin: 0; }
+.board .tag {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f6f1e6;
+  color: #7a6240;
+  font-size: 12px;
+  font-weight: 600;
+}
+.board .group { padding: 8px; }
+.board .group h2 { margin: 8px 8px 10px; }
+.board .talk { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 12px; align-items: start; }
+.board .talk .card { padding: 12px; }
+.board .threads { display: flex; flex-direction: column; gap: 6px; max-height: 640px; overflow: auto; }
+.board .threads button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+}
+.board .threads button[aria-current="true"] { border-color: var(--accent); background: #f4fafc; }
+.board .threads strong, .board .post strong { display: block; }
+.board .post { padding: 12px 0; border-top: 1px solid var(--line); }
+.board .post:first-child { border-top: 0; }
+.board .composer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+.board .composer button.open { width: auto; height: 36px; padding: 0 16px; }
+.board .head { margin-bottom: 4px; }
+.board .roadmap, .board .fold, .board .group { margin-top: 12px; }
+.board .fold { display: block; width: 100%; border: 0; color: inherit; font: inherit; text-align: left; }
+.board .group .session { background: #f8fbfe; box-shadow: none; }
+#filter-box .search { width: 100%; margin-top: 12px; }
 .row {
   display: flex;
   align-items: center;
@@ -536,7 +642,9 @@ label { font-size: 13px; font-weight: 500; color: var(--label); }
   .back { top: 20px; left: 16px; }
   .top { margin: 24px 16px 0; }
   .row, .thread-tools { flex-direction: column; align-items: flex-start; }
-  .facts, .split, .learn { grid-template-columns: 1fr; }
+  .panel.board { width: min(1120px, calc(100% - 32px)); }
+  .board .dash, .board .meta-row, .board .stats, .board .talk { grid-template-columns: 1fr; }
+  .board .released, .board .head, .board .learn-side { flex-direction: column; align-items: flex-start; }
   .course-list li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .course-list .open { justify-self: stretch; margin-top: 0; }
   .instructors { display: none; }

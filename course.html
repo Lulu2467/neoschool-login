@@ -70,7 +70,10 @@
     var a = document.createElement("a");
     a.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=" + name;
     a.textContent = name.charAt(0).toUpperCase() + name.slice(1);
-    if (name === "announcements") a.textContent = course.id === "symbion_7df8110335d8eaca7bb27886" ? "Announcements 5" : "Announcements 2";
+    if (name === "announcements") {
+      a.textContent = course.id === "symbion_7df8110335d8eaca7bb27886" ? "Announcements" : "Announcements 2";
+      if (course.id === "symbion_7df8110335d8eaca7bb27886") a.insertAdjacentHTML("beforeend", "<span class='pip' aria-label='5 unread'></span>");
+    }
     if (name === tab) a.setAttribute("aria-current", "page");
     nav.appendChild(a);
   });
@@ -92,35 +95,59 @@
 
   var panel = document.getElementById("panel");
   var live = LIVE[course.id] || [];
-  if (tab === "overview") {
+  var machine = course.id === "symbion_7df8110335d8eaca7bb27886";
+  if (machine) {
+    panel.classList.add("board", "wide");
+    document.getElementById("tabs").classList.add("wide");
+  }
+  if (tab === "overview" && machine) {
+    var contentHref = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
+    var assignHref = "course.html?course=" + encodeURIComponent(course.id) + "&tab=assignments";
     panel.innerHTML = ""
-      + "<section class='facts'>"
-      + "<div><span>Course</span><strong></strong></div>"
-      + "<div><span>Term</span><strong>Term not set</strong></div>"
-      + "<div><span>Term dates</span><strong>Dates not set</strong></div>"
-      + "<div><span>Instructor</span><strong></strong></div>"
-      + "</section>"
-      + "<section class='card move'><span class='stat-label'>One more move</span><h1>No material released yet</h1><p>Your professor hasn't released any course content for this term. Check back soon.</p></section>"
-      + "<section class='card'><h2>Open assignments</h2><div class='stats'>"
-      + "<div><span class='stat-label'>Progress</span><strong>0/0</strong><span>No released assignments yet.</span></div>"
-      + "<div><span class='stat-label'>Due soon</span><strong>0</strong><span>Visible assignments due in the next 7 days.</span></div>"
-      + "<div><span class='stat-label'>Overdue</span><strong>0</strong><span>Assignments that still need a first start.</span></div>"
-      + "</div></section>"
-      + "<div class='split'>"
-      + "<section class='card'><span class='stat-label'>Released now</span><h2>What this course has unlocked for you</h2><p>The assistant will only use released topics, published assignments, and visible announcements.</p><span class='stat-label'>Covered so far</span><h2>Nothing yet</h2><p>No weeks released yet.</p></section>"
-      + "<section class='card'><h2>Priority assignments</h2><p>No released assignments yet. Check back after the next course release or ask the assistant what to study first.</p><h2>Newly released</h2><div class='row'><div><p class='meta'>Announcement</p><h3>11111</h3></div><p class='meta'>Added Oct 14</p></div><div class='row'><div><p class='meta'>Announcement</p><h3>A Test</h3></div><p class='meta'>Added Oct 13</p></div></section>"
+      + "<div class='dash'><div class='col'>"
+      + "<section class='card identity'><span class='kicker'>Course</span><h1></h1><a class='sublink'></a>"
+      + "<div class='meta-row'><div><span class='kicker'>Term</span><strong>Term not set</strong></div>"
+      + "<div><span class='kicker'>Term dates</span><strong>Dates not set</strong></div>"
+      + "<div><span class='kicker'>Instructor</span><strong></strong></div></div></section>"
+      + "<section class='card move'><span class='kicker'>One more move</span><h2>No material released yet</h2>"
+      + "<p>Your professor hasn't released any course content for this term. Check back soon.</p>"
+      + "<p><a class='ghost' href='" + assignHref + "'>Open Assignments</a></p></section>"
+      + "<div class='stats'>"
+      + "<div><span class='kicker'>Progress</span><strong>0/0</strong><span>No released assignments yet.</span></div>"
+      + "<div><span class='kicker'>Due soon</span><strong>0</strong><span>Visible assignments due in the next 7 days.</span></div>"
+      + "<div><span class='kicker'>Overdue</span><strong>0</strong><span>Assignments that still need a first start.</span></div>"
       + "</div>"
-      + "<section class='card'><h2>Recent announcements</h2>"
-      + "<div class='row'><div><h3>【期中考试提醒】Midterm Exam Reminder</h3></div><p class='meta'>Posted Nov 18</p></div>"
-      + "<div class='row'><div><h3>关于期中考试时间公布</h3></div><p class='meta'>Posted Nov 15</p></div>"
-      + "<div class='row'><div><h3>HW2已开发</h3></div><p class='meta'>Posted Nov 8</p></div>"
-      + "</section>"
-      + "<section class='card learn'><div><span class='stat-label'>How you learn best</span><h2>Preferred style</h2><p>Adaptive</p></div><div><span class='stat-label'>On track</span><h2>Study help</h2><p>Ask for a deadline check, an explanation of released topics, or a plan for your next assignment.</p></div><p class='meta'>Current session: 1 of 15 · Focus mode: Off</p></section>";
-    var facts = panel.querySelectorAll(".facts strong");
-    facts[0].textContent = course.heading;
-    facts[3].textContent = "chenjin@neoscholar.com, chenjin@symbionspace.com, Gunther Roland, John Zhang, YKID_1838498848023289858";
+      + "<section class='card released'><div><span class='kicker'>Released now</span><h2>What this course has unlocked for you</h2>"
+      + "<p>The assistant will only use released topics, published assignments, and visible announcements.</p></div>"
+      + "<div class='chip'><span class='kicker'>Covered so far</span><strong>Nothing yet</strong></div></section>"
+      + "<p class='note'>No weeks released yet.</p>"
+      + "<div><h2 class='mark'>Priority assignments</h2><p class='note'>No released assignments yet. Check back after the next course release or ask the assistant what to study first.</p></div>"
+      + "</div><div class='col'>"
+      + "<section class='card'><h2 class='mark'>Newly released</h2><div class='feed'>"
+      + "<div class='note'><span class='kicker'>Announcement</span><strong>11111</strong><span>Added Oct 14</span></div>"
+      + "<div class='note'><span class='kicker'>Announcement</span><strong>A Test</strong><span>Added Oct 13</span></div>"
+      + "</div></section>"
+      + "<section class='card'><h2 class='mark'>Recent announcements</h2><div class='feed'>"
+      + "<div class='note'><strong>【期中考试提醒】Midterm Exam Reminder</strong><span>Posted Nov 18</span></div>"
+      + "<div class='note'><strong>关于期中考试时间公布</strong><span>Posted Nov 15</span></div>"
+      + "<div class='note'><strong>HW2已开发</strong><span>Posted Nov 8</span></div>"
+      + "</div></section>"
+      + "<section class='card'><div class='learn-side'><h2 class='mark'>How you learn best</h2></div>"
+      + "<div class='pref'><span class='kicker'>Preferred style</span><strong>Adaptive</strong></div>"
+      + "<p><span class='pill'>On track</span></p></section>"
+      + "<section class='card'><h2 class='mark'>Study help</h2>"
+      + "<p>Ask for a deadline check, an explanation of released topics, or a plan for your next assignment.</p>"
+      + "<p class='note'>Current session: 1 of 15</p><p class='note'>Focus mode: Off</p></section>"
+      + "</div></div>";
+    panel.querySelector(".identity h1").textContent = course.heading;
+    var sub = panel.querySelector(".sublink");
+    sub.textContent = course.heading;
+    sub.href = contentHref;
+    panel.querySelectorAll(".meta-row strong")[2].textContent = "chenjin@neoscholar.com, chenjin@symbionspace.com, Gunther Roland, John Zhang, YKID_1838498848023289858";
   } else if (tab === "live") {
-    panel.innerHTML = '<h1>Course Live</h1><section class="card"><h2>Classrooms</h2><div id="rooms"></div><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=live">Choose a classroom</a> <a class="ghost" href="index.html">Open course portal in a new tab</a></p></section><section class="card"><h2>No live class right now</h2><p>Check the Content tab for class materials and recordings.</p><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=content">View course Content</a></p></section>';
+    var nextLine = machine ? "Next class starts Oct 1, 2026, 20:36 (Asia/Shanghai)." : "Check the Content tab for class materials and recordings.";
+    panel.innerHTML = '<h1>Course Live</h1><section class="card"><h2>Classrooms</h2><div id="rooms"></div><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=live">Choose a classroom</a> <a class="ghost" href="index.html" target="_blank" rel="noopener">Open course portal in a new tab</a></p></section><section class="card"><h2>No live class right now</h2><p></p><p><a class="ghost" href="course.html?course=' + encodeURIComponent(course.id) + '&tab=content">View course Content</a></p></section>';
+    panel.querySelector(".card + .card p").textContent = nextLine;
     var rooms = document.getElementById("rooms");
     if (!live.length) {
       rooms.innerHTML = "<p>No classrooms listed for this course.</p>";
@@ -137,15 +164,121 @@
       rooms.appendChild(row);
     });
   } else if (tab === "assignments") {
-    panel.innerHTML = "<h1>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p>";
+    panel.innerHTML = machine
+      ? "<section class='card'><h1>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p></section>"
+      : "<h1>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p>";
+  } else if (tab === "announcements" && machine) {
+    panel.innerHTML = '<div class="stats pair"><div><span class="kicker">Updates</span><strong>5</strong></div><div><span class="kicker">Latest session</span><strong>—</strong></div></div><div class="head" style="margin-top:18px"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div>'
+      + '<article class="card notice"><h2>【期中考试提醒】Midterm Exam Reminder <span class="badge">NEW</span></h2><p><a href="#a1">View this announcement</a></p><p>各位同学，期中考试即将开始。</p><p>期中考试教授有一个单独的数据包，需要学生提前下载来，部分试题会需要这个数据包。途径：Quick Entry for My Course-Lectures-My Course-小书本标签-Contents-Classroom-Week6-data.csv.请自行解压（Gunther课题期中考试材料）zip</p><p class="meta">NOV 18, 2026, 11:04 AM GMT+8 (ASIA/SHANGHAI)</p></article>'
+      + '<article class="card notice"><h2>关于期中考试时间公布 <span class="badge">NEW</span></h2><p><a href="#a2">View this announcement</a></p><p>同学们大家好，</p><p>期中考试时间已敲定，考试安排如下：</p><p>考试发布时间：11月20日（星期五）上午9:00</p><p class="meta">NOV 15, 2026, 12:44 PM GMT+8 (ASIA/SHANGHAI)</p></article>'
+      + '<article class="card notice"><h2>HW2已开发 <span class="badge">NEW</span></h2><p><a href="#a3">View this announcement</a></p><p>同学们，HW2已开</p><p class="meta">NOV 8, 2026, 1:32 PM GMT+8 (ASIA/SHANGHAI)</p></article>'
+      + '<article class="card notice"><h2>【课程注意事项】Course Notification_2026年秋季 <span class="badge">NEW</span></h2><p><a href="#a4">View this announcement</a></p><p>【课程注意事项】</p><p>1）请大家对照课表按时上课，海外同学注意转换时差。提前在手机设置每周提醒，以免错过课程。</p><p>2）课程期间的课件/作业/考试等都会发布在平台上，注意及时查看，按时提交每次作业。</p><p class="meta">OCT 15, 2026, 10:17 AM GMT+8 (ASIA/SHANGHAI)</p></article>'
+      + '<article class="card notice"><h2>11111 <span class="badge">NEW</span></h2><p><a href="#a5">View this announcement</a></p><p>11111111未</p><p class="meta">OCT 14, 2026, 12:28 PM GMT+8 (ASIA/SHANGHAI)</p></article>';
+    panel.querySelectorAll(".notice").forEach(function (article, index) { article.id = "a" + (index + 1); });
+    document.getElementById("read").addEventListener("click", function () {
+      document.querySelectorAll(".badge, .tabs .pip").forEach(function (badge) { badge.remove(); });
+    });
   } else if (tab === "announcements") {
     panel.innerHTML = '<p class="meta">Updates 2 · Latest session —</p><div class="thread-tools"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div><article class="notice"><h2>关于调整Lecture 8上课时间 <span class="badge">NEW</span></h2><p>各位同学：大家好~ 因为教授需要参加学术会议，原定12月4日的Lecture 8课程改为12月5日同时间段（北京时间19:00-21:15）进行，平台时间已修改。请知晓！</p><p>Dear students, due to the professor’s attendance at an academic conference, Lecture 8 originally scheduled for December 4 will be rescheduled to December 5, at the same time slot (19:00–21:15, Beijing Time). The time on the platform has been updated accordingly.</p><p class="meta">NOV 4, 2026, 11:00 AM GMT+8 (ASIA/SHANGHAI)</p></article><article class="notice"><h2>【课程注意事项】Course Notification_2026年秋季 <span class="badge">NEW</span></h2><p>请大家对照课表按时上课，海外同学注意转换时差。课程期间的课件、作业、考试都会发布在平台上。学术问题可以填写在平台“在线答疑”板块，助教 48 小时内回复。</p><p class="meta">OCT 15, 2026, 10:17 AM GMT+8 (ASIA/SHANGHAI)</p></article>';
     document.getElementById("read").addEventListener("click", function () {
       document.querySelectorAll(".badge").forEach(function (badge) { badge.remove(); });
       document.querySelector(".tabs a[aria-current='page']").textContent = "Announcements";
     });
+  } else if (tab === "grades" && machine) {
+    panel.innerHTML = "<section class='card'><h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p></section><div class='stats'><div><span class='kicker'>Current standing — not final</span><h2>No grades posted yet</h2></div><div><span class='kicker'>Graded</span><strong>0</strong><span>of 0 assignments</span></div><div><span class='kicker'>Pending</span><strong>0</strong><span>awaiting grade</span></div></div><p class='note'>No grades posted yet. Released assignments will appear here after you begin or submit work.</p>";
   } else if (tab === "grades") {
     panel.innerHTML = "<h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p><section class='card'><p class='meta'>Current standing — not final</p><h2>No grades posted yet</h2><div class='stats'><div><strong>0</strong><span>of 0 assignments graded</span></div><div><strong>0</strong><span>awaiting grade</span></div></div><p>No grades posted yet. Released assignments will appear here after you begin or submit work.</p></section>";
+  } else if (tab === "discussions" && machine) {
+    panel.innerHTML = "<div class='head'><div><h1>Discussions</h1><p>Course questions and peer explanations shared with everyone who has access to this course.</p></div><button class='open' type='button' id='new-thread'>New thread</button></div><div class='talk'><section class='card'><input class='search' id='find' type='search' aria-label='Search threads' placeholder='Search threads'><div class='filters'><button type='button' data-filter='all' aria-pressed='true'>All</button><button type='button' data-filter='open' aria-pressed='false'>Open</button><button type='button' data-filter='closed' aria-pressed='false'>Closed</button></div><div class='threads' id='threads'></div></section><section class='card' id='detail'></section></div>";
+    var threads = [
+      { title: "有人看到作业在哪里吗？", who: "YKID_2108100462792863746", when: "11月16日", replies: "1 reply", preview: "有人看到作业在哪里吗？", posts: [{ who: "YKID_2108100462792863746", role: "Original post", when: "11月12日", body: "有人看到作业在哪里吗？" }, { who: "YKID_21105589036117785858", role: "", when: "11月16日", body: "我也没找到" }] },
+      { title: "作业在哪里？又在哪里提交？", who: "YKID_2111120979793104178", when: "11月7日", replies: "1", preview: "我为什么没有找到作业？assignment里啥都没有", posts: [{ who: "YKID_2111120979793104178", role: "Original post", when: "11月7日", body: "我为什么没有找到作业？assignment里啥都没有" }] },
+      { title: "week 3的作业大家能看到吗", who: "YKID_210805441291547809", when: "11月6日", replies: "14", preview: "目前是10月11日晚上，我这边content-week3的作业里面有显示今天助教老师发的作业 Windows用户大家能看到吗", posts: [{ who: "YKID_210805441291547809", role: "Original post", when: "11月6日", body: "目前是10月11日晚上，我这边content-week3的作业里面有显示今天助教老师发的作业 Windows用户大家能看到吗" }] },
+      { title: "PDF文件可以下载吗", who: "YKID_2109940014467178497", when: "11月6日", replies: "0", preview: "PDF文件可以下载吗", posts: [{ who: "YKID_2109940014467178497", role: "Original post", when: "11月6日", body: "PDF文件可以下载吗" }] },
+      { title: "求助", who: "YKID_2098625152711902513", when: "11月3日", replies: "1", preview: "我的网页这边不知道该怎么给助教老师发消息", posts: [{ who: "YKID_2098625152711902513", role: "Original post", when: "11月3日", body: "我的网页这边不知道该怎么给助教老师发消息" }] },
+      { title: "找不到zip文件", who: "YKID_2104274498031207902", when: "10月31日", replies: "1", preview: "找不到老师上传的文件", posts: [{ who: "YKID_2104274498031207902", role: "Original post", when: "10月31日", body: "找不到老师上传的文件" }] },
+      { title: "想看jupyter notebook文件", who: "", when: "", replies: "", preview: "", posts: [{ who: "", role: "Original post", when: "", body: "想看jupyter notebook文件" }] }
+    ];
+    var current = 0;
+    var filter = "all";
+    function showThreads() {
+      var list = document.getElementById("threads");
+      var query = document.getElementById("find").value.trim().toLowerCase();
+      list.innerHTML = "";
+      threads.forEach(function (thread, index) {
+        if (filter === "closed") return;
+        if (query && (thread.title + thread.preview).toLowerCase().indexOf(query) < 0) return;
+        var button = document.createElement("button");
+        button.type = "button";
+        if (index === current) button.setAttribute("aria-current", "true");
+        var title = document.createElement("strong");
+        title.textContent = thread.title;
+        var meta = document.createElement("span");
+        meta.className = "meta";
+        meta.textContent = [thread.preview, thread.who, thread.replies, thread.when].filter(Boolean).join(" · ");
+        button.appendChild(title);
+        button.appendChild(meta);
+        button.addEventListener("click", function () { current = index; showThreads(); showDetail(); });
+        list.appendChild(button);
+      });
+      if (!list.children.length) {
+        var empty = document.createElement("p");
+        empty.className = "note";
+        empty.textContent = filter === "closed" ? "No closed threads." : "No threads match.";
+        list.appendChild(empty);
+      }
+    }
+    function showDetail() {
+      var thread = threads[current];
+      var detail = document.getElementById("detail");
+      detail.innerHTML = "<p class='kicker'>Open</p><h2></h2><p class='meta'></p><div id='posts'></div><h3>Add a reply</h3><textarea id='reply' rows='4' placeholder='Share your answer or follow-up question...'></textarea><p class='meta'>Attach files · Up to 8 files, 20 MB each, 50 MB total</p><div class='composer'><span class='meta'>Enter a nonblank reply.</span><span><button class='ghost' type='button' id='clear'>Clear</button> <button class='open' type='button' id='send' disabled>Reply</button></span></div><p class='meta' id='reply-status'></p>";
+      detail.querySelector("h2").textContent = thread.title;
+      detail.querySelector(".meta").textContent = "Started by " + (thread.who || "a classmate") + (thread.when ? " · " + thread.when : "") + (thread.replies ? " · " + thread.replies : "");
+      var posts = document.getElementById("posts");
+      thread.posts.forEach(function (post) {
+        var block = document.createElement("div");
+        block.className = "post";
+        var who = document.createElement("strong");
+        who.textContent = post.who || "Classmate";
+        var meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = [post.role, post.when].filter(Boolean).join(" · ");
+        var body = document.createElement("p");
+        body.textContent = post.body;
+        block.appendChild(who);
+        block.appendChild(meta);
+        block.appendChild(body);
+        posts.appendChild(block);
+      });
+      var box = document.getElementById("reply");
+      var send = document.getElementById("send");
+      box.addEventListener("input", function () { send.disabled = !box.value.trim(); });
+      document.getElementById("clear").addEventListener("click", function () { box.value = ""; send.disabled = true; });
+      send.addEventListener("click", function () {
+        thread.posts.push({ who: "张3", role: "", when: "Just now", body: box.value.trim() });
+        document.getElementById("reply-status").textContent = "This reply stays on this page.";
+        showDetail();
+      });
+    }
+    showThreads();
+    showDetail();
+    document.getElementById("find").addEventListener("input", showThreads);
+    document.querySelectorAll(".filters button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        filter = button.getAttribute("data-filter");
+        document.querySelectorAll(".filters button").forEach(function (item) { item.setAttribute("aria-pressed", "false"); });
+        button.setAttribute("aria-pressed", "true");
+        showThreads();
+      });
+    });
+    document.getElementById("new-thread").addEventListener("click", function () {
+      var title = window.prompt("Thread title");
+      if (!title || !title.trim()) return;
+      threads.unshift({ title: title.trim(), who: "张3", when: "Just now", replies: "0", preview: title.trim(), posts: [{ who: "张3", role: "Original post", when: "Just now", body: title.trim() }] });
+      current = 0;
+      showThreads();
+      showDetail();
+    });
   } else if (tab === "discussions") {
     panel.innerHTML = "<div class='thread-tools'><h1>Discussions</h1><button class='ghost' type='button'>New thread</button></div><p>Course questions and peer explanations shared with everyone who has access to this course.</p><div class='thread-tools'><input class='search' type='search' aria-label='Search threads' placeholder='Search threads'><div class='filters'><button type='button' aria-pressed='true'>All</button><button type='button' aria-pressed='false'>Open</button><button type='button' aria-pressed='false'>Closed</button></div></div><section class='card'><h2>No discussions yet</h2><p>No discussion threads yet.</p><p>Be the first to ask a question — your classmates and teaching team can answer here.</p><button class='ghost' type='button'>Start a thread</button></section>";
     document.querySelectorAll(".filters button").forEach(function (button) {
@@ -154,8 +287,86 @@
         button.setAttribute("aria-pressed", "true");
       });
     });
-  } else if (course.id === "symbion_7df8110335d8eaca7bb27886") {
-    panel.innerHTML = "<h1>Course Content</h1><p>Your professor hasn't released any course content for this term. Check back soon.</p>";
+  } else if (machine) {
+    var sessions = [
+      { group: "Sessions 1–8", state: "Past", count: "8 sessions", rows: [
+        ["Session 1", "Regular week", "6 items", ""],
+        ["Session 2", "", "4 items", ""],
+        ["Session 3", "", "9 items", ""],
+        ["Session 4", "", "3 items", ""],
+        ["Session 5", "", "0 items", "No course materials have been released for this week."],
+        ["Session 6", "Midterm Exam", "0 items", "No course materials have been released for this week."],
+        ["Session 7", "", "0 items", "No course materials have been released for this week."],
+        ["Session 8", "", "0 items", "No course materials have been released for this week."]
+      ]},
+      { group: "Session 9", state: "Current", count: "1 session", rows: [
+        ["Session 9", "Current session", "0 items", "No course materials have been released for this week."]
+      ], lecture: live[0] },
+      { group: "Session 10", state: "Upcoming", count: "1 session", rows: [
+        ["Session 10", "", "0 items", "No course materials have been released for this week."]
+      ]},
+      { group: "", state: "", count: "", rows: [
+        ["Session 11", "Final Report", "0 items", "No visible materials for this week."]
+      ]}
+    ];
+    panel.innerHTML = "<div class='head'><div><h1></h1><p class='meta'>Course Content</p></div><a class='ghost' href='desk.html?view=research'>Phase 2 · Go to Research →</a></div><button class='fold' type='button' id='filters' aria-expanded='false'>Search and filters</button><div id='filter-box' hidden><input class='search' type='search' aria-label='Search course content' placeholder='Search course content'></div><section class='roadmap'><span class='kicker'>Course roadmap</span><div class='pills'><span class='pill'>Past / 已结束 · Sessions 1–8</span><span class='pill'>Current · Session 9</span><span class='pill'>Upcoming · Session 10</span></div></section><div id='weeks'></div><p class='fold'>Activity</p>";
+    panel.querySelector("h1").textContent = course.heading + "  " + course.code;
+    var weeks = document.getElementById("weeks");
+    sessions.forEach(function (block) {
+      var section = document.createElement("section");
+      section.className = "card group";
+      if (block.group) {
+        var heading = document.createElement("h2");
+        heading.className = "mark";
+        heading.textContent = block.group + "  " + block.state + "  " + block.count;
+        section.appendChild(heading);
+      }
+      var stack = document.createElement("div");
+      stack.className = "sessions";
+      block.rows.forEach(function (row) {
+        var line = document.createElement("div");
+        line.className = "session";
+        var text = document.createElement("p");
+        text.appendChild(document.createTextNode(row[0] + " "));
+        if (row[1]) {
+          var tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = row[1];
+          text.appendChild(tag);
+          text.appendChild(document.createTextNode(" "));
+        }
+        text.appendChild(document.createTextNode(row[2] + (row[3] ? "  " + row[3] : "")));
+        line.appendChild(text);
+        stack.appendChild(line);
+      });
+      if (block.lecture) {
+        var room = document.createElement("div");
+        room.className = "session";
+        var copy = document.createElement("div");
+        var name = document.createElement("strong");
+        name.textContent = block.lecture.lecture + " Classroom";
+        var when = document.createElement("p");
+        when.className = "meta";
+        when.textContent = block.lecture.time;
+        copy.appendChild(name);
+        copy.appendChild(when);
+        var enter = document.createElement("a");
+        enter.className = "ghost";
+        enter.textContent = "Enter classroom";
+        enter.href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(block.lecture.lecture);
+        room.appendChild(copy);
+        room.appendChild(enter);
+        stack.appendChild(room);
+      }
+      section.appendChild(stack);
+      weeks.appendChild(section);
+    });
+    document.getElementById("filters").addEventListener("click", function () {
+      var box = document.getElementById("filter-box");
+      var open = box.hidden;
+      box.hidden = !open;
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+    });
   } else {
     panel.innerHTML = "<p class='meta'>" + course.heading + " " + course.code + "</p><h1>Course Content</h1><p><a href='desk.html?view=research'>Phase 2 · Go to Research →</a></p><section class='card'><h2>Course roadmap</h2><p>Past / 已结束 · Sessions 1-7</p><p>Current · Session 8</p><p>Upcoming · Sessions 9-10</p></section><section class='card'><h2>Sessions 1-7 · Past · 7 sessions</h2><p>Session 1 · 1 item</p><p>Session 2 · 1 item</p><p>Sessions 3-7 · No course materials have been released for this week.</p></section><section class='card'><h2>Session 8 · Current</h2><p>No course materials have been released for this week.</p><div class='row'><div><h3>Lecture 8 · Classroom</h3><p class='meta'>2026-12-04 19:00:00</p></div><a class='ghost' id='enter'>Enter classroom</a></div></section><section class='card'><h2>Sessions 9-10 · Upcoming · 2 sessions</h2><p>Sessions 9-10 · No course materials have been released for this week.</p><p>Sessions 11-15 · No visible materials for this week.</p></section>";
     var room = live[0];

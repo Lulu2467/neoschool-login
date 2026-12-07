@@ -46,5 +46,9 @@ var LIVE = {
     { week: "Week 8", lecture: "Lecture 8", time: "2026-12-04 19:00:00", ref: "classroom:2087785300582596609" },
     { week: "Week 9", lecture: "Lecture 9", time: "2026-12-11 19:00:00", ref: "classroom:2087785300767145985" },
     { week: "Week 10", lecture: "Lecture 10", time: "2026-12-18 19:00:00", ref: "classroom:2087785300960083969" }
+  ],
+  "symbion_7df8110335d8eaca7bb27886": [
+    { week: "Week 9", lecture: "Lecture 9", time: "2026-12-12 10:00:00" },
+    { week: "Week 10", lecture: "Lecture 10", time: "2026-12-19 10:00:00" }
   ]
 };
