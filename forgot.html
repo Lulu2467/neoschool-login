@@ -9,20 +9,18 @@
 <body>
 <a class="back" id="back" href="admin.html" aria-label="Back"><svg width="22" height="20" viewBox="0 0 1107 1024" aria-hidden="true"><path d="M76.31202 450.126793a36.197108 36.197108 0 0 0 0 51.272139l439.134796 439.134796a36.197108 36.197108 0 0 0 61.918347-25.721239c0-9.368663-3.406787-18.652157-10.561038-25.721239L189.758015 512.04514h811.666913a36.282278 36.282278 0 1 0 0-72.649725h-811.666913L566.804125 62.349305a36.111938 36.111938 0 0 0 10.561038-25.721239 36.197108 36.197108 0 0 0-61.918347-25.721239L76.31202 450.041623z" fill="currentColor"></path></svg></a>
 <main class="chooser signin">
-  <h1>Reset your password</h1>
-  <p class="sub">Enter the email address on your account and we will send a reset link.</p>
+  <h1 id="title">Reset your password</h1>
+  <p class="sub" id="lede">Enter the email address on your account and we will send a reset link.</p>
   <form id="forgot">
     <label>Email address<br><input class="search" id="email" type="email" required style="width:100%;margin-top:6px"></label>
     <p><button class="open" type="submit" style="border:0;cursor:pointer">Send reset link</button></p>
   </form>
   <div class="sent" id="sent" hidden>
-    <h2>Check your email</h2>
-    <p class="sub" id="sent-copy"></p>
-    <div class="sent-actions">
-      <a class="quiet" id="back-signin" href="admin.html">Back to sign in</a>
+    <p><a class="open" id="back-signin" href="admin.html">Back to sign in</a></p>
+    <p class="links">
       <button class="switch" id="another" type="button">Use another email</button>
-    </div>
-    <p><button class="quiet" id="resend" type="button" disabled>Resend in 20s</button></p>
+      <button class="switch" id="resend" type="button" disabled>Resend in 20s</button>
+    </p>
   </div>
 </main>
 <script>
@@ -32,6 +30,8 @@ var sent = document.getElementById("sent");
 var emailInput = document.getElementById("email");
 var resend = document.getElementById("resend");
 var signIn = document.getElementById("back-signin");
+var title = document.getElementById("title");
+var lede = document.getElementById("lede");
 var timer = 0;
 var left = 0;
 if (new URLSearchParams(location.search).get("from") === "local") {
@@ -55,10 +55,12 @@ function startCountdown() {
   tick();
 }
 function showSent() {
-  document.getElementById("sent-copy").textContent = "If an account exists for " + emailInput.value.trim() + ", a password reset link is on its way.";
+  title.textContent = "Check your email";
+  lede.textContent = "If an account exists for " + emailInput.value.trim() + ", a password reset link is on its way.";
   form.hidden = true;
   sent.hidden = false;
   startCountdown();
+  signIn.focus();
 }
 form.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -66,6 +68,8 @@ form.addEventListener("submit", function (event) {
 });
 document.getElementById("another").addEventListener("click", function () {
   clearTimeout(timer);
+  title.textContent = "Reset your password";
+  lede.textContent = "Enter the email address on your account and we will send a reset link.";
   sent.hidden = true;
   form.hidden = false;
   emailInput.focus();
