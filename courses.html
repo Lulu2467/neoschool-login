@@ -45,7 +45,10 @@
     item.innerHTML =
       '<div><h2></h2><p class="when"></p><p class="code"></p></div>' +
       '<a class="open">Open course →</a>';
-    item.querySelector("h2").textContent = course.heading;
+    var title = course.heading;
+    var lead = course.code + " · ";
+    if (title.indexOf(lead) === 0) title = title.slice(lead.length);
+    item.querySelector("h2").textContent = title;
     item.querySelector(".when").textContent = String(course.schedule || "")
       .replace(/^Known lecture times:\s*/, "")
       .replace(/\s*·\s*Beijing time$/, "");
