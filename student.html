@@ -35,19 +35,21 @@
     <a href="desk.html?view=journal">My learning journal →</a>
     <a href="desk.html?view=register">Find or join courses →</a>
     <a href="desk.html?view=research">NeoScholar</a>
+    <a href="desk.html?view=research" target="_blank" rel="noopener noreferrer">New tab</a>
   </p>
   <section class="card">
     <p class="meta">Semester view</p>
     <h2>CO005811 Student 3</h2>
     <p>Multi-course view across 4 courses. Start with the next due item, then use the assistant to unblock whichever course needs attention.</p>
     <div class="stats">
-      <div><strong>4</strong><span>Active this term</span></div>
-      <div><strong>0</strong><span>Assignments already underway</span></div>
-      <div><strong>8</strong><span>Upcoming items not started</span></div>
+      <div><span class="stat-label">Courses</span><strong>4</strong><span>Active this term</span></div>
+      <div><span class="stat-label">In Progress</span><strong>0</strong><span>Assignments already underway</span></div>
+      <div><span class="stat-label">Need Start</span><strong>8</strong><span>Upcoming items not started</span></div>
     </div>
     <h3>Focus next</h3>
     <p>测试10-1晚上</p>
-    <p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/1/2026 · not started</p>
+    <p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/1/2026</p>
+    <p class="meta">Not started</p>
     <p><a class="open" href="course.html?course=symbion_215a0ea5115c2b53b82215be&tab=content">Open Course Workspace</a></p>
   </section>
   <section class="card" id="mine">
@@ -55,16 +57,41 @@
   </section>
   <section class="card">
     <h2>Upcoming Across Courses</h2>
-    <div class="row"><div><h3>测试10-1晚上</h3><p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/1/2026 · not started</p></div></div>
-    <div class="row"><div><h3>QA-1003-提交限制复验</h3><p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/3/2026 · not started</p></div></div>
-    <div class="row"><div><h3>QA-1008-Content入口复测</h3><p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/9/2026 · not started</p></div></div>
-    <div class="row"><div><h3>QA-1008-Content混合与定时复测</h3><p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/9/2026 · not started</p></div></div>
-    <div class="row"><div><h3>9</h3><p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/10/2026 · not started</p></div></div>
-    <div class="row"><div><h3>64天天儿天天</h3><p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/10/2026 · not started</p></div></div>
-    <div class="row"><div><h3>QA-1012-第二窗口未交与延期验收</h3><p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/12/2026 · not started</p></div></div>
-    <div class="row"><div><h3>QA-1012-提交规则验收</h3><p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/12/2026 · not started</p></div></div>
+    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>测试10-1晚上</h3><p class="meta">Week 1 · due 10/1/2026</p></div><span class="pill">Not started</span></div>
+    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>QA-1003-提交限制复验</h3><p class="meta">Week 1 · due 10/3/2026</p></div><span class="pill">Not started</span></div>
+    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>QA-1008-Content入口复测</h3><p class="meta">Week 1 · due 10/9/2026</p></div><span class="pill">Not started</span></div>
+    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>QA-1008-Content混合与定时复测</h3><p class="meta">Week 1 · due 10/9/2026</p></div><span class="pill">Not started</span></div>
+    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>9</h3><p class="meta">Week 1 · due 10/10/2026</p></div><span class="pill">Not started</span></div>
+    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>64天天儿天天</h3><p class="meta">Week 1 · due 10/10/2026</p></div><span class="pill">Not started</span></div>
+    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>QA-1012-第二窗口未交与延期验收</h3><p class="meta">Week 1 · due 10/12/2026</p></div><span class="pill">Not started</span></div>
+    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>QA-1012-提交规则验收</h3><p class="meta">Week 1 · due 10/12/2026</p></div><span class="pill">Not started</span></div>
   </section>
 </main>
+<button class="ask" id="ask" type="button">Ask Roland</button>
+<dialog id="roland" aria-label="Prof. Roland. Symbion">
+  <form method="dialog">
+    <header>
+      <h2>Prof. Roland. Symbion</h2>
+      <button class="ghost" id="close-roland" value="cancel" type="submit">Close Ask Roland</button>
+    </header>
+    <div class="methods" role="group" aria-label="Ask Roland mode">
+      <button type="button" id="mode-one" aria-pressed="true">Ask one avatar</button>
+      <button type="button" id="mode-group" aria-pressed="false">Group Q&amp;A</button>
+    </div>
+    <label>Course<br>
+      <select id="roland-course">
+        <option value="symbion_215a0ea5115c2b53b82215be">CO005811 · 测试普通课程</option>
+        <option value="symbion_7df8110335d8eaca7bb27886">CO006017 · Data Analysis and Machine Learning</option>
+      </select>
+    </label>
+    <p class="meta">Answer depth: Detailed</p>
+    <label>Ask Roland a question<br>
+      <textarea id="roland-question" rows="3"></textarea>
+    </label>
+    <p><button class="open" id="roland-send" type="button" disabled>Send question</button></p>
+    <p class="status" id="roland-status"></p>
+  </form>
+</dialog>
 <script src="courses-data.js"></script>
 <script>
 (function () {
@@ -77,13 +104,40 @@
     return;
   }
   var mine = document.getElementById("mine");
-  COURSES.forEach(function (course) {
-    var p = document.createElement("p");
+  var order = [
+    "symbion_170ad2cd295f81310cdcf62d",
+    "symbion_1c0436a1bbf623d966397c8f",
+    "symbion_215a0ea5115c2b53b82215be",
+    "symbion_7df8110335d8eaca7bb27886"
+  ];
+  order.forEach(function (id) {
+    var course = COURSES.filter(function (item) { return item.id === id; })[0];
+    if (!course) return;
     var a = document.createElement("a");
-    a.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
-    a.textContent = course.heading;
-    p.appendChild(a);
-    mine.appendChild(p);
+    a.className = "course-card";
+    a.href = "course.html?course=" + encodeURIComponent(course.id);
+    a.innerHTML = "<div><p class='code'></p><h3></h3><p class='meta'></p></div><p class='progress'><span>Progress</span><strong></strong></p>";
+    a.querySelector(".code").textContent = course.codeLine;
+    a.querySelector("h3").textContent = course.heading;
+    a.querySelector(".meta").textContent = "Instructor: " + course.homeInstructor;
+    a.querySelector("strong").textContent = course.progress;
+    mine.appendChild(a);
+  });
+  var roland = document.getElementById("roland");
+  var question = document.getElementById("roland-question");
+  var send = document.getElementById("roland-send");
+  document.getElementById("ask").addEventListener("click", function () { roland.showModal(); });
+  question.addEventListener("input", function () { send.disabled = question.value.trim() === ""; });
+  send.addEventListener("click", function () {
+    document.getElementById("roland-status").textContent = "This question stays on this page.";
+  });
+  document.getElementById("mode-one").addEventListener("click", function () {
+    document.getElementById("mode-one").setAttribute("aria-pressed", "true");
+    document.getElementById("mode-group").setAttribute("aria-pressed", "false");
+  });
+  document.getElementById("mode-group").addEventListener("click", function () {
+    document.getElementById("mode-one").setAttribute("aria-pressed", "false");
+    document.getElementById("mode-group").setAttribute("aria-pressed", "true");
   });
   var button = document.getElementById("account");
   var menu = document.getElementById("account-menu");

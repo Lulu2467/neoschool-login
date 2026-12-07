@@ -5,7 +5,9 @@ var COURSES = [
     codeLine: "CO006008",
     heading: "An introduction to Exoplanets and Cosmology",
     schedule: "Known lecture times: 2026-10-15 18:25 – 2026-10-16 14:35 · Beijing time",
-    instructors: "enrico.pajer@gmail.com, cassiel_gcr@icloud.com (Co), YKID_1843554932589535234 (Co), YKID_1985526911204429826 (Co), YKID_2110567219525914626 (Co), YKID_2110570515678814210 (Co), YKID_2110570697095045121 (Co)"
+    instructors: "enrico.pajer@gmail.com, cassiel_gcr@icloud.com (Co), YKID_1843554932589535234 (Co), YKID_1985526911204429826 (Co), YKID_2110567219525914626 (Co), YKID_2110570515678814210 (Co), YKID_2110570697095045121 (Co)",
+    homeInstructor: "enrico.pajer@gmail.com",
+    progress: "7%"
   },
   {
     id: "symbion_215a0ea5115c2b53b82215be",
@@ -13,7 +15,9 @@ var COURSES = [
     codeLine: "CO005811 · 测试普通课程",
     heading: "CO005811 · 测试普通课程",
     schedule: "Known lecture times: 2026-09-30 19:30 – 2026-10-28 17:35 · Beijing time",
-    instructors: "CO005811 Teacher"
+    instructors: "CO005811 Teacher",
+    homeInstructor: "CO005811 Teacher",
+    progress: "7%"
   },
   {
     id: "symbion_170ad2cd295f81310cdcf62d",
@@ -21,7 +25,9 @@ var COURSES = [
     codeLine: "CO006020 · Molecular & Cellular Immunology",
     heading: "CO006020 · Molecular & Cellular Immunology",
     schedule: "Schedule not confirmed · Beijing time",
-    instructors: ""
+    instructors: "",
+    homeInstructor: "aploss@princeton.edu",
+    progress: "7%"
   },
   {
     id: "symbion_7df8110335d8eaca7bb27886",
@@ -29,7 +35,9 @@ var COURSES = [
     codeLine: "CO006017 · Data Analysis and Machine Learning",
     heading: "CO006017 · Data Analysis and Machine Learning",
     schedule: "Schedule not confirmed · Beijing time",
-    instructors: ""
+    instructors: "",
+    homeInstructor: "Gunther Roland",
+    progress: "7%"
   }
 ];
 
