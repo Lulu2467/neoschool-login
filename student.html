@@ -5,73 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="app.css?v=6">
 </head>
 <body class="home">
 <a class="skip" href="#home">Skip to content</a>
-<header class="top">
-  <div class="home-actions">
-    <a class="ghost" href="desk.html?view=research">NeoScholar</a>
-    <a class="ghost" href="desk.html?view=research" target="_blank" rel="noopener noreferrer">New tab</a>
+<div class="home-shell">
+<header class="home-head">
+  <div class="home-title">
+    <h1>My Courses</h1>
+    <p class="lede">CO005811 Student 3 · 4 courses this term · 8 not started</p>
+    <nav class="links" aria-label="Student shortcuts">
+      <a href="desk.html?view=overview">View overall progress →</a>
+      <a href="desk.html?view=professors">Professor Twin →</a>
+      <a href="desk.html?view=planner">View my planner →</a>
+      <a href="desk.html?view=journal">My learning journal →</a>
+      <a href="desk.html?view=register">Find or join courses →</a>
+    </nav>
   </div>
-  <div class="account">
-    <button type="button" id="account" aria-expanded="false" aria-label="Account menu for 张3">张3</button>
-    <div class="menu" id="account-menu" hidden>
-      <p class="who"><span>Account</span><strong>张3</strong><span>Institution</span><strong>Symbion</strong></p>
-      <a href="student.html">Student workspace</a>
-      <a href="settings.html#profile">Update profile</a>
-      <a href="settings.html">Settings</a>
-      <a href="desk.html?view=inbox">Message integrations</a>
-      <a href="desk.html?view=documents">Documents</a>
-      <a href="desk.html?view=history">History search</a>
-      <a href="desk.html?view=automation">Scheduled tasks</a>
-      <button type="button" id="signout">Sign out</button>
+  <div class="home-tools">
+    <div class="home-actions">
+      <a class="tool-pill" href="desk.html?view=research">NeoScholar</a>
+      <a class="tool-pill" href="desk.html?view=research" target="_blank" rel="noopener noreferrer">New tab</a>
+    </div>
+    <div class="account">
+      <button type="button" id="account" aria-expanded="false" aria-label="Account menu for 张3">张3</button>
+      <div class="menu" id="account-menu" hidden>
+        <p class="who"><span>Account</span><strong>张3</strong><span>Institution</span><strong>Symbion</strong></p>
+        <a href="student.html">Student workspace</a>
+        <a href="settings.html#profile">Update profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="desk.html?view=inbox">Message integrations</a>
+        <a href="desk.html?view=documents">Documents</a>
+        <a href="desk.html?view=history">History search</a>
+        <a href="desk.html?view=automation">Scheduled tasks</a>
+        <button type="button" id="signout">Sign out</button>
+      </div>
     </div>
   </div>
 </header>
 <main id="home">
-  <h1>My Courses</h1>
-  <p class="lede">CO005811 Student 3 · 4 courses this term · 8 not started</p>
-  <p class="links">
-    <a href="desk.html?view=overview">View overall progress →</a>
-    <a href="desk.html?view=professors">Professor Twin →</a>
-    <a href="desk.html?view=planner">View my planner →</a>
-    <a href="desk.html?view=journal">My learning journal →</a>
-    <a href="desk.html?view=register">Find or join courses →</a>
-  </p>
   <div class="home-split">
     <section class="sheet">
-      <h2>CO005811 Student 3</h2>
-      <p class="quiet">Semester view</p>
-      <p>Multi-course view across 4 courses. Start with the next due item, then use the assistant to unblock whichever course needs attention.</p>
+      <div class="sheet-head">
+        <h2>CO005811 Student 3</h2>
+        <span class="tag-pill">Semester view</span>
+      </div>
+      <p class="sheet-copy">Multi-course view across 4 courses. Start with the next due item, then use the assistant to unblock whichever course needs attention.</p>
       <div class="metrics">
-        <div><strong>4</strong><span>Courses</span><span>Active this term</span></div>
-        <div><strong>0</strong><span>In Progress</span><span>Assignments already underway</span></div>
-        <div><strong>8</strong><span>Need Start</span><span>Upcoming items not started</span></div>
+        <div><span class="m-label">Courses</span><strong>4</strong><span class="m-note">Active this term</span></div>
+        <div><span class="m-label">In Progress</span><strong>0</strong><span class="m-note">Assignments already underway</span></div>
+        <div><span class="m-label">Need Start</span><strong>8</strong><span class="m-note">Upcoming items not started</span></div>
       </div>
     </section>
-    <section class="sheet">
-      <h2>测试10-1晚上</h2>
-      <p class="quiet">Focus next</p>
-      <p class="meta">CO005811 · 测试普通课程 · Week 1 · due 10/1/2026</p>
-      <p class="quiet">Not started</p>
-      <p><a class="open" href="course.html?course=symbion_215a0ea5115c2b53b82215be&tab=content">Open Course Workspace</a></p>
+    <section class="sheet focus-card">
+      <div class="sheet-head">
+        <h2>测试10-1晚上</h2>
+        <span class="tag-pill">Focus next</span>
+      </div>
+      <p class="focus-meta">CO005811 · 测试普通课程 · Week 1 · due 10/1/2026</p>
+      <span class="status-pill">Not started</span>
+      <p class="focus-cta"><a class="open" href="course.html?course=symbion_215a0ea5115c2b53b82215be&tab=content">Open Course Workspace</a></p>
     </section>
   </div>
   <h2 class="section">My Courses</h2>
   <div class="course-grid" id="mine"></div>
   <h2 class="section">Upcoming Across Courses</h2>
   <section class="sheet upcoming">
-    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>测试10-1晚上</h3><p class="meta">Week 1 · due 10/1/2026</p></div><span class="quiet">Not started</span></div>
-    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>QA-1003-提交限制复验</h3><p class="meta">Week 1 · due 10/3/2026</p></div><span class="quiet">Not started</span></div>
-    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>QA-1008-Content入口复测</h3><p class="meta">Week 1 · due 10/9/2026</p></div><span class="quiet">Not started</span></div>
-    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>QA-1008-Content混合与定时复测</h3><p class="meta">Week 1 · due 10/9/2026</p></div><span class="quiet">Not started</span></div>
-    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>9</h3><p class="meta">Week 1 · due 10/10/2026</p></div><span class="quiet">Not started</span></div>
-    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>64天天儿天天</h3><p class="meta">Week 1 · due 10/10/2026</p></div><span class="quiet">Not started</span></div>
-    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>QA-1012-第二窗口未交与延期验收</h3><p class="meta">Week 1 · due 10/12/2026</p></div><span class="quiet">Not started</span></div>
-    <div class="row"><div><p class="meta">CO005811 · 测试普通课程</p><h3>QA-1012-提交规则验收</h3><p class="meta">Week 1 · due 10/12/2026</p></div><span class="quiet">Not started</span></div>
+    <div class="row"><div><p class="up-course">CO005811 · 测试普通课程</p><h3>测试10-1晚上</h3><p class="meta">Week 1 · due 10/1/2026</p></div><span class="status-pill">Not started</span></div>
+    <div class="row"><div><p class="up-course">CO005811 · 测试普通课程</p><h3>QA-1003-提交限制复验</h3><p class="meta">Week 1 · due 10/3/2026</p></div><span class="status-pill">Not started</span></div>
+    <div class="row"><div><p class="up-course">CO005811 · 测试普通课程</p><h3>QA-1008-Content入口复测</h3><p class="meta">Week 1 · due 10/9/2026</p></div><span class="status-pill">Not started</span></div>
+    <div class="row"><div><p class="up-course">CO005811 · 测试普通课程</p><h3>QA-1008-Content混合与定时复测</h3><p class="meta">Week 1 · due 10/9/2026</p></div><span class="status-pill">Not started</span></div>
+    <div class="row"><div><p class="up-course">CO005811 · 测试普通课程</p><h3>9</h3><p class="meta">Week 1 · due 10/10/2026</p></div><span class="status-pill">Not started</span></div>
+    <div class="row"><div><p class="up-course">CO005811 · 测试普通课程</p><h3>64天天儿天天</h3><p class="meta">Week 1 · due 10/10/2026</p></div><span class="status-pill">Not started</span></div>
+    <div class="row"><div><p class="up-course">CO005811 · 测试普通课程</p><h3>QA-1012-第二窗口未交与延期验收</h3><p class="meta">Week 1 · due 10/12/2026</p></div><span class="status-pill">Not started</span></div>
+    <div class="row"><div><p class="up-course">CO005811 · 测试普通课程</p><h3>QA-1012-提交规则验收</h3><p class="meta">Week 1 · due 10/12/2026</p></div><span class="status-pill">Not started</span></div>
   </section>
 </main>
+</div>
 <button class="roland-launch" id="ask" type="button" aria-label="Ask Prof. Roland. Symbion"><img src="roland.png?v=2" alt=""></button>
 <dialog id="roland" aria-label="Prof. Roland. Symbion">
   <form method="dialog">
@@ -121,7 +131,7 @@
     var a = document.createElement("a");
     a.className = "course-tile";
     a.href = "course.html?course=" + encodeURIComponent(course.id);
-    a.innerHTML = "<p class='code'></p><h3></h3><p class='meta'></p><p class='meter-row'><span>Progress<i class='meter'><b></b></i></span><strong></strong></p>";
+    a.innerHTML = "<p class='code'></p><h3></h3><p class='meta'></p><div class='meter-block'><div class='meter-head'><span>Progress</span><strong></strong></div><i class='meter'><b></b></i></div>";
     a.querySelector(".code").textContent = course.codeLine;
     a.querySelector("h3").textContent = course.heading;
     a.querySelector(".meta").textContent = "Instructor: " + course.homeInstructor;
