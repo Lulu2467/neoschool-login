@@ -120,6 +120,40 @@ body:has(.signin) {
   margin: 12px 0 0;
   text-align: center;
 }
+.signin .sent[hidden],
+.signin form[hidden] { display: none; }
+.signin .sent h2 { margin: 0 0 8px; }
+.signin .sent .sub { margin: 0 0 20px; }
+.signin .sent-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.signin .sent-actions .switch { font-size: 14px; }
+.signin .quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #e6e8ec;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+.signin a.quiet:hover,
+.signin button.quiet:hover { background: #f7fafc; color: var(--ink); }
+.signin button.quiet:disabled {
+  color: var(--secondary);
+  background: #f4f6f8;
+  cursor: default;
+}
+.signin .sent .quiet + .quiet,
+.signin .sent p { margin: 12px 0 0; }
 .back {
   position: fixed;
   top: 28px;

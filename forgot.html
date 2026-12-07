@@ -12,17 +12,66 @@
   <h1>Reset your password</h1>
   <p class="sub">Enter the email address on your account and we will send a reset link.</p>
   <form id="forgot">
-    <label>Email address<br><input class="search" type="email" required style="width:100%;margin-top:6px"></label>
+    <label>Email address<br><input class="search" id="email" type="email" required style="width:100%;margin-top:6px"></label>
     <p><button class="open" type="submit" style="border:0;cursor:pointer">Send reset link</button></p>
-    <p class="status" id="forgot-status"></p>
   </form>
+  <div class="sent" id="sent" hidden>
+    <h2>Check your email</h2>
+    <p class="sub" id="sent-copy"></p>
+    <div class="sent-actions">
+      <a class="quiet" id="back-signin" href="admin.html">Back to sign in</a>
+      <button class="switch" id="another" type="button">Use another email</button>
+    </div>
+    <p><button class="quiet" id="resend" type="button" disabled>Resend in 20s</button></p>
+  </div>
 </main>
 <script>
 var back = document.getElementById("back");
-if (new URLSearchParams(location.search).get("from") === "local") back.href = "local.html";
-document.getElementById("forgot").addEventListener("submit", function (event) {
+var form = document.getElementById("forgot");
+var sent = document.getElementById("sent");
+var emailInput = document.getElementById("email");
+var resend = document.getElementById("resend");
+var signIn = document.getElementById("back-signin");
+var timer = 0;
+var left = 0;
+if (new URLSearchParams(location.search).get("from") === "local") {
+  back.href = "local.html";
+  signIn.href = "local.html";
+}
+function tick() {
+  if (left > 0) {
+    resend.disabled = true;
+    resend.textContent = "Resend in " + left + "s";
+    left -= 1;
+    timer = setTimeout(tick, 1000);
+    return;
+  }
+  resend.disabled = false;
+  resend.textContent = "Resend";
+}
+function startCountdown() {
+  clearTimeout(timer);
+  left = 20;
+  tick();
+}
+function showSent() {
+  document.getElementById("sent-copy").textContent = "If an account exists for " + emailInput.value.trim() + ", a password reset link is on its way.";
+  form.hidden = true;
+  sent.hidden = false;
+  startCountdown();
+}
+form.addEventListener("submit", function (event) {
   event.preventDefault();
-  document.getElementById("forgot-status").textContent = "Password reset stays on this copy. No message is sent to the live site.";
+  showSent();
+});
+document.getElementById("another").addEventListener("click", function () {
+  clearTimeout(timer);
+  sent.hidden = true;
+  form.hidden = false;
+  emailInput.focus();
+});
+resend.addEventListener("click", function () {
+  if (!resend.disabled) startCountdown();
 });
 </script>
 </body>
