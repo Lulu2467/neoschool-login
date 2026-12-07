@@ -342,16 +342,6 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   line-height: 21px;
 }
 .open:hover, button.open:hover { color: #fff; background: #000; }
-.chooser-foot {
-  margin-top: 4px;
-  padding-top: 18px;
-  border-top: 1px dotted #d5dde3;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 19.5px;
-}
-.chooser-foot .links a { white-space: nowrap; }
-.chooser-foot p { margin: 0 0 8px; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .links a, .links button { font-size: 13px; line-height: 19.5px; text-decoration: none; }
 
