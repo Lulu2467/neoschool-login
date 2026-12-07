@@ -71,12 +71,10 @@ body.course .account > button:hover {
 }
 body.course .course-switch > button::after {
   content: "";
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid var(--secondary);
-  border-bottom: 1.5px solid var(--secondary);
-  transform: rotate(45deg) translateY(-1px);
-  margin-left: 2px;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: center / 12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75 9.5 4.25' fill='none' stroke='%23656d76' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 body.course .instructors {
   color: var(--muted);
