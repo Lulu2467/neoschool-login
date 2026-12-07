@@ -132,6 +132,7 @@ body:has(.signin) {
 }
 .signin .sent[hidden],
 .signin form[hidden] { display: none; }
+.signin:has(.sent:not([hidden])) h1 { text-align: center; }
 .signin .sent > p:first-child {
   display: flex;
   justify-content: center;
