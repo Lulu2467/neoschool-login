@@ -1016,6 +1016,38 @@ body.home .account > button:hover {
   color: var(--ink);
 }
 body.home .account { margin-left: 0; }
+body .account > button.avatar-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #e2e8ee;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+body .account > button.avatar-btn:hover {
+  background: #ffffff;
+  border-color: #cfd9e2;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, .12);
+}
+body .account > button.avatar-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(60, 122, 148, .14);
+}
+body .account > button.avatar-btn .avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e8f1f5;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+}
 body.home main { margin: 28px 0 0; padding: 0; background: transparent; box-shadow: none; }
 body.home .home-split {
   display: grid;
