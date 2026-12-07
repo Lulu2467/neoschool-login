@@ -132,7 +132,15 @@ body:has(.signin) {
 }
 .signin .sent[hidden],
 .signin form[hidden] { display: none; }
-.signin .sent > p:first-child { margin: 0; }
+.signin .sent > p:first-child {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+.signin .sent a.open {
+  width: auto;
+  padding: 0 22px;
+}
 .back {
   position: fixed;
   top: 28px;
