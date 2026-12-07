@@ -895,6 +895,91 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   color: #8b95a1;
   font-weight: 500;
 }
+.board .week-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 0;
+  border-bottom: 1px solid #e6ecf1;
+  background: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+}
+.board .week-toggle .stack { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.board .week-toggle .kicker { margin: 0; font-size: 11px; }
+.board .week-toggle strong { font-size: 15px; font-weight: 650; letter-spacing: -0.015em; }
+.board .week-toggle .meta { font-size: 12.5px; }
+.board .group-card.is-shut .week-toggle { border-bottom: 0; }
+.board .group-card.is-shut .session-list { display: none; }
+.board .session-toggle {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.board .session-end { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
+.board .chev {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: center / 12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75 9.5 4.25' fill='none' stroke='%23656d76' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  transform: rotate(-90deg);
+}
+.board .week-toggle .chev { margin-left: auto; transform: none; }
+.board .week-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+.board .session-toggle[aria-expanded="true"] .chev { transform: none; }
+.board .session-body { padding: 0 16px 12px 28px; background: #fbfcfd; }
+.board .room-line,
+.board .file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #edf1f5;
+}
+.board .room-line .meta,
+.board .file-row .meta { display: block; margin-top: 2px; }
+.board .file-kind { margin: 14px 0 0; font-size: 13px; font-weight: 650; }
+.board .file-kind span { margin-left: 8px; color: var(--secondary); font-weight: 500; font-variant-numeric: tabular-nums; }
+.board .file-actions { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.board .file-status { margin: 8px 0 0; }
+.rec-dialog {
+  width: min(640px, calc(100% - 32px));
+  border: 0;
+  border-radius: 16px;
+  padding: 22px 24px 20px;
+  color: var(--ink);
+  box-shadow: 0 24px 60px -24px rgba(15, 23, 42, .35);
+}
+.rec-dialog::backdrop { background: rgba(15, 23, 42, .45); }
+.rec-dialog .rec-head,
+.rec-dialog .rec-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rec-dialog h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
+.rec-dialog p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.rec-dialog label { display: block; margin-top: 14px; font-size: 13px; font-weight: 600; }
+.rec-dialog .select-field { width: 100%; margin-top: 6px; }
+.rec-dialog .rec-actions { justify-content: flex-start; margin-top: 14px; }
+.rec-dialog .rec-stage {
+  margin-top: 16px;
+  padding: 28px 16px;
+  border: 1px solid #e6ecf1;
+  border-radius: 12px;
+  background: #f8fafc;
+  text-align: center;
+}
+.rec-dialog .rec-stage .rec-kicker {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rec-dialog .rec-stage strong { display: block; margin-top: 6px; font-size: 16px; }
 .board .session-row.is-classroom {
   background: #f7fbfe;
   border-top: 1px solid #e3eef6;
@@ -1891,6 +1976,8 @@ a.session-row { text-decoration: none; color: inherit; }
   .board .identity .meta-row > div:last-child { max-width: none; }
   .board .dash .stats > div + div { box-shadow: inset 0 1px 0 #edf1f5; }
   .board .released, .board .head, .board .move, .board .content-toolbar, .board .session-row, .board .reply-bar, .board .setting-row, .board .stage-banner { flex-direction: column; align-items: flex-start; }
+  .board .session-toggle { flex-direction: row; align-items: center; }
+  .board .room-line, .board .file-row { flex-direction: column; align-items: flex-start; }
   .board .search-wrap { flex: none; width: 100%; max-width: none; }
   .course-list li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .course-list .open { justify-self: stretch; margin-top: 0; }

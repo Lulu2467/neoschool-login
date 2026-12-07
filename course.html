@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=23">
+<link rel="stylesheet" href="app.css?v=24">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -556,10 +556,84 @@
       + "  </div>"
       + "</div>"
       + "<div id='weeks'></div>"
-      + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>";
+      + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>"
+      + "<dialog class='rec-dialog' id='rec-dialog'><form method='dialog'>"
+      + "<div class='rec-head'><h2 id='rec-title'>Recording</h2><button class='ghost' type='submit' value='cancel'>Close recording</button></div>"
+      + "<p>Choose a segment, then Play recording to check your current course access. Closing returns to the same Content week.</p>"
+      + "<label for='rec-segment'>Recording segment<select class='select-field' id='rec-segment'><option>Segment 1</option></select></label>"
+      + "<p id='rec-hint'>Choose Play recording to request access to this recording.</p>"
+      + "<div class='rec-actions'><button class='open small-btn' id='rec-play' type='button'>Play recording</button><button class='ghost' type='submit' value='cancel'>Return to Content</button></div>"
+      + "<div class='rec-stage'><p class='rec-kicker' id='rec-state'>Recording not loaded yet</p><strong id='rec-name'></strong><p id='rec-copy'>Choose Play recording to request access to this recording.</p></div>"
+      + "</form></dialog>";
     panel.querySelector("h1").textContent = cleanTitle;
     panel.querySelector(".code-badge").textContent = course.code;
 
+    function roomItem(title, kind, start, end) {
+      return { title: title, kind: kind, start: start, end: end };
+    }
+    function fileGroup(kind, items) {
+      return { kind: kind, items: items };
+    }
+    var sessionDetails = machine ? {
+      "Session 1": {
+        rooms: [
+          roomItem("Test for 研课", "Classroom", "2026-10-10 17:05 · Gunther Roland", "Ends 2026-10-11 09:44 · 16h 39m"),
+          roomItem("Test 5", "Classroom", "2026-10-09 14:40", "Ends 2026-10-10 07:19 · 16h 39m"),
+          roomItem("Test 6", "Classroom", "2026-10-09 14:50", "Ends 2026-10-10 07:29 · 16h 39m"),
+          roomItem("Test4", "Classroom", "2026-10-09 11:07", "Ends 2026-10-10 03:46 · 16h 39m"),
+          roomItem("BugFix", "Classroom", "2026-10-08 22:21:00", "Ends 2026-10-09 00:21:00 · 2h"),
+          roomItem("Lecture 1", "Professor class", "2026-10-17 09:00:00", "Ends 2026-10-17 11:15:00 · 2h 15m")
+        ],
+        groups: [
+          fileGroup("Slides", ["Tutorial1"]),
+          fileGroup("Reading", ["DataAnalysis 2026 L1", "L1_JupyterNotebooks.zip"]),
+          fileGroup("Code", ["L1 JupyterNotebooks"]),
+          fileGroup("Resource", ["DataAnalysis_2026_L1.pdf", "Tutorial1.pptx"])
+        ]
+      },
+      "Session 2": {
+        rooms: [
+          roomItem("Lecture 2", "Classroom", "2026-10-24 09:00:00", "Ends 2026-10-24 11:15:00 · 2h 15m")
+        ],
+        groups: [
+          fileGroup("Reading", ["DataAnalysis 20260713 L2", "L2_JupyterNotebooks 2.zip", "Tutorial2.zip"]),
+          fileGroup("Resource", ["DataAnalysis_2026_L2.pdf"])
+        ]
+      },
+      "Session 3": {
+        rooms: [
+          roomItem("Lecture 3", "Classroom", "2026-10-31 09:00:00", "Ends 2026-10-31 11:15:00 · 2h 15m")
+        ],
+        groups: [
+          fileGroup("Reading", ["DataAnalysis Lecture 20260713 L3", "HW1-answers.pdf", "L3_JupyterNotebooks.zip", "TopRight_20230803.txt"]),
+          fileGroup("Code", ["DataAnalysis L3a Fitting"]),
+          fileGroup("Other", ["DataAnalysis 2026 L3"]),
+          fileGroup("Resource", ["DataAnalysis_2026_L3.pdf", "TA Session 3_stats.pdf", "TA Session 3.pdf"])
+        ]
+      },
+      "Session 4": {
+        rooms: [
+          roomItem("Lecture 4", "Classroom", "2026-11-07 10:00:00", "Ends 2026-11-07 12:15:00 · 2h 15m")
+        ],
+        groups: [
+          fileGroup("Reading", ["L4_JupyterNotebooks.zip", "Tutorial-4.pptx"]),
+          fileGroup("Resource", ["DataAnalysis_2026_L4.pdf"])
+        ]
+      }
+    } : {};
+    var openSessions = {};
+    var shutGroups = {};
+    function detailText(name) {
+      var detail = sessionDetails[name];
+      if (!detail) return "";
+      var bits = [];
+      detail.rooms.forEach(function (item) { bits.push(item.title, item.kind, item.start, item.end); });
+      detail.groups.forEach(function (group) {
+        bits.push(group.kind);
+        group.items.forEach(function (item) { bits.push(item); });
+      });
+      return bits.join(" ");
+    }
     function renderWeeks(query) {
       var weeks = document.getElementById("weeks");
       weeks.innerHTML = "";
@@ -567,35 +641,53 @@
       sessions.forEach(function (block) {
         var matched = block.rows.filter(function (row) {
           if (!q) return true;
-          return row.join(" ").toLowerCase().indexOf(q) >= 0;
+          return (row.join(" ") + " " + detailText(row[0])).toLowerCase().indexOf(q) >= 0;
         });
         if (!matched.length && q) return;
         var section = document.createElement("section");
         section.className = "group-card";
         section.id = "sec-" + block.id;
+        if (shutGroups[section.id] && !q) section.classList.add("is-shut");
         if (block.group) {
-          var ghead = document.createElement("div");
-          ghead.className = "group-head";
-          var title = document.createElement("h2");
-          title.textContent = block.group;
-          ghead.appendChild(title);
+          var toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "week-toggle";
+          toggle.setAttribute("aria-expanded", shutGroups[section.id] && !q ? "false" : "true");
+          var stackLabel = document.createElement("span");
+          stackLabel.className = "stack";
           if (block.state) {
-            var state = document.createElement("span");
-            state.className = "state-pill state-" + block.state.toLowerCase();
-            state.textContent = block.state;
-            ghead.appendChild(state);
+            var kicker = document.createElement("span");
+            kicker.className = "kicker";
+            kicker.textContent = block.group;
+            stackLabel.appendChild(kicker);
           }
-          var cnt = document.createElement("span");
-          cnt.className = "group-count";
-          cnt.textContent = block.count;
-          ghead.appendChild(cnt);
-          section.appendChild(ghead);
+          var strong = document.createElement("strong");
+          strong.textContent = block.state || block.group;
+          stackLabel.appendChild(strong);
+          var meta = document.createElement("span");
+          meta.className = "meta";
+          meta.textContent = block.count;
+          stackLabel.appendChild(meta);
+          var chev = document.createElement("span");
+          chev.className = "chev";
+          chev.setAttribute("aria-hidden", "true");
+          toggle.appendChild(stackLabel);
+          toggle.appendChild(chev);
+          section.appendChild(toggle);
         }
         var stack = document.createElement("div");
         stack.className = "session-list";
         matched.forEach(function (row) {
-          var line = document.createElement("div");
-          line.className = "session-row";
+          var detail = sessionDetails[row[0]];
+          var matchedInside = q && detailText(row[0]).toLowerCase().indexOf(q) >= 0;
+          var expanded = !!(detail && (openSessions[row[0]] || matchedInside));
+          var line = detail ? document.createElement("button") : document.createElement("div");
+          line.className = detail ? "session-row session-toggle" : "session-row";
+          if (detail) {
+            line.type = "button";
+            line.setAttribute("data-session", row[0]);
+            line.setAttribute("aria-expanded", expanded ? "true" : "false");
+          }
           var main = document.createElement("div");
           main.className = "session-main";
           var name = document.createElement("span");
@@ -614,32 +706,103 @@
             note.textContent = row[3];
             main.appendChild(note);
           }
+          var end = document.createElement("span");
+          end.className = "session-end";
           var count = document.createElement("span");
           count.className = row[2].indexOf("0 ") === 0 ? "session-count is-zero" : "session-count";
           count.textContent = row[2];
+          end.appendChild(count);
+          var rowChev = document.createElement("span");
+          rowChev.className = "chev";
+          rowChev.setAttribute("aria-hidden", "true");
+          end.appendChild(rowChev);
           line.appendChild(main);
-          line.appendChild(count);
+          line.appendChild(end);
           stack.appendChild(line);
+          if (!detail) return;
+          var body = document.createElement("div");
+          body.className = "session-body";
+          if (!expanded) body.hidden = true;
+          detail.rooms.forEach(function (item) {
+            var room = document.createElement("div");
+            room.className = "room-line";
+            var copy = document.createElement("div");
+            var title = document.createElement("strong");
+            title.textContent = item.title;
+            var kind = document.createElement("span");
+            kind.className = "meta";
+            kind.textContent = item.kind;
+            var start = document.createElement("span");
+            start.className = "meta";
+            start.textContent = item.start;
+            var finish = document.createElement("span");
+            finish.className = "meta";
+            finish.textContent = item.end + " · Ended";
+            copy.appendChild(title);
+            copy.appendChild(kind);
+            copy.appendChild(start);
+            copy.appendChild(finish);
+            var view = document.createElement("button");
+            view.type = "button";
+            view.className = "ghost";
+            view.textContent = "View recording";
+            view.setAttribute("data-recording", item.title);
+            room.appendChild(copy);
+            room.appendChild(view);
+            body.appendChild(room);
+          });
+          detail.groups.forEach(function (group) {
+            var heading = document.createElement("p");
+            heading.className = "file-kind";
+            heading.textContent = group.kind;
+            var tally = document.createElement("span");
+            tally.textContent = String(group.items.length);
+            heading.appendChild(tally);
+            body.appendChild(heading);
+            group.items.forEach(function (item) {
+              var file = document.createElement("div");
+              file.className = "file-row";
+              var label = document.createElement("strong");
+              label.textContent = item;
+              var actions = document.createElement("span");
+              actions.className = "file-actions";
+              ["Open file", "Download", "More"].forEach(function (action) {
+                var button = document.createElement("button");
+                button.type = "button";
+                button.className = "ghost";
+                button.textContent = action;
+                button.setAttribute("data-file", action + " · " + item);
+                actions.appendChild(button);
+              });
+              file.appendChild(label);
+              file.appendChild(actions);
+              body.appendChild(file);
+            });
+          });
+          var status = document.createElement("p");
+          status.className = "meta file-status";
+          body.appendChild(status);
+          stack.appendChild(body);
         });
         if (block.lecture && !q) {
-          var room = document.createElement("div");
-          room.className = "session-row is-classroom";
-          var copy = document.createElement("div");
-          copy.className = "classroom-info";
-          var label = document.createElement("strong");
-          label.textContent = block.lecture.lecture + " · Classroom";
-          var when = document.createElement("span");
-          when.className = "meta";
-          when.textContent = block.lecture.time;
-          copy.appendChild(label);
-          copy.appendChild(when);
+          var liveRoom = document.createElement("div");
+          liveRoom.className = "session-row is-classroom";
+          var liveCopy = document.createElement("div");
+          liveCopy.className = "classroom-info";
+          var liveLabel = document.createElement("strong");
+          liveLabel.textContent = block.lecture.lecture + " · Classroom";
+          var liveWhen = document.createElement("span");
+          liveWhen.className = "meta";
+          liveWhen.textContent = block.lecture.time;
+          liveCopy.appendChild(liveLabel);
+          liveCopy.appendChild(liveWhen);
           var enter = document.createElement("a");
           enter.className = "open small-btn";
           enter.textContent = "Enter classroom";
           enter.href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(block.lecture.lecture);
-          room.appendChild(copy);
-          room.appendChild(enter);
-          stack.appendChild(room);
+          liveRoom.appendChild(liveCopy);
+          liveRoom.appendChild(enter);
+          stack.appendChild(liveRoom);
         }
         section.appendChild(stack);
         weeks.appendChild(section);
@@ -654,6 +817,51 @@
     renderWeeks("");
     document.getElementById("content-search").addEventListener("input", function () {
       renderWeeks(this.value);
+    });
+    document.getElementById("weeks").addEventListener("click", function (event) {
+      var weekBtn = event.target.closest(".week-toggle");
+      if (weekBtn) {
+        var card = weekBtn.closest(".group-card");
+        var shut = card.classList.toggle("is-shut");
+        weekBtn.setAttribute("aria-expanded", shut ? "false" : "true");
+        shutGroups[card.id] = shut;
+        return;
+      }
+      var sessionBtn = event.target.closest(".session-toggle");
+      if (sessionBtn) {
+        var body = sessionBtn.nextElementSibling;
+        var open = body.hasAttribute("hidden");
+        body.hidden = !open;
+        sessionBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        openSessions[sessionBtn.getAttribute("data-session")] = open;
+        return;
+      }
+      var view = event.target.closest("[data-recording]");
+      if (view) {
+        openRecording(view.getAttribute("data-recording"));
+        return;
+      }
+      var fileBtn = event.target.closest("[data-file]");
+      if (!fileBtn) return;
+      var fileStatus = fileBtn.closest(".session-body").querySelector(".file-status");
+      fileStatus.textContent = fileBtn.getAttribute("data-file") + " stays on this page.";
+    });
+    var recording = document.getElementById("rec-dialog");
+    function openRecording(name) {
+      document.getElementById("rec-title").textContent = "Recording: " + name;
+      document.getElementById("rec-name").textContent = name;
+      document.getElementById("rec-state").textContent = "Recording not loaded yet";
+      document.getElementById("rec-copy").textContent = "Choose Play recording to request access to this recording.";
+      document.getElementById("rec-hint").textContent = "Choose Play recording to request access to this recording.";
+      recording.showModal();
+    }
+    document.getElementById("rec-play").addEventListener("click", function () {
+      document.getElementById("rec-state").textContent = "Recording not loaded";
+      document.getElementById("rec-copy").textContent = "This copy stays on this page. The recording is not loaded.";
+      document.getElementById("rec-hint").textContent = "Playback stays on this page.";
+    });
+    recording.addEventListener("click", function (event) {
+      if (event.target === recording) recording.close();
     });
   }
 
