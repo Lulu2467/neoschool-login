@@ -47,17 +47,46 @@
         <div class="setting-list" id="assistants"></div>
       </section>
 
+      <section class="card">
+        <h2 class="mark">Citta display</h2>
+        <p style="margin-top:0">These settings apply to Citta when you open NeoSchool in Symbion. Your NeoSchool page stays open while you adjust display preferences.</p>
+        <div class="action-row">
+          <button class="ghost" type="button" id="citta-display">Open Citta display settings</button>
+          <span class="meta" id="citta-status"></span>
+        </div>
+      </section>
+
       <section class="card" id="profile">
         <h2 class="mark">Career goals</h2>
-        <p style="margin-top:0">Goals, degree track, timeline, and skill gaps. Drives course recommendations live — update any time without re-running onboarding.</p>
+        <p style="margin-top:0">Edit your goals, degree track, timeline, and skill gaps. Citta's recommendations engine reads these live, so changes shape your next recommendation refresh — no need to re-run onboarding.</p>
         <div class="field-group">
-          <label for="goals">Goals</label>
-          <textarea class="textarea-field" id="goals" rows="4" placeholder="Describe your target degree track, research interests, or career milestones..."></textarea>
+          <label for="goals">Career goals (one per line)</label>
+          <textarea class="textarea-field" id="goals" rows="3" placeholder="Up to 10 goals, 200 chars each..."></textarea>
+        </div>
+        <div class="desk-grid" style="margin-top:12px">
+          <div class="field-group" style="margin-top:0">
+            <label for="degree-track">Degree track</label>
+            <input class="input-field" id="degree-track" type="text" placeholder="e.g., B.S. Computer Science / PhD track">
+          </div>
+          <div class="field-group" style="margin-top:0">
+            <label for="timeline">Timeline</label>
+            <input class="input-field" id="timeline" type="text" placeholder="e.g., Class of 2028">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="direction">Direction (one-line summary)</label>
+          <input class="input-field" id="direction" type="text" placeholder="One-line focus summary">
+        </div>
+        <div class="field-group">
+          <label for="skill-gaps">Skill gaps (one per line)</label>
+          <textarea class="textarea-field" id="skill-gaps" rows="3" placeholder="Skills or prerequisite topics to strengthen..."></textarea>
         </div>
         <div class="action-row">
-          <button class="open small-btn" type="button" id="save-goals">Save goals</button>
-          <span class="meta" id="goals-status"></span>
+          <button class="open small-btn" type="button" id="save-goals">Save changes</button>
+          <button class="ghost" type="button" id="reset-goals">Reset</button>
+          <span class="meta" id="goals-status">Not yet saved</span>
         </div>
+        <p class="meta" style="margin-top:10px">Your year and intended major are captured at onboarding and aren't edited here. Contact an administrator if those need to change.</p>
       </section>
 
       <section class="card">
@@ -146,11 +175,37 @@
   });
 
   var goals = document.getElementById("goals");
+  var degreeTrack = document.getElementById("degree-track");
+  var timeline = document.getElementById("timeline");
+  var direction = document.getElementById("direction");
+  var skillGaps = document.getElementById("skill-gaps");
   goals.value = saved.goals || "";
+  degreeTrack.value = saved.degreeTrack || "";
+  timeline.value = saved.timeline || "";
+  direction.value = saved.direction || "";
+  skillGaps.value = saved.skillGaps || "";
+  if (saved.goals || saved.degreeTrack || saved.timeline || saved.direction || saved.skillGaps) {
+    document.getElementById("goals-status").textContent = "Saved locally.";
+  }
   document.getElementById("save-goals").addEventListener("click", function () {
     saved.goals = goals.value;
+    saved.degreeTrack = degreeTrack.value;
+    saved.timeline = timeline.value;
+    saved.direction = direction.value;
+    saved.skillGaps = skillGaps.value;
     store();
     document.getElementById("goals-status").textContent = "Saved locally.";
+  });
+  document.getElementById("reset-goals").addEventListener("click", function () {
+    goals.value = "";
+    degreeTrack.value = "";
+    timeline.value = "";
+    direction.value = "";
+    skillGaps.value = "";
+    document.getElementById("goals-status").textContent = "Reset to empty (click Save changes to confirm).";
+  });
+  document.getElementById("citta-display").addEventListener("click", function () {
+    document.getElementById("citta-status").textContent = "Citta display preferences open in your Symbion account.";
   });
 
   var pairState = document.getElementById("pair-state");

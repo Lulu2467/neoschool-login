@@ -534,30 +534,112 @@
       });
     });
   } else if (view === "inbox") {
-    root.innerHTML = "<div class='narrow-stack'><div class='head' style='margin-bottom:0'><div><h1>Message integrations</h1><p>Connected channels and course inbox messages.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div><section class='card'><h2>No messages loaded</h2><p>No messages are loaded into this copy.</p></section></div>";
-  } else if (view === "documents") {
-    root.innerHTML = "<div class='narrow-stack'><div class='head' style='margin-bottom:0'><div><h1>Documents</h1><p>Uploaded files and shared course documents.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div><section class='card'><h2>No documents loaded</h2><p>No documents are loaded into this copy.</p></section></div>";
-  } else if (view === "history") {
     root.innerHTML = ""
       + "<div class='narrow-stack'>"
-      + "  <div class='head' style='margin-bottom:0'><div><h1>History search</h1><p>Search previous study sessions, chats, and saved activity.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
+      + "  <div class='head' style='margin-bottom:0'><div><h1>Message integrations</h1><p>Connect email forwarding and Telegram. Course conversations stay in your course inbox.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
+      + "  <section class='card'>"
+      + "    <h2>Set up email forwarding</h2>"
+      + "    <p>Forward your primary inbox to the address below. We never see your credentials — only the messages you choose to forward.</p>"
+      + "    <div class='material-box'><code style='font-size:12.5px;word-break:break-all'>inbox.symbion_symbion_account_abd77177-f6f1-4064-a795-aac3d9b85ee7@inbound.citta.local</code><button class='ghost' type='button' id='copy-fwd'>Copy address</button></div>"
+      + "    <details style='margin-top:12px'><summary style='cursor:pointer;font-weight:550'>How to set up forwarding</summary><p class='meta' style='margin:8px 0 0'>In your email provider settings, add the inbound address above as a forwarding destination and confirm the verification link.</p></details>"
+      + "    <p class='meta' id='fwd-status' style='margin-top:8px'></p>"
+      + "  </section>"
+      + "  <section class='card'>"
+      + "    <h2>Connect Telegram</h2>"
+      + "    <p>Send Telegram messages to our bot and they land in this inbox alongside your forwarded email.</p>"
+      + "    <div class='action-row'><button class='open small-btn' type='button' id='tg-connect'>Connect Telegram</button><span class='meta' id='tg-status'></span></div>"
+      + "  </section>"
+      + "  <section class='card'><h2>No messages yet</h2><p>Set up email forwarding above or connect Telegram, and anything that lands will appear here within a few seconds.</p></section>"
+      + "</div>";
+    document.getElementById("copy-fwd").addEventListener("click", function () {
+      document.getElementById("fwd-status").textContent = "Inbound forwarding address ready to copy.";
+    });
+    document.getElementById("tg-connect").addEventListener("click", function () {
+      document.getElementById("tg-status").textContent = "Telegram pairing opens in the live workspace.";
+    });
+  } else if (view === "documents") {
+    root.innerHTML = ""
+      + "<div class='head'><div><h1>Drive</h1><p>Course materials, uploaded documents, connected cloud drives, and research libraries.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
+      + "<div class='content-toolbar'>"
+      + "  <div class='sub-nav' style='margin:0' role='group' aria-label='Drive views'>"
+      + "    <button type='button' aria-pressed='true' data-drv='files'>Files</button>"
+      + "    <button type='button' aria-pressed='false' data-drv='recent'>Recent</button>"
+      + "    <button type='button' aria-pressed='false' data-drv='starred'>Starred</button>"
+      + "  </div>"
+      + "  <div class='search-wrap'>"
+      + "    <svg class='search-ico' viewBox='0 0 20 20' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M13.8 13.8 17 17M8.8 14.6a5.8 5.8 0 1 1 0-11.6 5.8 5.8 0 0 1 0 11.6Z'/></svg>"
+      + "    <input class='toolbar-search' id='drive-q' type='search' aria-label='Search files' placeholder='Search files...'>"
+      + "  </div>"
+      + "  <select class='select-field' aria-label='Sort files' style='width:auto;min-width:150px'><option value='name'>Sort: Name</option><option value='type'>Sort: Type</option><option value='updated'>Sort: Recently updated</option></select>"
+      + "</div>"
+      + "<div class='desk-grid' style='margin-top:16px'>"
+      + "  <section class='card'><h2>Courses</h2><p>Lectures, syllabus, quizzes by course</p><div class='action-row'><a class='ghost' href='student.html'>Browse courses →</a></div></section>"
+      + "  <section class='card'><h2>My files</h2><p>Your uploads and documents</p><p class='meta' style='margin-top:10px'>No personal uploads yet.</p></section>"
+      + "  <section class='card'><h2>Connected drives</h2><p>Google Drive, OneDrive &amp; Dropbox</p><p class='meta' style='margin-top:10px'>No external drive connected.</p></section>"
+      + "  <section class='card'><h2>Research</h2><p>Spaces &amp; libraries</p><div class='action-row'><a class='ghost' href='desk.html?view=research'>Open NeoScholar →</a></div></section>"
+      + "</div>";
+    root.querySelectorAll("[data-drv]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-drv]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      });
+    });
+  } else if (view === "history") {
+    var scopes = [
+      "Chats", "Browser runs", "Browser actions", "Approvals", "Messages", "Drafts", "Research",
+      "Agent tasks", "Task steps", "Directives", "Memory reviews", "Research profile", "Browser memories", "Browser recipes"
+    ];
+    root.innerHTML = ""
+      + "<div class='narrow-stack'>"
+      + "  <div class='head' style='margin-bottom:0'><div><span class='kicker' style='display:block;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)'>History</span><h1>Search your Citta work</h1><p>Find prior chats, browser runs, delegated tasks, remembered preferences, messages, approved drafts, and research artifacts without asking the assistant to guess from memory.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
       + "  <section class='card'>"
       + "    <form id='history'>"
       + "      <div class='field-group' style='margin-top:0'>"
-      + "        <label for='q'>Search query</label>"
-      + "        <input class='input-field' id='q' type='search' placeholder='Search history...'>"
+      + "        <label for='q'>Search</label>"
+      + "        <div style='display:flex;gap:10px;align-items:center'><input class='input-field' id='q' type='search' placeholder='Search prior chats, tasks, drafts, or artifacts...'><button class='open small-btn' id='h-submit' type='submit' disabled>Search</button></div>"
       + "      </div>"
-      + "      <div class='action-row'><button class='open small-btn' type='submit'>Search</button></div>"
-      + "      <p class='meta' id='history-result' style='margin-top:12px'></p>"
+      + "      <div id='h-scopes' style='display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:16px'></div>"
+      + "      <p class='meta' id='history-result' style='margin-top:14px'></p>"
       + "    </form>"
       + "  </section>"
       + "</div>";
+    var scopeBox = document.getElementById("h-scopes");
+    scopes.forEach(function (label) {
+      var lbl = document.createElement("label");
+      lbl.style.cssText = "display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--secondary);cursor:pointer";
+      lbl.innerHTML = "<input type='checkbox' checked><span></span>";
+      lbl.querySelector("span").textContent = label;
+      scopeBox.appendChild(lbl);
+    });
+    var qInput = document.getElementById("q");
+    var hSubmit = document.getElementById("h-submit");
+    qInput.addEventListener("input", function () { hSubmit.disabled = !qInput.value.trim(); });
     document.getElementById("history").addEventListener("submit", function (event) {
       event.preventDefault();
-      document.getElementById("history-result").textContent = "No history rows are stored for “" + document.getElementById("q").value + "”.";
+      document.getElementById("history-result").textContent = "No history rows are stored for “" + qInput.value.trim() + "”.";
     });
   } else if (view === "automation") {
-    root.innerHTML = "<div class='narrow-stack'><div class='head' style='margin-bottom:0'><div><h1>Scheduled tasks</h1><p>Recurring reminders and automated study checks.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div><section class='card'><h2>No scheduled tasks</h2><p>No scheduled tasks are stored in this copy.</p></section></div>";
+    root.innerHTML = ""
+      + "<div class='narrow-stack'>"
+      + "  <div class='head' style='margin-bottom:0'><div><span class='kicker' style='display:block;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)'>Automation</span><h1>Scheduled Citta tasks</h1><p>Schedule recurring agent work that drafts, reports, or prepares evidence. Publishing, sending, grading, enrollment, and external actions remain approval-gated.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
+      + "  <div class='sub-nav' role='group' aria-label='Automation views'><button type='button' aria-pressed='true' data-auto='schedules'>Schedules</button><button type='button' aria-pressed='false' data-auto='work'>Agent Work</button></div>"
+      + "  <div class='desk-grid'>"
+      + "    <section class='card'><h2>Task request</h2><div class='field-group' style='margin-top:10px'><label for='auto-req'>Recurring cadence</label><textarea class='textarea-field' id='auto-req' rows='3'>Every Friday morning, draft a weekly update for 6.0001.</textarea></div><div class='action-row'><button class='open small-btn' type='button' id='preview-sched'>Preview schedule</button></div><p class='meta' id='sched-msg' style='margin-top:10px'></p></section>"
+      + "    <section class='card'><h2>Delegated task</h2><div class='field-group' style='margin-top:10px'><label for='auto-del'>One-off delegation</label><textarea class='textarea-field' id='auto-del' rows='3'>Audit my course setup and prepare the next safest action.</textarea></div><div class='action-row'><button class='ghost' type='button' id='start-task'>Start task</button></div><p class='meta' id='del-msg' style='margin-top:10px'></p></section>"
+      + "  </div>"
+      + "  <section class='card'><h2>Active schedules</h2><h3 style='margin:10px 0 4px;font-size:15px'>No scheduled tasks</h3><p>Create a recurring task when you want Citta to prepare work on a predictable cadence.</p></section>"
+      + "  <section class='card'><h2>Recent runs</h2><h3 style='margin:10px 0 4px;font-size:15px'>No automation runs yet</h3><p>When a schedule fires, Citta will show the trace, status, and review boundary here.</p></section>"
+      + "</div>";
+    root.querySelectorAll("[data-auto]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-auto]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      });
+    });
+    document.getElementById("preview-sched").addEventListener("click", function () {
+      document.getElementById("sched-msg").textContent = "Preview generated: Fridays at 09:00 · approval-gated draft.";
+    });
+    document.getElementById("start-task").addEventListener("click", function () {
+      document.getElementById("del-msg").textContent = "Delegated task preview stays local on this copy.";
+    });
   } else {
     location.replace("student.html");
   }

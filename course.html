@@ -348,16 +348,24 @@
       + "</tbody></table></div>";
   } else if (tab === "grades") {
     panel.innerHTML = "<section class='card'><h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p></section><div class='stats'><div><span class='kicker'>Current standing — not final</span><h2>No grades posted yet</h2></div><div><span class='kicker'>Graded</span><strong>0</strong><span>of 0 assignments</span></div><div><span class='kicker'>Pending</span><strong>0</strong><span>awaiting grade</span></div></div><p class='note'>No grades posted yet. Released assignments will appear here after you begin or submit work.</p>";
-  } else if (tab === "discussions" && machine) {
+  } else if (tab === "discussions" && (machine || testCourse)) {
     panel.innerHTML = "<div class='head'><div><h1>Discussions</h1><p>Course questions and peer explanations shared with everyone who has access to this course.</p></div><button class='open' type='button' id='new-thread'>New thread</button></div><div class='talk'><section class='card'><input class='search' id='find' type='search' aria-label='Search threads' placeholder='Search threads'><div class='filters'><button type='button' data-filter='all' aria-pressed='true'>All</button><button type='button' data-filter='open' aria-pressed='false'>Open</button><button type='button' data-filter='closed' aria-pressed='false'>Closed</button></div><div class='threads' id='threads'></div></section><section class='card' id='detail'></section></div>";
-    var threads = [
-      { title: "有人看到作业在哪里吗？", who: "YKID_2108100462792863746", when: "11月16日", replies: "1 reply", preview: "有人看到作业在哪里吗？", posts: [{ who: "YKID_2108100462792863746", role: "Original post", when: "11月12日", body: "有人看到作业在哪里吗？" }, { who: "YKID_21105589036117785858", role: "", when: "11月16日", body: "我也没找到" }] },
-      { title: "作业在哪里？又在哪里提交？", who: "YKID_2111120979793104178", when: "11月7日", replies: "1", preview: "我为什么没有找到作业？assignment里啥都没有", posts: [{ who: "YKID_2111120979793104178", role: "Original post", when: "11月7日", body: "我为什么没有找到作业？assignment里啥都没有" }] },
-      { title: "week 3的作业大家能看到吗", who: "YKID_210805441291547809", when: "11月6日", replies: "14", preview: "目前是10月11日晚上，我这边content-week3的作业里面有显示今天助教老师发的作业 Windows用户大家能看到吗", posts: [{ who: "YKID_210805441291547809", role: "Original post", when: "11月6日", body: "目前是10月11日晚上，我这边content-week3的作业里面有显示今天助教老师发的作业 Windows用户大家能看到吗" }] },
-      { title: "PDF文件可以下载吗", who: "YKID_2109940014467178497", when: "11月6日", replies: "0", preview: "PDF文件可以下载吗", posts: [{ who: "YKID_2109940014467178497", role: "Original post", when: "11月6日", body: "PDF文件可以下载吗" }] },
-      { title: "求助", who: "YKID_2098625152711902513", when: "11月3日", replies: "1", preview: "我的网页这边不知道该怎么给助教老师发消息", posts: [{ who: "YKID_2098625152711902513", role: "Original post", when: "11月3日", body: "我的网页这边不知道该怎么给助教老师发消息" }] },
-      { title: "找不到zip文件", who: "YKID_2104274498031207902", when: "10月31日", replies: "1", preview: "找不到老师上传的文件", posts: [{ who: "YKID_2104274498031207902", role: "Original post", when: "10月31日", body: "找不到老师上传的文件" }] },
-      { title: "想看jupyter notebook文件", who: "", when: "", replies: "", preview: "", posts: [{ who: "", role: "Original post", when: "", body: "想看jupyter notebook文件" }] }
+    var threads = machine ? [
+      { title: "有人看到作业在哪里吗？", who: "YKID_2108100462792863746", when: "11月16日", replies: "1 reply", preview: "有人看到作业在哪里吗？", closed: false, posts: [{ who: "YKID_2108100462792863746", role: "Original post", when: "11月12日", body: "有人看到作业在哪里吗？" }, { who: "YKID_21105589036117785858", role: "", when: "11月16日", body: "我也没找到" }] },
+      { title: "作业在哪里？又在哪里提交？", who: "YKID_2111120979793104178", when: "11月7日", replies: "1", preview: "我为什么没有找到作业？assignment里啥都没有", closed: false, posts: [{ who: "YKID_2111120979793104178", role: "Original post", when: "11月7日", body: "我为什么没有找到作业？assignment里啥都没有" }] },
+      { title: "week 3的作业大家能看到吗", who: "YKID_210805441291547809", when: "11月6日", replies: "14", preview: "目前是10月11日晚上，我这边content-week3的作业里面有显示今天助教老师发的作业 Windows用户大家能看到吗", closed: false, posts: [{ who: "YKID_210805441291547809", role: "Original post", when: "11月6日", body: "目前是10月11日晚上，我这边content-week3的作业里面有显示今天助教老师发的作业 Windows用户大家能看到吗" }] },
+      { title: "PDF文件可以下载吗", who: "YKID_2109940014467178497", when: "11月6日", replies: "0", preview: "PDF文件可以下载吗", closed: false, posts: [{ who: "YKID_2109940014467178497", role: "Original post", when: "11月6日", body: "PDF文件可以下载吗" }] },
+      { title: "求助", who: "YKID_2098625152711902513", when: "11月3日", replies: "1", preview: "我的网页这边不知道该怎么给助教老师发消息", closed: false, posts: [{ who: "YKID_2098625152711902513", role: "Original post", when: "11月3日", body: "我的网页这边不知道该怎么给助教老师发消息" }] },
+      { title: "找不到zip文件", who: "YKID_2104274498031207902", when: "10月31日", replies: "1", preview: "找不到老师上传的文件", closed: false, posts: [{ who: "YKID_2104274498031207902", role: "Original post", when: "10月31日", body: "找不到老师上传的文件" }] },
+      { title: "想看jupyter notebook文件", who: "", when: "", replies: "", preview: "", closed: false, posts: [{ who: "", role: "Original post", when: "", body: "想看jupyter notebook文件" }] }
+    ] : [
+      { title: "Question about Week 1: Computing, Setup & Problem Solving (read online)", who: "CO005811 Student 4", when: "Nov 3", replies: "0 replies", preview: "哦哦", closed: false, posts: [{ who: "CO005811 Student 4", role: "Original post", when: "Nov 3", body: "Material: Week 1: Computing, Setup & Problem Solving (read online) — 哦哦" }] },
+      { title: "Question about 111111", who: "CO005811 Student 4", when: "Nov 3", replies: "0 replies", preview: "你好", closed: false, posts: [{ who: "CO005811 Student 4", role: "Original post", when: "Nov 3", body: "你好" }] },
+      { title: "T015-test-1028", who: "TA123456789@qq4.com", when: "Oct 28", replies: "2 replies", preview: "中午吃什么", closed: false, posts: [{ who: "TA123456789@qq4.com", role: "Original post", when: "Oct 28", body: "中午吃什么" }] },
+      { title: "Question about Week 1: Computing, Setup & Problem Solving", who: "CO005811 Student 4", when: "Oct 28", replies: "1 reply", preview: "T16-Test-C1啊啊啊", closed: true, posts: [{ who: "CO005811 Student 4", role: "Original post", when: "Oct 28", body: "T16-Test-C1啊啊啊" }] },
+      { title: "求机器学习焚决", who: "CO005811 Teacher", when: "Oct 12", replies: "5 replies", preview: "完全学不懂机器学习，大佬都是怎么学习的啊", closed: true, posts: [{ who: "CO005811 Teacher", role: "Original post", when: "Oct 12", body: "完全学不懂机器学习，大佬都是怎么学习的啊" }] },
+      { title: "Question about 测试10-1 · neoschool-quick-test-guide.zh-CN.docx", who: "xiang", when: "Oct 15", replies: "1 reply", preview: "v速攻洞悉五千年打的那么快", closed: false, posts: [{ who: "xiang", role: "Original post", when: "Oct 15", body: "v速攻洞悉五千年打的那么快" }] },
+      { title: "印度史考试", who: "CO005811 Teacher", when: "Oct 1", replies: "1 reply", preview: "哈哈哈哈哈哈哈哈哈哈哈哈", closed: false, posts: [{ who: "CO005811 Teacher", role: "Original post", when: "Oct 1", body: "哈哈哈哈哈哈哈哈哈哈哈哈" }] }
     ];
     var current = 0;
     var filter = "all";
@@ -366,13 +374,14 @@
       var query = document.getElementById("find").value.trim().toLowerCase();
       list.innerHTML = "";
       threads.forEach(function (thread, index) {
-        if (filter === "closed") return;
+        if (filter === "closed" && !thread.closed) return;
+        if (filter === "open" && thread.closed) return;
         if (query && (thread.title + thread.preview).toLowerCase().indexOf(query) < 0) return;
         var button = document.createElement("button");
         button.type = "button";
         if (index === current) button.setAttribute("aria-current", "true");
         var title = document.createElement("strong");
-        title.textContent = thread.title;
+        title.textContent = thread.title + (thread.closed ? " · Closed" : "");
         var meta = document.createElement("span");
         meta.className = "meta";
         meta.textContent = [thread.preview, thread.who, thread.replies, thread.when].filter(Boolean).join(" · ");
@@ -391,7 +400,8 @@
     function showDetail() {
       var thread = threads[current];
       var detail = document.getElementById("detail");
-      detail.innerHTML = "<div class='detail-head'><h2></h2><span class='state-pill state-current'>Open</span></div><p class='meta'></p><div id='posts'></div><h3>Add a reply</h3><textarea id='reply' rows='4' placeholder='Share your answer or follow-up question...'></textarea><p class='meta'>Attach files · Up to 8 files, 20 MB each, 50 MB total</p><div class='reply-bar'><span class='meta'>Enter a nonblank reply.</span><span class='reply-actions'><button class='ghost' type='button' id='clear'>Clear</button><button class='open small-btn' type='button' id='send' disabled>Reply</button></span></div><p class='meta' id='reply-status'></p>";
+      var statePill = thread.closed ? "<span class='badge-draft'>Closed</span>" : "<span class='state-pill state-current'>Open</span>";
+      detail.innerHTML = "<div class='detail-head'><h2></h2>" + statePill + "</div><p class='meta'></p><div id='posts'></div><h3>Add a reply</h3><textarea id='reply' rows='4' placeholder='Share your answer or follow-up question...'></textarea><p class='meta'>Attach files · Up to 8 files, 20 MB each, 50 MB total</p><div class='reply-bar'><span class='meta'>Enter a nonblank reply.</span><span class='reply-actions'><button class='ghost' type='button' id='clear'>Clear</button><button class='open small-btn' type='button' id='send' disabled>Reply</button></span></div><p class='meta' id='reply-status'></p>";
       detail.querySelector("h2").textContent = thread.title;
       detail.querySelector(".meta").textContent = "Started by " + (thread.who || "a classmate") + (thread.when ? " · " + thread.when : "") + (thread.replies ? " · " + thread.replies : "");
       var posts = document.getElementById("posts");
@@ -473,9 +483,29 @@
       { id: "final", group: "Final module", state: "", count: "1 session", rows: [
         ["Session 11", "Final Report", "0 items", "No visible materials for this week."]
       ]}
+    ] : testCourse ? [
+      { id: "past", group: "Sessions 1–3", state: "Past", count: "3 sessions", rows: [
+        ["Session 1", "NEW 27", "47 items", "DDDDDD · TESTTTTTTTTT · lecture_note · released assignments"],
+        ["Session 2", "NEW 3", "9 items", ""],
+        ["Session 3", "NEW 2", "9 items", ""]
+      ]},
+      { id: "current", group: "Sessions 4–8", state: "Current", count: "5 sessions", rows: [
+        ["Session 4", "", "3 items", ""],
+        ["Session 5", "", "3 items", ""],
+        ["Session 6", "Midterm Exam", "3 items", ""],
+        ["Session 7", "", "3 items", ""],
+        ["Session 8", "", "3 items", ""]
+      ]},
+      { id: "upcoming", group: "Sessions 9–10", state: "Upcoming", count: "2 sessions", rows: [
+        ["Session 9", "", "0 items", "No course materials have been released for this week."],
+        ["Session 10", "", "0 items", "No course materials have been released for this week."]
+      ]},
+      { id: "final", group: "Final module", state: "", count: "1 session", rows: [
+        ["Session 11", "Final Report", "0 items", "No visible materials for this week."]
+      ]}
     ] : [
       { id: "past", group: "Sessions 1–7", state: "Past", count: "7 sessions", rows: [
-        ["Session 1", "", testCourse ? "3 items" : "1 item", testCourse ? "DDDDDD · TESTTTTTTTTT · lecture_note" : ""],
+        ["Session 1", "", "1 item", ""],
         ["Session 2", "", "1 item", ""],
         ["Sessions 3–7", "", "0 items", "No course materials have been released for this week."]
       ]},
@@ -491,7 +521,12 @@
     ];
     var roadLabels = machine
       ? ["Past / 已结束 · Sessions 1–8", "Current · Session 9", "Upcoming · Session 10"]
+      : testCourse
+      ? ["Past / 已结束 · Sessions 1–3", "Current · Sessions 4–8", "Upcoming · Sessions 9–10"]
       : ["Past / 已结束 · Sessions 1–7", "Current · Session 8", "Upcoming · Sessions 9–10"];
+    var recordingBanner = testCourse
+      ? "<section class='group-card' style='margin-top:0;margin-bottom:16px'><div class='group-head'><h2>Unassigned recordings</h2><span class='badge-draft'>Ended</span></div><div class='session-list'><div class='session-row is-classroom'><div class='classroom-info'><strong>Test Class Live · Classroom</strong><span class='meta'>2026-10-02 15:09 · Ends 2026-10-02 17:09 · 2h</span></div><a class='ghost' href='classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=Test%20Class%20Live'>View recording</a></div></div></section>"
+      : "";
     panel.innerHTML = ""
       + "<div class='head'>"
       + "  <div>"
@@ -500,6 +535,7 @@
       + "  </div>"
       + "  <a class='ghost' href='desk.html?view=research'>Phase 2 · Go to Research →</a>"
       + "</div>"
+      + recordingBanner
       + "<div class='content-toolbar'>"
       + "  <div class='search-wrap'>"
       + "    <svg class='search-ico' viewBox='0 0 20 20' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M13.8 13.8 17 17M8.8 14.6a5.8 5.8 0 1 1 0-11.6 5.8 5.8 0 0 1 0 11.6Z'/></svg>"
