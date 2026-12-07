@@ -285,7 +285,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
     0 8px 20px -12px rgba(62, 112, 156, .16);
 }
 .account { margin-left: auto; }
-.account .menu { left: auto; right: 0; min-width: 240px; padding: 8px; }
+.account .menu { left: auto; right: 0; z-index: 40; min-width: 240px; padding: 8px; }
 .account .who { margin: 6px 12px 8px; }
 .account .who span {
   display: block;
@@ -591,6 +591,152 @@ input:focus, textarea:focus, input:focus-visible, textarea:focus-visible {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+.roland-launch {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 5;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 16px 40px -18px rgba(62, 112, 156, .7);
+  overflow: hidden;
+}
+.roland-launch img, .roland-top img { width: 100%; height: 100%; object-fit: cover; display: block; }
+body.asking .roland-launch,
+body.asking .home,
+body.asking .crumb,
+body.asking .course-switch,
+body.asking .instructors { visibility: hidden; }
+body.asking .tabs { margin-top: 56px; }
+.roland[hidden] { display: none; }
+.roland { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+.roland-top, .roland .modes, .roland .dock { pointer-events: auto; }
+.roland-top {
+  position: absolute;
+  top: 28px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.roland-top .icon {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+.roland-top img { width: 36px; height: 36px; border-radius: 50%; }
+.roland-top strong { font-size: 16px; font-weight: 650; letter-spacing: -0.02em; }
+.roland .modes {
+  position: absolute;
+  top: 84px;
+  left: 66px;
+  display: flex;
+  gap: 8px;
+}
+.roland .modes button {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #d5dde3;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.roland .modes button[aria-pressed="true"] { background: #09090b; color: #fff; border-color: #09090b; }
+.roland .dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 24px 20px;
+  background: linear-gradient(180deg, rgba(248, 251, 254, 0), #f8fbfe 28%);
+}
+.depth { position: relative; display: flex; align-items: center; gap: 8px; width: max-content; }
+.depth > span { color: var(--secondary); font-size: 14px; }
+.depth > button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #d5dde3;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.depth > button[aria-expanded="true"] { border-color: var(--ink); }
+.depth-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: 320px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 50px -24px rgba(62, 112, 156, .55);
+}
+.depth-menu button {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  column-gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+}
+.depth-menu button::before {
+  content: "";
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #c5ced6;
+  border-radius: 50%;
+}
+.depth-menu button[aria-pressed="true"] { background: #eef3f6; }
+.depth-menu button[aria-pressed="true"]::before {
+  border: 5px solid #09090b;
+}
+.depth-menu strong { font-size: 14px; }
+.depth-menu span { color: var(--muted); font-size: 13px; font-weight: 400; }
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  margin-top: 10px;
+  padding: 0 8px 0 14px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 16px 40px -24px rgba(62, 112, 156, .65);
+}
+.composer .plus {
+  width: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 22px;
+  line-height: 1;
+}
+.composer input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 15px; }
+.composer .send {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #e7eef3;
+  color: var(--secondary);
+}
+.composer .send:not(:disabled) { background: #09090b; color: #fff; }
+.dock .status { margin: 8px 0 0; }
 .ask {
   position: fixed;
   right: 24px;
