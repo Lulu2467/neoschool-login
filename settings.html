@@ -3,42 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Settings - Student</title>
-<link rel="stylesheet" href="app.css?v=3">
+<title>Settings · NeoSchool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=9">
 </head>
-<body>
-<main class="panel">
-  <p><a href="student.html">Student workspace</a></p>
-  <h1>Settings</h1>
-  <p>Manage your profile and connect external course tools.</p>
-  <section class="card">
-    <h2>Course assistant</h2>
-    <p>Choose Citta or Ask Roland for each course.</p>
-    <div id="assistants"></div>
-  </section>
-  <section class="card" id="profile">
-    <h2>Career goals</h2>
-    <p>Goals, degree track, timeline, and skill gaps. Drives course recommendations live — update any time without re-running onboarding.</p>
-    <label>Goals<br><textarea id="goals" style="width:100%;min-height:80px;margin-top:6px"></textarea></label>
-    <p><button class="ghost" type="button" id="save-goals">Save</button></p>
-  </section>
-  <section class="card">
-    <h2>ResearchCourse SMS</h2>
-    <p id="pair-state">Phone pairing: Unpaired</p>
-    <p>Pair a China mobile number so ResearchCourse SMS can reach this account.</p>
-    <label>China mobile number (+86 optional)<br><input class="search" id="phone" style="width:100%;margin-top:6px"></label>
-    <p><button class="ghost" type="button" id="send-code">Send code</button></p>
-    <p class="status" id="sms-status"></p>
-  </section>
-  <section class="card">
-    <h2>Brightspace (D2L)</h2>
-    <p>Read-only calendar feed. Your deadlines appear on your planner. Citta does not write anything back to Brightspace.</p>
-    <p id="d2l-state">Not connected</p>
-    <label>Brightspace calendar feed URL<br><input class="search" id="feed" required style="width:100%;margin-top:6px"></label>
-    <p class="meta">In Brightspace, open Calendar → Settings → Subscribe, then paste the full URL here. Your token is stored privately and never shared.</p>
-    <p><button class="ghost" type="button" id="connect" disabled>Connect</button></p>
-  </section>
-</main>
+<body class="course">
+<a class="skip" href="#panel">Skip to content</a>
+<header class="course-bar">
+  <div class="course-bar-inner">
+    <a class="home" href="student.html">My Courses</a>
+    <span class="crumb" aria-hidden="true">/</span>
+    <span class="bar-title">Settings</span>
+    <div class="account">
+      <button type="button" id="account" aria-expanded="false" aria-label="Account menu for 张3">张3</button>
+      <div class="menu" id="account-menu" hidden>
+        <p class="who"><span>Account</span><strong>张3</strong><span>Institution</span><strong>Symbion</strong></p>
+        <a href="student.html">Student workspace</a>
+        <a href="settings.html#profile">Update profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="desk.html?view=inbox">Message integrations</a>
+        <a href="desk.html?view=documents">Documents</a>
+        <a href="desk.html?view=history">History search</a>
+        <a href="desk.html?view=automation">Scheduled tasks</a>
+        <button type="button" id="signout">Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="course-shell">
+  <main class="panel board wide" id="panel">
+    <div class="narrow-stack">
+      <div class="head" style="margin-bottom:0">
+        <div>
+          <h1>Settings</h1>
+          <p>Manage your profile, course assistant defaults, and external calendar tools.</p>
+        </div>
+        <a class="ghost" href="student.html">Back to My Courses</a>
+      </div>
+
+      <section class="card">
+        <h2 class="mark">Course assistant</h2>
+        <p style="margin-top:0">Choose Citta or Ask Roland as your default assistant for each course.</p>
+        <div class="setting-list" id="assistants"></div>
+      </section>
+
+      <section class="card" id="profile">
+        <h2 class="mark">Career goals</h2>
+        <p style="margin-top:0">Goals, degree track, timeline, and skill gaps. Drives course recommendations live — update any time without re-running onboarding.</p>
+        <div class="field-group">
+          <label for="goals">Goals</label>
+          <textarea class="textarea-field" id="goals" rows="4" placeholder="Describe your target degree track, research interests, or career milestones..."></textarea>
+        </div>
+        <div class="action-row">
+          <button class="open small-btn" type="button" id="save-goals">Save goals</button>
+          <span class="meta" id="goals-status"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="learn-side">
+          <h2 class="mark">ResearchCourse SMS</h2>
+          <span class="badge-draft" id="pair-state">Unpaired</span>
+        </div>
+        <p style="margin-top:0">Pair a China mobile number so ResearchCourse SMS can reach this account.</p>
+        <div class="field-group">
+          <label for="phone">China mobile number (+86 optional)</label>
+          <input class="input-field" id="phone" type="tel" placeholder="+86 138 0000 0000">
+        </div>
+        <div class="action-row">
+          <button class="ghost" type="button" id="send-code">Send code</button>
+          <span class="meta" id="sms-status"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="learn-side">
+          <h2 class="mark">Brightspace (D2L)</h2>
+          <span class="badge-draft" id="d2l-state">Not connected</span>
+        </div>
+        <p style="margin-top:0">Read-only calendar feed. Your deadlines appear on your planner. Citta does not write anything back to Brightspace.</p>
+        <div class="field-group">
+          <label for="feed">Brightspace calendar feed URL</label>
+          <input class="input-field" id="feed" type="url" placeholder="https://.../calendar/feed.ics" required>
+        </div>
+        <p class="meta" style="margin-top:8px">In Brightspace, open Calendar → Settings → Subscribe, then paste the full URL here. Your token is stored privately and never shared.</p>
+        <div class="action-row">
+          <button class="open small-btn" type="button" id="connect" disabled>Connect</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
 <script src="courses-data.js"></script>
 <script>
 (function () {
@@ -50,17 +105,36 @@
     location.replace("instructor.html");
     return;
   }
+  var button = document.getElementById("account");
+  var menu = document.getElementById("account-menu");
+  button.addEventListener("click", function () {
+    menu.hidden = !menu.hidden;
+    button.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+  });
+  document.getElementById("signout").addEventListener("click", function () {
+    sessionStorage.removeItem("neoschool-session");
+    sessionStorage.removeItem("neoschool-role");
+    location.href = "index.html";
+  });
+
   var key = "neoschool-settings";
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (error) { saved = {}; }
   function store() { localStorage.setItem(key, JSON.stringify(saved)); }
+
   var box = document.getElementById("assistants");
   COURSES.forEach(function (course) {
     var current = saved[course.id] || "roland";
-    var group = document.createElement("fieldset");
-    group.innerHTML = "<legend></legend><label><input type='radio' value='citta'> Citta</label> <label><input type='radio' value='roland'> Ask Roland</label>";
-    group.querySelector("legend").textContent = course.heading;
-    group.querySelectorAll("input").forEach(function (input) {
+    var cleanTitle = course.heading.indexOf(course.code + " · ") === 0
+      ? course.heading.slice((course.code + " · ").length)
+      : course.heading;
+    var row = document.createElement("div");
+    row.className = "setting-row";
+    row.innerHTML = "<div class='setting-info'><strong></strong><span></span></div><div class='seg-radio' role='radiogroup'><label><input type='radio' value='citta'>Citta</label><label><input type='radio' value='roland'>Ask Roland</label></div>";
+    row.querySelector("strong").textContent = cleanTitle;
+    row.querySelector("span").textContent = course.code;
+    row.querySelector(".seg-radio").setAttribute("aria-label", "Assistant for " + cleanTitle);
+    row.querySelectorAll("input").forEach(function (input) {
       input.name = course.id;
       input.checked = input.value === current;
       input.addEventListener("change", function () {
@@ -68,30 +142,48 @@
         store();
       });
     });
-    box.appendChild(group);
+    box.appendChild(row);
   });
+
   var goals = document.getElementById("goals");
   goals.value = saved.goals || "";
   document.getElementById("save-goals").addEventListener("click", function () {
     saved.goals = goals.value;
     store();
+    document.getElementById("goals-status").textContent = "Saved locally.";
   });
-  if (saved.phone) document.getElementById("pair-state").textContent = "Phone pairing: " + saved.phone;
+
+  var pairState = document.getElementById("pair-state");
+  if (saved.phone) {
+    pairState.textContent = "Paired · " + saved.phone;
+    pairState.className = "badge-ok";
+    document.getElementById("phone").value = saved.phone;
+  }
   document.getElementById("send-code").addEventListener("click", function () {
     var phone = document.getElementById("phone").value.trim();
     if (!phone) return;
     saved.phone = phone;
     store();
-    document.getElementById("pair-state").textContent = "Phone pairing: " + phone;
+    pairState.textContent = "Paired · " + phone;
+    pairState.className = "badge-ok";
     document.getElementById("sms-status").textContent = "Code request is stored on this copy. No SMS is sent to the live site.";
   });
+
   var feed = document.getElementById("feed");
   var connect = document.getElementById("connect");
+  var d2lState = document.getElementById("d2l-state");
+  if (saved.feed) {
+    feed.value = saved.feed;
+    connect.disabled = false;
+    d2lState.textContent = "Connected";
+    d2lState.className = "badge-ok";
+  }
   feed.addEventListener("input", function () { connect.disabled = !feed.value.trim(); });
   connect.addEventListener("click", function () {
     saved.feed = feed.value.trim();
     store();
-    document.getElementById("d2l-state").textContent = "Connected";
+    d2lState.textContent = "Connected";
+    d2lState.className = "badge-ok";
   });
 })();
 </script>

@@ -3,11 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeoSchool</title>
-<link rel="stylesheet" href="app.css?v=3">
+<title>Study Desk · NeoSchool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=9">
 </head>
-<body>
-<main class="panel" id="desk"></main>
+<body class="course">
+<a class="skip" href="#desk">Skip to content</a>
+<header class="course-bar">
+  <div class="course-bar-inner">
+    <a class="home" href="student.html">My Courses</a>
+    <span class="crumb" aria-hidden="true">/</span>
+    <span class="bar-title" id="bar-title">Study Desk</span>
+    <div class="account">
+      <button type="button" id="account" aria-expanded="false" aria-label="Account menu for 张3">张3</button>
+      <div class="menu" id="account-menu" hidden>
+        <p class="who"><span>Account</span><strong>张3</strong><span>Institution</span><strong>Symbion</strong></p>
+        <a href="student.html">Student workspace</a>
+        <a href="settings.html#profile">Update profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="desk.html?view=inbox">Message integrations</a>
+        <a href="desk.html?view=documents">Documents</a>
+        <a href="desk.html?view=history">History search</a>
+        <a href="desk.html?view=automation">Scheduled tasks</a>
+        <button type="button" id="signout">Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="course-shell">
+  <nav class="tabs wide" id="desk-tabs" aria-label="Study desk sections"></nav>
+  <main class="panel board wide" id="desk"></main>
+</div>
 <script src="courses-data.js"></script>
 <script>
 (function () {
@@ -19,45 +45,200 @@
     location.replace("instructor.html");
     return;
   }
+  var button = document.getElementById("account");
+  var menu = document.getElementById("account-menu");
+  button.addEventListener("click", function () {
+    menu.hidden = !menu.hidden;
+    button.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+  });
+  document.getElementById("signout").addEventListener("click", function () {
+    sessionStorage.removeItem("neoschool-session");
+    sessionStorage.removeItem("neoschool-role");
+    location.href = "index.html";
+  });
+
   var view = new URLSearchParams(location.search).get("view") || "overview";
   var root = document.getElementById("desk");
-  var back = "<p><a href='student.html'>My Courses</a></p>";
+  var barTitle = document.getElementById("bar-title");
+  var tabs = document.getElementById("desk-tabs");
+
+  var primaryViews = [
+    ["overview", "Overall progress"],
+    ["professors", "Professor Twin"],
+    ["planner", "Planner"],
+    ["journal", "Learning journal"],
+    ["register", "Find courses"],
+    ["research", "NeoScholar"]
+  ];
+  var secondaryTitles = {
+    inbox: "Message integrations",
+    documents: "Documents",
+    history: "History search",
+    automation: "Scheduled tasks"
+  };
+
+  if (secondaryTitles[view]) {
+    tabs.hidden = true;
+    barTitle.textContent = secondaryTitles[view];
+  } else {
+    primaryViews.forEach(function (pair) {
+      var a = document.createElement("a");
+      a.href = "desk.html?view=" + pair[0];
+      a.textContent = pair[1];
+      if (pair[0] === view) {
+        a.setAttribute("aria-current", "page");
+        barTitle.textContent = pair[1];
+      }
+      tabs.appendChild(a);
+    });
+  }
+
+  function cleanTitle(course) {
+    return course.heading.indexOf(course.code + " · ") === 0
+      ? course.heading.slice((course.code + " · ").length)
+      : course.heading;
+  }
+
+  var plannerItems = [
+    ["测试10-1晚上", "CO005811", "Week 1", "10/1/2026", "symbion_215a0ea5115c2b53b82215be"],
+    ["QA-1003-提交限制复验", "CO005811", "Week 1", "10/3/2026", "symbion_215a0ea5115c2b53b82215be"],
+    ["QA-1008-Content入口复测", "CO005811", "Week 1", "10/9/2026", "symbion_215a0ea5115c2b53b82215be"],
+    ["QA-1008-Content混合与定时复测", "CO005811", "Week 1", "10/9/2026", "symbion_215a0ea5115c2b53b82215be"],
+    ["9", "CO005811", "Week 1", "10/10/2026", "symbion_215a0ea5115c2b53b82215be"],
+    ["64天天儿天天", "CO005811", "Week 1", "10/10/2026", "symbion_215a0ea5115c2b53b82215be"],
+    ["QA-1012-第二窗口未交与延期验收", "CO005811", "Week 1", "10/12/2026", "symbion_215a0ea5115c2b53b82215be"],
+    ["QA-1012-提交规则验收", "CO005811", "Week 1", "10/12/2026", "symbion_215a0ea5115c2b53b82215be"]
+  ];
+
   if (view === "overview") {
-    root.innerHTML = back + "<h1>Overall progress</h1><p>CO005811 Student 3 · 4 courses this term · 8 not started</p><div class='stats'><div><strong>4</strong><span>Active this term</span></div><div><strong>0</strong><span>In progress</span></div><div><strong>8</strong><span>Need start</span></div></div>";
+    root.innerHTML = ""
+      + "<div class='head'><div><h1>Overall progress</h1><p>CO005811 Student 3 · 4 courses this term · 8 not started</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
+      + "<div class='stats'>"
+      + "  <div><span class='kicker'>Active this term</span><strong>4</strong><span>Enrolled courses</span></div>"
+      + "  <div><span class='kicker'>In progress</span><strong>0</strong><span>Assignments already underway</span></div>"
+      + "  <div><span class='kicker'>Need start</span><strong>8</strong><span>Upcoming items not started</span></div>"
+      + "</div>"
+      + "<h2 class='section-label'>Course progress</h2>"
+      + "<div class='data-table-wrap'><table class='grid'><thead><tr><th>Code</th><th>Course</th><th>Instructor</th><th>Progress</th><th></th></tr></thead><tbody id='ov-rows'></tbody></table></div>";
+    var tbody = document.getElementById("ov-rows");
+    COURSES.forEach(function (course) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td><span class='code-badge'></span></td><td><strong></strong></td><td class='meta'></td><td></td><td style='text-align:right'><a class='ghost'>Open course</a></td>";
+      tr.querySelector(".code-badge").textContent = course.code;
+      tr.querySelector("strong").textContent = cleanTitle(course);
+      tr.querySelector(".meta").textContent = course.homeInstructor;
+      tr.querySelectorAll("td")[3].textContent = course.progress;
+      tr.querySelector("a").href = "course.html?course=" + encodeURIComponent(course.id);
+      tbody.appendChild(tr);
+    });
   } else if (view === "professors") {
-    root.innerHTML = back + "<h1>Professor Twin</h1><p>CO006008 · enrico.pajer@gmail.com, cassiel_gcr@icloud.com (Co)</p><p>CO005811 · 测试普通课程 · CO005811 Teacher</p>";
+    root.innerHTML = ""
+      + "<div class='head'><div><h1>Professor Twin</h1><p>Faculty avatars and course teaching teams available for your enrolled courses.</p></div></div>"
+      + "<div class='desk-grid' id='prof-grid'></div>";
+    var grid = document.getElementById("prof-grid");
+    COURSES.forEach(function (course) {
+      var card = document.createElement("section");
+      card.className = "card";
+      card.innerHTML = "<div class='title-line'><span class='code-badge'></span></div><h2 style='margin:10px 0 0;font-size:17px;font-weight:650'></h2><p></p><div class='action-row'><a class='ghost'>Open course workspace →</a></div>";
+      card.querySelector(".code-badge").textContent = course.code;
+      card.querySelector("h2").textContent = cleanTitle(course);
+      card.querySelector("p").textContent = course.instructors || course.homeInstructor;
+      card.querySelector("a").href = "course.html?course=" + encodeURIComponent(course.id);
+      grid.appendChild(card);
+    });
   } else if (view === "planner") {
-    root.innerHTML = back + "<h1>Planner</h1><p>测试10-1晚上 · CO005811 · Week 1 · due 10/1/2026 · not started</p><p>QA-1003-提交限制复验 · due 10/3/2026 · not started</p><p>QA-1008-Content入口复测 · due 10/9/2026 · not started</p><p>QA-1008-Content混合与定时复测 · due 10/9/2026 · not started</p><p>9 · due 10/10/2026 · not started</p><p>64天天儿天天 · due 10/10/2026 · not started</p><p>QA-1012-第二窗口未交与延期验收 · due 10/12/2026 · not started</p><p>QA-1012-提交规则验收 · due 10/12/2026 · not started</p>";
+    root.innerHTML = ""
+      + "<div class='head'><div><h1>Planner</h1><p>Upcoming deadlines across your enrolled courses.</p></div><span class='badge-draft'>8 items</span></div>"
+      + "<div class='data-table-wrap'><table class='grid'><thead><tr><th>Assignment</th><th>Course</th><th>Week</th><th>Due date</th><th>Status</th><th></th></tr></thead><tbody id='plan-rows'></tbody></table></div>";
+    var ptbody = document.getElementById("plan-rows");
+    plannerItems.forEach(function (item) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td><strong></strong></td><td><span class='code-badge'></span></td><td class='meta'></td><td></td><td><span class='badge-draft'>Not started</span></td><td style='text-align:right'><a class='ghost'>Open</a></td>";
+      tr.querySelector("strong").textContent = item[0];
+      tr.querySelector(".code-badge").textContent = item[1];
+      tr.querySelector(".meta").textContent = item[2];
+      tr.querySelectorAll("td")[3].textContent = item[3];
+      tr.querySelector("a").href = "course.html?course=" + encodeURIComponent(item[4]) + "&tab=content";
+      ptbody.appendChild(tr);
+    });
   } else if (view === "journal") {
-    root.innerHTML = back + "<h1>My learning journal</h1><form id='journal'><textarea id='entry' style='width:100%;min-height:120px'></textarea><p><button class='ghost' type='submit'>Save</button></p></form>";
+    root.innerHTML = ""
+      + "<div class='narrow-stack'>"
+      + "  <div class='head' style='margin-bottom:0'><div><h1>My learning journal</h1><p>Private reflections and study notes stored locally in this browser.</p></div></div>"
+      + "  <section class='card'>"
+      + "    <form id='journal'>"
+      + "      <div class='field-group' style='margin-top:0'>"
+      + "        <label for='entry'>Journal entry</label>"
+      + "        <textarea class='textarea-field' id='entry' rows='8' placeholder='Capture key takeaways, questions for office hours, or next study steps...'></textarea>"
+      + "      </div>"
+      + "      <div class='action-row'>"
+      + "        <button class='open small-btn' type='submit'>Save note</button>"
+      + "        <span class='meta' id='journal-status'></span>"
+      + "      </div>"
+      + "    </form>"
+      + "  </section>"
+      + "</div>";
     var entry = document.getElementById("entry");
     entry.value = localStorage.getItem("neoschool-journal") || "";
     document.getElementById("journal").addEventListener("submit", function (event) {
       event.preventDefault();
       localStorage.setItem("neoschool-journal", entry.value);
+      document.getElementById("journal-status").textContent = "Saved locally.";
     });
   } else if (view === "register") {
-    root.innerHTML = back + "<h1>Find or join courses</h1><div id='join'></div>";
+    root.innerHTML = ""
+      + "<div class='head'><div><h1>Find or join courses</h1><p>Your current semester enrollments and catalog availability.</p></div></div>"
+      + "<section class='group-card' style='margin-top:0'>"
+      + "  <div class='group-head'><h2>Enrolled courses</h2><span class='group-count'>4 courses</span></div>"
+      + "  <div class='session-list' id='join'></div>"
+      + "</section>";
     var join = document.getElementById("join");
     COURSES.forEach(function (course) {
-      var p = document.createElement("p");
-      p.textContent = course.heading + " · already joined";
-      join.appendChild(p);
+      var row = document.createElement("div");
+      row.className = "session-row";
+      row.innerHTML = "<div class='session-main'><span class='code-badge'></span><span class='session-name' style='min-width:0'></span><span class='badge-ok'>Already joined</span></div><a class='ghost'>Open course →</a>";
+      row.querySelector(".code-badge").textContent = course.code;
+      row.querySelector(".session-name").textContent = cleanTitle(course);
+      row.querySelector("a").href = "course.html?course=" + encodeURIComponent(course.id);
+      join.appendChild(row);
     });
   } else if (view === "research") {
-    root.innerHTML = back + "<h1>NeoScholar</h1><p>Phase 2 · Research</p><p><a href='course.html?course=symbion_1c0436a1bbf623d966397c8f&tab=content'>An introduction to Exoplanets and Cosmology</a></p>";
+    root.innerHTML = ""
+      + "<div class='narrow-stack'>"
+      + "  <div class='head' style='margin-bottom:0'><div><h1>NeoScholar</h1><p>Phase 2 · Research workspace linked to your active courses.</p></div><span class='state-pill state-current'>Phase 2</span></div>"
+      + "  <section class='group-card' style='margin-top:0'>"
+      + "    <div class='group-head'><h2>Research-linked courses</h2><span class='group-count'>2 courses</span></div>"
+      + "    <div class='session-list'>"
+      + "      <div class='session-row'><div class='session-main'><span class='code-badge'>CO006008</span><span class='session-name' style='min-width:0'>An introduction to Exoplanets and Cosmology</span></div><a class='ghost' href='course.html?course=symbion_1c0436a1bbf623d966397c8f&tab=content'>Open content →</a></div>"
+      + "      <div class='session-row'><div class='session-main'><span class='code-badge'>CO006017</span><span class='session-name' style='min-width:0'>Data Analysis and Machine Learning</span></div><a class='ghost' href='course.html?course=symbion_7df8110335d8eaca7bb27886&tab=content'>Open content →</a></div>"
+      + "    </div>"
+      + "  </section>"
+      + "</div>";
   } else if (view === "inbox") {
-    root.innerHTML = back + "<h1>Message integrations</h1><p>No messages are loaded into this copy.</p>";
+    root.innerHTML = "<div class='narrow-stack'><div class='head' style='margin-bottom:0'><div><h1>Message integrations</h1><p>Connected channels and course inbox messages.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div><section class='card'><h2>No messages loaded</h2><p>No messages are loaded into this copy.</p></section></div>";
   } else if (view === "documents") {
-    root.innerHTML = back + "<h1>Documents</h1><p>No documents are loaded into this copy.</p>";
+    root.innerHTML = "<div class='narrow-stack'><div class='head' style='margin-bottom:0'><div><h1>Documents</h1><p>Uploaded files and shared course documents.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div><section class='card'><h2>No documents loaded</h2><p>No documents are loaded into this copy.</p></section></div>";
   } else if (view === "history") {
-    root.innerHTML = back + "<h1>History search</h1><form id='history'><input class='search' id='q' aria-label='Search history'><p class='status' id='history-result'></p></form>";
+    root.innerHTML = ""
+      + "<div class='narrow-stack'>"
+      + "  <div class='head' style='margin-bottom:0'><div><h1>History search</h1><p>Search previous study sessions, chats, and saved activity.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
+      + "  <section class='card'>"
+      + "    <form id='history'>"
+      + "      <div class='field-group' style='margin-top:0'>"
+      + "        <label for='q'>Search query</label>"
+      + "        <input class='input-field' id='q' type='search' placeholder='Search history...'>"
+      + "      </div>"
+      + "      <div class='action-row'><button class='open small-btn' type='submit'>Search</button></div>"
+      + "      <p class='meta' id='history-result' style='margin-top:12px'></p>"
+      + "    </form>"
+      + "  </section>"
+      + "</div>";
     document.getElementById("history").addEventListener("submit", function (event) {
       event.preventDefault();
       document.getElementById("history-result").textContent = "No history rows are stored for “" + document.getElementById("q").value + "”.";
     });
   } else if (view === "automation") {
-    root.innerHTML = back + "<h1>Scheduled tasks</h1><p>No scheduled tasks are stored in this copy.</p>";
+    root.innerHTML = "<div class='narrow-stack'><div class='head' style='margin-bottom:0'><div><h1>Scheduled tasks</h1><p>Recurring reminders and automated study checks.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div><section class='card'><h2>No scheduled tasks</h2><p>No scheduled tasks are stored in this copy.</p></section></div>";
   } else {
     location.replace("student.html");
   }

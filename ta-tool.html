@@ -3,306 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instructor · NeoSchool</title>
-<link rel="stylesheet" href="app.css?v=3">
+<title>Instructor Tools · NeoSchool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=9">
 </head>
-<body>
-<header class="top">
-  <a class="home" href="instructor.html">← Instructor workspace</a>
-  <div class="account">
-    <button type="button" id="account" aria-expanded="false">TA · TA123456789@qq1.com</button>
-    <ul class="menu" id="account-menu" hidden>
-      <li><a href="ta-tool.html?view=profile">Update profile</a></li>
-      <li><a href="ta-tool.html?view=settings">Settings</a></li>
-      <li><a href="ta-tool.html?view=inbox">Message integrations</a></li>
-      <li><a href="ta-tool.html?view=documents">Documents</a></li>
-      <li><a href="ta-tool.html?view=history">History search</a></li>
-      <li><a href="ta-tool.html?view=automation">Scheduled tasks</a></li>
-      <li><button type="button" id="signout">Sign out</button></li>
-    </ul>
+<body class="course">
+<a class="skip" href="#panel">Skip to content</a>
+<header class="course-bar">
+  <div class="course-bar-inner">
+    <a class="home" href="instructor.html">Instructor Workspace</a>
+    <span class="crumb" aria-hidden="true">/</span>
+    <span class="bar-title" id="bar-title">Tools</span>
+    <div class="account">
+      <button type="button" id="account" aria-expanded="false">TA · TA123456789@qq1.com</button>
+      <div class="menu" id="account-menu" hidden>
+        <p class="who"><span>Account</span><strong>TA123456789@qq1.com</strong><span>Role</span><strong>Teaching Assistant</strong></p>
+        <a href="instructor.html">Instructor workspace</a>
+        <a href="ta-tool.html?view=profile">Update profile</a>
+        <a href="ta-tool.html?view=settings">Settings</a>
+        <a href="ta-tool.html?view=inbox">Message integrations</a>
+        <a href="ta-tool.html?view=documents">Documents</a>
+        <a href="ta-tool.html?view=history">History search</a>
+        <a href="ta-tool.html?view=automation">Scheduled tasks</a>
+        <button type="button" id="signout">Sign out</button>
+      </div>
+    </div>
   </div>
 </header>
-<main class="panel wide" id="panel"></main>
+<div class="course-shell">
+  <main class="panel board wide" id="panel"></main>
+</div>
 <script src="ta-data.js"></script>
 <script>
 if (!guardTa()) throw new Error("redirect");
 bindAccount();
 var view = new URLSearchParams(location.search).get("view") || "advising";
 var panel = document.getElementById("panel");
+var barTitle = document.getElementById("bar-title");
 
-function add(tag, text, className) {
-  var node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text != null) node.textContent = text;
-  panel.appendChild(node);
-  return node;
-}
-
-function localNote(button, emptyText) {
-  var note = add("p", "", "meta");
-  button.addEventListener("click", function () {
-    note.textContent = emptyText;
-  });
-}
+var titles = {
+  advising: "Academic advising",
+  office: "Citta Office",
+  work: "Agent Work",
+  research: "NeoScholar",
+  settings: "Settings",
+  inbox: "Message integrations",
+  documents: "Drive",
+  history: "History search",
+  automation: "Scheduled tasks",
+  profile: "Faculty onboarding",
+  sessions: "Live class activities"
+};
+barTitle.textContent = titles[view] || "Instructor Tools";
 
 if (view === "advising") {
-  add("p", "Academic Advisor Agent", "kicker");
-  add("h1", "Academic advising");
-  add("p", "Add advisees, prepare pre-meeting briefs, and stage follow-up drafts. No official advising decision is sent automatically.", "lede");
-  add("p", "No advisees yet.", "meta");
-  add("h2", "Add advisee");
-  var name = document.createElement("input");
-  name.placeholder = "Name";
-  var email = document.createElement("input");
-  email.placeholder = "Email";
-  email.style.marginTop = "10px";
-  var program = document.createElement("input");
-  program.placeholder = "Program";
-  program.style.marginTop = "10px";
-  var save = document.createElement("button");
-  save.className = "open";
-  save.type = "button";
-  save.textContent = "Add advisee";
-  save.style.marginTop = "14px";
-  panel.appendChild(name);
-  panel.appendChild(email);
-  panel.appendChild(program);
-  panel.appendChild(save);
-  var list = add("div");
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>Academic advising</h1><p>Add advisees, prepare pre-meeting briefs, and stage follow-up drafts. No official advising decision is sent automatically.</p></div><span class='badge-draft'>Advisor Agent</span></div>"
+    + "  <section class='card'>"
+    + "    <h2 class='mark'>Add advisee</h2>"
+    + "    <div class='field-group' style='margin-top:0'><label for='adv-name'>Name</label><input class='input-field' id='adv-name' placeholder='Student full name'></div>"
+    + "    <div class='field-group'><label for='adv-email'>Email</label><input class='input-field' id='adv-email' type='email' placeholder='student@university.edu'></div>"
+    + "    <div class='field-group'><label for='adv-prog'>Program</label><input class='input-field' id='adv-prog' placeholder='Major or degree track'></div>"
+    + "    <div class='action-row'><button class='open small-btn' type='button' id='adv-save'>Add advisee</button><span class='meta'>This roster stays in this browser. It is not sent to the live site.</span></div>"
+    + "  </section>"
+    + "  <section class='group-card' style='margin-top:0'><div class='group-head'><h2>Advisee roster</h2><span class='group-count' id='adv-count'>0 advisees</span></div><div class='session-list' id='adv-list'></div></section>"
+    + "</div>";
   var key = "neoschool-advisees";
   function paint() {
-    list.textContent = "";
+    var list = document.getElementById("adv-list");
+    list.innerHTML = "";
     var rows = [];
-    try { rows = JSON.parse(localStorage.getItem(key) || "[]"); } catch (error) { rows = []; }
+    try { rows = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { rows = []; }
+    document.getElementById("adv-count").textContent = rows.length + " advisees";
+    if (!rows.length) {
+      list.innerHTML = "<div class='session-row'><span class='session-note'>No advisees yet.</span></div>";
+      return;
+    }
     rows.forEach(function (row) {
-      var p = document.createElement("p");
-      p.className = "row";
-      p.textContent = row.name + " · " + row.email + " · " + row.program;
-      list.appendChild(p);
+      var line = document.createElement("div");
+      line.className = "session-row";
+      line.innerHTML = "<div class='session-main'><span class='session-name' style='min-width:0'></span><span class='session-note'></span></div><span class='code-badge'></span>";
+      line.querySelector(".session-name").textContent = row.name;
+      line.querySelector(".session-note").textContent = row.email || "No email";
+      line.querySelector(".code-badge").textContent = row.program || "General";
+      list.appendChild(line);
     });
   }
-  save.addEventListener("click", function () {
-    if (!name.value.trim()) return;
+  document.getElementById("adv-save").addEventListener("click", function () {
+    var n = document.getElementById("adv-name");
+    var e = document.getElementById("adv-email");
+    var p = document.getElementById("adv-prog");
+    if (!n.value.trim()) return;
     var rows = [];
-    try { rows = JSON.parse(localStorage.getItem(key) || "[]"); } catch (error) { rows = []; }
-    rows.push({ name: name.value.trim(), email: email.value.trim(), program: program.value.trim() });
+    try { rows = JSON.parse(localStorage.getItem(key) || "[]"); } catch (err) { rows = []; }
+    rows.push({ name: n.value.trim(), email: e.value.trim(), program: p.value.trim() });
     localStorage.setItem(key, JSON.stringify(rows));
-    name.value = "";
-    email.value = "";
-    program.value = "";
+    n.value = ""; e.value = ""; p.value = "";
     paint();
   });
   paint();
-  add("p", "This roster stays in this browser. It is not sent to the live site.", "meta");
 } else if (view === "office") {
-  add("p", "Faculty admin", "kicker");
-  add("h1", "Citta Office");
-  add("p", "Agent groups, current work, review boundaries, and artifacts from task-run data.", "lede");
-  add("h2", "Daily brief");
-  add("p", "No daily brief packet yet.", "meta");
-  var generate = document.createElement("button");
-  generate.className = "open";
-  generate.type = "button";
-  generate.textContent = "Generate";
-  panel.appendChild(generate);
-  localNote(generate, "No daily brief packet is stored for this account. Nothing is generated on the live site.");
-  add("h2", "Meeting prep");
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>Citta Office</h1><p>Agent groups, current work, review boundaries, and artifacts from task-run data.</p></div><span class='badge-draft'>Faculty admin</span></div>"
+    + "  <section class='card'><h2 class='mark'>Daily brief</h2><p style='margin-top:0'>No daily brief packet yet.</p><div class='action-row'><button class='open small-btn' type='button' id='gen-brief'>Generate</button><span class='meta' id='brief-note'></span></div></section>"
+    + "  <section class='card'><h2 class='mark'>Meeting prep</h2><div id='prep-fields'></div><div class='action-row'><button class='ghost' type='button' id='gen-prep'>Generate prep</button><span class='meta' id='prep-note'></span></div></section>"
+    + "  <p class='note'>No office work yet. Citta Office shows RA, TA, LA, and Citta's Computer work after task runs are recorded.</p>"
+    + "</div>";
+  var pf = document.getElementById("prep-fields");
   ["Title", "Event id", "Starts at", "Course id", "Notes"].forEach(function (label) {
-    var input = document.createElement("input");
-    input.placeholder = label;
-    input.style.marginTop = "10px";
-    panel.appendChild(input);
+    var fg = document.createElement("div");
+    fg.className = "field-group";
+    fg.innerHTML = "<label></label><input class='input-field'>";
+    fg.querySelector("label").textContent = label;
+    fg.querySelector("input").placeholder = label;
+    pf.appendChild(fg);
   });
-  var prep = document.createElement("button");
-  prep.className = "ghost";
-  prep.type = "button";
-  prep.textContent = "Generate prep";
-  prep.style.marginTop = "12px";
-  panel.appendChild(prep);
-  localNote(prep, "No meeting prep packet yet. This form stays on this page.");
-  add("p", "No office work yet. Citta Office shows RA, TA, LA, and Citta's Computer work after task runs are recorded.", "meta");
+  document.getElementById("gen-brief").addEventListener("click", function () {
+    document.getElementById("brief-note").textContent = "No daily brief packet is stored for this account. Nothing is generated on the live site.";
+  });
+  document.getElementById("gen-prep").addEventListener("click", function () {
+    document.getElementById("prep-note").textContent = "No meeting prep packet yet. This form stays on this page.";
+  });
 } else if (view === "work") {
-  add("p", "Automation", "kicker");
-  add("h1", "Agent Work");
-  add("p", "Inspect Citta runs across delegated work and scheduled tasks, including review gates, evidence, spend, and linked artifacts.", "lede");
-  add("p", "No agent work yet. Manual delegated tasks and scheduled-task runs appear here once they are recorded.", "meta");
-  add("h2", "Select a run");
-  add("p", "Choose an agent work item to inspect its steps, spend, artifacts, and approval boundary.", "meta");
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>Agent Work</h1><p>Inspect Citta runs across delegated work and scheduled tasks, including review gates, evidence, spend, and linked artifacts.</p></div><span class='badge-draft'>Automation</span></div>"
+    + "  <section class='card'><h2>Select a run</h2><p>No agent work yet. Manual delegated tasks and scheduled-task runs appear here once they are recorded. Choose an agent work item to inspect its steps, spend, artifacts, and approval boundary.</p></section>"
+    + "</div>";
 } else if (view === "research") {
-  add("h1", "NeoScholar");
-  add("p", "Focused research spaces for sources, notes, synthesis, and watch results.", "lede");
-  add("h2", "Start your research loop");
-  add("p", "A Space holds the sources, notes, syntheses, and watches for one research line.", "meta");
-  add("p", "No spaces yet. Upload or review CV directions was the live empty state. Creating a space stays on this page.", "meta");
-  var make = document.createElement("button");
-  make.className = "open";
-  make.type = "button";
-  make.textContent = "Create Space";
-  panel.appendChild(make);
-  localNote(make, "The new space stays on this page. It is not created on the live site.");
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>NeoScholar</h1><p>Focused research spaces for sources, notes, synthesis, and watch results.</p></div></div>"
+    + "  <section class='card'><h2 class='mark'>Start your research loop</h2><p style='margin-top:0'>A Space holds the sources, notes, syntheses, and watches for one research line.</p><p>No spaces yet. Upload or review CV directions was the live empty state. Creating a space stays on this page.</p><div class='action-row'><button class='open small-btn' type='button' id='make-space'>Create Space</button><span class='meta' id='space-note'></span></div></section>"
+    + "</div>";
+  document.getElementById("make-space").addEventListener("click", function () {
+    document.getElementById("space-note").textContent = "The new space stays on this page. It is not created on the live site.";
+  });
 } else if (view === "settings") {
-  add("h1", "Settings");
-  add("h2", "Citta display");
-  add("p", "These settings apply to Citta when NeoSchool is opened in Symbion. The display preference stays on that account and is not linked from this copy.", "meta");
-  add("h2", "Course and account settings");
-  add("p", "Open a course to manage its teaching settings. Use the instructor workspace to view courses, and the account menu for the profile.", "meta");
-  var course = document.createElement("a");
-  course.className = "open";
-  course.href = "ta-course.html";
-  course.textContent = "Open CO005811";
-  panel.appendChild(course);
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>Settings</h1><p>Manage Citta display and teaching workspace preferences.</p></div></div>"
+    + "  <section class='card'><h2 class='mark'>Citta display</h2><p style='margin-top:0'>These settings apply to Citta when NeoSchool is opened in Symbion. The display preference stays on that account and is not linked from this copy.</p></section>"
+    + "  <section class='card'><h2 class='mark'>Course and account settings</h2><p style='margin-top:0'>Open a course to manage its teaching settings. Use the instructor workspace to view courses, and the account menu for the profile.</p><div class='action-row'><a class='open small-btn' href='ta-course.html'>Open CO005811</a></div></section>"
+    + "</div>";
 } else if (view === "inbox") {
-  add("h1", "Message integrations");
-  add("p", "Connect email forwarding and Telegram. Course conversations stay in the course inbox.", "lede");
-  add("h2", "Set up email forwarding");
-  add("p", "Forward a primary inbox to the address below. Only forwarded messages appear here.", "meta");
-  add("p", "inbox.person_c03eb562-20a5-4f55-99bc-ff58adc0f4fe@inbound.citta.local", "card");
-  add("h2", "Connect Telegram");
-  add("p", "Telegram messages sent to the bot land in this inbox alongside forwarded email.", "meta");
-  var connect = document.createElement("button");
-  connect.className = "open";
-  connect.type = "button";
-  connect.textContent = "Connect Telegram";
-  panel.appendChild(connect);
-  localNote(connect, "Telegram is not connected from this copy.");
-  add("h2", "Research Space channels");
-  add("p", "No messages yet.", "meta");
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>Message integrations</h1><p>Connect email forwarding and Telegram. Course conversations stay in the course inbox.</p></div></div>"
+    + "  <section class='card'><h2 class='mark'>Set up email forwarding</h2><p style='margin-top:0'>Forward a primary inbox to the address below. Only forwarded messages appear here.</p><div class='code-box'>inbox.person_c03eb562-20a5-4f55-99bc-ff58adc0f4fe@inbound.citta.local</div></section>"
+    + "  <section class='card'><h2 class='mark'>Connect Telegram</h2><p style='margin-top:0'>Telegram messages sent to the bot land in this inbox alongside forwarded email.</p><div class='action-row'><button class='open small-btn' type='button' id='tg-btn'>Connect Telegram</button><span class='meta' id='tg-note'></span></div></section>"
+    + "  <section class='card'><h2 class='mark'>Research Space channels</h2><p style='margin-top:0'>No messages yet.</p></section>"
+    + "</div>";
+  document.getElementById("tg-btn").addEventListener("click", function () {
+    document.getElementById("tg-note").textContent = "Telegram is not connected from this copy.";
+  });
 } else if (view === "documents") {
-  add("h1", "Drive");
-  var folders = add("div", "", "filters");
-  var body = document.createElement("div");
-  panel.appendChild(body);
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>Drive</h1><p>Courses, personal files, connected cloud drives, and research libraries.</p></div></div>"
+    + "  <section class='card'><div class='filters' id='drive-tabs' style='margin-top:0'></div><p id='drive-body' class='note' style='margin-top:12px'></p></section>"
+    + "</div>";
   var pages = {
     Courses: "Lectures, syllabus, and quizzes by course. CO005811 is the course on this account.",
     "My files": "Your uploads and documents. No personal files were loaded for this account.",
     "Connected drives": "Google Drive can be connected. OneDrive is available but not configured. Dropbox is available but not configured.",
     Research: "Spaces and libraries. NeoScholar has no space yet."
   };
+  var folders = document.getElementById("drive-tabs");
+  var body = document.getElementById("drive-body");
   Object.keys(pages).forEach(function (name, index) {
-    var button = document.createElement("button");
-    button.type = "button";
-    button.textContent = name;
-    button.setAttribute("aria-pressed", index === 2 ? "true" : "false");
-    button.addEventListener("click", function () {
-      Array.prototype.forEach.call(folders.children, function (child) {
-        child.setAttribute("aria-pressed", child === button ? "true" : "false");
-      });
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = name;
+    btn.setAttribute("aria-pressed", index === 2 ? "true" : "false");
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(folders.children, function (c) { c.setAttribute("aria-pressed", c === btn ? "true" : "false"); });
       body.textContent = pages[name];
     });
-    folders.appendChild(button);
+    folders.appendChild(btn);
   });
   body.textContent = pages["Connected drives"];
 } else if (view === "history") {
-  add("p", "History", "kicker");
-  add("h1", "Search your Citta work");
-  add("p", "Find prior chats, browser runs, delegated tasks, remembered preferences, messages, approved drafts, and research artifacts.", "lede");
-  var query = document.createElement("input");
-  query.placeholder = "Search";
-  panel.appendChild(query);
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>Search your Citta work</h1><p>Find prior chats, browser runs, delegated tasks, remembered preferences, messages, approved drafts, and research artifacts.</p></div></div>"
+    + "  <section class='card'>"
+    + "    <div class='field-group' style='margin-top:0'><label for='h-q'>Search query</label><input class='input-field' id='h-q' type='search' placeholder='Search across your Citta history...'></div>"
+    + "    <div class='chip-grid' id='h-kinds'></div>"
+    + "    <div class='action-row'><button class='open small-btn' type='button' id='h-go'>Search</button><span class='meta' id='h-note'></span></div>"
+    + "  </section>"
+    + "</div>";
   var kinds = ["Chats", "Browser runs", "Browser actions", "Approvals", "Messages", "Drafts", "Research", "Agent tasks", "Task steps", "Directives", "Memory reviews", "Research profile", "Browser memories", "Browser recipes"];
-  var chosen = {};
-  kinds.forEach(function (kind) { chosen[kind] = true; });
-  var box = add("div", "", "filters");
+  var box = document.getElementById("h-kinds");
   kinds.forEach(function (kind) {
-    var button = document.createElement("button");
-    button.type = "button";
-    button.textContent = kind;
-    button.setAttribute("aria-pressed", "true");
-    button.addEventListener("click", function () {
-      chosen[kind] = !chosen[kind];
-      button.setAttribute("aria-pressed", chosen[kind] ? "true" : "false");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = kind;
+    btn.setAttribute("aria-pressed", "true");
+    btn.addEventListener("click", function () {
+      btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
     });
-    box.appendChild(button);
+    box.appendChild(btn);
   });
-  var search = document.createElement("button");
-  search.className = "open";
-  search.type = "button";
-  search.textContent = "Search";
-  search.style.marginTop = "12px";
-  panel.appendChild(search);
-  localNote(search, "No matching Citta work is loaded on this copy.");
+  document.getElementById("h-go").addEventListener("click", function () {
+    document.getElementById("h-note").textContent = "No matching Citta work is loaded on this copy.";
+  });
 } else if (view === "automation") {
-  add("p", "Automation", "kicker");
-  add("h1", "Scheduled Citta tasks");
-  add("p", "Schedule recurring agent work that drafts, reports, or prepares evidence. Publishing, sending, grading, enrollment, and external actions stay approval-gated.", "lede");
-  var task = document.createElement("textarea");
-  task.rows = 3;
-  task.value = "Every Friday morning, prepare a course readiness check for CO005811 · 测试普通课程: verify next week's materials, release status, links, attachments, and announcement needs.";
-  panel.appendChild(task);
-  var preview = document.createElement("button");
-  preview.className = "open";
-  preview.type = "button";
-  preview.textContent = "Preview schedule";
-  preview.style.marginTop = "12px";
-  panel.appendChild(preview);
-  localNote(preview, "The schedule preview stays on this page. No task is created on the live site.");
-  add("h2", "Active schedules");
-  add("p", "No scheduled tasks.", "meta");
-  add("h2", "Recent runs");
-  add("p", "No automation runs yet.", "meta");
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>Scheduled Citta tasks</h1><p>Schedule recurring agent work that drafts, reports, or prepares evidence. Publishing, sending, grading, enrollment, and external actions stay approval-gated.</p></div><span class='badge-draft'>Automation</span></div>"
+    + "  <section class='card'>"
+    + "    <div class='field-group' style='margin-top:0'><label for='auto-prompt'>Schedule instruction</label><textarea class='textarea-field' id='auto-prompt' rows='3'>Every Friday morning, prepare a course readiness check for CO005811 · 测试普通课程: verify next week's materials, release status, links, attachments, and announcement needs.</textarea></div>"
+    + "    <div class='action-row'><button class='open small-btn' type='button' id='auto-btn'>Preview schedule</button><span class='meta' id='auto-note'></span></div>"
+    + "  </section>"
+    + "  <div class='desk-grid'>"
+    + "    <section class='card'><h2 class='mark'>Active schedules</h2><p style='margin-top:0'>No scheduled tasks.</p></section>"
+    + "    <section class='card'><h2 class='mark'>Recent runs</h2><p style='margin-top:0'>No automation runs yet.</p></section>"
+    + "  </div>"
+    + "</div>";
+  document.getElementById("auto-btn").addEventListener("click", function () {
+    document.getElementById("auto-note").textContent = "The schedule preview stays on this page. No task is created on the live site.";
+  });
 } else if (view === "profile") {
-  add("p", "Onboarding · Faculty", "kicker");
-  add("h1", "Welcome. Let's set up your assistants.");
-  add("p", "Citta runs small, specific assistants on your behalf — course operations, inbox drafts, and optional research support. Pick what you want active. Defaults are conservative.", "lede");
-  add("h2", "Pick assistants");
-  add("p", "You'll always see drafts before they go anywhere.", "meta");
-  add("p", "Teaching Assistant (Neo) is on. It drafts assignments, suggests reforms, and posts after you review.", "card");
-  add("p", "Research Assistant is on and locked on this account. It finds papers, drafts literature reviews, and indexes a CV.", "card");
-  var steps = add("p", "Next: Academic context, then teaching style, then review. Those later fields stay on this page and are not saved to the live site.", "meta");
-  var skip = document.createElement("a");
-  skip.className = "ghost";
-  skip.href = "instructor.html";
-  skip.textContent = "Skip — I'll explore the workspace first";
-  skip.style.marginTop = "16px";
-  panel.appendChild(skip);
-  steps.style.marginTop = "16px";
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>Welcome. Let's set up your assistants.</h1><p>Citta runs small, specific assistants on your behalf — course operations, inbox drafts, and optional research support. Defaults are conservative.</p></div><span class='badge-draft'>Onboarding · Faculty</span></div>"
+    + "  <section class='card'>"
+    + "    <h2 class='mark'>Pick assistants</h2>"
+    + "    <p style='margin-top:0'>You'll always see drafts before they go anywhere.</p>"
+    + "    <div class='setting-list'>"
+    + "      <div class='setting-row'><div class='setting-info'><strong>Teaching Assistant (Neo)</strong><span>Drafts assignments, suggests reforms, and posts after you review.</span></div><span class='badge-ok'>On</span></div>"
+    + "      <div class='setting-row'><div class='setting-info'><strong>Research Assistant</strong><span>Finds papers, drafts literature reviews, and indexes a CV.</span></div><span class='badge-ok'>On · Locked</span></div>"
+    + "    </div>"
+    + "    <p class='meta' style='margin-top:14px'>Next: Academic context, then teaching style, then review. Those later fields stay on this page and are not saved to the live site.</p>"
+    + "    <div class='action-row'><a class='ghost' href='instructor.html'>Skip — I'll explore the workspace first</a></div>"
+    + "  </section>"
+    + "</div>";
 } else if (view === "sessions") {
-  add("p", "Paused", "kicker");
-  add("h1", "Run class activities in NeoSchool");
-  add("p", "CO005811 · 测试普通课程 live class is the next live room. Oct 27, 2:39 PM · in person · Starting now.", "lede");
-  var stats = document.createElement("div");
-  stats.className = "stats";
-  [["1", "In the room"], ["1", "Marked present"], ["0%", "Poll response rate"], ["0", "Open questions"]].forEach(function (pair) {
-    var box = document.createElement("div");
-    var strong = document.createElement("strong");
-    strong.textContent = pair[0];
-    var span = document.createElement("span");
-    span.textContent = pair[1];
-    box.appendChild(strong);
-    box.appendChild(span);
-    stats.appendChild(box);
-  });
-  panel.appendChild(stats);
-  add("h2", "Prep checklist");
-  add("p", "Attendance is ready once the live room opens. Polls launch from the same live room. Slide sync follows the room status. Prep state: not started.", "meta");
+  panel.innerHTML = ""
+    + "<div class='head'><div><h1>Run class activities in NeoSchool</h1><p>CO005811 · 测试普通课程 live class is the next live room. Oct 27, 2:39 PM · in person · Starting now.</p></div><span class='badge-warn'>Paused</span></div>"
+    + "<div class='stats stats-4'>"
+    + "  <div><span class='kicker'>In the room</span><strong>1</strong><span>Active participants</span></div>"
+    + "  <div><span class='kicker'>Marked present</span><strong>1</strong><span>Attendance logged</span></div>"
+    + "  <div><span class='kicker'>Poll response</span><strong>0%</strong><span>Current session</span></div>"
+    + "  <div><span class='kicker'>Open questions</span><strong>0</strong><span>Student Q&amp;A queue</span></div>"
+    + "</div>"
+    + "<section class='card' style='margin-top:16px'><h2 class='mark'>Prep checklist</h2><p style='margin-top:0'>Attendance is ready once the live room opens. Polls launch from the same live room. Slide sync follows the room status. Prep state: not started.</p><div class='action-row' id='prep-btns'></div></section>"
+    + "<section class='group-card'><div class='group-head'><h2>Live sessions</h2><span class='group-count'>4 sessions</span></div><div class='session-list' id='live-list'></div></section>";
+  var pbtns = document.getElementById("prep-btns");
   ["Attendance", "Launch poll", "Slide sync"].forEach(function (label) {
-    var button = document.createElement("button");
-    button.className = "ghost";
-    button.type = "button";
-    button.textContent = label;
-    button.style.marginRight = "8px";
-    panel.appendChild(button);
-    button.addEventListener("click", function () {
-      button.textContent = label + " · stays on this page";
-    });
+    var btn = document.createElement("button");
+    btn.className = "ghost";
+    btn.type = "button";
+    btn.textContent = label;
+    btn.addEventListener("click", function () { btn.textContent = label + " · stays on this page"; });
+    pbtns.appendChild(btn);
   });
-  add("h2", "Live sessions");
+  var llist = document.getElementById("live-list");
   [
-    ["测试live", "Lecture · In person · Scheduled"],
-    ["Test-T03", "Lecture · In person · Scheduled"],
-    ["CO005811 · 测试普通课程 live class", "Lecture · In person · Scheduled 10/27/2026, 2:39 PM · Paused"],
-    ["CO005811 · 测试普通课程 live class", "Lecture · In person · Scheduled 9/30/2026, 11:36 AM · Ended"]
+    ["测试live", "Lecture · In person", "Scheduled"],
+    ["Test-T03", "Lecture · In person", "Scheduled"],
+    ["CO005811 · 测试普通课程 live class", "Lecture · In person · 10/27/2026, 2:39 PM", "Paused"],
+    ["CO005811 · 测试普通课程 live class", "Lecture · In person · 9/30/2026, 11:36 AM", "Ended"]
   ].forEach(function (row) {
-    var block = document.createElement("section");
-    block.className = "notice";
-    var h = document.createElement("h2");
-    h.textContent = row[0];
-    var p = document.createElement("p");
-    p.className = "meta";
-    p.textContent = row[1];
-    block.appendChild(h);
-    block.appendChild(p);
-    panel.appendChild(block);
+    var line = document.createElement("div");
+    line.className = "session-row";
+    line.innerHTML = "<div class='session-main'><span class='session-name' style='min-width:0'></span><span class='session-note'></span></div><span></span>";
+    line.querySelector(".session-name").textContent = row[0];
+    line.querySelector(".session-note").textContent = row[1];
+    var b = line.querySelectorAll("span")[2];
+    b.textContent = row[2];
+    b.className = row[2] === "Paused" ? "badge-warn" : "badge-draft";
+    llist.appendChild(line);
   });
 } else {
   location.replace("instructor.html");

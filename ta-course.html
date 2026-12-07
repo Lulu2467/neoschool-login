@@ -4,27 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CO005811 · Instructor</title>
-<link rel="stylesheet" href="app.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=9">
 </head>
-<body>
-<header class="top">
-  <a class="home" href="instructor.html">← My Cosmo</a>
-  <span class="crumb">CO005811 · 测试普通课程</span>
-  <div class="account">
-    <button type="button" id="account" aria-expanded="false">TA · TA123456789@qq1.com</button>
-    <ul class="menu" id="account-menu" hidden>
-      <li><a href="ta-tool.html?view=profile">Update profile</a></li>
-      <li><a href="ta-tool.html?view=settings">Settings</a></li>
-      <li><a href="ta-tool.html?view=inbox">Message integrations</a></li>
-      <li><a href="ta-tool.html?view=documents">Documents</a></li>
-      <li><a href="ta-tool.html?view=history">History search</a></li>
-      <li><a href="ta-tool.html?view=automation">Scheduled tasks</a></li>
-      <li><button type="button" id="signout">Sign out</button></li>
-    </ul>
+<body class="course">
+<a class="skip" href="#panel">Skip to content</a>
+<header class="course-bar">
+  <div class="course-bar-inner">
+    <a class="home" href="instructor.html">Instructor Workspace</a>
+    <span class="crumb" aria-hidden="true">/</span>
+    <span class="code-badge">CO005811</span>
+    <span class="bar-title">测试普通课程</span>
+    <div class="account">
+      <button type="button" id="account" aria-expanded="false">TA · TA123456789@qq1.com</button>
+      <div class="menu" id="account-menu" hidden>
+        <p class="who"><span>Account</span><strong>TA123456789@qq1.com</strong><span>Role</span><strong>Teaching Assistant</strong></p>
+        <a href="instructor.html">Instructor workspace</a>
+        <a href="ta-tool.html?view=profile">Update profile</a>
+        <a href="ta-tool.html?view=settings">Settings</a>
+        <a href="ta-tool.html?view=inbox">Message integrations</a>
+        <a href="ta-tool.html?view=documents">Documents</a>
+        <a href="ta-tool.html?view=history">History search</a>
+        <a href="ta-tool.html?view=automation">Scheduled tasks</a>
+        <button type="button" id="signout">Sign out</button>
+      </div>
+    </div>
   </div>
 </header>
-<nav class="tabs wide" id="tabs"></nav>
-<main class="panel wide" id="panel"></main>
+<div class="course-shell">
+  <nav class="tabs wide" id="tabs" aria-label="Course management"></nav>
+  <main class="panel board wide" id="panel"></main>
+</div>
 <script src="ta-data.js"></script>
 <script>
 if (!guardTa()) throw new Error("redirect");
@@ -36,31 +46,21 @@ var labels = {
   overview: "Course",
   live: "Live",
   content: "Content",
-  assignments: "Assignments",
-  announcements: "Announcements",
-  submissions: "Submissions",
+  assignments: "Assignments 32",
+  announcements: "Announcements 31",
+  submissions: "Submissions 3",
   discussions: "Discussions",
   gradebook: "Gradebook",
   students: "Students"
 };
 var nav = document.getElementById("tabs");
-["live", "content", "assignments", "announcements", "submissions", "discussions", "gradebook"].forEach(function (name) {
+names.forEach(function (name) {
   var a = document.createElement("a");
-  a.href = "ta-course.html?tab=" + name;
+  a.href = name === "overview" ? "ta-course.html" : "ta-course.html?tab=" + name;
   a.textContent = labels[name];
-  if (name === "assignments") a.textContent = "Assignments 32";
-  if (name === "announcements") a.textContent = "Announcements 31";
-  if (name === "submissions") a.textContent = "Submissions 3";
   if (name === tab) a.setAttribute("aria-current", "page");
   nav.appendChild(a);
 });
-if (tab === "overview" || tab === "students") {
-  var back = document.createElement("a");
-  back.href = tab === "students" ? "ta-course.html?tab=students" : "ta-course.html";
-  back.textContent = tab === "students" ? "Students" : "Course";
-  back.setAttribute("aria-current", "page");
-  nav.insertBefore(back, nav.firstChild);
-}
 
 function el(tag, text, className) {
   var node = document.createElement(tag);
@@ -69,173 +69,306 @@ function el(tag, text, className) {
   return node;
 }
 
+function statusClass(val) {
+  var s = String(val || "").toLowerCase();
+  if (s === "published" || s === "released" || s === "posted" || s === "active" || s === "current") return "badge-ok";
+  if (s === "late" || s === "at risk") return "badge-danger";
+  if (s === "unread" || s === "neo draft" || s === "data needs verification") return "badge-warn";
+  return "badge-draft";
+}
+
 var panel = document.getElementById("panel");
 
 function overview() {
-  panel.appendChild(el("p", "1 draft waiting", "kicker"));
-  panel.appendChild(el("h1", "CO005811 · 测试普通课程"));
-  panel.appendChild(el("p", "Clear the review queue, then check delivery health below.", "lede"));
-  var links = el("p", "", "links");
-  var grade = document.createElement("a");
-  grade.href = "ta-course.html?tab=submissions";
-  grade.textContent = "待批阅 1";
-  var students = document.createElement("a");
-  students.href = "ta-course.html?tab=students";
-  students.textContent = "All students";
-  links.appendChild(grade);
-  links.appendChild(students);
-  panel.appendChild(links);
-  var release = el("section", "", "card");
-  release.appendChild(el("h2", "This session's release"));
-  release.appendChild(el("p", "Session 2 · Lecture plan not drafted · Assignment not drafted", "meta"));
-  var check = document.createElement("a");
-  check.href = "ta-tool.html?view=automation";
-  check.textContent = "Schedule readiness check";
-  release.appendChild(check);
-  panel.appendChild(release);
-  var start = el("section", "", "card");
-  start.appendChild(el("h2", "Start class"));
-  start.appendChild(el("p", "Open the pre-class cockpit for roster pulse, attendance, poll launch, and slide sync.", "meta"));
-  start.appendChild(el("p", "10 students in roster", "meta"));
-  var go = document.createElement("a");
-  go.className = "open";
-  go.href = "ta-course.html?tab=live";
-  go.textContent = "Start class";
-  start.appendChild(go);
-  panel.appendChild(start);
-  var plan = el("section", "", "card");
-  plan.appendChild(el("h2", "Semester plan"));
-  plan.appendChild(el("p", "Week unavailable", "meta"));
+  panel.innerHTML = ""
+    + "<div class='head'>"
+    + "  <div>"
+    + "    <div class='title-line'><h1>测试普通课程</h1><span class='code-badge'>CO005811</span><span class='badge-warn'>1 draft waiting</span></div>"
+    + "    <p class='page-sub'>Clear the review queue, then check delivery health below.</p>"
+    + "  </div>"
+    + "  <div class='action-row' style='margin-top:0'>"
+    + "    <a class='ghost' href='ta-course.html?tab=submissions'>待批阅 1</a>"
+    + "    <a class='ghost' href='ta-course.html?tab=students'>All students</a>"
+    + "    <a class='open small-btn' href='ta-course.html?tab=live'>Start class</a>"
+    + "  </div>"
+    + "</div>"
+    + "<div class='dash'>"
+    + "  <div class='col'>"
+    + "    <section class='card'>"
+    + "      <div class='learn-side'><h2 class='mark'>This session's release</h2><span class='badge-draft'>Session 2</span></div>"
+    + "      <p style='margin-top:0'>Lecture plan not drafted · Assignment not drafted</p>"
+    + "      <div class='action-row'><a class='ghost' href='ta-tool.html?view=automation'>Schedule readiness check</a></div>"
+    + "    </section>"
+    + "    <section class='card move'>"
+    + "      <div class='move-body'><h2>Start class</h2><p>Open the pre-class cockpit for roster pulse, attendance, poll launch, and slide sync. 10 students in roster.</p></div>"
+    + "      <a class='open small-btn' href='ta-course.html?tab=live'>Open cockpit</a>"
+    + "    </section>"
+    + "    <section class='group-card' style='margin-top:0'>"
+    + "      <div class='group-head'><h2>Semester plan</h2><span class='badge-draft'>Week unavailable</span><span class='group-count'>15 sessions</span></div>"
+    + "      <div class='session-list' id='ta-plan'></div>"
+    + "    </section>"
+    + "    <p class='note'>Semester at a glance · snapshot refreshed Dec 3, 7:44 PM. S1–S15 are marked missing.</p>"
+    + "  </div>"
+    + "  <div class='col'>"
+    + "    <section class='card'>"
+    + "      <h2 class='mark'>Course details</h2>"
+    + "      <p style='margin-top:0'>Course code — · Term — · Title —</p>"
+    + "      <p>NeoSchool workspace for CO005811 · 测试普通课程</p>"
+    + "      <p>No learning goals defined yet.</p>"
+    + "    </section>"
+    + "    <section class='card'>"
+    + "      <h2 class='mark'>Delivery health</h2>"
+    + "      <p style='margin-top:0'>No publish projection has been verified yet. No recent delivery targets yet.</p>"
+    + "      <p>No open-work or low-grade signals right now. 0 of 15 sessions are currently released. 5 announcements are live.</p>"
+    + "    </section>"
+    + "    <section class='card'>"
+    + "      <h2 class='mark'>Recent releases</h2>"
+    + "      <div class='feed'>"
+    + "        <div class='note'><span class='kicker'>Announcement</span><strong>DDDDDD</strong><span>Released Nov 20</span></div>"
+    + "        <div class='note'><span class='kicker'>Announcement</span><strong>TESTTTTTTTTT</strong><span>Released Nov 20</span></div>"
+    + "        <div class='note'><span class='kicker'>Release</span><strong>lecture_note</strong><span>Recorded Nov 10</span></div>"
+    + "      </div>"
+    + "    </section>"
+    + "  </div>"
+    + "</div>";
+  var plan = document.getElementById("ta-plan");
   TA_SESSIONS.forEach(function (row) {
-    plan.appendChild(el("p", [row[0], row[1], row[2], row[3]].filter(Boolean).join(" · "), "meta"));
-  });
-  panel.appendChild(plan);
-  panel.appendChild(el("p", "Semester at a glance · snapshot refreshed Dec 3, 7:44 PM. S1–S15 are marked missing.", "meta"));
-  var info = el("section", "", "card");
-  info.appendChild(el("h2", "Course details"));
-  info.appendChild(el("p", "Course code — · Term — · Title —", "meta"));
-  info.appendChild(el("p", "NeoSchool workspace for CO005811 · 测试普通课程", "meta"));
-  info.appendChild(el("p", "No learning goals defined yet.", "meta"));
-  panel.appendChild(info);
-  panel.appendChild(el("p", "No publish projection has been verified yet. No recent delivery targets yet.", "meta"));
-  panel.appendChild(el("p", "No open-work or low-grade signals right now. 0 of 15 sessions are currently released. 5 announcements are live.", "meta"));
-  ["ANNOUNCEMENT DDDDDD · Released Nov 20", "ANNOUNCEMENT TESTTTTTTTTT · Released Nov 20", "RELEASE lecture_note · Recorded Nov 10"].forEach(function (line) {
-    panel.appendChild(el("p", line, "notice"));
+    var line = el("div", "", "session-row");
+    var main = el("div", "", "session-main");
+    main.appendChild(el("span", row[0], "session-name"));
+    if (row[1]) main.appendChild(el("span", row[1], "state-pill state-current"));
+    if (row[2]) main.appendChild(el("span", row[2], "badge-ok"));
+    line.appendChild(main);
+    line.appendChild(el("span", row[3], "meta"));
+    plan.appendChild(line);
   });
 }
 
 function live() {
-  panel.appendChild(el("h1", "Classrooms"));
-  panel.appendChild(el("p", "No ongoing or upcoming classroom is shown. Ended classes and recordings remain in Content.", "lede"));
-  var manage = document.createElement("a");
-  manage.className = "open";
-  manage.href = "ta-tool.html?view=sessions";
-  manage.textContent = "Manage class activities";
-  panel.appendChild(manage);
+  panel.innerHTML = ""
+    + "<div class='narrow-stack'>"
+    + "  <div class='head' style='margin-bottom:0'><div><h1>Classrooms</h1><p>No ongoing or upcoming classroom is shown. Ended classes and recordings remain in Content.</p></div><a class='open small-btn' href='ta-tool.html?view=sessions'>Manage class activities</a></div>"
+    + "  <section class='card'><h2>Pre-class cockpit</h2><p>Manage attendance, launch polls, and monitor slide sync across live class sessions.</p><div class='action-row'><a class='ghost' href='ta-tool.html?view=sessions'>Open session controls</a><a class='ghost' href='ta-course.html?tab=content'>View recorded sessions in Content</a></div></section>"
+    + "</div>";
 }
 
 function content() {
-  panel.appendChild(el("h1", "Course content"));
-  panel.appendChild(el("p", "Published 81 · Drafts 34 · All 115", "lede"));
-  panel.appendChild(el("h2", "Unassigned recordings"));
-  var room = TA_ROOMS[0];
-  panel.appendChild(el("p", room[0] + " · " + room[1] + " · " + room[3] + " · " + room[4], "meta"));
-  panel.appendChild(el("h2", "Session 1 · current · 67 items"));
-  TA_ROOMS.slice(1).forEach(function (item) {
-    panel.appendChild(el("p", item[0] + " · " + item[1] + " · " + item[3] + " · " + item[4], "row"));
-  });
-  TA_CONTENT.forEach(function (item) {
-    panel.appendChild(el("p", item[0] + " · " + item[1] + " · " + item[2], "row"));
-  });
-  panel.appendChild(el("h2", "Upcoming · 42 items"));
+  panel.innerHTML = ""
+    + "<div class='head'><div><h1>Course content</h1><p>Published 81 · Drafts 34 · All 115</p></div></div>"
+    + "<div class='content-toolbar'>"
+    + "  <div class='search-wrap'>"
+    + "    <svg class='search-ico' viewBox='0 0 20 20' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M13.8 13.8 17 17M8.8 14.6a5.8 5.8 0 1 1 0-11.6 5.8 5.8 0 0 1 0 11.6Z'/></svg>"
+    + "    <input class='toolbar-search' id='c-search' type='search' placeholder='Filter 115 course items...'>"
+    + "  </div>"
+    + "  <div class='filters' style='margin:0'>"
+    + "    <button type='button' data-f='all' aria-pressed='true'>All</button>"
+    + "    <button type='button' data-f='PUBLISHED' aria-pressed='false'>Published</button>"
+    + "    <button type='button' data-f='DRAFT' aria-pressed='false'>Drafts</button>"
+    + "  </div>"
+    + "</div>"
+    + "<section class='group-card'>"
+    + "  <div class='group-head'><h2>Unassigned recordings</h2><span class='group-count'>1 recording</span></div>"
+    + "  <div class='session-list' id='unassigned'></div>"
+    + "</section>"
+    + "<section class='group-card'>"
+    + "  <div class='group-head'><h2>Session 1</h2><span class='state-pill state-current'>Current</span><span class='group-count' id='s1-count'>67 items</span></div>"
+    + "  <div class='session-list' id='s1-list'></div>"
+    + "</section>"
+    + "<section class='group-card'>"
+    + "  <div class='group-head'><h2>Upcoming sessions</h2><span class='group-count'>42 items</span></div>"
+    + "  <div class='session-list' id='later-list'></div>"
+    + "</section>"
+    + "<p class='note' style='margin-top:16px'>Course-wide resources · 6 items. Those six titles were not expanded.</p>";
+
+  var u = TA_ROOMS[0];
+  var urow = el("div", "", "session-row");
+  urow.innerHTML = "<div class='session-main'><span class='session-name' style='min-width:0'></span><span class='badge-draft'></span><span class='session-note'></span></div><span class='meta'></span>";
+  urow.querySelector(".session-name").textContent = u[0];
+  urow.querySelector(".badge-draft").textContent = u[3];
+  urow.querySelector(".session-note").textContent = u[1];
+  urow.querySelector(".meta").textContent = u[4];
+  document.getElementById("unassigned").appendChild(urow);
+
+  var later = document.getElementById("later-list");
   TA_LATER.forEach(function (item) {
-    panel.appendChild(el("p", item[0] + " · " + item[1], "row"));
+    var row = el("div", "", "session-row");
+    row.appendChild(el("span", item[0], "session-name"));
+    row.appendChild(el("span", item[1], item[1].indexOf("0 ") === 0 ? "session-count is-zero" : "session-count"));
+    later.appendChild(row);
   });
-  panel.appendChild(el("p", "Course-wide resources · 6 items. Those six titles were not expanded.", "meta"));
+
+  var mode = "all";
+  function drawContent() {
+    var q = document.getElementById("c-search").value.trim().toLowerCase();
+    var list = document.getElementById("s1-list");
+    list.innerHTML = "";
+    var shown = 0;
+    if (mode === "all") {
+      TA_ROOMS.slice(1).forEach(function (item) {
+        if (q && item.join(" ").toLowerCase().indexOf(q) < 0) return;
+        shown++;
+        var row = el("div", "", "session-row");
+        row.innerHTML = "<div class='session-main'><span class='tag'>Classroom</span><span class='session-name' style='min-width:0'></span><span class='session-note'></span></div><span class='meta'></span>";
+        row.querySelector(".session-name").textContent = item[0];
+        row.querySelector(".session-note").textContent = item[1];
+        row.querySelector(".meta").textContent = item[4];
+        list.appendChild(row);
+      });
+    }
+    TA_CONTENT.forEach(function (item) {
+      if (mode !== "all" && item[2] !== mode) return;
+      if (q && item.join(" ").toLowerCase().indexOf(q) < 0) return;
+      shown++;
+      var row = el("div", "", "session-row");
+      var main = el("div", "", "session-main");
+      main.appendChild(el("span", item[0], "code-badge"));
+      main.appendChild(el("span", item[1], "session-name"));
+      main.querySelector(".session-name").style.minWidth = "0";
+      row.appendChild(main);
+      row.appendChild(el("span", item[2], statusClass(item[2])));
+      list.appendChild(row);
+    });
+    document.getElementById("s1-count").textContent = shown + " items";
+  }
+  drawContent();
+  document.getElementById("c-search").addEventListener("input", drawContent);
+  document.querySelectorAll(".filters button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mode = btn.getAttribute("data-f");
+      document.querySelectorAll(".filters button").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      drawContent();
+    });
+  });
 }
 
 function assignments() {
-  panel.appendChild(el("h1", "Assignments"));
-  panel.appendChild(el("p", "Course average 69.9% · 45 in flight · 24 awaiting · 1 grading draft · 3 late", "lede"));
+  panel.innerHTML = ""
+    + "<div class='head'><div><h1>Assignments</h1><p>Course average 69.9% · 45 in flight · 24 awaiting · 1 grading draft · 3 late</p></div></div>"
+    + "<div class='stats stats-4'>"
+    + "  <div><span class='kicker'>Course average</span><strong>69.9%</strong><span>Across graded work</span></div>"
+    + "  <div><span class='kicker'>In flight</span><strong>45</strong><span>Total assignment items</span></div>"
+    + "  <div><span class='kicker'>Awaiting review</span><strong>24</strong><span>1 grading draft</span></div>"
+    + "  <div><span class='kicker'>Late</span><strong>3</strong><span>Past due submissions</span></div>"
+    + "</div>"
+    + "<div class='data-table-wrap' style='margin-top:16px'><table class='grid'><thead><tr><th>Title</th><th>Session</th><th>Status</th><th>Points</th><th>Due</th><th>Progress</th><th>Score</th></tr></thead><tbody id='a-rows'></tbody></table></div>";
+  var body = document.getElementById("a-rows");
   TA_ASSIGNMENTS.forEach(function (item) {
-    var block = el("section", "", "notice");
-    block.appendChild(el("h2", item[4]));
-    block.appendChild(el("p", [item[0], item[1], item[2], item[3], item[5], item[6]].filter(Boolean).join(" · "), "meta"));
-    panel.appendChild(block);
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td><strong></strong></td><td><span class='code-badge'></span></td><td><span></span></td><td class='meta'></td><td class='meta'></td><td class='meta'></td><td></td>";
+    tr.querySelector("strong").textContent = item[4];
+    tr.querySelector(".code-badge").textContent = item[1];
+    var st = tr.querySelectorAll("td")[2].querySelector("span");
+    st.textContent = item[0];
+    st.className = statusClass(item[0]);
+    tr.querySelectorAll("td")[3].textContent = item[2];
+    tr.querySelectorAll("td")[4].textContent = item[3] || "—";
+    tr.querySelectorAll("td")[5].textContent = item[5];
+    tr.querySelectorAll("td")[6].textContent = item[6];
+    body.appendChild(tr);
   });
 }
 
 function announcements() {
-  panel.appendChild(el("h1", "Announcements"));
-  panel.appendChild(el("p", "32 announcements · 31 published · 0 scheduled · 1 draft", "lede"));
+  panel.innerHTML = ""
+    + "<div class='head'><div><h1>Announcements</h1><p>32 announcements · 31 published · 0 scheduled · 1 draft</p></div></div>"
+    + "<div class='stats stats-4'>"
+    + "  <div><span class='kicker'>Total</span><strong>32</strong><span>All announcements</span></div>"
+    + "  <div><span class='kicker'>Published</span><strong>31</strong><span>Visible to students</span></div>"
+    + "  <div><span class='kicker'>Scheduled</span><strong>0</strong><span>Queued for release</span></div>"
+    + "  <div><span class='kicker'>Draft</span><strong>1</strong><span>Not yet published</span></div>"
+    + "</div>"
+    + "<div id='ann-list' style='margin-top:16px'></div>";
+  var list = document.getElementById("ann-list");
   TA_ANNOUNCEMENTS.forEach(function (item) {
-    var block = el("section", "", "notice");
-    block.appendChild(el("h2", item[1]));
-    block.appendChild(el("p", item[0] + " · " + item[4], "meta"));
+    var block = el("article", "", "card notice");
+    var top = el("div", "", "learn-side");
+    var h = el("h2", item[1]);
+    h.style.margin = "0";
+    top.appendChild(h);
+    top.appendChild(el("span", item[0], statusClass(item[0])));
+    block.appendChild(top);
+    block.appendChild(el("p", item[4] + " · " + item[3], "meta"));
     block.appendChild(el("p", item[2]));
-    block.appendChild(el("p", item[3], "meta"));
-    if (item[5]) block.appendChild(el("p", item[5], "meta"));
-    panel.appendChild(block);
+    if (item[5]) block.appendChild(el("p", "Attachments: " + item[5], "meta"));
+    list.appendChild(block);
   });
 }
 
 function submissions() {
-  panel.appendChild(el("h1", "Submissions"));
-  panel.appendChild(el("p", "To grade 25 · Late 2 · Ungraded 25 · 25 need review · 1 grading draft · 3 students with updates · 14 posted", "lede"));
-  var filters = el("div", "", "filters");
+  panel.innerHTML = ""
+    + "<div class='head'><div><h1>Submissions</h1><p>To grade 25 · Late 2 · Ungraded 25 · 1 grading draft · 3 students with updates · 14 posted</p></div></div>"
+    + "<div class='talk'>"
+    + "  <section class='card'>"
+    + "    <div class='filters' id='sub-filters' style='margin-top:0'></div>"
+    + "    <div class='threads' id='sub-list'></div>"
+    + "  </section>"
+    + "  <section class='card' id='sub-detail'></section>"
+    + "</div>";
+  var filters = document.getElementById("sub-filters");
   var buckets = ["awaiting", "drafted", "posted"];
   var counts = { awaiting: 24, drafted: 1, posted: 14 };
   var current = "awaiting";
-  var list = el("div");
-  var detail = el("section", "", "card");
+  var selected = null;
+  var list = document.getElementById("sub-list");
+  var detail = document.getElementById("sub-detail");
+
   function draw() {
     list.textContent = "";
-    TA_QUEUE.filter(function (row) { return row[0] === current; }).forEach(function (row) {
+    var rows = TA_QUEUE.filter(function (row) { return row[0] === current; });
+    rows.forEach(function (row) {
       var button = document.createElement("button");
       button.type = "button";
-      button.className = "ghost";
-      button.style.display = "flex";
-      button.style.width = "100%";
-      button.style.justifyContent = "space-between";
-      button.style.marginTop = "8px";
-      button.textContent = row[2] + " · " + row[1] + " · " + row[3] + " · " + row[5];
-      button.addEventListener("click", function () { show(row); });
+      if (selected === row) button.setAttribute("aria-current", "true");
+      var top = el("strong", row[2] + " · " + row[1]);
+      var meta = el("span", [row[3], row[4], row[5], row[6]].filter(Boolean).join(" · "), "meta");
+      button.appendChild(top);
+      button.appendChild(meta);
+      button.addEventListener("click", function () { selected = row; draw(); show(row); });
       list.appendChild(button);
     });
   }
+
   function show(row) {
     detail.textContent = "";
     var key = row[1] + "|" + row[2];
     var opened = TA_OPENED[key];
-    detail.appendChild(el("h2", row[2]));
-    detail.appendChild(el("p", row[1] + " · " + row[3] + " · " + row[4] + " · " + row[5], "meta"));
+    var head = el("div", "", "detail-head");
+    head.appendChild(el("h2", row[2]));
+    head.appendChild(el("span", row[3], statusClass(row[3])));
+    detail.appendChild(head);
+    detail.appendChild(el("p", [row[1], row[4], row[5], row[6]].filter(Boolean).join(" · "), "meta"));
     if (opened) {
       detail.appendChild(el("p", opened.when, "meta"));
-      detail.appendChild(el("p", opened.text));
-      var grade = document.createElement("input");
+      detail.appendChild(el("p", opened.text, "note"));
+      var fg1 = el("div", "", "field-group");
+      fg1.appendChild(el("label", "Score (out of " + opened.points + ")"));
+      var grade = el("input", "", "input-field");
       grade.type = "text";
       grade.placeholder = "Grade / " + opened.points;
-      grade.style.marginTop = "12px";
-      var feedback = document.createElement("textarea");
-      feedback.placeholder = "Feedback";
+      fg1.appendChild(grade);
+      var fg2 = el("div", "", "field-group");
+      fg2.appendChild(el("label", "Feedback"));
+      var feedback = el("textarea", "", "textarea-field");
+      feedback.placeholder = "Write grading feedback for the student...";
       feedback.rows = 3;
-      var save = document.createElement("button");
-      save.className = "open";
+      fg2.appendChild(feedback);
+      var actions = el("div", "", "action-row");
+      var save = el("button", "Save grading draft", "open small-btn");
       save.type = "button";
-      save.textContent = "Save grading draft";
-      save.style.marginTop = "12px";
-      var note = el("p", "", "meta");
+      var note = el("span", "", "meta");
       save.addEventListener("click", function () {
         note.textContent = "The grading draft stays on this page. It is not posted to the live course.";
       });
-      detail.appendChild(grade);
-      detail.appendChild(feedback);
-      detail.appendChild(save);
-      detail.appendChild(note);
-    } else if (row[6]) {
-      detail.appendChild(el("p", row[6], "meta"));
+      actions.appendChild(save);
+      actions.appendChild(note);
+      detail.appendChild(fg1);
+      detail.appendChild(fg2);
+      detail.appendChild(actions);
+    } else {
+      detail.appendChild(el("p", "Select “QA-1012-截止与未用次数边界 · CO005811 Student 1” to inspect a captured submission body and grading draft form.", "note"));
     }
   }
+
   buckets.forEach(function (name) {
     var button = document.createElement("button");
     button.type = "button";
@@ -250,20 +383,46 @@ function submissions() {
     });
     filters.appendChild(button);
   });
-  panel.appendChild(filters);
-  panel.appendChild(list);
-  panel.appendChild(detail);
   detail.appendChild(el("h2", "Pick a submission to start grading."));
-  detail.appendChild(el("p", "Choose a row in the queue.", "meta"));
+  detail.appendChild(el("p", "Choose a row in the queue on the left.", "meta"));
   draw();
 }
 
 function discussions() {
-  panel.appendChild(el("h1", "Discussions"));
-  panel.appendChild(el("p", "Course questions and peer explanations shared with everyone who has access to this course.", "lede"));
-  var filters = el("div", "", "filters");
+  panel.innerHTML = ""
+    + "<div class='head'><div><h1>Discussions</h1><p>Course questions and peer explanations shared with everyone who has access to this course.</p></div></div>"
+    + "<div class='talk'>"
+    + "  <section class='card'>"
+    + "    <div class='filters' id='d-filters' style='margin-top:0'></div>"
+    + "    <div class='threads' id='d-list'></div>"
+    + "  </section>"
+    + "  <section class='card' id='d-detail'></section>"
+    + "</div>";
+  var filters = document.getElementById("d-filters");
+  var list = document.getElementById("d-list");
+  var detail = document.getElementById("d-detail");
   var mode = "all";
-  var list = el("div");
+  var active = TA_THREADS[0];
+
+  function showThread(row) {
+    detail.innerHTML = ""
+      + "<div class='detail-head'><h2></h2><span></span></div>"
+      + "<p class='meta'></p>"
+      + "<div class='post'><p></p></div>"
+      + "<div class='field-group'><label for='ta-reply'>Add a reply</label><textarea class='textarea-field' id='ta-reply' rows='4' placeholder='Reply to this thread...'></textarea></div>"
+      + "<div class='action-row'><button class='open small-btn' type='button' id='ta-send'>Reply</button><span class='meta' id='ta-note'></span></div>";
+    detail.querySelector("h2").textContent = row[0];
+    var badge = detail.querySelector(".detail-head span");
+    badge.textContent = row[5] ? "Closed" : "Open";
+    badge.className = row[5] ? "badge-draft" : "badge-ok";
+    detail.querySelector(".meta").textContent = row[2] + " · " + row[3] + " replies · " + row[4];
+    detail.querySelector(".post p").textContent = row[1];
+    document.getElementById("ta-send").addEventListener("click", function () {
+      var val = document.getElementById("ta-reply").value.trim();
+      document.getElementById("ta-note").textContent = val ? "The reply stays on this page. It is not posted to the live course." : "Enter a nonblank reply.";
+    });
+  }
+
   function draw() {
     list.textContent = "";
     TA_THREADS.filter(function (row) {
@@ -271,13 +430,16 @@ function discussions() {
       if (mode === "closed") return row[5];
       return true;
     }).forEach(function (row) {
-      var block = el("section", "", "notice");
-      block.appendChild(el("h2", row[0]));
-      block.appendChild(el("p", row[1]));
-      block.appendChild(el("p", row[2] + " · " + row[3] + " replies · " + row[4] + (row[5] ? " · Closed" : ""), "meta"));
-      list.appendChild(block);
+      var button = document.createElement("button");
+      button.type = "button";
+      if (active === row) button.setAttribute("aria-current", "true");
+      button.appendChild(el("strong", row[0]));
+      button.appendChild(el("span", row[1] + " · " + row[2] + " · " + row[3] + " replies · " + row[4], "meta"));
+      button.addEventListener("click", function () { active = row; draw(); showThread(row); });
+      list.appendChild(button);
     });
   }
+
   ["all", "open", "closed"].forEach(function (name) {
     var button = document.createElement("button");
     button.type = "button";
@@ -292,100 +454,76 @@ function discussions() {
     });
     filters.appendChild(button);
   });
-  panel.appendChild(filters);
-  panel.appendChild(list);
-  var reply = el("section", "", "card");
-  reply.appendChild(el("h2", "哦哦"));
-  reply.appendChild(el("p", "CO005811 Student 4 · original post · Nov 3 · Material: Week 1: Computing, Setup & Problem Solving (read online)", "meta"));
-  reply.appendChild(el("p", "No replies yet."));
-  var box = document.createElement("textarea");
-  box.rows = 3;
-  box.placeholder = "Add a reply";
-  var send = document.createElement("button");
-  send.className = "open";
-  send.type = "button";
-  send.textContent = "Reply";
-  send.style.marginTop = "12px";
-  var note = el("p", "", "meta");
-  send.addEventListener("click", function () {
-    note.textContent = box.value.trim() ? "The reply stays on this page. It is not posted to the live course." : "Enter a nonblank reply.";
-  });
-  reply.appendChild(box);
-  reply.appendChild(send);
-  reply.appendChild(note);
-  panel.appendChild(reply);
   draw();
+  showThread(active);
 }
 
 function gradebook() {
-  panel.appendChild(el("h1", "Gradebook"));
-  panel.appendChild(el("p", "Assessment standards · Course default · Updated 12/4/2026, 4:09 PM", "lede"));
-  panel.appendChild(el("p", "Teaching groups: All current students, A1, 甲组, 乙组", "meta"));
-  var table = document.createElement("table");
-  table.className = "grid";
-  table.innerHTML = "<thead><tr><th>Student</th><th>Group</th><th>Status</th><th>Posted rate</th><th>Posted</th><th>Missing</th><th>Pending</th></tr></thead>";
-  var body = document.createElement("tbody");
+  panel.innerHTML = ""
+    + "<div class='head'><div><h1>Gradebook</h1><p>Assessment standards · Course default · Updated 12/4/2026, 4:09 PM</p></div><span class='badge-draft'>Groups: All, A1, 甲组, 乙组</span></div>"
+    + "<div class='data-table-wrap'><table class='grid'><thead><tr><th>Student</th><th>Group</th><th>Status</th><th>Posted rate</th><th>Posted</th><th>Missing</th><th>Pending</th></tr></thead><tbody id='gb-rows'></tbody></table></div>"
+    + "<p class='note' style='margin-top:16px'>Live-session performance · 1 session · 10 students. CO005811 · 测试普通课程 live class · Sep 30 · 0 / 0 graded items.</p>";
+  var body = document.getElementById("gb-rows");
   TA_GRADEBOOK.forEach(function (row) {
     var tr = document.createElement("tr");
-    row.forEach(function (cell) {
+    row.forEach(function (cell, idx) {
       var td = document.createElement("td");
-      td.textContent = cell;
+      if (idx === 0) td.appendChild(el("strong", cell));
+      else if (idx === 2) td.appendChild(el("span", cell, statusClass(cell)));
+      else td.textContent = cell;
       tr.appendChild(td);
     });
     body.appendChild(tr);
   });
-  table.appendChild(body);
-  panel.appendChild(table);
-  panel.appendChild(el("p", "Live-session performance · 1 session · 10 students. CO005811 · 测试普通课程 live class · Sep 30 · 0 / 0 graded items.", "meta"));
 }
 
 function students() {
-  panel.appendChild(el("h1", "Students"));
-  var stats = el("div", "", "stats");
-  [["10", "Active student enrollments"], ["17", "Instructor and support roles"], ["9", "Students with more than two missing assignments"], ["8.9", "Average missing assignments"]].forEach(function (pair) {
-    var box = document.createElement("div");
-    box.appendChild(el("strong", pair[0]));
-    box.appendChild(el("span", pair[1]));
-    stats.appendChild(box);
+  panel.innerHTML = ""
+    + "<div class='head'><div><h1>Students &amp; Teaching Team</h1><p>Active enrollments, instructor support roles, and voiceprint status for CO005811.</p></div></div>"
+    + "<div class='stats stats-4'>"
+    + "  <div><span class='kicker'>Active students</span><strong>10</strong><span>Active enrollments</span></div>"
+    + "  <div><span class='kicker'>Teaching team</span><strong>17</strong><span>Instructor &amp; support roles</span></div>"
+    + "  <div><span class='kicker'>Missing &gt; 2</span><strong>9</strong><span>Students needing follow-up</span></div>"
+    + "  <div><span class='kicker'>Avg missing</span><strong>8.9</strong><span>Average missing assignments</span></div>"
+    + "</div>"
+    + "<h2 class='section-label'>Students (1–10 of 10)</h2>"
+    + "<div class='data-table-wrap'><table class='grid'><thead><tr><th>Student</th><th>Email</th><th>Status</th><th>Missing</th><th>Submitted</th><th>Graded</th><th>Average</th><th>Last active</th></tr></thead><tbody id='st-rows'></tbody></table></div>"
+    + "<h2 class='section-label'>Teaching team</h2>"
+    + "<div class='data-table-wrap'><table class='grid'><thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead><tbody id='staff-rows'></tbody></table></div>"
+    + "<h2 class='section-label'>Voiceprint enrollment</h2>"
+    + "<section class='group-card' style='margin-top:0'><div class='group-head'><h2>Enrollment pulse</h2><span class='group-count'>Enrolled 0/4 · Not consented 4/4</span></div><div class='session-list' id='voice-rows'></div></section>";
+
+  var stBody = document.getElementById("st-rows");
+  TA_STUDENTS.forEach(function (row) {
+    var tr = document.createElement("tr");
+    row.forEach(function (cell, idx) {
+      var td = document.createElement("td");
+      if (idx === 0) td.appendChild(el("strong", cell));
+      else if (idx === 2) td.appendChild(el("span", cell, statusClass(cell)));
+      else td.textContent = cell;
+      tr.appendChild(td);
+    });
+    stBody.appendChild(tr);
   });
-  panel.appendChild(stats);
-  panel.appendChild(el("h2", "Teaching team"));
-  var staff = document.createElement("table");
-  staff.className = "grid";
-  staff.innerHTML = "<thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>";
-  var staffBody = document.createElement("tbody");
+  var staffBody = document.getElementById("staff-rows");
   TA_STAFF.forEach(function (row) {
     var tr = document.createElement("tr");
-    row.forEach(function (cell) {
+    row.forEach(function (cell, idx) {
       var td = document.createElement("td");
-      td.textContent = cell;
+      if (idx === 0) td.appendChild(el("strong", cell));
+      else if (idx === 2) td.appendChild(el("span", cell, statusClass(cell)));
+      else td.textContent = cell;
       tr.appendChild(td);
     });
     staffBody.appendChild(tr);
   });
-  staff.appendChild(staffBody);
-  panel.appendChild(staff);
-  panel.appendChild(el("h2", "Students"));
-  var table = document.createElement("table");
-  table.className = "grid";
-  table.innerHTML = "<thead><tr><th>Student</th><th>Email</th><th>Status</th><th>Missing</th><th>Submitted</th><th>Graded</th><th>Average</th><th>Last active</th></tr></thead>";
-  var body = document.createElement("tbody");
-  TA_STUDENTS.forEach(function (row) {
-    var tr = document.createElement("tr");
-    row.forEach(function (cell) {
-      var td = document.createElement("td");
-      td.textContent = cell;
-      tr.appendChild(td);
-    });
-    body.appendChild(tr);
-  });
-  table.appendChild(body);
-  panel.appendChild(table);
-  panel.appendChild(el("p", "Showing 1–10 of 10", "meta"));
-  panel.appendChild(el("h2", "Voiceprint enrollment"));
-  panel.appendChild(el("p", "Enrolled 0/4 · Consented, no recording 0/4 · Not consented 4/4", "meta"));
+  var voice = document.getElementById("voice-rows");
   TA_VOICE.forEach(function (row) {
-    panel.appendChild(el("p", row[0] + " · " + row[1], "row"));
+    var line = el("div", "", "session-row");
+    line.appendChild(el("span", row[0], "session-name"));
+    line.querySelector(".session-name").style.minWidth = "0";
+    line.appendChild(el("span", row[1], "badge-draft"));
+    voice.appendChild(line);
   });
 }
 
