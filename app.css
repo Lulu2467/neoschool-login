@@ -178,18 +178,28 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .meta, .who { color: var(--secondary); font-size: 13px; line-height: 19.5px; }
 .status { color: var(--danger); font-size: 13px; }
 
-.course-list { list-style: none; margin: 22px 0 0; padding: 0; }
+.course-list { list-style: none; margin: 28px 0 0; padding: 0; }
 .course-list li {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px 0;
+  gap: 24px;
+  padding: 18px 0;
   border-top: 1px solid var(--line);
 }
+.course-list li > div { min-width: 0; flex: 1; }
 .course-list .code { margin: 0; color: var(--accent); font-size: 13px; font-weight: 500; line-height: 19.5px; }
-.course-list h2 { margin: 4px 0 0; font-size: 15px; }
-.course-list .when { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 19.5px; }
+.course-list h2 {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.course-list .when { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 19.5px; text-wrap: pretty; }
+.course-list .open { gap: 6px; }
+.course-list .open svg { display: block; }
 .open, button.open {
   flex: none;
   display: inline-flex;
@@ -208,13 +218,14 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 }
 .open:hover, button.open:hover { color: #fff; background: #000; }
 .chooser-foot {
-  margin-top: 8px;
-  padding-top: 14px;
+  margin-top: 4px;
+  padding-top: 18px;
   border-top: 1px dotted #d5dde3;
   color: var(--muted);
   font-size: 13px;
   line-height: 19.5px;
 }
+.chooser-foot .links a { white-space: nowrap; }
 .chooser-foot p { margin: 0 0 8px; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .links a, .links button { font-size: 13px; line-height: 19.5px; text-decoration: none; }
@@ -391,5 +402,6 @@ label { font-size: 13px; font-weight: 500; color: var(--label); }
   .back { top: 20px; left: 16px; }
   .top { margin: 24px 16px 0; }
   .course-list li, .row, .thread-tools { flex-direction: column; align-items: flex-start; }
+  .course-list .open { align-self: stretch; justify-content: center; }
   .instructors { display: none; }
 }

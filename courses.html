@@ -44,9 +44,12 @@
     var item = document.createElement("li");
     item.innerHTML =
       '<div><p class="code"></p><h2></h2><p class="when"></p></div>' +
-      '<a class="open">Open course →</a>';
-    item.querySelector(".code").textContent = course.codeLine;
-    item.querySelector("h2").textContent = course.heading;
+      '<a class="open">Open course <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>';
+    var name = course.heading;
+    var prefix = course.code + " · ";
+    if (name.indexOf(prefix) === 0) name = name.slice(prefix.length);
+    item.querySelector(".code").textContent = course.code;
+    item.querySelector("h2").textContent = name;
     item.querySelector(".when").textContent = course.schedule;
     var link = item.querySelector(".open");
     link.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
