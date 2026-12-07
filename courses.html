@@ -49,9 +49,7 @@
     item.querySelector(".when").textContent = String(course.schedule || "")
       .replace(/^Known lecture times:\s*/, "")
       .replace(/\s*·\s*Beijing time$/, "");
-    var code = item.querySelector(".code");
-    if (course.codeLine === course.heading) code.remove();
-    else code.textContent = course.codeLine;
+    item.querySelector(".code").textContent = course.code;
     var link = item.querySelector(".open");
     link.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
     link.setAttribute("aria-label", "Open course: " + course.heading);
