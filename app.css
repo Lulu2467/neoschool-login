@@ -653,6 +653,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   letter-spacing: -0.025em;
 }
 .board h2.mark { display: block; margin: 0 0 12px; font-size: 15px; font-weight: 650; letter-spacing: -0.015em; }
+.board .card p + .feed { margin-top: 14px; }
 .board .feed { display: flex; flex-direction: column; gap: 0; }
 .board .feed .note {
   background: transparent;
