@@ -178,16 +178,34 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .meta, .who { color: var(--secondary); font-size: 13px; line-height: 19.5px; }
 .status { color: var(--danger); font-size: 13px; }
 
-.course-list { list-style: none; margin: 28px 0 0; padding: 0; }
-.course-list li {
+.course-list {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
 }
-.course-list li > div { min-width: 0; flex: 1; }
+.course-list li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #f4f8fb;
+}
+.course-list .tile {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 72px;
+  border-radius: 12px;
+  background: #e7f2f8;
+  color: var(--accent);
+}
+.course-list .tile svg { width: 46px; height: 46px; }
+.course-list li > div { min-width: 0; }
 .course-list .code { margin: 0; color: var(--accent); font-size: 13px; font-weight: 500; line-height: 19.5px; }
 .course-list h2 {
   margin: 2px 0 0;
@@ -197,9 +215,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   line-height: 1.35;
   text-wrap: balance;
 }
-.course-list .when { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 19.5px; text-wrap: pretty; }
-.course-list .open { gap: 6px; }
-.course-list .open svg { display: block; }
+.course-list .when { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 19.5px; text-wrap: pretty; }
 .open, button.open {
   flex: none;
   display: inline-flex;
@@ -401,7 +417,9 @@ label { font-size: 13px; font-weight: 500; color: var(--label); }
   body:has(.signin) { padding: 32px 16px; }
   .back { top: 20px; left: 16px; }
   .top { margin: 24px 16px 0; }
-  .course-list li, .row, .thread-tools { flex-direction: column; align-items: flex-start; }
-  .course-list .open { align-self: stretch; justify-content: center; }
+  .row, .thread-tools { flex-direction: column; align-items: flex-start; }
+  .course-list li { grid-template-columns: 64px minmax(0, 1fr); }
+  .course-list .tile { width: 64px; height: 56px; }
+  .course-list .open { grid-column: 1 / -1; justify-self: stretch; }
   .instructors { display: none; }
 }
