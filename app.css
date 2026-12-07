@@ -586,7 +586,7 @@ input:focus, textarea:focus, input:focus-visible, textarea:focus-visible {
 .notice { border-top: 1px solid var(--line); padding: 14px 0; }
 .notice h2 { margin: 0 0 6px; font-size: 15px; }
 .badge { color: var(--danger); font-size: 12px; font-weight: 650; }
-body.home { background: linear-gradient(180deg, #d7eefb 0%, #eef7fc 46%, #f8fbfe 100%); }
+body.home { background: #ffffff; }
 body.home .home-shell {
   width: min(1160px, calc(100% - 64px));
   margin: 0 auto;
@@ -611,9 +611,9 @@ body.home .account > button {
   align-items: center;
   height: 34px;
   padding: 0 14px;
-  border: 1px solid rgba(62, 112, 156, .16);
+  border: 1px solid #e2e8ee;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .88);
+  background: #ffffff;
   color: var(--ink);
   text-decoration: none;
   font-size: 13px;
@@ -623,8 +623,8 @@ body.home .account > button {
 }
 body.home .tool-pill:hover,
 body.home .account > button:hover {
-  background: #fff;
-  border-color: rgba(60, 122, 148, .34);
+  background: #f6f9fb;
+  border-color: #cfd9e2;
   color: var(--ink);
 }
 body.home .account { margin-left: 0; }
@@ -636,13 +636,13 @@ body.home .home-split {
   align-items: stretch;
 }
 body.home .sheet {
-  background: #fff;
-  border: 1px solid rgba(62, 112, 156, .10);
-  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #e6ecf1;
+  border-radius: 20px;
   padding: 24px 26px;
   box-shadow:
-    0 20px 50px -28px rgba(62, 112, 156, .30),
-    0 4px 12px -8px rgba(62, 112, 156, .12);
+    0 1px 2px rgba(9, 9, 11, .03),
+    0 10px 28px -18px rgba(15, 23, 42, .08);
 }
 body.home .sheet-head {
   display: flex;
@@ -655,7 +655,7 @@ body.home .tag-pill {
   flex: none;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #eef6fb;
+  background: #eef6fa;
   color: var(--accent);
   font-size: 11px;
   font-weight: 650;
@@ -681,8 +681,8 @@ body.home .metrics div {
   min-width: 0;
   padding: 16px;
   border-radius: 14px;
-  background: #f4f8fb;
-  border: 1px solid rgba(62, 112, 156, .08);
+  background: #f7f9fb;
+  border: 1px solid #edf1f5;
 }
 body.home .metrics .m-label {
   display: block;
@@ -717,7 +717,7 @@ body.home .status-pill {
   width: max-content;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #eef3f6;
+  background: #f3f6f8;
   color: var(--secondary);
   font-size: 11px;
   font-weight: 650;
@@ -740,22 +740,22 @@ body.home .course-tile {
   flex-direction: column;
   min-height: 184px;
   padding: 20px 22px;
-  background: #fff;
-  border: 1px solid rgba(62, 112, 156, .10);
-  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e6ecf1;
+  border-radius: 18px;
   box-shadow:
-    0 18px 44px -26px rgba(62, 112, 156, .28),
-    0 4px 10px -6px rgba(62, 112, 156, .10);
+    0 1px 2px rgba(9, 9, 11, .03),
+    0 10px 24px -18px rgba(15, 23, 42, .08);
   color: inherit;
   text-decoration: none;
   transition: transform .18s cubic-bezier(.22, 1, .36, 1), border-color .18s ease, box-shadow .18s ease;
 }
 body.home .course-tile:hover {
   transform: translateY(-2px);
-  border-color: rgba(60, 122, 148, .30);
+  border-color: #c5d6e2;
   box-shadow:
-    0 24px 52px -26px rgba(62, 112, 156, .38),
-    0 6px 14px -8px rgba(62, 112, 156, .14);
+    0 4px 10px -4px rgba(9, 9, 11, .05),
+    0 16px 32px -18px rgba(15, 23, 42, .12);
 }
 body.home .course-tile .code {
   margin: 0;
@@ -837,16 +837,16 @@ body.home .upcoming .meta { margin: 3px 0 0; font-size: 13px; }
   border-radius: 50%;
   background: #fff;
   box-shadow:
-    0 10px 26px -8px rgba(62, 112, 156, .42),
-    0 2px 6px rgba(9, 9, 11, .08);
+    0 6px 20px -4px rgba(15, 23, 42, .16),
+    0 0 0 1px rgba(15, 23, 42, .06);
   overflow: hidden;
   transition: transform .18s cubic-bezier(.22, 1, .36, 1), box-shadow .18s ease;
 }
 .roland-launch:hover {
   transform: translateY(-2px) scale(1.03);
   box-shadow:
-    0 14px 30px -8px rgba(62, 112, 156, .52),
-    0 4px 10px rgba(9, 9, 11, .10);
+    0 10px 26px -6px rgba(15, 23, 42, .22),
+    0 0 0 1px rgba(15, 23, 42, .08);
 }
 .roland-launch img, .roland-top img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block; }
 body.asking .roland-launch,
