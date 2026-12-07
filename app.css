@@ -132,15 +132,7 @@ body:has(.signin) {
 }
 .signin .sent[hidden],
 .signin form[hidden] { display: none; }
-.signin:has(.sent:not([hidden])) h1,
-.signin:has(.sent:not([hidden])) .sub {
-  text-align: center;
-}
-.signin:has(.sent:not([hidden])) .sub {
-  max-width: 34ch;
-  margin: 10px auto 24px;
-  overflow-wrap: anywhere;
-}
+.signin:has(.sent:not([hidden])) .sub { overflow-wrap: anywhere; }
 .signin .sent > p:first-child { margin: 0; }
 .signin .sent a.open { width: 100%; }
 .signin .sent .links {
