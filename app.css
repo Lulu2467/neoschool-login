@@ -1034,13 +1034,13 @@ body .account > button.avatar-btn:hover {
 }
 body .account > button.avatar-btn[aria-expanded="true"] {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(60, 122, 148, .14);
+  box-shadow: none;
 }
 body .account > button.avatar-btn .avatar {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   background: #e8f1f5;
   color: var(--accent);

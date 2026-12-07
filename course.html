@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=14">
+<link rel="stylesheet" href="app.css?v=15">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -134,6 +134,11 @@
       var open = menu.hidden;
       menu.hidden = !open;
       button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (event) {
+      if (menu.hidden || button.parentNode.contains(event.target)) return;
+      menu.hidden = true;
+      button.setAttribute("aria-expanded", "false");
     });
   }
   toggle(document.getElementById("switch"), switchMenu);
