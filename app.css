@@ -1530,7 +1530,9 @@ body.course .bar-title {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.board .narrow-stack { max-width: 820px; display: flex; flex-direction: column; gap: 16px; }
+.board .narrow-stack { display: flex; flex-direction: column; gap: 16px; }
+.board .narrow-stack > .card,
+.board .desk-grid > .card { margin-top: 0; }
 .board .stats.stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .board .action-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .board .section-label { margin: 24px 0 12px; font-size: 16px; font-weight: 650; letter-spacing: -0.015em; color: var(--ink); }
