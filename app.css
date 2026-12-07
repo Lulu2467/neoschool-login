@@ -586,6 +586,87 @@ input:focus, textarea:focus, input:focus-visible, textarea:focus-visible {
 .notice { border-top: 1px solid var(--line); padding: 14px 0; }
 .notice h2 { margin: 0 0 6px; font-size: 15px; }
 .badge { color: var(--danger); font-size: 12px; font-weight: 650; }
+body.home { background: #f7f6f3; }
+body.home .top { margin-bottom: 8px; }
+body.home .home-actions { display: flex; gap: 8px; margin-left: auto; }
+body.home .account { margin-left: 0; }
+body.home main {
+  width: auto;
+  margin: 8px 56px 80px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.home h1 { margin: 0; font-size: 32px; letter-spacing: -0.03em; }
+body.home .lede { max-width: 62ch; margin: 8px 0 0; color: var(--muted); }
+body.home .links { margin: 12px 0 0; }
+body.home .home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .8fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+body.home .sheet {
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 14px 32px -22px rgba(24, 24, 27, .28);
+}
+body.home .sheet h2 { margin: 0; font-size: 22px; letter-spacing: -0.03em; text-wrap: balance; }
+body.home .quiet {
+  margin: 8px 0 0;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+body.home .sheet > p { max-width: 62ch; }
+body.home .metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+body.home .metrics div {
+  min-width: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f4f3f0;
+}
+body.home .metrics strong { font-size: 28px; letter-spacing: -0.03em; }
+body.home .metrics span { display: block; margin-top: 2px; color: var(--secondary); font-size: 12px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
+body.home .metrics span + span { margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+body.home .sheet .open { margin-top: 16px; }
+body.home .section { margin: 32px 0 14px; font-size: 18px; }
+body.home .course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+body.home .course-tile {
+  display: flex;
+  flex-direction: column;
+  min-height: 196px;
+  padding: 18px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 14px 32px -22px rgba(24, 24, 27, .28);
+  color: inherit;
+  text-decoration: none;
+}
+body.home .course-tile .code { margin: 0; color: var(--accent); font-size: 13px; font-weight: 600; }
+body.home .course-tile h3 { margin: 8px 0 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
+body.home .course-tile:hover h3 { color: var(--accent); }
+body.home .course-tile .meta { margin-top: auto; padding-top: 16px; }
+body.home .meter-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 12px 0 0; }
+body.home .meter-row span { color: var(--secondary); font-size: 12px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
+body.home .meter { display: block; width: 72px; height: 4px; margin-top: 8px; border-radius: 999px; background: #e6e2da; overflow: hidden; }
+body.home .meter b { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+body.home .meter-row strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+body.home .upcoming .row { align-items: flex-start; }
+body.home .upcoming h3 { font-size: 15px; }
+body.home .upcoming .quiet { margin: 4px 0 0; white-space: nowrap; }
 .course-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -838,4 +919,8 @@ label { font-size: 13px; font-weight: 500; color: var(--label); }
   .course-list li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .course-list .open { justify-self: stretch; margin-top: 0; }
   .instructors { display: none; }
+  body.home main { margin-left: 16px; margin-right: 16px; }
+  body.home .home-split,
+  body.home .course-grid,
+  body.home .metrics { grid-template-columns: 1fr; }
 }
