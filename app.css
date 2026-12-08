@@ -2560,6 +2560,74 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-note { margin: 12px 0 0; color: var(--secondary); font-size: 13px; }
 .exam-steps { margin: 0; padding-left: 18px; }
 .exam-steps li { margin: 8px 0; line-height: 1.5; }
+.exam-receipt { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 16px; }
+.exam-receipt > div:nth-child(2) { flex: 1; min-width: 200px; }
+.exam-receipt .exam-pills { margin-left: auto; align-self: center; }
+.exam-seal {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e7f6ee;
+  color: #1a7f37;
+  font-size: 18px;
+  font-weight: 700;
+}
+.exam-kicker-ok { color: #1a7f37; }
+.exam-receipt h1 { margin: 2px 0 6px; }
+.exam-receipt .meta { margin: 0; }
+.exam-result-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, .72fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 16px;
+}
+.exam-stack { display: flex; flex-direction: column; gap: 14px; }
+.exam-tl-row { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 12px; }
+.exam-tl-row + .exam-tl-row { margin-top: 16px; }
+.exam-tl-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border: 2px solid #d0d7de;
+  border-radius: 50%;
+  background: #fff;
+}
+.exam-tl-dot.is-on { border-color: #1a7f37; background: #1a7f37; }
+.exam-tl-row strong { display: block; font-size: 14px; font-weight: 650; }
+.exam-tl-row span { display: block; margin-top: 2px; color: var(--secondary); font-size: 13px; line-height: 1.45; }
+.exam-wait { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid #e6ecf1; }
+.exam-wait:first-of-type { padding-top: 0; border-top: 0; }
+.exam-wait strong { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; }
+.exam-wait em { color: var(--secondary); font-style: normal; font-size: 13px; white-space: nowrap; }
+.exam-bar + .exam-bar { margin-top: 14px; }
+.exam-bar p { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 6px; font-size: 13px; }
+.exam-bar p b { font-weight: 650; }
+.exam-track { height: 8px; overflow: hidden; border-radius: 999px; background: #f3f4f6; }
+.exam-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.exam-stack .open,
+.exam-stack .ghost { width: 100%; }
+.exam-score { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.exam-score-num { font-size: 48px; font-weight: 650; letter-spacing: -0.04em; line-height: 1; }
+.exam-score-num span { color: var(--secondary); font-size: 22px; font-weight: 550; }
+.exam-grade {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #f4f5f6;
+  font-size: 22px;
+  font-weight: 700;
+}
+.exam-histo { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-top: 16px; }
+.exam-histo div { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: 100%; }
+.exam-histo i { display: block; width: 100%; border-radius: 6px 6px 2px 2px; background: #e7e8ea; }
+.exam-histo .is-you i { background: #09090b; }
+.exam-histo span { color: var(--secondary); font-size: 11px; font-weight: 600; text-align: center; }
 .exam-back { margin-bottom: 14px; }
 #exam-detail .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .exam-brief { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, .7fr); gap: 28px; align-items: stretch; }
@@ -2737,6 +2805,7 @@ body.course .panel .exam-brief > .card { display: flex; flex-direction: column; 
   .roland-sheet { width: 100%; min-width: 0; }
   .board .search-wrap { flex: none; width: 100%; max-width: none; }
   .exam-brief, .exam-run, .exam-meta { grid-template-columns: 1fr 1fr; }
+  .exam-result-grid { grid-template-columns: 1fr; }
   .exam-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
   .exam-stat:nth-child(2)::after { display: none; }
   .course-list li { grid-template-columns: minmax(0, 1fr); gap: 14px; }

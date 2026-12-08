@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=99">
+<link rel="stylesheet" href="app.css?v=100">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -847,8 +847,58 @@
       var root = document.getElementById("exam-result");
       var kept = answeredCount();
       var missed = QUESTIONS.length - kept;
-      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-result-back'>Back to Exams</button><div class='head'><div><p class='exam-kicker'>Submitted</p><h1>Submission received</h1><p>Nov 26, 2026 · 15:14 (UTC+8) · Receipt EXM-311-0A72F · Attempt 1 of 1 used · Autosave stopped</p></div></div><section class='card'><h2>Grading progress</h2><ol class='exam-steps'><li>Submission locked · 15:14. " + kept + " answers captured, " + missed + " unanswered.</li><li>Section A auto-graded · 36 / 40. 2 of 8 single-choice items incorrect. Answer key visible after the window closes.</li><li>Section B queued for manual review. TA review within 3 working days · rubric feedback per item.</li><li>Grades update. Score posts automatically to Grades and mirrors into Assignments &amp; exams.</li></ol></section>";
+      root.innerHTML = ""
+        + "<button class='ghost exam-back' type='button' id='exam-result-back'>Back to Exams</button>"
+        + "<div id='exam-receipt'>"
+        + "<section class='card exam-receipt'><div class='exam-seal' aria-hidden='true'>✓</div><div><p class='exam-kicker exam-kicker-ok'>Submitted</p><h1>Submission received</h1><p class='meta'>Nov 26, 2026 · 15:14 (UTC+8) · Receipt EXM-311-0A72F</p></div><div class='exam-pills'><span class='exam-pill submitted'>Attempt 1 of 1 used</span><span class='exam-pill neutral'>Autosave stopped</span></div></section>"
+        + "<div class='exam-result-grid'><div class='exam-stack'>"
+        + "<section class='card'><h2>Grading progress</h2>"
+        + "<div class='exam-tl-row'><i class='exam-tl-dot is-on'></i><div><strong>Submission locked · 15:14</strong><span>" + kept + " answers captured, " + missed + " unanswered.</span></div></div>"
+        + "<div class='exam-tl-row'><i class='exam-tl-dot is-on'></i><div><strong>Section A auto-graded · 36 / 40</strong><span>2 of 8 single-choice items incorrect. Answer key visible after the window closes.</span></div></div>"
+        + "<div class='exam-tl-row'><i class='exam-tl-dot'></i><div><strong>Section B queued for manual review</strong><span>TA review within 3 working days · rubric feedback per item.</span></div></div>"
+        + "<div class='exam-tl-row'><i class='exam-tl-dot'></i><div><strong>Grades update</strong><span>Score posts automatically to Grades and mirrors into Assignments &amp; exams.</span></div></div>"
+        + "</section>"
+        + "<section class='card'><h2>While you wait</h2>"
+        + "<div class='exam-wait'><span class='exam-pill neutral'>Exam</span><strong>Midterm discussion thread opened</strong><em>Thread in Discussions</em></div>"
+        + "<div class='exam-wait'><span class='exam-pill open'>Open</span><strong>Session 7 materials published</strong><em>In Course Content</em></div>"
+        + "</section></div>"
+        + "<aside class='exam-stack'>"
+        + "<section class='card'><h2>Section A snapshot</h2>"
+        + "<div class='exam-bar'><p><span>Section A · auto</span><b>36 / 40</b></p><div class='exam-track'><i style='width:90%'></i></div></div>"
+        + "<div class='exam-bar'><p><span>Section B · pending</span><b>— / 60</b></p><div class='exam-track'><i style='width:0%'></i></div></div>"
+        + "<p class='exam-note'>Provisional total updates the moment manual review is released.</p></section>"
+        + "<section class='card'><h2>Need help?</h2><p>Report a technical issue within 24 hours to keep the attempt valid.</p><button class='ghost' type='button' id='exam-report'>Report an issue</button><p class='exam-note' id='exam-report-note' hidden></p></section>"
+        + "<button class='open' type='button' id='exam-final'>View final result →</button>"
+        + "</aside></div></div>"
+        + "<div id='exam-graded' hidden>"
+        + "<div class='head'><div><p class='exam-kicker'>Exam · Midterm · Session 6</p><h1>Midterm Exam — Phase 2 · Result</h1><p>Released Nov 29, 2026 · manual review completed · posted to Grades as the 25% assessment component.</p></div><div class='exam-pills'><span class='exam-pill submitted'>Graded</span><span class='exam-pill submitted'>Posted to Grades</span></div></div>"
+        + "<div class='exam-result-grid'><div class='exam-stack'>"
+        + "<section class='card'><div class='exam-score'><div><p class='exam-score-num'>88<span> / 100</span></p><div class='exam-pills' style='margin-top:12px'><span class='exam-pill submitted'>B+ · 3.3</span><span class='exam-pill neutral'>Top 24% of 41 submissions</span><span class='exam-pill neutral'>Above class median 81</span></div></div><div class='exam-grade'>B+</div></div>"
+        + "<div class='exam-bar' style='margin-top:22px'><p><span>Section A · single choice</span><b>36 / 40</b></p><div class='exam-track'><i style='width:90%'></i></div></div>"
+        + "<div class='exam-bar'><p><span>Section B · short answer</span><b>52 / 60</b></p><div class='exam-track'><i style='width:87%'></i></div></div>"
+        + "<p class='exam-note'>Attempt closed · your answers are locked. Appeal window closes Dec 3.</p></section>"
+        + "<section class='card'><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p>"
+        + "<div class='exam-histo'><div><i style='height:34%'></i><span>F</span></div><div><i style='height:52%'></i><span>D</span></div><div><i style='height:74%'></i><span>C</span></div><div><i style='height:96%'></i><span>B</span></div><div class='is-you'><i style='height:66%'></i><span>You · B+</span></div><div><i style='height:44%'></i><span>A−</span></div><div><i style='height:24%'></i><span>A</span></div></div></section>"
+        + "</div><aside class='exam-stack'>"
+        + "<section class='card'><h2>Record</h2><div class='exam-glance-grid'><div><span>Attempts used</span><strong>1 of 1</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 26 · 15:14</strong></div><div><span>Weight applied</span><strong>25%</strong></div></div></section>"
+        + "<button class='ghost' type='button' id='exam-review'>Review answers</button><p class='exam-note' id='exam-review-note' hidden></p>"
+        + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p>"
+        + "</aside></div></div>";
       document.getElementById("exam-result-back").addEventListener("click", function () { showExam("list"); renderCards(); });
+      document.getElementById("exam-report").addEventListener("click", function () {
+        var note = document.getElementById("exam-report-note");
+        note.hidden = false;
+        note.textContent = "Support ticket created (prototype).";
+      });
+      document.getElementById("exam-final").addEventListener("click", function () {
+        document.getElementById("exam-receipt").hidden = true;
+        document.getElementById("exam-graded").hidden = false;
+      });
+      document.getElementById("exam-review").addEventListener("click", function () {
+        var note = document.getElementById("exam-review-note");
+        note.hidden = false;
+        note.textContent = "Answer review opens read-only (prototype).";
+      });
     }
     function openConfirm() {
       document.getElementById("exam-n-answered").textContent = String(answeredCount());
