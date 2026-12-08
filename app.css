@@ -2384,8 +2384,6 @@ body.course .bar-title {
 a.session-row { text-decoration: none; color: inherit; }
 .board .group-head > .ghost { margin-left: auto; }
 .board .inline-form { display: flex; align-items: center; gap: 10px; margin-top: 12px; max-width: 420px; }
-.exam-head { margin: 0 0 18px; }
-.exam-home h1 { margin: 0; }
 .exam-summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
