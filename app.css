@@ -2336,7 +2336,7 @@ dialog {
   border-radius: 28px;
   background: #fff;
   color: var(--ink);
-  box-shadow: 0 30px 70px -28px rgba(62, 112, 156, .38);
+  box-shadow: 0 30px 70px -28px rgba(9, 9, 11, .28);
 }
 dialog::backdrop { background: rgba(9, 9, 11, .28); }
 dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
