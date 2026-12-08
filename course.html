@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=65">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=67">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -363,7 +363,8 @@
   } else if (tab === "assignments") {
     panel.innerHTML = "<section class='card'><h1>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p></section>";
   } else if (tab === "exams" && machine) {
-    panel.innerHTML = "<div id='exam-list'><div class='head'><div><h1>Exams</h1><p>Closed-book attempts for this course. Answers stay on this page.</p></div></div><div class='exam-summary' id='exam-summary'></div><div class='filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All</button><button type='button' data-filter='open' aria-pressed='false'>Open</button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming</button><button type='button' data-filter='completed' aria-pressed='false'>Completed</button></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-run'><aside class='card exam-side'><p class='exam-timer' id='exam-timer'>00:45:00</p><p class='meta' id='exam-timer-note'>Time remaining</p><div class='exam-pal' id='exam-pal'></div><p class='meta' id='exam-save'>Not saved yet</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></aside><section class='card exam-question'><p class='meta' id='exam-progress'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>After you submit you cannot re-enter, edit these answers, or start another attempt. Unanswered items score zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog>";
+    document.body.classList.add("is-exam");
+    panel.innerHTML = "<div id='exam-list' class='exam-home'><div class='exam-head'><h1>Exams</h1></div><div class='exam-summary' id='exam-summary'></div><div class='exam-filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All <span data-count='all'></span></button><button type='button' data-filter='open' aria-pressed='false'>Open now <span data-count='open'></span></button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming <span data-count='upcoming'></span></button><button type='button' data-filter='completed' aria-pressed='false'>Completed <span data-count='completed'></span></button></div><div class='exam-schedule'><h2>Exam schedule</h2><span class='exam-count' id='exam-count'></span></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-run'><aside class='card exam-side'><p class='exam-timer' id='exam-timer'>00:45:00</p><p class='meta' id='exam-timer-note'>Time remaining</p><div class='exam-pal' id='exam-pal'></div><p class='meta' id='exam-save'>Not saved yet</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></aside><section class='card exam-question'><p class='meta' id='exam-progress'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>After you submit you cannot re-enter, edit these answers, or start another attempt. Unanswered items score zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog>";
     var QUESTIONS = [
       { sec: "A", type: "Single choice", pts: 5, key: 1, stem: "A model that fits the training set closely and then misses new data is best described as:", options: ["Underfitting", "Overfitting", "A balanced fit", "A missing label"] },
       { sec: "A", type: "Single choice", pts: 5, key: 2, stem: "Which split is held back to estimate performance on unseen data?", options: ["Training set", "Validation set", "Test set", "The full dataset"] },
@@ -388,6 +389,7 @@
     var tick = null;
     var examFilter = "all";
     var reviewAsked = false;
+    var accommodationAsked = false;
     function filled(value) { return value !== null && String(value).trim() !== ""; }
     function hasWork(index) { return filled(answers[index]) || (files[index] && files[index].length > 0); }
     function answeredCount() {
@@ -410,26 +412,66 @@
         document.getElementById("exam-" + id).hidden = id !== name;
       });
     }
-    function paintSummary() {
+    function examTotals() {
       var open = submitted ? 0 : 1;
       var done = submitted ? 1 : 0;
-      document.getElementById("exam-summary").innerHTML = "<div><span>Open</span><strong>" + open + "</strong></div><div><span>Upcoming</span><strong>1</strong></div><div><span>Completed</span><strong>" + done + "</strong></div>";
+      return { all: open + 1 + done, open: open, upcoming: 1, completed: done };
+    }
+    function examPill(kind, text, dot) {
+      var span = document.createElement("span");
+      span.className = "exam-pill " + kind;
+      if (dot) span.appendChild(document.createElement("i"));
+      span.appendChild(document.createTextNode(text));
+      return span;
+    }
+    function examMeta(grid, label, value, soft) {
+      var cell = document.createElement("div");
+      var name = document.createElement("span");
+      name.textContent = label;
+      var strong = document.createElement("strong");
+      strong.textContent = value;
+      if (soft) strong.className = "is-soft";
+      cell.appendChild(name);
+      cell.appendChild(strong);
+      grid.appendChild(cell);
+    }
+    function examLinks(parent, parts) {
+      var line = document.createElement("p");
+      line.className = "exam-links";
+      parts.forEach(function (part, index) {
+        if (index) {
+          var arrow = document.createElement("span");
+          arrow.className = "exam-arrow";
+          arrow.textContent = "→";
+          line.appendChild(arrow);
+        }
+        var span = document.createElement("span");
+        if (part.ref) span.className = "exam-ref";
+        span.textContent = part.text;
+        line.appendChild(span);
+      });
+      parent.appendChild(line);
     }
     function renderCards() {
-      paintSummary();
+      var totals = examTotals();
+      document.getElementById("exam-summary").innerHTML = "<div class='exam-stat'><span>Open now</span><strong class='is-open'>" + totals.open + "</strong></div><div class='exam-stat'><span>Upcoming</span><strong class='is-due'>" + totals.upcoming + "</strong></div><div class='exam-stat'><span>Completed</span><strong class='is-done'>" + totals.completed + "</strong></div><div class='exam-stat'><span>Graded weight posted</span><strong class='is-weight'>—</strong></div>";
+      document.querySelectorAll("#exam-filters [data-count]").forEach(function (span) {
+        span.textContent = totals[span.getAttribute("data-count")];
+      });
       var cards = [
         submitted
-          ? { state: "completed", kicker: "Exam · Session 6", title: "Midterm Exam", copy: "This attempt is locked. Section A is scored here. Section B waits for review. The total is not published to Grades yet.", meta: ["45 min", "50 points", "1 of 1 used"], actions: [
-            { label: "View result", primary: true, run: function () { renderResult(); showExam("result"); } },
-            { label: "Review answers", run: renderReview },
-            { label: "Request review", run: function () { reviewAsked = true; renderCards(); } }
-          ] }
-          : { state: "open", kicker: "Exam · Session 6", title: "Midterm Exam", copy: "Covers the published midterm. Closed book, one attempt. Section A is four single-choice items. Section B is two short answers.", meta: ["45 min once you begin", "50 points", "1 attempt"], actions: [
-            { label: "Check in", primary: true, run: function () { renderDetail(true); showExam("detail"); } }
-          ] },
-        { state: "upcoming", kicker: "Exam · Final module", title: "Final", copy: "Session 11 is scheduled and not open. The timer does not start from this card.", meta: ["Not open yet", "One attempt when the window opens"], actions: [
-          { label: "View details", run: function () { renderDetail(false); showExam("detail"); } }
-        ] }
+          ? { state: "completed", tone: "resolved", kicker: ["Exam · Midterm", "Session 6"], title: "Midterm Exam", copy: "This attempt is locked. Section A is scored on this page. Section B waits for review. The total is not in Grades yet.", pills: [["submitted", "Completed", false], ["neutral", "Not in Grades", false]], fields: [["Exam window", "Nov 20 · 09:00 (UTC+8)"], ["Duration", "45 min"], ["Points", "50"], ["Weight", "Not posted"], ["Attempts", "1 of 1 used", true]], links: [{ text: "Score stays on" }, { text: "This attempt", ref: true }, { text: "Grades", ref: true }], actions: [
+            { label: "View result", kind: "primary", run: function () { renderResult(); showExam("result"); } },
+            { label: "Review answers", kind: "", run: renderReview },
+            { label: "Request review", kind: "quiet", run: function () { reviewAsked = true; renderCards(); } }
+          ], note: reviewAsked ? "Review request stays on this page. Scores are not published yet." : "" }
+          : { state: "open", tone: "is-open", kicker: ["Exam · Midterm", "Session 6"], title: "Midterm Exam", copy: "Covers the published midterm. Closed book, one attempt. Section A is four single-choice items. Section B is two short answers.", pills: [["open", "Open now", true]], fields: [["Exam window", "Nov 20 · 09:00 (UTC+8)"], ["Duration", "45 min"], ["Points", "50"], ["Weight", "Not posted"], ["Attempts", "1 of 1", true]], links: [{ text: "Linked to" }, { text: "Session 6", ref: true }, { text: "Announcement “关于期中考试时间公布”", ref: true }, { text: "Posts to Grades", ref: true }], actions: [
+            { label: "Check in & start", kind: "primary", run: function () { renderDetail(true); showExam("detail"); } },
+            { label: "Request accommodation", kind: "quiet", run: function () { accommodationAsked = true; renderCards(); } }
+          ], note: accommodationAsked ? "Accommodation request stays on this page." : "" },
+        { state: "upcoming", tone: "", kicker: ["Exam · Final", "Session 11"], title: "Final Exam", copy: "Session 11 is scheduled and not open. Closed book, one attempt. The timer does not start from this card.", pills: [["upcoming", "Upcoming", true], ["neutral", "Not open", false]], fields: [["Exam window", "Not open yet"], ["Duration", "—"], ["Points", "—"], ["Weight", "Not posted"], ["Attempts", "1 when open", true]], links: [{ text: "Opens with" }, { text: "Session 11", ref: true }], actions: [
+          { label: "View details", kind: "", run: function () { renderDetail(false); showExam("detail"); } }
+        ], note: "" }
       ];
       var box = document.getElementById("exam-cards");
       box.innerHTML = "";
@@ -438,50 +480,56 @@
         if (examFilter !== "all" && card.state !== examFilter) return;
         shown += 1;
         var article = document.createElement("article");
-        article.className = "card exam-card";
+        article.className = "exam-card" + (card.tone ? " " + card.tone : "");
+        var top = document.createElement("div");
+        top.className = "exam-card-top";
         var kicker = document.createElement("p");
-        kicker.className = "meta";
-        kicker.textContent = card.kicker;
+        kicker.className = "exam-kicker";
+        kicker.appendChild(document.createTextNode(card.kicker[0]));
+        var dot = document.createElement("i");
+        kicker.appendChild(dot);
+        kicker.appendChild(document.createTextNode(card.kicker[1]));
+        var pills = document.createElement("div");
+        pills.className = "exam-pills";
+        card.pills.forEach(function (item) { pills.appendChild(examPill(item[0], item[1], item[2])); });
+        top.appendChild(kicker);
+        top.appendChild(pills);
         var title = document.createElement("h2");
         title.textContent = card.title;
-        var status = document.createElement("span");
-        status.className = "state-pill" + (card.state === "open" ? " exam-open" : "");
-        status.textContent = card.state === "open" ? "Open" : card.state === "upcoming" ? "Upcoming" : "Completed";
         var copy = document.createElement("p");
+        copy.className = "exam-desc";
         copy.textContent = card.copy;
-        var meta = document.createElement("p");
-        meta.className = "meta";
-        meta.textContent = card.meta.join(" · ");
-        article.appendChild(kicker);
-        var row = document.createElement("div");
-        row.className = "exam-card-top";
-        row.appendChild(title);
-        row.appendChild(status);
-        article.appendChild(row);
+        var grid = document.createElement("div");
+        grid.className = "exam-meta";
+        card.fields.forEach(function (field) { examMeta(grid, field[0], field[1], field[2]); });
+        article.appendChild(top);
+        article.appendChild(title);
         article.appendChild(copy);
-        article.appendChild(meta);
+        article.appendChild(grid);
+        examLinks(article, card.links);
         var actions = document.createElement("div");
         actions.className = "exam-actions";
         card.actions.forEach(function (action) {
           var button = document.createElement("button");
           button.type = "button";
-          button.className = action.primary ? "open" : "ghost";
+          button.className = "exam-btn" + (action.kind ? " is-" + action.kind : "");
           button.textContent = action.label;
           button.addEventListener("click", action.run);
           actions.appendChild(button);
         });
         article.appendChild(actions);
-        if (card.state === "completed" && reviewAsked) {
+        if (card.note) {
           var note = document.createElement("p");
-          note.className = "meta";
-          note.textContent = "Review request stays on this page. Scores are not published yet.";
+          note.className = "exam-note";
+          note.textContent = card.note;
           article.appendChild(note);
         }
         box.appendChild(article);
       });
+      document.getElementById("exam-count").textContent = shown + (shown === 1 ? " item" : " items");
       if (!shown) {
         var empty = document.createElement("p");
-        empty.className = "note";
+        empty.className = "exam-note";
         empty.textContent = "Nothing in this filter.";
         box.appendChild(empty);
       }
