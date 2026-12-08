@@ -1161,16 +1161,18 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .board .item-primary {
   height: 30px;
   padding: 0 12px;
-  border: 1px solid #d3e4ec;
+  border: 1px solid #e2e8ee;
   border-radius: 8px;
-  background: #e7f3f7;
-  color: var(--accent);
+  background: #ffffff;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
-  transition: background .15s ease, border-color .15s ease;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
-.board .item-primary:hover { background: #dceef4; border-color: #c5d8e2; }
+.board .item-row:hover .item-primary,
+.board .item-primary:focus-visible { background: #e7f3f7; border-color: #d3e4ec; color: var(--accent); }
+.board .item-primary:hover { background: #dceef4; border-color: #c5d8e2; color: var(--accent); }
 .board .item-icon {
   display: grid;
   place-items: center;
