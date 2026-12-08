@@ -1145,7 +1145,6 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   resize: none;
 }
 .tieba-field textarea:focus { background: transparent; border-color: transparent; box-shadow: none; }
-.tieba-field .ghost,
 .tieba-field .open {
   height: 32px;
   padding: 0 14px;
