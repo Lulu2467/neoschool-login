@@ -1585,6 +1585,22 @@ body.asking .roland-launch { visibility: hidden; }
   white-space: nowrap;
 }
 .group-note[hidden] { display: none; }
+.chat { display: flex; flex-direction: column; gap: 16px; }
+.chat:empty { display: none; }
+.turn { display: flex; align-items: flex-start; gap: 10px; max-width: 100%; }
+.turn.mine { justify-content: flex-end; }
+.turn.mine > div {
+  max-width: min(420px, 85%);
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f4f5f6;
+}
+.turn p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.turn.reply { max-width: 85%; }
+.turn.reply img { width: 28px; height: 28px; border-radius: 50%; flex: none; }
+.turn.reply > div { min-width: 0; padding-top: 4px; }
+.turn.pending p { color: var(--secondary); }
+.turn .file-chip { margin-top: 6px; }
 .group-wait { color: var(--secondary); }
 .group-need { color: var(--ink); }
 .roland .modes button {

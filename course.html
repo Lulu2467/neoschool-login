@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=45">
+<link rel="stylesheet" href="app.css?v=47">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -53,9 +53,9 @@
         <button type="button" id="mode-group" aria-pressed="false">Group Q&amp;A</button>
       </div>
     </div>
-    <div class="roland-log">
+    <div class="roland-log" id="roland-log">
       <p class="group-note" id="group-note" hidden><span class="group-wait">同学 / 专家头像待开通</span><span class="group-need">Select at least two avatars to ask the group.</span></p>
-      <p class="status" id="roland-status"></p>
+      <div class="chat" id="roland-chat"></div>
     </div>
     <div class="dock">
       <form class="composer" id="roland-form">
@@ -1016,16 +1016,65 @@
     fileInput.value = "";
     renderFiles();
   });
+  var chat = document.getElementById("roland-chat");
+  var chatLog = document.getElementById("roland-log");
+  function scrollChat() {
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  function addTurn(kind, text, files) {
+    var turn = document.createElement("div");
+    turn.className = "turn " + kind;
+    if (kind === "reply") {
+      var avatar = document.createElement("img");
+      avatar.src = "roland.png?v=2";
+      avatar.alt = "";
+      turn.appendChild(avatar);
+    }
+    var body = document.createElement("div");
+    if (text) {
+      var line = document.createElement("p");
+      line.textContent = text;
+      body.appendChild(line);
+    }
+    (files || []).forEach(function (name) {
+      var chip = document.createElement("span");
+      chip.className = "file-chip";
+      chip.textContent = name;
+      body.appendChild(chip);
+    });
+    turn.appendChild(body);
+    chat.appendChild(turn);
+    scrollChat();
+    return turn;
+  }
+  function previewReply(depth, text, names) {
+    var files = names.length ? " The file stays on this page: " + names.join(", ") + "." : "";
+    if (document.getElementById("mode-group").getAttribute("aria-pressed") === "true") {
+      return "Group Q&A still needs a second avatar, so this preview cannot answer as a group." + files;
+    }
+    var topic = text ? "“" + text + "”" : "that";
+    if (depth === "Quick") return "Quick preview of " + topic + ". A short answer would go here." + files;
+    if (depth === "Deep thinking") return "Deeper preview of " + topic + ". I would check the course materials, then explain the reasoning." + files;
+    return "Detailed preview of " + topic + ". I would restate the question, point to the session, then explain it step by step." + files;
+  }
   document.getElementById("roland-form").addEventListener("submit", function (event) {
     event.preventDefault();
-    if (question.value.trim() === "" && localFiles.length === 0) return;
+    var text = question.value.trim();
     var names = localFiles.map(function (file) { return file.name; });
-    document.getElementById("roland-status").textContent = names.length
-      ? "Attached locally: " + names.join(", ") + ". This stays on this page."
-      : "This question stays on this page.";
+    if (text === "" && names.length === 0) return;
+    addTurn("mine", text, names);
+    var pending = addTurn("reply", "Writing…");
+    pending.classList.add("pending");
+    var depth = depthValue.textContent;
+    var wait = depth === "Quick" ? 450 : depth === "Deep thinking" ? 1200 : 800;
     localFiles = [];
     question.value = "";
     renderFiles();
+    setTimeout(function () {
+      pending.classList.remove("pending");
+      pending.querySelector("p").textContent = previewReply(depth, text, names);
+      scrollChat();
+    }, wait);
   });
 })();
 </script>
