@@ -810,10 +810,6 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   color: var(--ink);
   transition: background .15s ease, border-color .15s ease;
 }
-.board .toolbar-search:focus {
-  background: #ffffff;
-  border-color: #09090b;
-}
 .filter-bar {
   position: relative;
   display: flex;
@@ -1274,7 +1270,6 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   background: #f8fafc;
   font-size: 13.5px;
 }
-.board .talk .search:focus { background: #ffffff; border-color: var(--ink); }
 .board .threads {
   display: flex;
   flex-direction: column;
@@ -1454,7 +1449,6 @@ button.tieba-plus:hover { background: #e7e8ea; }
   background: #f8fafc;
   font-size: 14px;
 }
-.board .talk textarea:focus { background: #ffffff; border-color: var(--ink); }
 .board .tieba-field textarea,
 .board .tieba-field textarea:focus {
   flex: 1;
@@ -1575,7 +1569,6 @@ button.tieba-plus:hover { background: #e7e8ea; }
 }
 textarea { height: auto; padding: 12px 14px; }
 input:focus, textarea:focus, input:focus-visible, textarea:focus-visible {
-  border-color: transparent;
   box-shadow: none;
   outline: none;
 }
@@ -2325,13 +2318,6 @@ dialog .methods button[aria-pressed="true"] { background: #09090b; color: #fff; 
 }
 .thread-dialog input[type="text"] { height: 40px; }
 .thread-dialog textarea { min-height: 148px; line-height: 1.55; resize: vertical; }
-.thread-dialog input[type="text"]:focus,
-.thread-dialog textarea:focus,
-.thread-dialog input[type="text"]:focus-visible,
-.thread-dialog textarea:focus-visible {
-  border-color: var(--ink);
-  outline: none;
-}
 .thread-dialog .is-invalid,
 .thread-dialog .is-invalid:focus,
 .thread-dialog input.is-invalid:focus,
@@ -2439,9 +2425,7 @@ body.course .bar-title {
   transition: background .15s ease, border-color .15s ease;
 }
 .board .textarea-field { height: auto; min-height: 96px; padding: 10px 12px; line-height: 1.5; resize: vertical; }
-.board .input-field:focus,
-.board .select-field:focus,
-.board .textarea-field:focus { background: #ffffff; border-color: var(--ink); }
+.board .select-field:focus-visible { outline: none; }
 .board .setting-list { display: flex; flex-direction: column; margin-top: 12px; border: 1px solid #edf1f5; border-radius: 12px; overflow: hidden; }
 .board .setting-row {
   display: flex;
