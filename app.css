@@ -1074,7 +1074,8 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   overflow: hidden;
 }
 .board .threads .meta { font-size: 12px; line-height: 1.4; }
-.board #detail { overflow: auto; }
+.board #detail { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.tieba-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; }
 .board .detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .board .detail-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
 .tieba-author { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
@@ -1125,7 +1126,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .tieba-sort { display: flex; gap: 2px; margin-left: auto; }
 .tieba-sort button { height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12px; }
 .tieba-sort button[aria-pressed="true"] { background: #f3f4f6; color: var(--ink); }
-.tieba-compose { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.tieba-compose { display: flex; align-items: center; gap: 10px; flex: none; margin-top: 12px; padding-top: 12px; padding-right: 48px; border-top: 1px solid #f0f2f4; }
 .tieba-compose textarea {
   flex: 1;
   width: auto;
@@ -1150,7 +1151,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .tieba-back { padding: 0; font-size: 13px; font-weight: 500; }
 .tieba-back:hover { color: var(--ink); }
 .tieba-empty { margin: 8px 0 0; color: var(--secondary); font-size: 13px; }
-.tieba-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 10px; }
+.tieba-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex: none; margin-top: 10px; padding-right: 48px; }
 .tieba-actions .ghost,
 .tieba-actions .open {
   height: 36px;
@@ -2273,6 +2274,8 @@ a.session-row { text-decoration: none; color: inherit; }
   .board .dash, .board .meta-row, .board .stats, .board .stats.pair, .board .stats.stats-4, .board .talk, .board .desk-grid { grid-template-columns: 1fr; }
   .board .talk { height: auto; }
   .board .talk > .card { height: auto; overflow: visible; }
+  .board #detail,
+  .tieba-scroll { overflow: visible; }
   .board .threads { max-height: 420px; }
   .board .identity .meta-row { flex-direction: column; gap: 14px; }
   .board .identity .meta-row > div:last-child { max-width: none; }
