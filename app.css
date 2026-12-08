@@ -2387,17 +2387,16 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-head { margin: 0 0 18px; }
 .exam-home h1 { margin: 0; }
 .exam-summary {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  gap: 0;
   margin: 0 0 14px;
-  padding: 16px 22px;
+  padding: 16px 0;
   background: #ffffff;
   border: 1px solid #e6ecf1;
   border-radius: 14px;
 }
-.exam-stat { position: relative; padding: 0 22px 0 0; margin-right: 22px; text-align: center; }
+.exam-stat { position: relative; padding: 0 12px; margin: 0; text-align: center; }
 .exam-stat::after {
   content: "";
   position: absolute;
@@ -2676,7 +2675,8 @@ body.course .panel .exam-brief > .card { display: flex; flex-direction: column; 
   .roland-sheet { width: 100%; min-width: 0; }
   .board .search-wrap { flex: none; width: 100%; max-width: none; }
   .exam-brief, .exam-run, .exam-meta { grid-template-columns: 1fr 1fr; }
-  .exam-stat { margin-bottom: 8px; }
+  .exam-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+  .exam-stat:nth-child(2)::after { display: none; }
   .course-list li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .course-list .open { justify-self: stretch; margin-top: 0; }
   .instructors { display: none; }
