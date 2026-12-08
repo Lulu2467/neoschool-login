@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Desk · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=129">
+<link rel="stylesheet" href="app.css?v=130">
 </head>
 <body class="course">
 <a class="skip" href="#desk">Skip to content</a>
@@ -666,25 +666,28 @@
     ];
     root.innerHTML = ""
       + "<div class='narrow-stack'>"
-      + "  <div class='head' style='margin-bottom:0'><div><span class='kicker' style='display:block;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)'>History</span><h1>Search your Citta work</h1><p>Find prior chats, browser runs, delegated tasks, remembered preferences, messages, approved drafts, and research artifacts without asking the assistant to guess from memory.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
+      + "  <div class='head' style='margin-bottom:0'><div><h1>Search your Citta work</h1><p>Find prior chats, browser runs, delegated tasks, remembered preferences, messages, approved drafts, and research artifacts without asking the assistant to guess from memory.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
       + "  <section class='card'>"
       + "    <form id='history'>"
       + "      <div class='field-group' style='margin-top:0'>"
       + "        <label for='q'>Search</label>"
       + "        <div style='display:flex;gap:10px;align-items:center'><input class='input-field' id='q' type='search' placeholder='Search prior chats, tasks, drafts, or artifacts...'><button class='open small-btn' id='h-submit' type='submit' disabled>Search</button></div>"
       + "      </div>"
-      + "      <div id='h-scopes' style='display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:16px'></div>"
+      + "      <div class='chip-grid' id='h-scopes' role='group' aria-label='Search in'></div>"
       + "      <p class='meta' id='history-result' style='margin-top:14px'></p>"
       + "    </form>"
       + "  </section>"
       + "</div>";
     var scopeBox = document.getElementById("h-scopes");
     scopes.forEach(function (label) {
-      var lbl = document.createElement("label");
-      lbl.style.cssText = "display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--secondary);cursor:pointer";
-      lbl.innerHTML = "<input type='checkbox' checked><span></span>";
-      lbl.querySelector("span").textContent = label;
-      scopeBox.appendChild(lbl);
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.textContent = label;
+      chip.setAttribute("aria-pressed", "true");
+      chip.addEventListener("click", function () {
+        chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      });
+      scopeBox.appendChild(chip);
     });
     var qInput = document.getElementById("q");
     var hSubmit = document.getElementById("h-submit");
@@ -696,20 +699,32 @@
   } else if (view === "automation") {
     root.innerHTML = ""
       + "<div class='narrow-stack'>"
-      + "  <div class='head' style='margin-bottom:0'><div><span class='kicker' style='display:block;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)'>Automation</span><h1>Scheduled Citta tasks</h1><p>Schedule recurring agent work that drafts, reports, or prepares evidence. Publishing, sending, grading, enrollment, and external actions remain approval-gated.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
+      + "  <div class='head' style='margin-bottom:0'><div><h1 id='auto-title'>Scheduled Citta tasks</h1><p id='auto-sub'>Schedule recurring agent work that drafts, reports, or prepares evidence. Publishing, sending, grading, enrollment, and external actions remain approval-gated.</p></div><a class='ghost' href='student.html'>Back to My Courses</a></div>"
       + "  <div class='sub-nav' role='group' aria-label='Automation views'><button type='button' aria-pressed='true' data-auto='schedules'>Schedules</button><button type='button' aria-pressed='false' data-auto='work'>Agent Work</button></div>"
-      + "  <div class='desk-grid'>"
+      + "  <section class='card' data-auto-pane='work' hidden><h2>Select a run</h2><p>No agent work yet. Manual delegated tasks and scheduled-task runs appear here once they are recorded. Choose an agent work item to inspect its steps, spend, artifacts, and approval boundary.</p></section>"
+      + "  <div class='desk-grid' data-auto-pane='schedules'>"
       + "    <section class='card'><h2>Task request</h2><div class='field-group' style='margin-top:10px'><label for='auto-req'>Recurring cadence</label><textarea class='textarea-field' id='auto-req' rows='3'>Every Friday morning, draft a weekly update for 6.0001.</textarea></div><div class='action-row'><button class='open small-btn' type='button' id='preview-sched'>Preview schedule</button></div><p class='meta' id='sched-msg' style='margin-top:10px'></p></section>"
       + "    <section class='card'><h2>Delegated task</h2><div class='field-group' style='margin-top:10px'><label for='auto-del'>One-off delegation</label><textarea class='textarea-field' id='auto-del' rows='3'>Audit my course setup and prepare the next safest action.</textarea></div><div class='action-row'><button class='ghost' type='button' id='start-task'>Start task</button></div><p class='meta' id='del-msg' style='margin-top:10px'></p></section>"
       + "  </div>"
-      + "  <section class='card'><h2>Active schedules</h2><h3 style='margin:10px 0 4px;font-size:15px'>No scheduled tasks</h3><p>Create a recurring task when you want Citta to prepare work on a predictable cadence.</p></section>"
-      + "  <section class='card'><h2>Recent runs</h2><h3 style='margin:10px 0 4px;font-size:15px'>No automation runs yet</h3><p>When a schedule fires, Citta will show the trace, status, and review boundary here.</p></section>"
+      + "  <section class='card' data-auto-pane='schedules'><h2>Active schedules</h2><h3 style='margin:10px 0 4px;font-size:15px'>No scheduled tasks</h3><p>Create a recurring task when you want Citta to prepare work on a predictable cadence.</p></section>"
+      + "  <section class='card' data-auto-pane='schedules'><h2>Recent runs</h2><h3 style='margin:10px 0 4px;font-size:15px'>No automation runs yet</h3><p>When a schedule fires, Citta will show the trace, status, and review boundary here.</p></section>"
       + "</div>";
+    var autoCopy = {
+      schedules: ["Scheduled Citta tasks", "Schedule recurring agent work that drafts, reports, or prepares evidence. Publishing, sending, grading, enrollment, and external actions remain approval-gated."],
+      work: ["Agent Work", "Inspect Citta runs across delegated work and scheduled tasks, including review gates, evidence, spend, and linked artifacts."]
+    };
+    function showAuto(name) {
+      if (!autoCopy[name]) name = "schedules";
+      root.querySelectorAll("[data-auto]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.auto === name ? "true" : "false"); });
+      root.querySelectorAll("[data-auto-pane]").forEach(function (pane) { pane.hidden = pane.dataset.autoPane !== name; });
+      document.getElementById("auto-title").textContent = autoCopy[name][0];
+      document.getElementById("auto-sub").textContent = autoCopy[name][1];
+      history.replaceState(null, "", "desk.html?view=automation" + (name === "work" ? "&auto=work" : ""));
+    }
     root.querySelectorAll("[data-auto]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        root.querySelectorAll("[data-auto]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      });
+      btn.addEventListener("click", function () { showAuto(btn.dataset.auto); });
     });
+    showAuto(new URLSearchParams(location.search).get("auto"));
     document.getElementById("preview-sched").addEventListener("click", function () {
       document.getElementById("sched-msg").textContent = "Preview generated: Fridays at 09:00 · approval-gated draft.";
     });

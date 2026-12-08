@@ -2650,6 +2650,8 @@ body.course .bar-title {
   color: var(--ink);
   word-break: break-all;
 }
+.board [data-auto-pane][hidden] { display: none; }
+.board .card[id] { scroll-margin-top: 76px; }
 .board .chip-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .board .chip-grid button {
   height: 30px;
@@ -2660,8 +2662,10 @@ body.course .bar-title {
   color: var(--secondary);
   font-size: 12.5px;
   font-weight: 550;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
-.board .chip-grid button[aria-pressed="true"] { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.board .chip-grid button:hover { border-color: #d5dde5; color: var(--ink); }
+.board .chip-grid button[aria-pressed="true"] { background: #e7f3f7; border-color: #d3e4ec; color: var(--accent); font-weight: 600; }
 .board .desk-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
