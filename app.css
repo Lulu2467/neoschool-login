@@ -94,23 +94,53 @@ body.course .tabs.wide {
   width: auto;
   max-width: 100%;
   overflow-x: auto;
-  margin: 0 0 24px;
-  padding: 4px;
-  border-radius: 12px;
-  background: #f3f6f9;
-  border: 1px solid #e6ecf1;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #e6ecf1;
+  border-radius: 0;
+  background: transparent;
 }
 body.course .tabs a {
+  position: relative;
   flex: none;
-  padding: 7px 14px;
-  border-radius: 9px;
-  font-size: 13.5px;
+  margin-bottom: -1px;
+  padding: 10px 14px 12px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 14px;
   font-weight: 550;
+  text-decoration: none;
   white-space: nowrap;
-  transition: background .15s ease, color .15s ease;
+  transition: color .15s ease;
 }
-body.course .tabs a:hover { background: rgba(9, 9, 11, .04); }
-body.course .tabs a[aria-current="page"]:hover { background: var(--ink); }
+body.course .tabs a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: transparent;
+  transition: background .15s ease;
+}
+body.course .tabs a:hover {
+  background: transparent;
+  color: var(--ink);
+}
+body.course .tabs a:hover::after { background: #d4d4d8; }
+body.course .tabs a:active { color: var(--ink); }
+body.course .tabs a:active::after { background: var(--ink); }
+body.course .tabs a[aria-current="page"],
+body.course .tabs a[aria-current="page"]:hover {
+  background: transparent;
+  color: var(--ink);
+  font-weight: 650;
+}
+body.course .tabs a[aria-current="page"]::after,
+body.course .tabs a[aria-current="page"]:hover::after { background: var(--ink); }
 body.course .panel,
 body.course .panel.board {
   width: 100%;
