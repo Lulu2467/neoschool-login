@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=95">
+<link rel="stylesheet" href="app.css?v=96">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -960,6 +960,7 @@
     var filter = "all";
     var replyTo = "";
     var draft = "";
+    var replyFiles = [];
     function replyText(value) {
       if (!value) return "";
       if (/^\d+$/.test(value)) return value === "1" ? "1 reply" : value + " replies";
@@ -1012,7 +1013,7 @@
       var detail = document.getElementById("detail");
       var op = thread.posts[0] || { who: thread.who, when: thread.when, body: thread.preview || "" };
       var floors = thread.posts.slice(1);
-      detail.innerHTML = "<div class='tieba-scroll'><div class='detail-head'><h2></h2>" + (thread.closed ? "<span class='badge-draft'>Closed</span>" : "<span class='state-pill state-current'>Open</span>") + "</div><div class='tieba-author'><span class='tieba-avatar'></span><div><strong></strong><span class='meta'></span></div></div><div class='tieba-body'></div><p class='tieba-count'></p><div id='posts'></div></div><div class='tieba-compose'><div class='tieba-field'><span class='tieba-plus' aria-hidden='true'><svg viewBox='0 0 24 24' width='16' height='16'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' d='M12 5v14M5 12h14'/></svg></span><textarea id='reply' rows='1'></textarea><button class='open' type='button' id='send' aria-label='Reply' disabled><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='currentColor' d='M12 5.2 6.2 11l1.4 1.4L11 8.9V19h2V8.9l3.4 3.5 1.4-1.4z'/></svg></button></div></div>";
+      detail.innerHTML = "<div class='tieba-scroll'><div class='detail-head'><h2></h2>" + (thread.closed ? "<span class='badge-draft'>Closed</span>" : "<span class='state-pill state-current'>Open</span>") + "</div><div class='tieba-author'><span class='tieba-avatar'></span><div><strong></strong><span class='meta'></span></div></div><div class='tieba-body'></div><p class='tieba-count'></p><div id='posts'></div></div><div class='tieba-compose'><div class='tieba-files' id='reply-files' hidden></div><div class='tieba-field'><button class='tieba-plus' type='button' id='reply-add' aria-label='Add a file'><svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' d='M12 5v14M5 12h14'/></svg></button><textarea id='reply' rows='1'></textarea><button class='open' type='button' id='send' aria-label='Reply' disabled><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='currentColor' d='M12 5.2 6.2 11l1.4 1.4L11 8.9V19h2V8.9l3.4 3.5 1.4-1.4z'/></svg></button></div><input id='reply-file' type='file' multiple hidden><p class='tieba-file-error' id='reply-file-error' hidden></p></div>";
       detail.querySelector("h2").textContent = thread.title;
       detail.querySelector(".tieba-author .tieba-avatar").textContent = mark(op.who || thread.who);
       detail.querySelector(".tieba-author strong").textContent = op.who || thread.who || "Classmate";
@@ -1073,7 +1074,33 @@
       var send = document.getElementById("send");
       box.value = draft;
       box.placeholder = replyTo && replyTo.who ? "回复 " + replyTo.who : "想说点啥？";
-      send.disabled = !box.value.trim();
+      function canSend() {
+        send.disabled = !box.value.trim() && !replyFiles.length;
+      }
+      function renderReplyFiles() {
+        var list = document.getElementById("reply-files");
+        list.innerHTML = "";
+        list.hidden = !replyFiles.length;
+        replyFiles.forEach(function (file, index) {
+          var chip = document.createElement("span");
+          chip.className = "file-chip";
+          var name = document.createElement("span");
+          name.textContent = file.name;
+          var remove = document.createElement("button");
+          remove.type = "button";
+          remove.setAttribute("aria-label", "Remove " + file.name);
+          remove.textContent = "×";
+          remove.addEventListener("click", function () {
+            replyFiles.splice(index, 1);
+            renderReplyFiles();
+          });
+          chip.appendChild(name);
+          chip.appendChild(remove);
+          list.appendChild(chip);
+        });
+        canSend();
+      }
+      renderReplyFiles();
       function growReply() {
         box.style.height = "36px";
         box.style.height = Math.min(box.scrollHeight, 120) + "px";
@@ -1081,17 +1108,42 @@
       growReply();
       box.addEventListener("input", function () {
         draft = box.value;
-        send.disabled = !box.value.trim();
+        canSend();
         growReply();
+      });
+      document.getElementById("reply-add").addEventListener("click", function () {
+        document.getElementById("reply-file").click();
+      });
+      document.getElementById("reply-file").addEventListener("change", function () {
+        var fileError = document.getElementById("reply-file-error");
+        var incoming = Array.prototype.slice.call(this.files || []);
+        var next = replyFiles.slice();
+        var message = "";
+        incoming.forEach(function (file) {
+          if (next.length >= 8) message = "You can attach up to 8 files.";
+          else if (file.size > 20 * 1024 * 1024) message = "Each file must be 20 MB or smaller.";
+          else if (next.reduce(function (sum, item) { return sum + item.size; }, 0) + file.size > 50 * 1024 * 1024) message = "Attachments must stay within 50 MB total.";
+          else next.push(file);
+        });
+        replyFiles = next;
+        renderReplyFiles();
+        fileError.textContent = message;
+        fileError.hidden = !message;
+        this.value = "";
       });
       send.addEventListener("click", function () {
         var text = box.value.trim();
-        if (!text) return;
+        if (!text && !replyFiles.length) return;
+        if (replyFiles.length) {
+          var names = "Attached: " + replyFiles.map(function (file) { return file.name; }).join(", ");
+          text = text ? text + "\n\n" + names : names;
+        }
         var item = { who: "张3", role: "", when: "Just now", body: text };
         if (replyTo && replyTo.index) item.parent = replyTo.index;
         thread.posts.push(item);
         replyTo = "";
         draft = "";
+        replyFiles = [];
         showDetail();
       });
     }

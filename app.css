@@ -1128,7 +1128,18 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   height: 36px;
   color: var(--ink);
 }
+button.tieba-plus {
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+button.tieba-plus:hover { background: #e7e8ea; }
 .tieba-plus svg { display: block; }
+.tieba-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.tieba-files[hidden] { display: none; }
+.tieba-file-error { margin: 6px 0 0; color: var(--danger); font-size: 12px; }
+.tieba-file-error[hidden] { display: none; }
 .tieba-author strong { display: block; font-size: 14px; font-weight: 650; }
 .tieba-author .meta { display: block; margin-top: 2px; }
 .tieba-body {
