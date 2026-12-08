@@ -2489,6 +2489,7 @@ a.session-row { text-decoration: none; color: inherit; }
 }
 .exam-pill i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .exam-pill.open { background: var(--accent); color: #fff; }
+.exam-pill.urgent { background: #fdeceb; color: var(--danger); }
 .exam-meta {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
