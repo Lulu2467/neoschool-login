@@ -1123,11 +1123,11 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .tieba-compose { flex: none; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #f0f2f4; }
 .tieba-field {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 6px;
   min-height: 44px;
   padding: 4px 4px 4px 10px;
-  border-radius: 999px;
+  border-radius: 22px;
   background: #f4f5f6;
 }
 .tieba-field textarea {
@@ -1135,13 +1135,15 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   width: auto;
   height: 36px;
   min-height: 36px;
+  max-height: 120px;
   margin: 0;
-  padding: 0 4px;
+  padding: 7px 4px;
   border: 0;
   border-radius: 0;
   background: transparent;
   font-size: 14px;
-  line-height: 36px;
+  line-height: 22px;
+  overflow-y: auto;
   resize: none;
 }
 .tieba-field textarea:focus { background: transparent; border-color: transparent; box-shadow: none; }
@@ -1199,14 +1201,16 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   width: auto;
   height: 36px;
   min-height: 36px;
+  max-height: 120px;
   margin: 0;
-  padding: 0 4px;
+  padding: 7px 4px;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   font-size: 14px;
-  line-height: 36px;
+  line-height: 22px;
+  overflow-y: auto;
   resize: none;
 }
 .board .reply-bar {
