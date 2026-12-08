@@ -1284,6 +1284,29 @@ input:focus, textarea:focus, input:focus-visible, textarea:focus-visible {
 }
 .notice { border-top: 1px solid var(--line); padding: 14px 0; }
 .notice h2 { margin: 0 0 6px; font-size: 15px; }
+body.course .card.notice { cursor: pointer; }
+body.course .card.notice:hover { border-color: #c5cdd4; }
+body.course .card.notice p:not(.meta) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+body.course .card.notice p:not(.meta) ~ p:not(.meta) { display: none; }
+.notice-dialog { width: min(560px, calc(100% - 32px)); }
+.notice-dialog header { align-items: flex-start; }
+.notice-dialog h2 { font-size: 18px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.35; }
+.notice-dialog .icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+.notice-dialog #notice-body p { margin: 12px 0 0; font-size: 14px; line-height: 1.6; }
+.notice-dialog .meta { color: var(--secondary); font-size: 12px; }
 .badge { color: var(--danger); font-size: 12px; font-weight: 650; }
 body.home { background: #ffffff; }
 body.home .home-shell {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=83">
+<link rel="stylesheet" href="app.css?v=84">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -97,6 +97,41 @@
   var params = new URLSearchParams(location.search);
   var id = params.get("course") || COURSES[0].id;
   var course = COURSES.filter(function (item) { return item.id === id; })[0] || COURSES[0];
+  function bindNotices() {
+    var root = document.getElementById("panel");
+    var dialog = document.createElement("dialog");
+    dialog.id = "notice-dialog";
+    dialog.className = "notice-dialog";
+    dialog.innerHTML = "<form method='dialog'><header><h2 id='notice-title'></h2><button class='icon' type='submit' aria-label='Close'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' d='M6 6l12 12M18 6 6 18'/></svg></button></header><div id='notice-body'></div><p class='meta' id='notice-when'></p></form>";
+    root.appendChild(dialog);
+    root.querySelectorAll(".notice").forEach(function (article) {
+      article.tabIndex = 0;
+      article.setAttribute("role", "button");
+      function openNotice() {
+        var title = article.querySelector("h2").cloneNode(true);
+        var badge = title.querySelector(".badge");
+        if (badge) badge.remove();
+        document.getElementById("notice-title").textContent = title.textContent.trim();
+        var body = document.getElementById("notice-body");
+        body.innerHTML = "";
+        article.querySelectorAll("p:not(.meta)").forEach(function (paragraph) {
+          body.appendChild(paragraph.cloneNode(true));
+        });
+        var when = article.querySelector(".meta");
+        document.getElementById("notice-when").textContent = when ? when.textContent : "";
+        dialog.showModal();
+      }
+      article.addEventListener("click", openNotice);
+      article.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        openNotice();
+      });
+    });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+  }
   var tab = params.get("tab") || "overview";
   var tabs = ["content", "live", "assignments", "exams", "announcements", "grades", "discussions"];
 
@@ -848,6 +883,7 @@
     document.getElementById("read").addEventListener("click", function () {
       document.querySelectorAll(".badge, .tabs .pip").forEach(function (badge) { badge.remove(); });
     });
+    bindNotices();
   } else if (tab === "announcements" && testCourse) {
     panel.innerHTML = '<div class="stats pair"><div><span class="kicker">Updates</span><strong>3</strong></div><div><span class="kicker">Latest session</span><strong>Week 1</strong></div></div><div class="head" style="margin-top:18px"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div>'
       + '<article class="card notice"><h2>DDDDDD <span class="badge">NEW</span></h2><p>Course update posted to CO005811 · 测试普通课程.</p><p class="meta">WEEK 1</p></article>'
@@ -856,11 +892,13 @@
     document.getElementById("read").addEventListener("click", function () {
       document.querySelectorAll(".badge, .tabs .tab-badge").forEach(function (badge) { badge.remove(); });
     });
+    bindNotices();
   } else if (tab === "announcements") {
     panel.innerHTML = '<div class="stats pair"><div><span class="kicker">Updates</span><strong>2</strong></div><div><span class="kicker">Latest session</span><strong>—</strong></div></div><div class="head" style="margin-top:18px"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div><article class="card notice"><h2>关于调整Lecture 8上课时间 <span class="badge">NEW</span></h2><p>各位同学：大家好~ 因为教授需要参加学术会议，原定12月4日的Lecture 8课程改为12月5日同时间段（北京时间19:00-21:15）进行，平台时间已修改。请知晓！</p><p>Dear students, due to the professor’s attendance at an academic conference, Lecture 8 originally scheduled for December 4 will be rescheduled to December 5, at the same time slot (19:00–21:15, Beijing Time). The time on the platform has been updated accordingly.</p><p class="meta">NOV 4, 2026, 11:00 AM GMT+8 (ASIA/SHANGHAI)</p></article><article class="card notice"><h2>【课程注意事项】Course Notification_2026年秋季 <span class="badge">NEW</span></h2><p>请大家对照课表按时上课，海外同学注意转换时差。课程期间的课件、作业、考试都会发布在平台上。学术问题可以填写在平台“在线答疑”板块，助教 48 小时内回复。</p><p class="meta">OCT 15, 2026, 10:17 AM GMT+8 (ASIA/SHANGHAI)</p></article>';
     document.getElementById("read").addEventListener("click", function () {
       document.querySelectorAll(".badge, .tabs .tab-badge").forEach(function (badge) { badge.remove(); });
     });
+    bindNotices();
   } else if (tab === "grades" && testCourse) {
     panel.innerHTML = ""
       + "<section class='card'><h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p></section>"
