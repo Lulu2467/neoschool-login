@@ -997,6 +997,17 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 }
 .board .room-line .meta,
 .board .file-row .meta { display: block; margin-top: 2px; }
+.board .room-line > div { flex: 1; min-width: 0; }
+.board .room-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e7f3f7;
+  color: var(--accent);
+}
 .board .file-kind { margin: 14px 0 0; font-size: 13px; font-weight: 650; }
 .board .file-kind span { margin-left: 8px; color: var(--secondary); font-weight: 500; font-variant-numeric: tabular-nums; }
 .board .file-actions { display: inline-flex; align-items: center; gap: 6px; flex: none; }

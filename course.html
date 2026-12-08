@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=109">
+<link rel="stylesheet" href="app.css?v=110">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1599,6 +1599,10 @@
           detail.rooms.forEach(function (item) {
             var room = document.createElement("div");
             room.className = "room-line";
+            var mark = document.createElement("span");
+            mark.className = "room-mark";
+            mark.setAttribute("aria-hidden", "true");
+            mark.innerHTML = "<svg width='16' height='16' viewBox='0 0 16 16' fill='none'><rect x='1.6' y='4.2' width='8.2' height='7.6' rx='1.4' stroke='currentColor' stroke-width='1.4'/><path d='M9.8 6.6 14 4.7v6.6L9.8 9.4' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/></svg>";
             var copy = document.createElement("div");
             var title = document.createElement("strong");
             title.textContent = item.title;
@@ -1620,6 +1624,7 @@
             view.className = "ghost";
             view.textContent = "View recording";
             view.setAttribute("data-recording", item.title);
+            room.appendChild(mark);
             room.appendChild(copy);
             room.appendChild(view);
             body.appendChild(room);
