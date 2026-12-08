@@ -1173,9 +1173,9 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   white-space: nowrap;
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
-.board .item-row:hover .item-primary,
-.board .item-primary:focus-visible { background: #e7f3f7; border-color: #d3e4ec; color: var(--accent); }
-.board .item-primary:hover { background: #dceef4; border-color: #c5d8e2; color: var(--accent); }
+.board .item-row:hover .item-primary { border-color: #d5dde5; color: var(--ink); box-shadow: 0 1px 2px rgba(9, 9, 11, .06); }
+.board .item-row .item-primary:hover,
+.board .item-primary:focus-visible { background: #ffffff; border-color: #b9d3df; color: var(--accent); }
 .board .item-icon {
   display: grid;
   place-items: center;
