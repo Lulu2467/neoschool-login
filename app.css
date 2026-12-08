@@ -2374,7 +2374,7 @@ a.session-row { text-decoration: none; color: inherit; }
   border: 1px solid #e6ecf1;
   border-radius: 14px;
 }
-.exam-stat { position: relative; padding: 0 22px 0 0; margin-right: 22px; }
+.exam-stat { position: relative; padding: 0 22px 0 0; margin-right: 22px; text-align: center; }
 .exam-stat::after {
   content: "";
   position: absolute;
