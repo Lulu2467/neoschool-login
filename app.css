@@ -1202,8 +1202,9 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 }
 .board .file-view .item-mark { width: 48px; height: 48px; border-radius: 12px; }
 .board .file-view .item-mark svg { width: 22px; height: 22px; }
-.board .file-name { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
-.board .file-view .file-status { margin: 0; padding: 0; }
+.board .file-msg { max-width: 520px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.board .file-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.board .head + .file-status { margin: 12px 0 0; padding: 0; }
 .board .file-status:empty { display: none; }
 .rec-dialog {
   width: min(640px, calc(100% - 32px));
