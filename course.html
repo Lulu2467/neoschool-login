@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=78">
+<link rel="stylesheet" href="app.css?v=79">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -363,7 +363,7 @@
   } else if (tab === "assignments") {
     panel.innerHTML = "<section class='card'><h1>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p></section>";
   } else if (tab === "exams" && machine) {
-    panel.innerHTML = "<div id='exam-list' class='exam-home'><div class='exam-head'><h1>Exams</h1></div><div class='exam-summary' id='exam-summary'></div><div class='exam-filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All <span data-count='all'></span></button><button type='button' data-filter='open' aria-pressed='false'>Open now <span data-count='open'></span></button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming <span data-count='upcoming'></span></button><button type='button' data-filter='completed' aria-pressed='false'>Completed <span data-count='completed'></span></button></div><div class='exam-schedule'><h2>Exam schedule</h2><span class='exam-count' id='exam-count'></span></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-run'><aside class='card exam-side'><p class='exam-timer' id='exam-timer'>01:30:00</p><p class='meta' id='exam-timer-note'>Time remaining</p><div class='exam-pal' id='exam-pal'></div><div class='exam-legend'><p><i class='is-answered'></i>Answered</p><p><i class='is-current'></i>Current question</p><p><i class='is-flagged'></i>Flagged for review</p></div><p class='meta' id='exam-save'>Not saved yet</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></aside><section class='card exam-question'><p class='meta' id='exam-progress'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>Once submitted you cannot re-enter, edit answers or start a second attempt. Unanswered items are scored zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog>";
+    panel.innerHTML = "<div id='exam-list' class='exam-home'><div class='exam-head'><h1>Exams</h1></div><div class='exam-summary' id='exam-summary'></div><div class='exam-filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All <span data-count='all'></span></button><button type='button' data-filter='open' aria-pressed='false'>Open now <span data-count='open'></span></button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming <span data-count='upcoming'></span></button><button type='button' data-filter='completed' aria-pressed='false'>Completed <span data-count='completed'></span></button></div><div class='exam-schedule'><h2>Exam schedule</h2><span class='exam-count' id='exam-count'></span></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-top'><div><p class='exam-top-title'>Midterm Exam — Phase 2</p><p class='meta' id='exam-progress'>Section A · Question 1 of 12</p></div><div class='exam-top-side'><div class='exam-top-clock'><p class='exam-top-label'>Time remaining</p><p class='exam-timer' id='exam-timer'>01:30:00</p></div><p class='meta exam-save' id='exam-save'>Saved just now</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></div></div><div class='exam-run'><aside class='card exam-side'><div class='exam-pal' id='exam-pal'></div><div class='exam-legend'><p><i class='is-answered'></i>Answered</p><p><i class='is-current'></i>Current question</p><p><i class='is-flagged'></i>Flagged for review</p></div></aside><section class='card exam-question'><p class='meta' id='exam-points'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>Once submitted you cannot re-enter, edit answers or start a second attempt. Unanswered items are scored zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog>";
     var QUESTIONS = [
       { sec: "A", type: "Single choice", pts: 5, stem: "Which crystal structure has the highest atomic packing factor at room temperature?", options: ["Face-centred cubic (FCC)", "Body-centred cubic (BCC)", "Hexagonal close-packed (HCP)", "Diamond cubic"] },
       { sec: "A", type: "Single choice", pts: 5, stem: "Plastic deformation in a ductile metal is carried mainly by which defect?", options: ["Vacancies", "Dislocations", "Interstitial atoms", "Grain boundaries"] },
@@ -594,16 +594,12 @@
     function startTimer() {
       clearInterval(tick);
       var timer = document.getElementById("exam-timer");
-      var note = document.getElementById("exam-timer-note");
       timer.textContent = formatTime(remaining);
       timer.classList.remove("is-warn");
       tick = setInterval(function () {
         remaining -= 1;
         timer.textContent = formatTime(Math.max(remaining, 0));
-        if (remaining <= 300) {
-          timer.classList.add("is-warn");
-          note.textContent = "Under 5 minutes";
-        }
+        if (remaining <= 300) timer.classList.add("is-warn");
         if (remaining > 0 && remaining % 20 === 0 && document.getElementById("exam-save")) {
           document.getElementById("exam-save").textContent = "Saved just now";
         }
@@ -632,7 +628,8 @@
     }
     function renderQuestion() {
       var q = QUESTIONS[currentQ];
-      document.getElementById("exam-progress").textContent = "Section " + q.sec + " · Question " + (currentQ + 1) + " of " + QUESTIONS.length + " · " + q.pts + " pts";
+      document.getElementById("exam-progress").textContent = "Section " + q.sec + " · Question " + (currentQ + 1) + " of " + QUESTIONS.length;
+      document.getElementById("exam-points").textContent = q.pts + " pts";
       document.getElementById("exam-stem").textContent = q.stem;
       var body = document.getElementById("exam-body");
       body.innerHTML = "";

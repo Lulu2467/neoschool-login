@@ -2498,7 +2498,18 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .exam-table th, .exam-table td { text-align: left; padding: 10px 8px; border-top: 1px solid #e6ecf1; }
 .exam-table th { color: var(--secondary); font-size: 12px; font-weight: 600; }
-.exam-run { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.exam-top { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid #e6ecf1; }
+.exam-top-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+.exam-top .meta { margin: 2px 0 0; }
+.exam-top-side { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.exam-top-clock { text-align: right; }
+.exam-top-label { margin: 0; color: var(--secondary); font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.exam-top .exam-timer { font-size: 24px; line-height: 1.1; }
+.exam-save { display: flex; align-items: center; gap: 6px; margin: 0; white-space: nowrap; }
+.exam-save::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1a7f37; }
+.exam-top .open { height: 36px; border-radius: 10px; }
+.exam-run { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; }
+.exam-side .exam-pal { margin-top: 0; }
 body.course .panel .exam-run > .card,
 body.course .panel .exam-brief > .card { display: flex; flex-direction: column; height: 100%; margin: 0; }
 .exam-timer { margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
