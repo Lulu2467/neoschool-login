@@ -89,18 +89,22 @@ body.course .course-shell {
 body.course .tabs,
 body.course .tabs.wide {
   position: relative;
-  display: inline-flex;
+  display: flex;
   flex-wrap: nowrap;
   gap: 0;
-  width: auto;
+  width: 100%;
   max-width: 100%;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
   margin: 0 0 22px;
   padding: 4px;
   border: 1px solid #e6ecf1;
   border-radius: 12px;
   background: #f4f5f6;
 }
+body.course .tabs::-webkit-scrollbar,
+body.course .tabs.wide::-webkit-scrollbar { display: none; }
 body.course .tab-thumb {
   position: absolute;
   top: 4px;
@@ -115,7 +119,7 @@ body.course .tab-thumb {
 body.course .tabs a {
   position: relative;
   z-index: 1;
-  flex: none;
+  flex: 1 0 auto;
   margin: 0;
   padding: 8px 14px;
   border-radius: 8px;
@@ -123,6 +127,7 @@ body.course .tabs a {
   color: var(--secondary);
   font-size: 14px;
   font-weight: 550;
+  text-align: center;
   text-decoration: none;
   white-space: nowrap;
   transition: color .2s ease;
