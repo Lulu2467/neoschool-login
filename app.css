@@ -2505,8 +2505,7 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-meta strong { display: block; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.35; letter-spacing: 0; }
 .exam-meta strong.is-soft { color: var(--secondary); font-weight: 500; }
 .exam-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; color: var(--secondary); font-size: 13px; }
-.exam-links .exam-ref { color: var(--ink); font-weight: 600; }
-.exam-links .exam-arrow { color: #c5cdd4; }
+.exam-links .exam-ref { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: #f4f5f6; color: var(--ink); font-weight: 600; }
 .exam-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
 .exam-actions .open,
 .exam-actions .ghost { height: 36px; padding: 0 16px; border-radius: 10px; font-size: 13.5px; }
