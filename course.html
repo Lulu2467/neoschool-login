@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=115">
+<link rel="stylesheet" href="app.css?v=116">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1416,14 +1416,15 @@
       + "  <a class='ghost' href='desk.html?view=research'>Phase 2 · Go to Research →</a>"
       + "</div>"
       + recordingBanner
-      + "<section class='filter-panel'>"
-      + "  <button class='filter-toggle' id='filter-toggle' type='button' aria-expanded='true'><span class='chev' aria-hidden='true'></span>Search and filters</button>"
-      + "  <div id='filter-body'><h2>Filter Content</h2>"
-      + "    <p class='filter-label'>Search</p>"
-      + "    <div class='search-wrap filter-search'>"
-      + "      <svg class='search-ico' viewBox='0 0 20 20' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M13.8 13.8 17 17M8.8 14.6a5.8 5.8 0 1 1 0-11.6 5.8 5.8 0 0 1 0 11.6Z'/></svg>"
-      + "      <input class='toolbar-search' id='content-search' type='search' aria-label='Search material titles' placeholder='Search material titles...'>"
-      + "    </div>"
+      + "<div class='filter-bar'>"
+      + "  <div class='search-wrap filter-search'>"
+      + "    <svg class='search-ico' viewBox='0 0 20 20' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M13.8 13.8 17 17M8.8 14.6a5.8 5.8 0 1 1 0-11.6 5.8 5.8 0 0 1 0 11.6Z'/></svg>"
+      + "    <input class='toolbar-search' id='content-search' type='search' aria-label='Search material titles' placeholder='Search material titles...'>"
+      + "  </div>"
+      + "  <button class='filter-btn' id='filter-toggle' type='button' aria-expanded='false' aria-controls='filter-body' aria-label='Filter content'>"
+      + "    <svg width='16' height='16' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2.5 3.5h11L9.2 8.6v3.6l-2.4 1.2V8.6L2.5 3.5Z' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/></svg>"
+      + "  </button>"
+      + "  <div class='filter-pop' id='filter-body' hidden>"
       + "    <p class='filter-label'>Type</p>"
       + "    <div class='type-list' id='type-list'></div>"
       + "    <div class='view-switch' id='view-switch'>"
@@ -1432,7 +1433,7 @@
       + "      <button type='button' data-view='all' aria-pressed='false'>All</button>"
       + "    </div>"
       + "  </div>"
-      + "</section>"
+      + "</div>"
       + "<div class='roadmap-strip' aria-label='Course roadmap'>"
       + "  <span class='strip-label'>Roadmap</span>"
       + "  <a class='road-chip is-past' href='#sec-past'><i aria-hidden='true'></i>" + roadLabels[0] + "</a>"
@@ -1842,10 +1843,28 @@
       materialQuery = this.value.trim().toLowerCase();
       renderWeeks();
     });
-    document.getElementById("filter-toggle").addEventListener("click", function () {
-      var open = this.getAttribute("aria-expanded") !== "true";
-      this.setAttribute("aria-expanded", open ? "true" : "false");
+    function setFilterOpen(open) {
+      var button = document.getElementById("filter-toggle");
       document.getElementById("filter-body").hidden = !open;
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    function syncFilterButton() {
+      document.getElementById("filter-toggle").classList.toggle("is-on", materialType !== "all" || materialView !== "timeline");
+    }
+    document.getElementById("filter-toggle").addEventListener("click", function () {
+      setFilterOpen(this.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("click", function (event) {
+      var bar = document.querySelector(".filter-bar");
+      var body = document.getElementById("filter-body");
+      if (!bar || !body || body.hidden || bar.contains(event.target)) return;
+      setFilterOpen(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      var body = document.getElementById("filter-body");
+      if (!body || body.hidden) return;
+      setFilterOpen(false);
     });
     document.getElementById("type-list").addEventListener("click", function (event) {
       var button = event.target.closest("[data-type]");
@@ -1854,6 +1873,7 @@
       document.querySelectorAll("#type-list .type-row").forEach(function (item) {
         item.setAttribute("aria-pressed", item === button ? "true" : "false");
       });
+      syncFilterButton();
       renderWeeks();
     });
     document.getElementById("view-switch").addEventListener("click", function (event) {
@@ -1863,6 +1883,7 @@
       document.querySelectorAll("#view-switch button").forEach(function (item) {
         item.setAttribute("aria-pressed", item === button ? "true" : "false");
       });
+      syncFilterButton();
       renderWeeks();
     });
     document.getElementById("weeks").addEventListener("click", function (event) {
