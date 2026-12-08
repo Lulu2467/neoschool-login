@@ -2920,7 +2920,8 @@ a.session-row { text-decoration: none; color: inherit; }
   white-space: nowrap;
 }
 .exam-pill i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.exam-pill.open { background: #e7f3f7; color: var(--accent); }
+.exam-pill.open,
+.exam-pill.is-open { background: #e7f3f7; color: var(--accent); }
 .board .head .exam-pill.open,
 .board .head .exam-pill.open:hover {
   width: auto;
@@ -3005,8 +3006,10 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-track { height: 8px; overflow: hidden; border-radius: 999px; background: #f3f4f6; }
 .exam-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .exam-track i.is-b { background: #1a7f37; }
-.exam-stack .open,
-.exam-stack .ghost { width: 100%; }
+.exam-stack button.open,
+.exam-stack button.ghost,
+.exam-stack a.ghost { width: 100%; }
+.exam-stack .card > .open { margin-top: 14px; }
 #exam-graded .head { align-items: center; }
 .exam-score { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .exam-score .exam-pills { margin-top: 14px; }
