@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=29">
+<link rel="stylesheet" href="app.css?v=30">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -130,6 +130,38 @@
     }
     if (name === tab) a.setAttribute("aria-current", "page");
     nav.appendChild(a);
+  });
+  var thumb = document.createElement("span");
+  thumb.className = "tab-thumb";
+  thumb.setAttribute("aria-hidden", "true");
+  nav.insertBefore(thumb, nav.firstChild);
+  function moveThumb(link, animate) {
+    if (!link) return;
+    if (!animate) thumb.style.transition = "none";
+    thumb.style.width = link.offsetWidth + "px";
+    thumb.style.transform = "translateX(" + link.offsetLeft + "px)";
+    if (!animate) {
+      thumb.getBoundingClientRect();
+      thumb.style.transition = "";
+    }
+  }
+  moveThumb(nav.querySelector("[aria-current='page']"), false);
+  nav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      if (link.getAttribute("aria-current") === "page") {
+        event.preventDefault();
+        return;
+      }
+      event.preventDefault();
+      nav.querySelectorAll("a").forEach(function (item) { item.removeAttribute("aria-current"); });
+      link.setAttribute("aria-current", "page");
+      moveThumb(link, true);
+      window.setTimeout(function () { location.href = link.href; }, 240);
+    });
+  });
+  window.addEventListener("resize", function () {
+    moveThumb(nav.querySelector("[aria-current='page']"), false);
   });
 
   function toggle(button, menu) {
