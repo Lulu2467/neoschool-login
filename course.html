@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=141">
+<link rel="stylesheet" href="app.css?v=142">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -430,6 +430,7 @@
       ["list", "detail", "run", "result"].forEach(function (id) {
         document.getElementById("exam-" + id).hidden = id !== name;
       });
+      document.body.classList.toggle("is-detail", name !== "list");
       if (name === "run") lockExam();
       else unlockExam();
     }
@@ -1810,6 +1811,7 @@
     var fileDetail = sessionDetails[fileSession];
     var openGroup = fileDetail && fileDetail.groups.filter(function (group) { return group.items.indexOf(openFile) >= 0; })[0];
     if (openGroup) {
+      document.body.classList.add("is-detail");
       panel.innerHTML = ""
         + "<a class='ghost back-btn exam-back' id='file-back' aria-label='Back to Content' title='Back to Content'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a>"
         + "<div class='head'>"
@@ -1884,6 +1886,7 @@
     var openRec = params.get("recording");
     var recRoom = fileDetail && openRec && (fileDetail.rooms || []).filter(function (item) { return item.title === openRec; })[0];
     if (recRoom) {
+      document.body.classList.add("is-detail");
       panel.innerHTML = ""
         + "<a class='ghost back-btn exam-back' id='rec-back' aria-label='Back to Content' title='Back to Content'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a>"
         + "<div class='head'>"

@@ -3067,7 +3067,9 @@ body.course.is-exam-lock .tabs,
 body.course.is-exam-lock .tabs.wide,
 body.course.is-exam-lock .roland-launch,
 body.course.is-exam-lock .roland,
-body.course.is-exam-lock .skip { display: none; }
+body.course.is-exam-lock .skip,
+body.course.is-detail .tabs,
+body.course.is-detail .tabs.wide { display: none; }
 body.is-exam-lock #exam-run:not([hidden]) {
   position: fixed;
   inset: 0;
