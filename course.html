@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=142">
+<link rel="stylesheet" href="app.css?v=143">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1341,14 +1341,13 @@
       + "    </div></div>"
       + "  </div>"
       + "</div>"
-      + "<div class='roadmap-strip' aria-label='Course roadmap'>"
-      + "  <span class='strip-label'>Roadmap</span>"
-      + "  <div class='road-switch' id='road-switch'>"
-      + "    <a class='road-chip' href='#sec-past'>" + roadLabels[0] + "</a>"
-      + "    <a class='road-chip' href='#sec-current' aria-current='true'>" + roadLabels[1] + "</a>"
-      + "    <a class='road-chip' href='#sec-upcoming'>" + roadLabels[2] + "</a>"
-      + "  </div>"
-      + "</div>"
+      + "<nav class='roadmap-strip' aria-label='Course roadmap'>"
+      + "  <a class='road-step is-past' href='#sec-past'><i aria-hidden='true'></i>" + roadLabels[0] + "</a>"
+      + "  <span class='road-line' aria-hidden='true'></span>"
+      + "  <a class='road-step is-current' href='#sec-current' aria-current='step'><i aria-hidden='true'></i>" + roadLabels[1] + "</a>"
+      + "  <span class='road-line' aria-hidden='true'></span>"
+      + "  <a class='road-step is-upcoming' href='#sec-upcoming'><i aria-hidden='true'></i>" + roadLabels[2] + "</a>"
+      + "</nav>"
       + "<div id='weeks'></div>"
       + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>";
     panel.querySelector("h1").textContent = cleanTitle;
@@ -1723,14 +1722,6 @@
     document.getElementById("content-search").addEventListener("input", function () {
       materialQuery = this.value.trim().toLowerCase();
       renderWeeks();
-    });
-    document.getElementById("road-switch").addEventListener("click", function (event) {
-      var chip = event.target.closest(".road-chip");
-      if (!chip) return;
-      this.querySelectorAll(".road-chip").forEach(function (item) {
-        if (item === chip) item.setAttribute("aria-current", "true");
-        else item.removeAttribute("aria-current");
-      });
     });
     function setFilterOpen(open) {
       var button = document.getElementById("filter-toggle");
