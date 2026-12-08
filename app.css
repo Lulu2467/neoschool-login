@@ -2407,14 +2407,16 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-filters button {
   height: 32px;
   padding: 0 12px;
-  border: 0;
+  border: 1px solid #e6ecf1;
   border-radius: 999px;
-  background: transparent;
-  color: var(--secondary);
+  background: #ffffff;
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
 }
-.exam-filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.exam-filters button:hover { background: #f4f5f6; }
+.exam-filters button[aria-pressed="true"],
+.exam-filters button[aria-pressed="true"]:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .exam-filters button[aria-pressed="true"] span { color: #fff; }
 .exam-filters button span { margin-left: 5px; }
 .exam-schedule { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px; }
