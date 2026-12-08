@@ -91,6 +91,7 @@ body.course .tabs.wide {
   position: relative;
   display: flex;
   flex-wrap: nowrap;
+  justify-content: space-between;
   gap: 0;
   width: 100%;
   max-width: 100%;
@@ -119,7 +120,7 @@ body.course .tab-thumb {
 body.course .tabs a {
   position: relative;
   z-index: 1;
-  flex: 1 0 auto;
+  flex: 0 0 auto;
   margin: 0;
   padding: 8px 14px;
   border-radius: 8px;
