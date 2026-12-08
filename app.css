@@ -2928,7 +2928,7 @@ a.session-row { text-decoration: none; color: inherit; }
 }
 .exam-kicker i { width: 3px; height: 3px; border-radius: 50%; background: #c5cdd4; }
 .exam-card h2 { margin: 6px 0 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
-.exam-desc { max-width: 68ch; margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.exam-desc { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .exam-card-head .exam-pills { flex: none; justify-content: flex-end; max-width: 280px; }
 .exam-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .exam-pill {

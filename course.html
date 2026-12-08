@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=150">
+<link rel="stylesheet" href="app.css?v=151">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -516,21 +516,21 @@
         kicker.appendChild(document.createTextNode(card.kicker[1]));
         var title = document.createElement("h2");
         title.textContent = card.title;
-        var copy = document.createElement("p");
-        copy.className = "exam-desc";
-        copy.textContent = card.copy;
         main.appendChild(kicker);
         main.appendChild(title);
-        main.appendChild(copy);
         var pills = document.createElement("div");
         pills.className = "exam-pills";
         card.pills.forEach(function (item) { pills.appendChild(examPill(item[0], item[1], item[2])); });
         head.appendChild(main);
         head.appendChild(pills);
+        var copy = document.createElement("p");
+        copy.className = "exam-desc";
+        copy.textContent = card.copy;
         var grid = document.createElement("div");
         grid.className = "exam-meta";
         card.fields.forEach(function (field) { examMeta(grid, field[0], field[1], field[2]); });
         article.appendChild(head);
+        article.appendChild(copy);
         article.appendChild(grid);
         examLinks(article, card.links);
         var actions = document.createElement("div");
