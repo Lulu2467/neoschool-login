@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=114">
+<link rel="stylesheet" href="app.css?v=115">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1582,6 +1582,50 @@
         return (item.title + " " + item.kind).toLowerCase().indexOf(materialQuery) >= 0;
       });
     }
+    function materialFile(item, kind, meta) {
+      var file = document.createElement("div");
+      file.className = "file-row";
+      var copy = document.createElement("div");
+      copy.className = "file-copy";
+      var type = document.createElement("span");
+      type.className = "file-type";
+      var ico = document.createElement("span");
+      ico.className = "file-type-ico";
+      ico.setAttribute("aria-hidden", "true");
+      ico.innerHTML = typeIcons[kind] || typeIcons.Other;
+      var typeName = document.createElement("span");
+      typeName.textContent = kind;
+      type.appendChild(ico);
+      type.appendChild(typeName);
+      var label = document.createElement("strong");
+      label.textContent = item;
+      copy.appendChild(type);
+      copy.appendChild(label);
+      if (meta) {
+        var note = document.createElement("span");
+        note.className = "meta";
+        note.textContent = meta;
+        copy.appendChild(note);
+      }
+      var actions = document.createElement("span");
+      actions.className = "file-actions";
+      [
+        ["Open file", "is-open", ""],
+        ["Download", "", "<svg width='14' height='14' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M8 2.2v7.2M5.1 6.8 8 9.8l2.9-3M3.2 13.2h9.6' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>"],
+        ["More", "", "<svg width='14' height='14' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 6.2 8 10l3.8-3.8' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>"]
+      ].forEach(function (action) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "ghost" + (action[1] ? " " + action[1] : "");
+        if (action[2]) button.insertAdjacentHTML("beforeend", action[2]);
+        button.appendChild(document.createTextNode(action[0]));
+        button.setAttribute("data-file", action[0] + " · " + item);
+        actions.appendChild(button);
+      });
+      file.appendChild(copy);
+      file.appendChild(actions);
+      return file;
+    }
     function renderWeeks() {
       var weeks = document.getElementById("weeks");
       weeks.innerHTML = "";
@@ -1595,27 +1639,7 @@
           matchedGroups(sessionDetails[name]).forEach(function (group) {
             group.items.forEach(function (item) {
               found = true;
-              var file = document.createElement("div");
-              file.className = "file-row";
-              var label = document.createElement("strong");
-              label.textContent = item;
-              var meta = document.createElement("span");
-              meta.className = "meta";
-              meta.textContent = name + " · " + group.kind;
-              var actions = document.createElement("span");
-              actions.className = "file-actions";
-              ["Open file", "Download", "More"].forEach(function (action) {
-                var button = document.createElement("button");
-                button.type = "button";
-                button.className = "ghost";
-                button.textContent = action;
-                button.setAttribute("data-file", action + " · " + item);
-                actions.appendChild(button);
-              });
-              file.appendChild(label);
-              file.appendChild(meta);
-              file.appendChild(actions);
-              list.appendChild(file);
+              list.appendChild(materialFile(item, group.kind, name + " · " + group.kind));
             });
           });
         });
@@ -1761,35 +1785,21 @@
           groups.forEach(function (group) {
             var heading = document.createElement("p");
             heading.className = "file-kind";
-            heading.title = group.kind;
-            heading.setAttribute("aria-label", group.kind + ", " + group.items.length);
             var mark = document.createElement("span");
             mark.className = "file-kind-ico";
             mark.setAttribute("aria-hidden", "true");
             mark.innerHTML = typeIcons[group.kind] || typeIcons.Other;
+            var kindName = document.createElement("span");
+            kindName.textContent = group.kind;
             var tally = document.createElement("span");
+            tally.className = "file-count";
             tally.textContent = String(group.items.length);
             heading.appendChild(mark);
+            heading.appendChild(kindName);
             heading.appendChild(tally);
             body.appendChild(heading);
             group.items.forEach(function (item) {
-              var file = document.createElement("div");
-              file.className = "file-row";
-              var label = document.createElement("strong");
-              label.textContent = item;
-              var actions = document.createElement("span");
-              actions.className = "file-actions";
-              ["Open file", "Download", "More"].forEach(function (action) {
-                var button = document.createElement("button");
-                button.type = "button";
-                button.className = "ghost";
-                button.textContent = action;
-                button.setAttribute("data-file", action + " · " + item);
-                actions.appendChild(button);
-              });
-              file.appendChild(label);
-              file.appendChild(actions);
-              body.appendChild(file);
+              body.appendChild(materialFile(item, group.kind));
             });
           });
           var status = document.createElement("p");
