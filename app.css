@@ -1076,7 +1076,28 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   font-size: 13.5px;
 }
 .board .talk .search:focus { background: #ffffff; border-color: var(--ink); }
-.board .threads { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; overflow: auto; }
+.board .threads {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c5cdd4 transparent;
+}
+.board .threads::-webkit-scrollbar { width: 10px; }
+.board .threads::-webkit-scrollbar-track { background: transparent; }
+.board .threads::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: #c5cdd4;
+  background-clip: padding-box;
+}
+.board .threads::-webkit-scrollbar-thumb:hover {
+  background: #9aa3ad;
+  background-clip: padding-box;
+}
 .board .threads button {
   display: flex;
   flex-direction: column;
