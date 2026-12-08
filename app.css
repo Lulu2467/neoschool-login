@@ -1534,6 +1534,18 @@ body.asking .roland-launch { visibility: hidden; }
   overflow: auto;
   padding: 16px 18px;
 }
+.group-note {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.group-note[hidden] { display: none; }
+.group-wait { color: var(--secondary); }
+.group-need { color: var(--ink); }
 .roland .modes button {
   height: 36px;
   padding: 0 14px;
