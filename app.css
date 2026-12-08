@@ -735,10 +735,10 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   align-items: center;
   justify-content: center;
   width: auto;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 13px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
   font-weight: 550;
   white-space: nowrap;
 }
@@ -1150,6 +1150,16 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .tieba-back { padding: 0; font-size: 13px; font-weight: 500; }
 .tieba-back:hover { color: var(--ink); }
 .tieba-empty { margin: 8px 0 0; color: var(--secondary); font-size: 13px; }
+.tieba-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 10px; }
+.tieba-actions .ghost,
+.tieba-actions .open {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.tieba-actions .open:disabled { opacity: .4; }
 .board .detail-head .state-pill,
 .board .detail-head .badge-draft { flex: none; margin-top: 2px; }
 .board .post { padding: 14px 0; border-top: 1px solid #edf1f5; }

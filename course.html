@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=49">
+<link rel="stylesheet" href="app.css?v=51">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -483,7 +483,7 @@
         floors = floors.filter(function (post) { return (post.who || "") === author; });
       }
       if (replySort === "desc") floors = floors.slice().reverse();
-      detail.innerHTML = "<div class='detail-head'><h2></h2>" + (thread.closed ? "<span class='badge-draft'>Closed</span>" : "<span class='state-pill state-current'>Open</span>") + "</div><div class='tieba-author'><span class='tieba-avatar'></span><div><strong></strong><span class='meta'></span></div></div><div class='tieba-body'></div><p class='tieba-count'></p><div class='tieba-bar'><div class='tieba-views'><button type='button' data-view='all'>全部回复</button><button type='button' data-view='op'>只看楼主</button></div><div class='tieba-sort'><button type='button' data-sort='hot'>热门</button><button type='button' data-sort='asc'>正序</button><button type='button' data-sort='desc'>倒序</button></div></div><div class='tieba-compose'><span class='tieba-avatar'>张</span><textarea id='reply' rows='1'></textarea><button class='open small-btn' type='button' id='send' disabled>回复</button></div><div id='posts'></div>";
+      detail.innerHTML = "<div class='detail-head'><h2></h2>" + (thread.closed ? "<span class='badge-draft'>Closed</span>" : "<span class='state-pill state-current'>Open</span>") + "</div><div class='tieba-author'><span class='tieba-avatar'></span><div><strong></strong><span class='meta'></span></div></div><div class='tieba-body'></div><p class='tieba-count'></p><div class='tieba-bar'><div class='tieba-views'><button type='button' data-view='all'>全部回复</button><button type='button' data-view='op'>只看楼主</button></div><div class='tieba-sort'><button type='button' data-sort='hot'>热门</button><button type='button' data-sort='asc'>正序</button><button type='button' data-sort='desc'>倒序</button></div></div><div class='tieba-compose'><span class='tieba-avatar'>张</span><textarea id='reply' rows='1'></textarea></div><div class='tieba-actions'><button class='ghost' type='button' id='clear'>Clear</button><button class='open' type='button' id='send' disabled>Reply</button></div><div id='posts'></div>";
       detail.querySelector("h2").textContent = thread.title;
       detail.querySelector(".tieba-author .tieba-avatar").textContent = mark(op.who || thread.who);
       detail.querySelector(".tieba-author strong").textContent = op.who || thread.who || "Classmate";
@@ -541,6 +541,14 @@
       box.addEventListener("input", function () {
         draft = box.value;
         send.disabled = !box.value.trim();
+      });
+      document.getElementById("clear").addEventListener("click", function () {
+        draft = "";
+        replyTo = "";
+        box.value = "";
+        box.placeholder = "想说点啥？";
+        send.disabled = true;
+        box.focus();
       });
       send.addEventListener("click", function () {
         var text = box.value.trim();
