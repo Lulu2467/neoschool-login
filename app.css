@@ -1114,13 +1114,23 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 }
 .board .file-kind {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   margin: 22px 0 2px;
   color: var(--secondary);
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.02em;
+}
+.board .file-kind-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #e7f3f7;
+  color: var(--accent);
 }
 .board .session-body > .file-kind:first-child { margin-top: 12px; }
 .board .file-kind span { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
