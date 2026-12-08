@@ -2478,7 +2478,8 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-filters button[aria-pressed="true"]:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .exam-filters button[aria-pressed="true"] span { color: #fff; }
 .exam-filters button span { margin-left: 5px; }
-.exam-schedule { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px; }
+.exam-schedule { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 22px 0 12px; }
+.exam-schedule .exam-filters { margin: 0 0 0 auto; }
 .exam-schedule h2 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; }
 .exam-count {
   padding: 2px 9px;
