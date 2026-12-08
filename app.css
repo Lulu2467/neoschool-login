@@ -1590,12 +1590,12 @@ input:focus, textarea:focus, input:focus-visible, textarea:focus-visible {
 .notice h2 { margin: 0 0 6px; font-size: 15px; }
 body.course .card.notice {
   cursor: pointer;
-  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+  transition: border-color .16s ease, box-shadow .16s ease;
 }
 body.course .card.notice:hover,
 body.course .card.notice:focus-visible {
-  border-color: #c7d5e0;
-  background-color: #fafcfd;
+  border-color: #d0d7de;
+  background-color: #ffffff;
   box-shadow: 0 8px 22px -8px rgba(15, 23, 42, .12), 0 2px 6px -2px rgba(15, 23, 42, .05);
 }
 body.course .card.notice:focus-visible {
