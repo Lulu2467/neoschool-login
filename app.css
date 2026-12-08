@@ -3162,13 +3162,13 @@ body.course .panel .exam-brief > .card { display: flex; flex-direction: column; 
   font-size: 12px;
   font-weight: 650;
 }
+.exam-opt:hover { border-color: #d5dde5; background: #fbfcfd; }
 .exam-opt.is-selected {
-  border-color: #09090b;
-  background: #f4f5f6;
-  box-shadow: inset 0 0 0 1px #09090b;
+  border-color: #b9d3df;
+  background: #f3f8fa;
 }
-.exam-opt.is-selected span:first-child { background: #09090b; color: #fff; }
-.exam-opt.is-selected span:last-child { font-weight: 650; }
+.exam-opt.is-selected span:first-child { background: var(--accent); color: #fff; }
+.exam-opt.is-selected span:last-child { font-weight: 600; }
 .exam-question textarea { width: 100%; min-height: 140px; margin-top: 4px; border: 1px solid #e6ecf1; border-radius: 12px; background: #fff; }
 .exam-attach { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .exam-attach span { color: var(--secondary); font-size: 13px; line-height: 1.4; }
