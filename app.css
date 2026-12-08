@@ -2369,7 +2369,10 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .exam-card h2 { margin: 2px 0 8px; font-size: 18px; letter-spacing: -0.02em; }
 .exam-card > p { margin: 0 0 8px; }
-.exam-card .open, .exam-card .ghost { margin-top: 12px; }
+.exam-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.exam-actions .open, .exam-actions .ghost { margin-top: 0; }
+.exam-steps { margin: 0; padding-left: 18px; }
+.exam-steps li { margin: 8px 0; line-height: 1.5; }
 .exam-open { background: #09090b; color: #fff; }
 .exam-back { margin-bottom: 14px; }
 .exam-brief { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, .7fr); gap: 16px; align-items: start; }

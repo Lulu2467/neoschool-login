@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=60">
+<link rel="stylesheet" href="app.css?v=61">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -363,7 +363,7 @@
   } else if (tab === "assignments") {
     panel.innerHTML = "<section class='card'><h1>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p></section>";
   } else if (tab === "exams" && machine) {
-    panel.innerHTML = "<div id='exam-list'><div class='head'><div><h1>Exams</h1><p>Closed-book attempts for this course. Answers stay on this page.</p></div></div><div class='exam-summary' id='exam-summary'></div><div class='filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All</button><button type='button' data-filter='open' aria-pressed='false'>Open</button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming</button><button type='button' data-filter='completed' aria-pressed='false'>Completed</button></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-run'><aside class='card exam-side'><p class='exam-timer' id='exam-timer'>00:45:00</p><p class='meta' id='exam-timer-note'>Time remaining</p><div class='exam-pal' id='exam-pal'></div><p class='meta' id='exam-save'>Not saved yet</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></aside><section class='card exam-question'><p class='meta' id='exam-progress'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>Once submitted, these answers stay as they are. Unanswered items score zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog>";
+    panel.innerHTML = "<div id='exam-list'><div class='head'><div><h1>Exams</h1><p>Closed-book attempts for this course. Answers stay on this page.</p></div></div><div class='exam-summary' id='exam-summary'></div><div class='filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All</button><button type='button' data-filter='open' aria-pressed='false'>Open</button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming</button><button type='button' data-filter='completed' aria-pressed='false'>Completed</button></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-run'><aside class='card exam-side'><p class='exam-timer' id='exam-timer'>00:45:00</p><p class='meta' id='exam-timer-note'>Time remaining</p><div class='exam-pal' id='exam-pal'></div><p class='meta' id='exam-save'>Not saved yet</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></aside><section class='card exam-question'><p class='meta' id='exam-progress'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>After you submit you cannot re-enter, edit these answers, or start another attempt. Unanswered items score zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog>";
     var QUESTIONS = [
       { sec: "A", type: "Single choice", pts: 5, key: 1, stem: "A model that fits the training set closely and then misses new data is best described as:", options: ["Underfitting", "Overfitting", "A balanced fit", "A missing label"] },
       { sec: "A", type: "Single choice", pts: 5, key: 2, stem: "Which split is held back to estimate performance on unseen data?", options: ["Training set", "Validation set", "Test set", "The full dataset"] },
@@ -387,6 +387,7 @@
     var remaining = DURATION;
     var tick = null;
     var examFilter = "all";
+    var reviewAsked = false;
     function filled(value) { return value !== null && String(value).trim() !== ""; }
     function hasWork(index) { return filled(answers[index]) || (files[index] && files[index].length > 0); }
     function answeredCount() {
@@ -418,9 +419,17 @@
       paintSummary();
       var cards = [
         submitted
-          ? { state: "completed", kicker: "Exam · Session 6", title: "Midterm Exam", copy: "Attempt submitted on this page. Section A is scored here. Section B waits for review.", meta: ["45 min", "50 points", "1 of 1 used"], action: "View result", go: "result" }
-          : { state: "open", kicker: "Exam · Session 6", title: "Midterm Exam", copy: "Covers the published midterm. Closed book, one attempt. Section A is four single-choice items. Section B is two short answers.", meta: ["45 min once you start", "50 points", "1 attempt"], action: "Check in", go: "detail" },
-        { state: "upcoming", kicker: "Exam · Final module", title: "Final", copy: "Session 11 has not opened an attempt on this page.", meta: ["Not open yet", "One attempt when published"], action: "", go: "" }
+          ? { state: "completed", kicker: "Exam · Session 6", title: "Midterm Exam", copy: "This attempt is locked. Section A is scored here. Section B waits for review. The total is not published to Grades yet.", meta: ["45 min", "50 points", "1 of 1 used"], actions: [
+            { label: "View result", primary: true, run: function () { renderResult(); showExam("result"); } },
+            { label: "Review answers", run: renderReview },
+            { label: "Request review", run: function () { reviewAsked = true; renderCards(); } }
+          ] }
+          : { state: "open", kicker: "Exam · Session 6", title: "Midterm Exam", copy: "Covers the published midterm. Closed book, one attempt. Section A is four single-choice items. Section B is two short answers.", meta: ["45 min once you begin", "50 points", "1 attempt"], actions: [
+            { label: "Check in", primary: true, run: function () { renderDetail(true); showExam("detail"); } }
+          ] },
+        { state: "upcoming", kicker: "Exam · Final module", title: "Final", copy: "Session 11 is scheduled and not open. The timer does not start from this card.", meta: ["Not open yet", "One attempt when the window opens"], actions: [
+          { label: "View details", run: function () { renderDetail(false); showExam("detail"); } }
+        ] }
       ];
       var box = document.getElementById("exam-cards");
       box.innerHTML = "";
@@ -451,24 +460,22 @@
         article.appendChild(row);
         article.appendChild(copy);
         article.appendChild(meta);
-        if (card.action) {
+        var actions = document.createElement("div");
+        actions.className = "exam-actions";
+        card.actions.forEach(function (action) {
           var button = document.createElement("button");
           button.type = "button";
-          button.className = card.state === "upcoming" ? "ghost" : "open";
-          button.textContent = card.action;
-          button.addEventListener("click", function () {
-            if (card.go === "detail") renderDetail();
-            if (card.go === "result") renderResult();
-            showExam(card.go);
-          });
-          article.appendChild(button);
-        } else {
-          var wait = document.createElement("button");
-          wait.type = "button";
-          wait.className = "ghost";
-          wait.disabled = true;
-          wait.textContent = "Not open yet";
-          article.appendChild(wait);
+          button.className = action.primary ? "open" : "ghost";
+          button.textContent = action.label;
+          button.addEventListener("click", action.run);
+          actions.appendChild(button);
+        });
+        article.appendChild(actions);
+        if (card.state === "completed" && reviewAsked) {
+          var note = document.createElement("p");
+          note.className = "meta";
+          note.textContent = "Review request stays on this page. Scores are not published yet.";
+          article.appendChild(note);
         }
         box.appendChild(article);
       });
@@ -479,17 +486,75 @@
         box.appendChild(empty);
       }
     }
-    function renderDetail() {
+    function renderDetail(canStart) {
       var root = document.getElementById("exam-detail");
-      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-back'>Back to Exams</button><div class='head'><div><h1>Midterm Exam</h1><p>The 45 minutes start when you begin. This is the only attempt, and it stays on this page.</p></div></div><div class='exam-brief'><section class='card'><h2>Exam brief</h2><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th></tr></thead><tbody><tr><td>A</td><td>Single choice</td><td>4</td><td>20</td></tr><tr><td>B</td><td>Short answer</td><td>2</td><td>30</td></tr><tr><td>Total</td><td>Closed book</td><td>6</td><td>50</td></tr></tbody></table></section><aside class='card'><p class='meta'>Session 6</p><p><strong>45 min</strong></p><p class='meta'>6 questions · 50 points · 1 attempt</p><button class='open' type='button' id='exam-start'>Start exam · 45 min</button><p class='meta'>Starting uses the attempt.</p></aside></div>";
+      var title = canStart ? "Midterm Exam" : "Final";
+      var lead = canStart
+        ? "Read the brief first. The 45 minutes start only when you begin, and that uses the only attempt."
+        : "This window has not opened. You can read the outline. The timer does not start.";
+      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-back'>Back to Exams</button><div class='head'><div><h1></h1><p></p></div></div><div class='exam-brief'><section class='card'><h2>Exam brief</h2><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th><th>Scoring</th></tr></thead><tbody><tr><td>A</td><td>Single choice</td><td>4</td><td>20</td><td>Scored when you submit</td></tr><tr><td>B</td><td>Short answer</td><td>2</td><td>30</td><td>Waiting for review</td></tr><tr><td>Total</td><td>Closed book</td><td>6</td><td>50</td><td>Not published yet</td></tr></tbody></table></section><aside class='card'><p class='meta'></p><p><strong>45 min</strong></p><p class='meta'>6 questions · 50 points · 1 attempt</p><p class='meta' id='exam-start-note'></p></aside></div>";
+      root.querySelector("h1").textContent = title;
+      root.querySelector(".head p").textContent = lead;
+      root.querySelector("aside .meta").textContent = canStart ? "Session 6" : "Session 11";
       document.getElementById("exam-back").addEventListener("click", function () { showExam("list"); });
-      document.getElementById("exam-start").addEventListener("click", function () {
+      if (!canStart) {
+        root.querySelector(".exam-brief section").innerHTML = "<h2>Exam brief</h2><p>The paper is not open. Duration, questions, and the attempt appear when the window opens.</p>";
+        root.querySelector("aside strong").textContent = "Not open";
+        root.querySelectorAll("aside .meta")[1].textContent = "One attempt when the window opens";
+        document.getElementById("exam-start-note").textContent = "Entry opens with the window.";
+        return;
+      }
+      var start = document.createElement("button");
+      start.type = "button";
+      start.className = "open";
+      start.id = "exam-start";
+      start.textContent = "Start exam · 45 min";
+      start.addEventListener("click", function () {
         currentQ = 0;
         remaining = DURATION;
         showExam("run");
         renderQuestion();
         startTimer();
       });
+      var aside = root.querySelector("aside");
+      aside.insertBefore(start, document.getElementById("exam-start-note"));
+      document.getElementById("exam-start-note").textContent = "Starting uses the only attempt.";
+    }
+    function renderReview() {
+      var root = document.getElementById("exam-detail");
+      root.innerHTML = "";
+      var back = document.createElement("button");
+      back.type = "button";
+      back.className = "ghost exam-back";
+      back.textContent = "Back to Exams";
+      back.addEventListener("click", function () { showExam("list"); });
+      var head = document.createElement("div");
+      head.className = "head";
+      head.innerHTML = "<div><h1>Review answers</h1><p>This attempt is locked. These answers cannot be changed.</p></div>";
+      root.appendChild(back);
+      root.appendChild(head);
+      QUESTIONS.forEach(function (q, i) {
+        var card = document.createElement("section");
+        card.className = "card exam-card";
+        var meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = "Question " + (i + 1) + " · Section " + q.sec + " · " + q.pts + " pts";
+        var heading = document.createElement("h2");
+        heading.textContent = q.stem;
+        var answer = document.createElement("p");
+        if (q.options) {
+          answer.textContent = answers[i] === null || answers[i] === undefined ? "Unanswered" : String.fromCharCode(65 + answers[i]) + ". " + q.options[answers[i]];
+        } else {
+          var names = (files[i] || []).map(function (file) { return file.name; });
+          var text = filled(answers[i]) ? answers[i] : "Unanswered";
+          answer.textContent = names.length ? text + "  ·  " + names.join(", ") : text;
+        }
+        card.appendChild(meta);
+        card.appendChild(heading);
+        card.appendChild(answer);
+        root.appendChild(card);
+      });
+      showExam("detail");
     }
     function formatTime(s) {
       var m = String(Math.floor(s / 60)).padStart(2, "0");
@@ -508,6 +573,9 @@
         if (remaining <= 300) {
           timer.classList.add("is-warn");
           note.textContent = "Under 5 minutes";
+        }
+        if (remaining > 0 && remaining % 20 === 0 && document.getElementById("exam-save")) {
+          document.getElementById("exam-save").textContent = "Saved just now";
         }
         if (remaining <= 0) {
           clearInterval(tick);
@@ -551,7 +619,7 @@
           button.appendChild(label);
           button.addEventListener("click", function () {
             answers[currentQ] = index;
-            document.getElementById("exam-save").textContent = "Saved on this page";
+            document.getElementById("exam-save").textContent = "Saved just now";
             renderQuestion();
           });
           body.appendChild(button);
@@ -566,7 +634,7 @@
           renderPalette();
         });
         area.addEventListener("blur", function () {
-          document.getElementById("exam-save").textContent = "Saved on this page";
+          document.getElementById("exam-save").textContent = "Saved just now";
         });
         var hint = document.createElement("p");
         hint.className = "meta";
@@ -605,7 +673,7 @@
               files[questionIndex].splice(index, 1);
               paintFiles();
               renderPalette();
-              document.getElementById("exam-save").textContent = "Saved on this page";
+              document.getElementById("exam-save").textContent = "Saved just now";
             });
             chip.appendChild(name);
             chip.appendChild(remove);
@@ -628,7 +696,7 @@
           input.value = "";
           paintFiles();
           renderPalette();
-          document.getElementById("exam-save").textContent = "Saved on this page";
+          document.getElementById("exam-save").textContent = "Saved just now";
         });
         paintFiles();
         attach.appendChild(pick);
@@ -653,13 +721,14 @@
       var root = document.getElementById("exam-result");
       var kept = answeredCount();
       var missed = QUESTIONS.length - kept;
-      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-result-back'>Back to Exams</button><div class='head'><div><h1>Submission received</h1><p>" + when + " · " + kept + (kept === 1 ? " answer" : " answers") + " kept, " + missed + " unanswered.</p></div></div><section class='card'><h2>Section A</h2><p><strong>" + score.got + " / " + score.total + "</strong></p><p class='meta'>Single-choice items scored on this page.</p><h2>Section B</h2><p class='meta'>Short answers and attached files are saved here and are not scored yet.</p></section>";
+      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-result-back'>Back to Exams</button><div class='head'><div><h1>Submission received</h1><p>" + when + " · Attempt 1 of 1 used · Autosave stopped</p></div></div><section class='card'><ol class='exam-steps'><li>Submission locked. " + kept + (kept === 1 ? " answer" : " answers") + " kept, " + missed + " unanswered.</li><li>Section A scored " + score.got + " / " + score.total + ". Unanswered items score zero.</li><li>Section B, including attached files, is waiting for review.</li><li>The total is not published to Grades yet.</li></ol></section>";
       document.getElementById("exam-result-back").addEventListener("click", function () { showExam("list"); renderCards(); });
     }
     function openConfirm() {
       document.getElementById("exam-n-answered").textContent = String(answeredCount());
       document.getElementById("exam-n-open").textContent = String(QUESTIONS.length - answeredCount());
       document.getElementById("exam-n-flagged").textContent = String(flagged.size);
+      document.getElementById("exam-keep").disabled = remaining <= 0;
       var confirm = document.getElementById("exam-confirm");
       if (!confirm.open) confirm.showModal();
     }
