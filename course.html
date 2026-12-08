@@ -948,9 +948,16 @@
         empty.textContent = "还没有回复。";
         posts.appendChild(empty);
       }
-      floors.forEach(function (post) {
+      floors.forEach(function (post, floorIndex) {
         var floor = document.createElement("div");
         floor.className = "tieba-floor";
+        var depth = 0;
+        var parent = post;
+        while (parent && parent.parent && depth < 6) {
+          depth += 1;
+          parent = thread.posts[parent.parent];
+        }
+        if (depth) floor.style.marginLeft = (depth * 46) + "px";
         var avatar = document.createElement("span");
         avatar.className = "tieba-avatar";
         avatar.textContent = mark(post.who);
@@ -969,7 +976,7 @@
         back.className = "tieba-back";
         back.textContent = "回复";
         back.addEventListener("click", function () {
-          replyTo = post.who || "";
+          replyTo = { index: floorIndex + 1, who: post.who || "" };
           showDetail();
           var field = document.getElementById("reply");
           field.focus();
@@ -987,7 +994,7 @@
       var box = document.getElementById("reply");
       var send = document.getElementById("send");
       box.value = draft;
-      box.placeholder = replyTo ? "回复 " + replyTo : "想说点啥？";
+      box.placeholder = replyTo && replyTo.who ? "回复 " + replyTo.who : "想说点啥？";
       send.disabled = !box.value.trim();
       box.addEventListener("input", function () {
         draft = box.value;
@@ -996,7 +1003,9 @@
       send.addEventListener("click", function () {
         var text = box.value.trim();
         if (!text) return;
-        thread.posts.push({ who: "张3", role: "", when: "Just now", body: replyTo ? "回复 " + replyTo + "：" + text : text });
+        var item = { who: "张3", role: "", when: "Just now", body: text };
+        if (replyTo && replyTo.index) item.parent = replyTo.index;
+        thread.posts.push(item);
         replyTo = "";
         draft = "";
         showDetail();
