@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=143">
+<link rel="stylesheet" href="app.css?v=144">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1307,11 +1307,11 @@
         ["Sessions 11–15", "", "0 items", "No visible materials for this week."]
       ]}
     ];
-    var roadLabels = machine
-      ? ["Past / 已结束 · Sessions 1–8", "Current · Session 9", "Upcoming · Session 10"]
+    var stageRanges = machine
+      ? ["1–8", "9", "10"]
       : testCourse
-      ? ["Past / 已结束 · Sessions 1–3", "Current · Sessions 4–8", "Upcoming · Sessions 9–10"]
-      : ["Past / 已结束 · Sessions 1–7", "Current · Session 8", "Upcoming · Sessions 9–10"];
+      ? ["1–3", "4–8", "9–10"]
+      : ["1–7", "8", "9–10"];
     var recordingBanner = testCourse
       ? "<section class='group-card' style='margin-top:0;margin-bottom:16px'><div class='group-head'><h2>Unassigned recordings</h2><span class='badge-draft'>Ended</span></div><div class='session-list'><div class='session-row is-classroom'><div class='classroom-info'><strong>Test Class Live · Classroom</strong><span class='meta'>2026-10-02 15:09 · Ends 2026-10-02 17:09 · 2h</span></div><a class='ghost' href='classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=Test%20Class%20Live'>View recording</a></div></div></section>"
       : "";
@@ -1325,13 +1325,21 @@
       + "</div>"
       + recordingBanner
       + "<div class='filter-bar'>"
-      + "  <div class='search-wrap filter-search'>"
-      + "    <svg class='search-ico' viewBox='0 0 20 20' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M13.8 13.8 17 17M8.8 14.6a5.8 5.8 0 1 1 0-11.6 5.8 5.8 0 0 1 0 11.6Z'/></svg>"
-      + "    <input class='toolbar-search' id='content-search' type='search' aria-label='Search material titles' placeholder='Search material titles...'>"
+      + "  <div class='stage-filters' id='stage-filters' role='group' aria-label='Filter by course stage'>"
+      + "    <button class='stage-chip' type='button' data-stage='all' aria-pressed='true'>All</button>"
+      + "    <button class='stage-chip' type='button' data-stage='past' aria-pressed='false'>Past<span class='stage-range'>" + stageRanges[0] + "</span></button>"
+      + "    <button class='stage-chip is-current' type='button' data-stage='current' aria-pressed='false'><i class='stage-dot' aria-hidden='true'></i>Current<span class='stage-range'>" + stageRanges[1] + "</span></button>"
+      + "    <button class='stage-chip' type='button' data-stage='upcoming' aria-pressed='false'>Upcoming<span class='stage-range'>" + stageRanges[2] + "</span></button>"
       + "  </div>"
-      + "  <button class='filter-btn' id='filter-toggle' type='button' aria-expanded='false' aria-controls='filter-body' aria-label='Filter content'>"
-      + "    <svg width='17' height='17' viewBox='0 0 1024 1024' aria-hidden='true'><path fill='currentColor' d='M608.241895 960.010751c-17.717453 0-31.994625-14.277171-31.994625-31.994625l0-479.919368c0-7.912649 2.92424-15.653284 8.256677-21.501764l208.82513-234.455233L230.498908 192.139761l209.169158 234.627247c5.160423 5.84848 8.084663 13.417101 8.084663 21.32975l0 288.811692 50.916177 41.111372c13.761129 11.180917 15.825298 31.306568 4.816395 45.067697s-31.306568 15.825298-45.067697 4.816395L395.632454 776.815723c-7.568621-6.020494-11.868974-15.309256-11.868974-24.942046L383.763481 460.137746 135.203091 181.302873c-8.428691-9.460776-10.492861-22.877877-5.332437-34.402822 5.160423-11.524945 16.685369-18.921552 29.242399-18.921552l706.289938 0c12.729044 0 24.081975 7.396607 29.242399 19.093566 5.160423 11.524945 2.92424 25.11406-5.504452 34.402822L640.236519 460.30976l0 467.706367C640.236519 945.73358 625.959348 960.010751 608.241895 960.010751z'/></svg>"
-      + "  </button>"
+      + "  <div class='filter-tools'>"
+      + "    <div class='search-wrap filter-search'>"
+      + "      <svg class='search-ico' viewBox='0 0 20 20' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M13.8 13.8 17 17M8.8 14.6a5.8 5.8 0 1 1 0-11.6 5.8 5.8 0 0 1 0 11.6Z'/></svg>"
+      + "      <input class='toolbar-search' id='content-search' type='search' aria-label='Search material titles' placeholder='Search material titles...'>"
+      + "    </div>"
+      + "    <button class='filter-btn' id='filter-toggle' type='button' aria-expanded='false' aria-controls='filter-body' aria-label='Filter content'>"
+      + "      <svg width='17' height='17' viewBox='0 0 1024 1024' aria-hidden='true'><path fill='currentColor' d='M608.241895 960.010751c-17.717453 0-31.994625-14.277171-31.994625-31.994625l0-479.919368c0-7.912649 2.92424-15.653284 8.256677-21.501764l208.82513-234.455233L230.498908 192.139761l209.169158 234.627247c5.160423 5.84848 8.084663 13.417101 8.084663 21.32975l0 288.811692 50.916177 41.111372c13.761129 11.180917 15.825298 31.306568 4.816395 45.067697s-31.306568 15.825298-45.067697 4.816395L395.632454 776.815723c-7.568621-6.020494-11.868974-15.309256-11.868974-24.942046L383.763481 460.137746 135.203091 181.302873c-8.428691-9.460776-10.492861-22.877877-5.332437-34.402822 5.160423-11.524945 16.685369-18.921552 29.242399-18.921552l706.289938 0c12.729044 0 24.081975 7.396607 29.242399 19.093566 5.160423 11.524945 2.92424 25.11406-5.504452 34.402822L640.236519 460.30976l0 467.706367C640.236519 945.73358 625.959348 960.010751 608.241895 960.010751z'/></svg>"
+      + "    </button>"
+      + "  </div>"
       + "  <div class='filter-pop' id='filter-body' hidden>"
       + "    <div class='filter-line'><p class='filter-label' id='type-label'>Type</p><div class='filter-opts' id='type-list' role='group' aria-labelledby='type-label'></div></div>"
       + "    <div class='filter-line'><p class='filter-label' id='view-label'>View</p><div class='filter-opts' id='view-switch' role='group' aria-labelledby='view-label'>"
@@ -1341,13 +1349,6 @@
       + "    </div></div>"
       + "  </div>"
       + "</div>"
-      + "<nav class='roadmap-strip' aria-label='Course roadmap'>"
-      + "  <a class='road-step is-past' href='#sec-past'><i aria-hidden='true'></i>" + roadLabels[0] + "</a>"
-      + "  <span class='road-line' aria-hidden='true'></span>"
-      + "  <a class='road-step is-current' href='#sec-current' aria-current='step'><i aria-hidden='true'></i>" + roadLabels[1] + "</a>"
-      + "  <span class='road-line' aria-hidden='true'></span>"
-      + "  <a class='road-step is-upcoming' href='#sec-upcoming'><i aria-hidden='true'></i>" + roadLabels[2] + "</a>"
-      + "</nav>"
       + "<div id='weeks'></div>"
       + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>";
     panel.querySelector("h1").textContent = cleanTitle;
@@ -1412,6 +1413,7 @@
     var materialQuery = "";
     var materialType = "all";
     var materialView = "timeline";
+    var materialStage = "all";
     var typeIcons = {
       Slides: "<svg width='16' height='16' viewBox='0 0 16 16' fill='none'><rect x='2' y='3' width='12' height='8' rx='1.4' stroke='currentColor' stroke-width='1.4'/><path d='M6 13h4M8 11v2' stroke='currentColor' stroke-width='1.4' stroke-linecap='round'/></svg>",
       Reading: "<svg width='16' height='16' viewBox='0 0 16 16' fill='none'><path d='M4 2.5h6.2L13 5.2V13.5H4v-11Z' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/><path d='M6 7.5h5M6 10h5' stroke='currentColor' stroke-width='1.4' stroke-linecap='round'/></svg>",
@@ -1582,6 +1584,7 @@
         return;
       }
       sessions.forEach(function (block) {
+        if (materialStage !== "all" && block.id !== materialStage) return;
         var matched = block.rows.filter(function (row) {
           var detail = sessionDetails[row[0]];
           var groups = matchedGroups(detail);
@@ -1596,12 +1599,13 @@
         var section = document.createElement("section");
         section.className = "group-card";
         section.id = "sec-" + block.id;
-        if (shutGroups[section.id] && !narrowing) section.classList.add("is-shut");
+        var isShut = shutGroups[section.id] && !narrowing && materialStage === "all";
+        if (isShut) section.classList.add("is-shut");
         if (block.group) {
           var toggle = document.createElement("button");
           toggle.type = "button";
           toggle.className = "week-toggle";
-          toggle.setAttribute("aria-expanded", shutGroups[section.id] && !narrowing ? "false" : "true");
+          toggle.setAttribute("aria-expanded", isShut ? "false" : "true");
           var stackLabel = document.createElement("span");
           stackLabel.className = "stack";
           if (block.state) {
@@ -1756,10 +1760,34 @@
       syncFilterButton();
       renderWeeks();
     });
+    function syncStageButtons() {
+      document.querySelectorAll("#stage-filters .stage-chip").forEach(function (item) {
+        item.setAttribute("aria-pressed", item.getAttribute("data-stage") === materialStage ? "true" : "false");
+      });
+    }
+    document.getElementById("stage-filters").addEventListener("click", function (event) {
+      var button = event.target.closest("[data-stage]");
+      if (!button) return;
+      var next = button.getAttribute("data-stage");
+      materialStage = next === materialStage && next !== "all" ? "all" : next;
+      if (materialStage !== "all" && materialView === "all") {
+        materialView = "timeline";
+        document.querySelectorAll("#view-switch button").forEach(function (item) {
+          item.setAttribute("aria-pressed", item.getAttribute("data-view") === "timeline" ? "true" : "false");
+        });
+        syncFilterButton();
+      }
+      syncStageButtons();
+      renderWeeks();
+    });
     document.getElementById("view-switch").addEventListener("click", function (event) {
       var button = event.target.closest("[data-view]");
       if (!button) return;
       materialView = button.getAttribute("data-view");
+      if (materialView === "all" && materialStage !== "all") {
+        materialStage = "all";
+        syncStageButtons();
+      }
       document.querySelectorAll("#view-switch button").forEach(function (item) {
         item.setAttribute("aria-pressed", item === button ? "true" : "false");
       });
