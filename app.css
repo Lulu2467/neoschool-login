@@ -2585,20 +2585,33 @@ body.is-exam-lock #exam-run:not([hidden]) {
   position: fixed;
   inset: 0;
   z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
   overflow: auto;
   background: #fff;
-  padding: 0 32px 48px;
+  padding: 40px 32px;
 }
 body.is-exam-lock .exam-top {
   position: sticky;
   top: 0;
   z-index: 2;
-  width: min(920px, 100%);
-  margin: 0 auto 16px;
-  padding-top: 20px;
+  flex: none;
+  width: min(880px, 100%);
+  margin: 0 0 20px;
+  padding-top: 0;
   background: #fff;
 }
-body.is-exam-lock .exam-run { width: min(920px, 100%); margin: 0 auto; }
+body.is-exam-lock .exam-run { flex: none; width: min(880px, 100%); margin: 0; gap: 24px; }
+body.is-exam-lock .exam-top-title { font-size: clamp(16px, 1.5vw, 18px); }
+body.is-exam-lock .exam-top .meta { font-size: clamp(13px, 1.15vw, 14px); }
+body.is-exam-lock .exam-top .exam-timer { font-size: clamp(22px, 2.2vw, 28px); }
+body.is-exam-lock .exam-question .meta { font-size: clamp(13px, 1.15vw, 14px); }
+body.is-exam-lock .exam-question h2 { font-size: clamp(20px, 2vw, 26px); line-height: 1.4; }
+body.is-exam-lock .exam-opt { font-size: clamp(14px, 1.35vw, 16px); padding: 14px 16px; }
+body.is-exam-lock .exam-pal button { height: 36px; font-size: 14px; }
+body.is-exam-lock .exam-legend p { font-size: 13px; }
 .exam-top { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid #e6ecf1; }
 .exam-top-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
 .exam-top .meta { margin: 2px 0 0; }
