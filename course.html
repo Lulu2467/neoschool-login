@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=28">
+<link rel="stylesheet" href="app.css?v=29">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -57,15 +57,13 @@
       <p class="status" id="roland-status"></p>
     </div>
     <div class="dock">
-      <div class="depth">
-        <span>Answer depth</span>
-        <button type="button" id="depth" aria-expanded="false" aria-controls="depth-menu">Detailed</button>
-        <div class="depth-menu" id="depth-menu" hidden>
-          <button type="button" data-depth="Quick" aria-pressed="false"><strong>Quick</strong><span>Get a brief answer in a few seconds.</span></button>
-          <button type="button" data-depth="Detailed" aria-pressed="true"><strong>Detailed</strong><span>Get a step-by-step explanation. Takes a little longer.</span></button>
-          <button type="button" data-depth="Deep thinking" aria-pressed="false"><strong>Deep thinking</strong><span>Get a more in-depth answer. May take up to a minute.</span></button>
-        </div>
+      <p class="depth-label" id="depth-label">Answer depth</p>
+      <div class="depth" role="group" aria-labelledby="depth-label">
+        <button type="button" data-depth="Quick" aria-pressed="false">Quick</button>
+        <button type="button" data-depth="Detailed" aria-pressed="true">Detailed</button>
+        <button type="button" data-depth="Deep thinking" aria-pressed="false">Deep thinking</button>
       </div>
+      <p class="depth-note" id="depth-note">Get a step-by-step explanation. Takes a little longer.</p>
       <form class="composer" id="roland-form">
         <button class="plus" type="button" aria-label="Add">+</button>
         <input id="roland-question" type="text" placeholder="Ask Prof. Roland. Symbion" autocomplete="off">
@@ -873,16 +871,15 @@
   var roland = document.getElementById("roland");
   var question = document.getElementById("roland-question");
   var send = document.getElementById("roland-send");
-  var depthButton = document.getElementById("depth");
-  var depthMenu = document.getElementById("depth-menu");
-  function closeDepth() {
-    depthMenu.hidden = true;
-    depthButton.setAttribute("aria-expanded", "false");
-  }
+  var depthNote = document.getElementById("depth-note");
+  var depthCopy = {
+    "Quick": "Get a brief answer in a few seconds.",
+    "Detailed": "Get a step-by-step explanation. Takes a little longer.",
+    "Deep thinking": "Get a more in-depth answer. May take up to a minute."
+  };
   function closeRoland() {
     roland.hidden = true;
     document.body.classList.remove("asking");
-    closeDepth();
   }
   document.getElementById("ask").addEventListener("click", function () {
     roland.hidden = false;
@@ -903,16 +900,11 @@
     document.getElementById("mode-one").setAttribute("aria-pressed", "false");
     document.getElementById("mode-group").setAttribute("aria-pressed", "true");
   });
-  depthButton.addEventListener("click", function () {
-    depthMenu.hidden = !depthMenu.hidden;
-    depthButton.setAttribute("aria-expanded", depthMenu.hidden ? "false" : "true");
-  });
-  depthMenu.querySelectorAll("button").forEach(function (button) {
+  document.querySelectorAll(".depth button").forEach(function (button) {
     button.addEventListener("click", function () {
-      depthMenu.querySelectorAll("button").forEach(function (item) { item.setAttribute("aria-pressed", "false"); });
+      document.querySelectorAll(".depth button").forEach(function (item) { item.setAttribute("aria-pressed", "false"); });
       button.setAttribute("aria-pressed", "true");
-      depthButton.textContent = button.getAttribute("data-depth");
-      closeDepth();
+      depthNote.textContent = depthCopy[button.getAttribute("data-depth")];
     });
   });
   question.addEventListener("input", function () { send.disabled = question.value.trim() === ""; });

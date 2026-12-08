@@ -1552,88 +1552,95 @@ body.asking .roland-launch { visibility: hidden; }
 .roland .modes button[aria-pressed="true"] { background: #09090b; color: #fff; border-color: #09090b; }
 .roland .dock {
   margin-top: auto;
-  padding: 12px 18px 18px;
+  padding: 14px 16px 16px;
   background: #ffffff;
   border-top: 1px solid #e6ecf1;
 }
-.depth { position: relative; display: flex; align-items: center; gap: 8px; width: max-content; }
-.depth > span { color: var(--secondary); font-size: 14px; }
-.depth > button {
+.depth-label,
+.depth-note {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.depth-note { margin-top: 6px; font-weight: 450; }
+.depth {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 4px;
+  border: 1px solid #e6ecf1;
+  border-radius: 12px;
+  background: #f6f7f8;
+}
+.depth button {
+  flex: 1;
+  min-width: 0;
   height: 32px;
-  padding: 0 12px;
-  border: 1px solid #d5dde3;
-  border-radius: 10px;
-  background: #fff;
-  font-size: 14px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 13px;
   font-weight: 600;
 }
-.depth > button[aria-expanded="true"] { border-color: var(--ink); }
-.depth-menu {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 8px);
-  width: 320px;
-  padding: 6px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 24px 50px -24px rgba(62, 112, 156, .55);
+.depth button:hover { color: var(--ink); }
+.depth button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 0 0 1px #e6ecf1, 0 1px 2px rgba(9, 9, 11, .06);
 }
-.depth-menu button {
-  display: grid;
-  grid-template-columns: 18px 1fr;
-  column-gap: 10px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  text-align: left;
-}
-.depth-menu button::before {
-  content: "";
-  grid-row: 1 / span 2;
-  align-self: center;
-  width: 16px;
-  height: 16px;
-  border: 1.5px solid #c5ced6;
-  border-radius: 50%;
-}
-.depth-menu button[aria-pressed="true"] { background: #eef3f6; }
-.depth-menu button[aria-pressed="true"]::before {
-  border: 5px solid #09090b;
-}
-.depth-menu strong { font-size: 14px; }
-.depth-menu span { color: var(--muted); font-size: 13px; font-weight: 400; }
 .roland .composer {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 56px;
+  gap: 4px;
+  height: 52px;
   margin-top: 10px;
-  padding: 0 8px 0 14px;
+  padding: 0 8px;
   background: #fff;
   border: 1px solid #e2e8ee;
-  border-radius: 999px;
-  box-shadow: 0 12px 32px -18px rgba(15, 23, 42, .22);
+  border-radius: 14px;
+  box-shadow: none;
+}
+.roland .composer .plus,
+.roland .composer .send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  line-height: 1;
 }
 .roland .composer .plus {
-  width: 28px;
-  border: 0;
   background: transparent;
   color: var(--secondary);
   font-size: 22px;
-  line-height: 1;
 }
-.roland .composer input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 15px; }
-.roland .composer .send {
-  width: 36px;
+.roland .composer .plus:hover { background: #f4f5f6; color: var(--ink); }
+.roland .composer input {
+  flex: 1;
+  min-width: 0;
   height: 36px;
+  padding: 0;
   border: 0;
-  border-radius: 50%;
+  background: transparent;
+  font-size: 15px;
+  line-height: 36px;
+}
+.roland .composer .send {
   background: #e7eef3;
   color: var(--secondary);
 }
 .roland .composer .send:not(:disabled) { background: #09090b; color: #fff; }
+.roland .composer .send svg { display: block; }
 .dock .status { margin: 8px 0 0; }
 .ask {
   position: fixed;
