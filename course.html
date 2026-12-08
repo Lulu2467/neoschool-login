@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=73">
+<link rel="stylesheet" href="app.css?v=74">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -363,16 +363,22 @@
   } else if (tab === "assignments") {
     panel.innerHTML = "<section class='card'><h1>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p></section>";
   } else if (tab === "exams" && machine) {
-    panel.innerHTML = "<div id='exam-list' class='exam-home'><div class='exam-head'><h1>Exams</h1></div><div class='exam-summary' id='exam-summary'></div><div class='exam-filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All <span data-count='all'></span></button><button type='button' data-filter='open' aria-pressed='false'>Open now <span data-count='open'></span></button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming <span data-count='upcoming'></span></button><button type='button' data-filter='completed' aria-pressed='false'>Completed <span data-count='completed'></span></button></div><div class='exam-schedule'><h2>Exam schedule</h2><span class='exam-count' id='exam-count'></span></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-run'><aside class='card exam-side'><p class='exam-timer' id='exam-timer'>00:45:00</p><p class='meta' id='exam-timer-note'>Time remaining</p><div class='exam-pal' id='exam-pal'></div><p class='meta' id='exam-save'>Not saved yet</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></aside><section class='card exam-question'><p class='meta' id='exam-progress'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>After you submit you cannot re-enter, edit these answers, or start another attempt. Unanswered items score zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog>";
+    panel.innerHTML = "<div id='exam-list' class='exam-home'><div class='exam-head'><h1>Exams</h1></div><div class='exam-summary' id='exam-summary'></div><div class='exam-filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All <span data-count='all'></span></button><button type='button' data-filter='open' aria-pressed='false'>Open now <span data-count='open'></span></button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming <span data-count='upcoming'></span></button><button type='button' data-filter='completed' aria-pressed='false'>Completed <span data-count='completed'></span></button></div><div class='exam-schedule'><h2>Exam schedule</h2><span class='exam-count' id='exam-count'></span></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-run'><aside class='card exam-side'><p class='exam-timer' id='exam-timer'>01:30:00</p><p class='meta' id='exam-timer-note'>Time remaining</p><div class='exam-pal' id='exam-pal'></div><p class='meta' id='exam-save'>Not saved yet</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></aside><section class='card exam-question'><p class='meta' id='exam-progress'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>Once submitted you cannot re-enter, edit answers or start a second attempt. Unanswered items are scored zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog>";
     var QUESTIONS = [
-      { sec: "A", type: "Single choice", pts: 5, key: 1, stem: "A model that fits the training set closely and then misses new data is best described as:", options: ["Underfitting", "Overfitting", "A balanced fit", "A missing label"] },
-      { sec: "A", type: "Single choice", pts: 5, key: 2, stem: "Which split is held back to estimate performance on unseen data?", options: ["Training set", "Validation set", "Test set", "The full dataset"] },
-      { sec: "A", type: "Single choice", pts: 5, key: 1, stem: "Gradient descent changes parameters by moving:", options: ["Toward higher loss", "Toward lower loss", "At random each step", "Only the intercept"] },
-      { sec: "A", type: "Single choice", pts: 5, key: 0, stem: "Features are often scaled before a distance-based method so that:", options: ["Each feature shares a comparable range", "Labels become integers", "The test set grows", "Missing values are copied forward"] },
-      { sec: "B", type: "Short answer", pts: 15, stem: "Explain the difference between training error and test error.", hint: "A few sentences. Name which one tells you the model memorized the sample." },
-      { sec: "B", type: "Short answer", pts: 15, stem: "Why can one train and test split mislead you on a small dataset?", hint: "Mention what changes if the split is drawn again." }
+      { sec: "A", type: "Single choice", pts: 5, stem: "Which crystal structure has the highest atomic packing factor at room temperature?", options: ["Face-centred cubic (FCC)", "Body-centred cubic (BCC)", "Hexagonal close-packed (HCP)", "Diamond cubic"] },
+      { sec: "A", type: "Single choice", pts: 5, stem: "Plastic deformation in a ductile metal is carried mainly by which defect?", options: ["Vacancies", "Dislocations", "Interstitial atoms", "Grain boundaries"] },
+      { sec: "A", type: "Single choice", pts: 5, stem: "Which of the following is NOT a point defect?", options: ["Schottky vacancy pair", "Frenkel interstitial", "Substitutional solute atom", "Twin boundary"] },
+      { sec: "A", type: "Single choice", pts: 5, stem: "The Hall–Petch relationship predicts that yield strength increases as:", options: ["Grain size decreases", "Grain size increases", "Temperature increases", "Porosity increases"] },
+      { sec: "A", type: "Single choice", pts: 5, stem: "At the eutectic point of a binary phase diagram, how many phases coexist in equilibrium?", options: ["One", "Two", "Three", "Four"] },
+      { sec: "A", type: "Single choice", pts: 5, stem: "Which diffusion mechanism dominates in most metals at high homologous temperature?", options: ["Vacancy-mediated diffusion", "Interstitial diffusion", "Surface diffusion", "Pipe diffusion along dislocations"] },
+      { sec: "A", type: "Single choice", pts: 5, stem: "The exceptional hardness of as-quenched martensite is primarily caused by:", options: ["Carbon supersaturation and lattice distortion", "Large equiaxed grains", "Coarse pearlite colonies", "A high volume fraction of voids"] },
+      { sec: "A", type: "Single choice", pts: 5, stem: "Which heat treatment relieves residual stress while leaving the microstructure essentially unchanged?", options: ["Stress-relief annealing", "Full annealing", "Normalising", "Quenching"] },
+      { sec: "B", type: "Short answer", pts: 15, stem: "Explain how grain size affects both strength and ductility in an FCC metal. Refer to at least one strengthening mechanism and one failure mode.", hint: "3–6 sentences. Partial credit is given for correctly named mechanisms." },
+      { sec: "B", type: "Short answer", pts: 15, stem: "Describe the microstructural changes that occur during isothermal ageing of an Al–Cu alloy, from supersaturated solid solution to peak hardness.", hint: "Name the precipitation sequence and state why peak hardness precedes over-ageing." },
+      { sec: "B", type: "Short answer", pts: 15, stem: "Why do ceramics fail catastrophically under tensile loading? Use Weibull statistics in your explanation.", hint: "Address flaw size distribution, scatter in strength, and design implications." },
+      { sec: "B", type: "Short answer", pts: 15, stem: "Compare lattice diffusion with grain-boundary diffusion, and give one engineering application that exploits the difference.", hint: "One application is enough — for example sintering or creep-resistant alloy design." }
     ];
-    var DURATION = 45 * 60;
+    var DURATION = 90 * 60;
     var storeKey = "neoschool-exam:" + course.id;
     var saved = null;
     try { saved = JSON.parse(sessionStorage.getItem(storeKey) || "null"); } catch (err) { saved = null; }
@@ -387,8 +393,9 @@
     var remaining = DURATION;
     var tick = null;
     var examFilter = "all";
-    var reviewAsked = false;
     var accommodationAsked = false;
+    var finalNoted = false;
+    var quizNote = "";
     function filled(value) { return value !== null && String(value).trim() !== ""; }
     function hasWork(index) { return filled(answers[index]) || (files[index] && files[index].length > 0); }
     function answeredCount() {
@@ -412,9 +419,7 @@
       });
     }
     function examTotals() {
-      var open = submitted ? 0 : 1;
-      var done = submitted ? 1 : 0;
-      return { all: open + 1 + done, open: open, upcoming: 1, completed: done };
+      return { all: 3, open: 1, upcoming: 1, completed: 1 };
     }
     function examPill(kind, text, dot) {
       var span = document.createElement("span");
@@ -453,24 +458,23 @@
     }
     function renderCards() {
       var totals = examTotals();
-      document.getElementById("exam-summary").innerHTML = "<div class='exam-stat'><span>Open now</span><strong class='is-open'>" + totals.open + "</strong></div><div class='exam-stat'><span>Upcoming</span><strong class='is-due'>" + totals.upcoming + "</strong></div><div class='exam-stat'><span>Completed</span><strong class='is-done'>" + totals.completed + "</strong></div><div class='exam-stat'><span>Graded weight posted</span><strong class='is-weight'>—</strong></div>";
+      document.getElementById("exam-summary").innerHTML = "<div class='exam-stat'><span>Open now</span><strong>" + totals.open + "</strong></div><div class='exam-stat'><span>Upcoming</span><strong>" + totals.upcoming + "</strong></div><div class='exam-stat'><span>Completed</span><strong>" + totals.completed + "</strong></div><div class='exam-stat'><span>Graded weight posted</span><strong>5%</strong></div>";
       document.querySelectorAll("#exam-filters [data-count]").forEach(function (span) {
         span.textContent = totals[span.getAttribute("data-count")];
       });
       var cards = [
-        submitted
-          ? { state: "completed", tone: "resolved", kicker: ["Exam · Midterm", "Session 6"], title: "Midterm Exam", copy: "This attempt is locked. Section A is scored on this page. Section B waits for review. The total is not in Grades yet.", pills: [["submitted", "Completed", false], ["neutral", "Not in Grades", false]], fields: [["Exam window", "Nov 20 · 09:00 (UTC+8)"], ["Duration", "45 min"], ["Points", "50"], ["Weight", "Not posted"], ["Attempts", "1 of 1 used", true]], links: [{ text: "Score stays on" }, { text: "This attempt", ref: true }, { text: "Grades", ref: true }], actions: [
-            { label: "View result", kind: "primary", run: function () { renderResult(); showExam("result"); } },
-            { label: "Review answers", kind: "", run: renderReview },
-            { label: "Request review", kind: "quiet", run: function () { reviewAsked = true; renderCards(); } }
-          ], note: reviewAsked ? "Review request stays on this page. Scores are not published yet." : "" }
-          : { state: "open", tone: "is-open", kicker: ["Exam · Midterm", "Session 6"], title: "Midterm Exam", copy: "Covers the published midterm. Closed book, one attempt. Section A is four single-choice items. Section B is two short answers.", pills: [["open", "Open now", true]], fields: [["Exam window", "Nov 20 · 09:00 (UTC+8)"], ["Duration", "45 min"], ["Points", "50"], ["Weight", "Not posted"], ["Attempts", "1 of 1", true]], links: [{ text: "Linked to" }, { text: "Session 6", ref: true }, { text: "Announcement “关于期中考试时间公布”", ref: true }, { text: "Posts to Grades", ref: true }], actions: [
-            { label: "Check in & start", kind: "primary", run: function () { renderDetail(true); showExam("detail"); } },
-            { label: "Request accommodation", kind: "quiet", run: function () { accommodationAsked = true; renderCards(); } }
-          ], note: accommodationAsked ? "Accommodation request stays on this page." : "" },
-        { state: "upcoming", tone: "", kicker: ["Exam · Final", "Session 11"], title: "Final Exam", copy: "Session 11 is scheduled and not open. Closed book, one attempt. The timer does not start from this card.", pills: [["upcoming", "Upcoming", true], ["neutral", "Not open", false]], fields: [["Exam window", "Not open yet"], ["Duration", "—"], ["Points", "—"], ["Weight", "Not posted"], ["Attempts", "1 when open", true]], links: [{ text: "Opens with" }, { text: "Session 11", ref: true }], actions: [
-          { label: "View details", kind: "", run: function () { renderDetail(false); showExam("detail"); } }
-        ], note: "" }
+        { state: "open", tone: "is-open", kicker: ["Exam · Midterm", "Session 6"], title: "Midterm Exam — Phase 2: Structure & Properties", copy: "Covers Sessions 1–6. Closed book, single attempt. Section A 8 single-choice items, Section B 4 short answers.", pills: [["open", "Open now", true], ["neutral", "26 min left", false]], fields: [["Exam window", "Nov 26 · 14:00 – 16:00 (UTC+8)"], ["Duration", "90 min"], ["Points", "100"], ["Weight", "25% of final grade"], ["Attempts", "1 of 1", true]], links: [{ text: "Linked to" }, { text: "Session 6 · Lecture 6", ref: true }, { text: "Announcement “Midterm seating list”", ref: true }, { text: "Posts to Grades", ref: true }], actions: [
+          { label: "Check in & start", kind: "primary", run: function () { renderDetail(); showExam("detail"); } },
+          { label: "Request accommodation", kind: "quiet", run: function () { accommodationAsked = true; renderCards(); } }
+        ], note: accommodationAsked ? "Support request is a placeholder." : "" },
+        { state: "upcoming", tone: "", kicker: ["Exam · Final", "Cumulative"], title: "Final Exam — Comprehensive", copy: "Cumulative across Sessions 1–12, with emphasis on Phase 2. Closed book, one attempt, identity check at the door.", pills: [["upcoming", "Upcoming", true], ["neutral", "Opens in 22 days", false]], fields: [["Exam window", "Dec 18 · 09:00 – 12:00 (UTC+8)"], ["Duration", "120 min"], ["Points", "120"], ["Weight", "40% of final grade"], ["Attempts", "1 of 1", true]], links: [{ text: "Seat & rules publish on" }, { text: "Dec 11 announcement", ref: true }, { text: "review in" }, { text: "Course materials", ref: true }], actions: [
+          { label: "View details", kind: "", run: function () { finalNoted = true; renderCards(); } }
+        ], note: finalNoted ? "Final exam details open once the window is published (prototype)." : "" },
+        { state: "completed", tone: "resolved", kicker: ["Exam · Quiz 3", "Session 5"], title: "Quiz 3 — Phase Diagrams", copy: "In-class quiz released during Lecture 5. Two attempts allowed; the higher score counts.", pills: [["submitted", "Completed", false], ["neutral", "Graded · 88 / 100", false]], fields: [["Exam window", "Nov 5 · 13:30 – 13:55 (UTC+8)"], ["Duration", "25 min"], ["Points", "20"], ["Weight", "5% of final grade"], ["Attempts", "2 of 2 used", true]], links: [{ text: "Score posted to" }, { text: "Grades · 5% component", ref: true }, { text: "Assignments & exams record", ref: true }], actions: [
+          { label: "View result", kind: "primary", run: function () { quizNote = "Quiz 3 result is archived in Grades (prototype)."; renderCards(); } },
+          { label: "Review answers", kind: "", run: function () { quizNote = "Quiz 3 answer review opens in Grades (prototype)."; renderCards(); } },
+          { label: "Request review", kind: "quiet", run: function () { quizNote = "Appeal window closes Dec 3 (prototype)."; renderCards(); } }
+        ], note: quizNote }
       ];
       var box = document.getElementById("exam-cards");
       box.innerHTML = "";
@@ -533,39 +537,17 @@
         box.appendChild(empty);
       }
     }
-    function renderDetail(canStart) {
+    function renderDetail() {
       var root = document.getElementById("exam-detail");
-      var title = canStart ? "Midterm Exam" : "Final";
-      var lead = canStart
-        ? "Read the brief first. The 45 minutes start only when you begin, and that uses the only attempt."
-        : "This window has not opened. You can read the outline. The timer does not start.";
-      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-back'>Back to Exams</button><div class='head'><div><h1></h1><p></p></div></div><div class='exam-brief'><section class='card'><h2>Exam brief</h2><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th><th>Scoring</th></tr></thead><tbody><tr><td>A</td><td>Single choice</td><td>4</td><td>20</td><td>Scored when you submit</td></tr><tr><td>B</td><td>Short answer</td><td>2</td><td>30</td><td>Waiting for review</td></tr><tr><td>Total</td><td>Closed book</td><td>6</td><td>50</td><td>Not published yet</td></tr></tbody></table></section><aside class='card'><p class='meta'></p><p><strong>45 min</strong></p><p class='meta'>6 questions · 50 points · 1 attempt</p><p class='meta' id='exam-start-note'></p></aside></div>";
-      root.querySelector("h1").textContent = title;
-      root.querySelector(".head p").textContent = lead;
-      root.querySelector("aside .meta").textContent = canStart ? "Session 6" : "Session 11";
+      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-back'>Back to Exams</button><div class='head'><div><p class='exam-kicker'>Exam · Midterm · Session 6</p><h1>Midterm Exam — Phase 2: Structure &amp; Properties</h1><p>Window closes today at 16:00 (UTC+8). The 90 minutes start the moment you begin, and each attempt can be used once.</p></div><div class='exam-pills'><span class='exam-pill open'><i></i>Open now</span><span class='exam-pill neutral'>26 min left</span><span class='exam-pill neutral'>Attempt 0 of 1</span></div></div><div class='exam-brief'><section class='card'><h2>Exam brief</h2><p>90 minutes · 100 points · closed book · one attempt. Autosave every 20 seconds.</p><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th><th>Grading</th></tr></thead><tbody><tr><td>A</td><td>Single choice (4 options)</td><td>8</td><td>40</td><td>Auto-graded on submit</td></tr><tr><td>B</td><td>Short answer, 3–6 sentences</td><td>4</td><td>60</td><td>Manual review · 3 working days</td></tr><tr><td>—</td><td>Total</td><td>12</td><td>100</td><td>25% of final grade</td></tr></tbody></table></section><aside class='card exam-glance'><h2>At a glance</h2><p class='exam-glance-sub'>Midterm · Session 6 · 2026 Fall</p><div class='exam-glance-grid'><div><span>Duration</span><strong>90 min</strong></div><div><span>Questions</span><strong>12</strong></div><div><span>Points</span><strong>100</strong></div><div><span>Attempts</span><strong>1 of 1</strong></div><div><span>Weight</span><strong>25%</strong></div><div><span>Window closes</span><strong>16:00</strong></div></div><button class='open' type='button' id='exam-start'>Start exam · 90 min</button><p class='exam-note'>Starting now consumes your only attempt.</p></aside></div>";
       document.getElementById("exam-back").addEventListener("click", function () { showExam("list"); });
-      if (!canStart) {
-        root.querySelector(".exam-brief section").innerHTML = "<h2>Exam brief</h2><p>The paper is not open. Duration, questions, and the attempt appear when the window opens.</p>";
-        root.querySelector("aside strong").textContent = "Not open";
-        root.querySelectorAll("aside .meta")[1].textContent = "One attempt when the window opens";
-        document.getElementById("exam-start-note").textContent = "Entry opens with the window.";
-        return;
-      }
-      var start = document.createElement("button");
-      start.type = "button";
-      start.className = "open";
-      start.id = "exam-start";
-      start.textContent = "Start exam · 45 min";
-      start.addEventListener("click", function () {
+      document.getElementById("exam-start").addEventListener("click", function () {
         currentQ = 0;
         remaining = DURATION;
         showExam("run");
         renderQuestion();
         startTimer();
       });
-      var aside = root.querySelector("aside");
-      aside.insertBefore(start, document.getElementById("exam-start-note"));
-      document.getElementById("exam-start-note").textContent = "Starting uses the only attempt.";
     }
     function renderReview() {
       var root = document.getElementById("exam-detail");
@@ -604,9 +586,10 @@
       showExam("detail");
     }
     function formatTime(s) {
-      var m = String(Math.floor(s / 60)).padStart(2, "0");
+      var h = String(Math.floor(s / 3600)).padStart(2, "0");
+      var m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
       var sec = String(s % 60).padStart(2, "0");
-      return m + ":" + sec;
+      return h + ":" + m + ":" + sec;
     }
     function startTimer() {
       clearInterval(tick);
@@ -759,7 +742,7 @@
       flag.textContent = flagged.has(currentQ) ? "Flagged" : "Flag for review";
       flag.setAttribute("aria-pressed", flagged.has(currentQ) ? "true" : "false");
       document.getElementById("exam-prev").disabled = currentQ === 0;
-      document.getElementById("exam-next").textContent = currentQ === QUESTIONS.length - 1 ? "Review submit" : "Next";
+      document.getElementById("exam-next").textContent = currentQ === QUESTIONS.length - 1 ? "Last item" : "Next";
       renderPalette();
     }
     function renderResult() {
@@ -768,7 +751,7 @@
       var root = document.getElementById("exam-result");
       var kept = answeredCount();
       var missed = QUESTIONS.length - kept;
-      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-result-back'>Back to Exams</button><div class='head'><div><h1>Submission received</h1><p>" + when + " · Attempt 1 of 1 used · Autosave stopped</p></div></div><section class='card'><ol class='exam-steps'><li>Submission locked. " + kept + (kept === 1 ? " answer" : " answers") + " kept, " + missed + " unanswered.</li><li>Section A scored " + score.got + " / " + score.total + ". Unanswered items score zero.</li><li>Section B, including attached files, is waiting for review.</li><li>The total is not published to Grades yet.</li></ol></section>";
+      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-result-back'>Back to Exams</button><div class='head'><div><p class='exam-kicker'>Submitted</p><h1>Submission received</h1><p>Nov 26, 2026 · 15:14 (UTC+8) · Receipt EXM-311-0A72F · Attempt 1 of 1 used · Autosave stopped</p></div></div><section class='card'><h2>Grading progress</h2><ol class='exam-steps'><li>Submission locked · 15:14. " + kept + " answers captured, " + missed + " unanswered.</li><li>Section A auto-graded · 36 / 40. 2 of 8 single-choice items incorrect. Answer key visible after the window closes.</li><li>Section B queued for manual review. TA review within 3 working days · rubric feedback per item.</li><li>Grades update. Score posts automatically to Grades and mirrors into Assignments &amp; exams.</li></ol></section>";
       document.getElementById("exam-result-back").addEventListener("click", function () { showExam("list"); renderCards(); });
     }
     function openConfirm() {
