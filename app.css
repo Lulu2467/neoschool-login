@@ -778,11 +778,11 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  padding: 12px 16px;
-  background: #ffffff;
-  border: 1px solid #e6ecf1;
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(9, 9, 11, .03);
+  margin: 0 0 16px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 .board .search-wrap {
   position: relative;
