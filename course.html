@@ -108,9 +108,20 @@
       article.tabIndex = 0;
       article.setAttribute("role", "button");
       function openNotice() {
-        var title = article.querySelector("h2").cloneNode(true);
-        var badge = title.querySelector(".badge");
+        var badge = article.querySelector(".badge");
         if (badge) badge.remove();
+        var left = root.querySelectorAll(".notice .badge").length;
+        var tab = document.querySelector(".tabs a[href*='tab=announcements']");
+        var pip = tab && tab.querySelector(".pip");
+        var tabBadge = tab && tab.querySelector(".tab-badge");
+        if (!left) {
+          if (pip) pip.remove();
+          if (tabBadge) tabBadge.remove();
+        } else if (tabBadge) {
+          tabBadge.textContent = String(left);
+          tabBadge.setAttribute("aria-label", left + " unread");
+        }
+        var title = article.querySelector("h2").cloneNode(true);
         document.getElementById("notice-title").textContent = title.textContent.trim();
         var body = document.getElementById("notice-body");
         body.innerHTML = "";
