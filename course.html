@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=116">
+<link rel="stylesheet" href="app.css?v=117">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1425,13 +1425,12 @@
       + "    <svg width='17' height='17' viewBox='0 0 1024 1024' aria-hidden='true'><path fill='currentColor' d='M608.241895 960.010751c-17.717453 0-31.994625-14.277171-31.994625-31.994625l0-479.919368c0-7.912649 2.92424-15.653284 8.256677-21.501764l208.82513-234.455233L230.498908 192.139761l209.169158 234.627247c5.160423 5.84848 8.084663 13.417101 8.084663 21.32975l0 288.811692 50.916177 41.111372c13.761129 11.180917 15.825298 31.306568 4.816395 45.067697s-31.306568 15.825298-45.067697 4.816395L395.632454 776.815723c-7.568621-6.020494-11.868974-15.309256-11.868974-24.942046L383.763481 460.137746 135.203091 181.302873c-8.428691-9.460776-10.492861-22.877877-5.332437-34.402822 5.160423-11.524945 16.685369-18.921552 29.242399-18.921552l706.289938 0c12.729044 0 24.081975 7.396607 29.242399 19.093566 5.160423 11.524945 2.92424 25.11406-5.504452 34.402822L640.236519 460.30976l0 467.706367C640.236519 945.73358 625.959348 960.010751 608.241895 960.010751z'/></svg>"
       + "  </button>"
       + "  <div class='filter-pop' id='filter-body' hidden>"
-      + "    <p class='filter-label'>Type</p>"
-      + "    <div class='type-list' id='type-list'></div>"
-      + "    <div class='view-switch' id='view-switch'>"
-      + "      <button type='button' data-view='timeline' aria-pressed='true'>Timeline</button>"
-      + "      <button type='button' data-view='focus' aria-pressed='false'>Focus</button>"
-      + "      <button type='button' data-view='all' aria-pressed='false'>All</button>"
-      + "    </div>"
+      + "    <div class='filter-line'><p class='filter-label' id='type-label'>Type</p><div class='filter-opts' id='type-list' role='group' aria-labelledby='type-label'></div></div>"
+      + "    <div class='filter-line'><p class='filter-label' id='view-label'>View</p><div class='filter-opts' id='view-switch' role='group' aria-labelledby='view-label'>"
+      + "      <button class='filter-opt' type='button' data-view='timeline' aria-pressed='true'>Timeline</button>"
+      + "      <button class='filter-opt' type='button' data-view='focus' aria-pressed='false'>Focus</button>"
+      + "      <button class='filter-opt' type='button' data-view='all' aria-pressed='false'>All</button>"
+      + "    </div></div>"
       + "  </div>"
       + "</div>"
       + "<div class='roadmap-strip' aria-label='Course roadmap'>"
@@ -1544,14 +1543,13 @@
       ["all"].concat(["Slides", "Reading", "Code", "Other"]).forEach(function (kind) {
         var button = document.createElement("button");
         button.type = "button";
-        button.className = "type-row";
+        button.className = "filter-opt";
         button.setAttribute("data-type", kind);
         button.setAttribute("aria-pressed", kind === "all" ? "true" : "false");
-        if (kind !== "all") button.insertAdjacentHTML("beforeend", "<span class='type-ico' aria-hidden='true'>" + typeIcons[kind] + "</span>");
         var label = document.createElement("span");
         label.textContent = kind === "all" ? "All Types" : kind;
         var count = document.createElement("span");
-        count.className = "type-count";
+        count.className = "opt-count";
         count.textContent = String(kind === "all" ? counts.all : (counts[kind] || 0));
         button.appendChild(label);
         button.appendChild(count);
@@ -1870,7 +1868,7 @@
       var button = event.target.closest("[data-type]");
       if (!button) return;
       materialType = button.getAttribute("data-type");
-      document.querySelectorAll("#type-list .type-row").forEach(function (item) {
+      document.querySelectorAll("#type-list .filter-opt").forEach(function (item) {
         item.setAttribute("aria-pressed", item === button ? "true" : "false");
       });
       syncFilterButton();
