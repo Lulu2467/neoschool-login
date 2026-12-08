@@ -1096,8 +1096,8 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   color: var(--ink);
 }
 .tieba-plus svg { display: block; }
