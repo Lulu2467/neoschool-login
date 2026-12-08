@@ -1650,12 +1650,26 @@ body.asking .roland-launch { visibility: hidden; }
   white-space: nowrap;
 }
 .roland .modes {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   flex: none;
   flex-wrap: nowrap;
-  gap: 6px;
+  align-items: center;
+  gap: 0;
   margin-left: auto;
-  padding: 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: #f3f4f6;
+}
+.roland .mode-thumb {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: #09090b;
+  pointer-events: none;
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), width .28s cubic-bezier(.22, 1, .36, 1);
 }
 .roland-log {
   flex: 1;
@@ -1692,18 +1706,20 @@ body.asking .roland-launch { visibility: hidden; }
 .group-wait { color: var(--secondary); }
 .group-need { color: var(--ink); }
 .roland .modes button {
-  height: 34px;
-  padding: 0 6px;
-  font-size: 13px;
-  white-space: nowrap;
-  border: 1px solid #d5dde3;
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
   border-radius: 999px;
-  background: #fff;
+  background: transparent;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  transition: color .2s ease;
 }
-.roland .modes button[aria-pressed="true"] { background: #09090b; color: #fff; border-color: #09090b; }
+.roland .modes button[aria-pressed="true"] { background: transparent; color: #fff; }
 .roland .dock {
   margin-top: auto;
   padding: 14px 16px 16px;
