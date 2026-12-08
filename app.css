@@ -2426,6 +2426,7 @@ a.session-row { text-decoration: none; color: inherit; }
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
+.exam-home, #exam-cards { overflow-anchor: none; }
 .exam-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
 .exam-filters button {
   height: 32px;
