@@ -1208,39 +1208,8 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .board .file-note[hidden] { display: none; }
 .board .file-note label { font-size: 13px; font-weight: 600; color: var(--ink); }
 .board .file-note .action-row { justify-content: flex-end; margin-top: 4px; }
-.rec-dialog {
-  width: min(640px, calc(100% - 32px));
-  border: 0;
-  border-radius: 16px;
-  padding: 22px 24px 20px;
-  color: var(--ink);
-  box-shadow: 0 24px 60px -24px rgba(15, 23, 42, .35);
-}
-.rec-dialog::backdrop { background: rgba(15, 23, 42, .45); }
-.rec-dialog .rec-head,
-.rec-dialog .rec-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.rec-dialog h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
-.rec-dialog p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.rec-dialog label { display: block; margin-top: 14px; font-size: 13px; font-weight: 600; }
 dialog .pick { margin-top: 6px; }
-.rec-dialog .rec-actions { justify-content: flex-start; margin-top: 14px; }
-.rec-dialog .rec-stage {
-  margin-top: 16px;
-  padding: 28px 16px;
-  border: 1px solid #e6ecf1;
-  border-radius: 12px;
-  background: #f8fafc;
-  text-align: center;
-}
-.rec-dialog .rec-stage .rec-kicker {
-  margin: 0;
-  color: var(--secondary);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.rec-dialog .rec-stage strong { display: block; margin-top: 6px; font-size: 16px; }
+.board .rec-view { aspect-ratio: 16 / 9; min-height: 0; }
 .board .session-row.is-classroom {
   background: #fafafa;
   border-top: 1px solid #edf1f5;

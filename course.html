@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=139">
+<link rel="stylesheet" href="app.css?v=140">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1349,15 +1349,7 @@
       + "  </div>"
       + "</div>"
       + "<div id='weeks'></div>"
-      + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>"
-      + "<dialog class='rec-dialog' id='rec-dialog'><form method='dialog'>"
-      + "<div class='rec-head'><h2 id='rec-title'>Recording</h2><button class='close-x' type='submit' value='cancel' aria-label='Close recording' title='Close recording'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' d='M6 6l12 12M18 6 6 18'/></svg></button></div>"
-      + "<p>Choose a segment, then Play recording to check your current course access. Closing returns to the same Content week.</p>"
-      + "<label for='rec-segment'>Recording segment<select class='select-field' id='rec-segment'><option>Segment 1</option></select></label>"
-      + "<p id='rec-hint'>Choose Play recording to request access to this recording.</p>"
-      + "<div class='rec-actions'><button class='open small-btn' id='rec-play' type='button'>Play recording</button></div>"
-      + "<div class='rec-stage'><p class='rec-kicker' id='rec-state'>Recording not loaded yet</p><strong id='rec-name'></strong><p id='rec-copy'>Choose Play recording to request access to this recording.</p></div>"
-      + "</form></dialog>";
+      + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>";
     panel.querySelector("h1").textContent = cleanTitle;
     panel.querySelector(".code-badge").textContent = course.code;
 
@@ -1550,13 +1542,15 @@
       parts.actions.appendChild(download);
       return parts.row;
     }
-    function materialRecording(item) {
+    function recordingHref(session, title) {
+      return "course.html?course=" + encodeURIComponent(course.id) + "&tab=content&session=" + encodeURIComponent(session) + "&recording=" + encodeURIComponent(title);
+    }
+    function materialRecording(item, session) {
       var parts = materialRow(recordingIcon, item.title, [item.kind, item.start, item.end + " · Ended"].join(" · "));
-      var view = document.createElement("button");
-      view.type = "button";
+      var view = document.createElement("a");
       view.className = "item-primary";
       view.textContent = "View recording";
-      view.setAttribute("data-recording", item.title);
+      view.href = recordingHref(session, item.title);
       parts.actions.appendChild(view);
       return parts.row;
     }
@@ -1683,7 +1677,7 @@
           if (rooms.length) {
             body.appendChild(materialGroup("Recordings", rooms.length));
             rooms.forEach(function (item) {
-              body.appendChild(materialRecording(item));
+              body.appendChild(materialRecording(item, row[0]));
             });
           }
           groups.forEach(function (group) {
@@ -1804,30 +1798,9 @@
         if (target !== event.target.closest("a")) location.href = target.href;
         return;
       }
-      var view = target.closest("[data-recording]");
-      if (view) {
-        openRecording(view.getAttribute("data-recording"));
-        return;
-      }
       var fileBtn = target.closest("[data-file]");
       if (!fileBtn) return;
       showToast(fileBtn.getAttribute("data-file") + " stays on this page.");
-    });
-    var recording = document.getElementById("rec-dialog");
-    function openRecording(name) {
-      document.getElementById("rec-title").textContent = "Recording: " + name;
-      document.getElementById("rec-name").textContent = name;
-      document.getElementById("rec-state").textContent = "Recording not loaded yet";
-      document.getElementById("rec-copy").textContent = "Choose Play recording to request access to this recording.";
-      document.getElementById("rec-hint").textContent = "Choose Play recording to request access to this recording.";
-      recording.showModal();
-    }
-    document.getElementById("rec-play").addEventListener("click", function () {
-      document.getElementById("rec-state").textContent = "Recording not loaded";
-      showToast("Playback stays on this page. The recording is not loaded.");
-    });
-    recording.addEventListener("click", function (event) {
-      if (event.target === recording) recording.close();
     });
     var reopened = params.get("open") && document.querySelector("[data-session='" + params.get("open").replace(/'/g, "") + "']");
     if (reopened) reopened.scrollIntoView({ block: "start" });
@@ -1905,6 +1878,30 @@
           fileMsg.textContent = failedPreview;
           retry.disabled = false;
         }, 800);
+      });
+    }
+
+    var openRec = params.get("recording");
+    var recRoom = fileDetail && openRec && (fileDetail.rooms || []).filter(function (item) { return item.title === openRec; })[0];
+    if (recRoom) {
+      panel.innerHTML = ""
+        + "<a class='ghost back-btn exam-back' id='rec-back' aria-label='Back to Content' title='Back to Content'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a>"
+        + "<div class='head'>"
+        + "  <div><div class='title-line'><h1></h1><span class='code-badge'></span></div><p class='page-sub'></p></div>"
+        + "  <div class='file-actions'>"
+        + "    <select class='select-field' id='rec-segment' aria-label='Recording segment'><option>Segment 1</option></select>"
+        + "    <a class='ghost' id='rec-ask'>Questions</a>"
+        + "  </div>"
+        + "</div>"
+        + "<section class='group-card file-view rec-view'><span class='item-mark' aria-hidden='true'></span><p class='file-msg'>Recording not loaded yet. Choose Play recording to request access to this recording.</p><button class='open small-btn' type='button' id='rec-play'>Play recording</button></section>";
+      panel.querySelector("h1").textContent = recRoom.title;
+      panel.querySelector(".code-badge").textContent = course.code;
+      panel.querySelector(".page-sub").textContent = [cleanTitle, fileSession, recRoom.kind, recRoom.start, recRoom.end].join(" · ");
+      panel.querySelector(".rec-view .item-mark").innerHTML = recordingIcon;
+      document.getElementById("rec-back").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content&open=" + encodeURIComponent(fileSession);
+      document.getElementById("rec-ask").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=discussions&ask=" + encodeURIComponent(recRoom.title);
+      document.getElementById("rec-play").addEventListener("click", function () {
+        showToast("Playback stays on this page. The recording is not loaded.");
       });
     }
   }
