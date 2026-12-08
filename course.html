@@ -2064,12 +2064,6 @@
   function addTurn(kind, text, files) {
     var turn = document.createElement("div");
     turn.className = "turn " + kind;
-    if (kind === "reply") {
-      var avatar = document.createElement("img");
-      avatar.src = "roland.png?v=2";
-      avatar.alt = "";
-      turn.appendChild(avatar);
-    }
     var body = document.createElement("div");
     if (text) {
       var line = document.createElement("p");
@@ -2110,10 +2104,6 @@
   function addThinkingReply() {
     var turn = document.createElement("div");
     turn.className = "turn reply";
-    var avatar = document.createElement("img");
-    avatar.src = "roland.png?v=2";
-    avatar.alt = "";
-    turn.appendChild(avatar);
     var body = document.createElement("div");
     var think = document.createElement("details");
     think.className = "thinking is-live";
