@@ -1939,6 +1939,87 @@ dialog .methods button {
   font-weight: 600;
 }
 dialog .methods button[aria-pressed="true"] { background: #09090b; color: #fff; }
+.thread-dialog {
+  width: min(480px, calc(100% - 32px));
+  padding: 22px 22px 0;
+}
+.thread-dialog[open] { animation: thread-in .22s cubic-bezier(.22, 1, .36, 1); }
+@keyframes thread-in { from { opacity: 0; transform: translateY(8px); } }
+.thread-dialog form { margin: 0; }
+.thread-dialog h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.thread-dialog .thread-note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.thread-dialog label {
+  margin-top: 16px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+.thread-dialog input[type="text"],
+.thread-dialog textarea {
+  margin-top: 6px;
+  border: 1px solid #e6ecf1;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 14px;
+}
+.thread-dialog input[type="text"] { height: 40px; }
+.thread-dialog textarea { min-height: 148px; line-height: 1.55; resize: vertical; }
+.thread-dialog input[type="text"]:focus,
+.thread-dialog textarea:focus,
+.thread-dialog input[type="text"]:focus-visible,
+.thread-dialog textarea:focus-visible {
+  border-color: var(--ink);
+  outline: none;
+}
+.thread-dialog .is-invalid,
+.thread-dialog .is-invalid:focus,
+.thread-dialog input.is-invalid:focus,
+.thread-dialog textarea.is-invalid:focus,
+.thread-dialog input.is-invalid:focus-visible,
+.thread-dialog textarea.is-invalid:focus-visible { border-color: var(--danger); }
+.thread-dialog .field-error { margin: 6px 0 0; color: var(--danger); font-size: 13px; line-height: 1.4; }
+.thread-dialog .field-error[hidden] { display: none; }
+.thread-dialog .attach-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.thread-dialog .attach-row span { color: var(--secondary); font-size: 13px; line-height: 1.4; }
+.thread-dialog .attachments { margin-top: 10px; }
+.thread-dialog .thread-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin: 18px -22px 0;
+  padding: 14px 22px 18px;
+  border-top: 1px solid #e6ecf1;
+}
+.thread-dialog .ghost,
+.thread-dialog .open {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 550;
+  transition: transform .12s cubic-bezier(.22, 1, .36, 1), background .15s ease, border-color .15s ease;
+}
+.thread-dialog .open:active,
+.thread-dialog .ghost:active { transform: scale(0.96); }
+@media (prefers-reduced-motion: reduce) {
+  .thread-dialog[open],
+  .thread-dialog .ghost,
+  .thread-dialog .open { animation: none; transition: none; }
+}
 .stats { display: flex; gap: 18px; flex-wrap: wrap; }
 .stats div { min-width: 120px; }
 .stats strong { display: block; font-size: 26px; font-weight: 650; letter-spacing: -0.03em; }

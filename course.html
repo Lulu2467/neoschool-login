@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=55">
+<link rel="stylesheet" href="app.css?v=57">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -400,7 +400,7 @@
   } else if (tab === "grades") {
     panel.innerHTML = "<section class='card'><h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p></section><div class='stats'><div><span class='kicker'>Current standing — not final</span><h2>No grades posted yet</h2></div><div><span class='kicker'>Graded</span><strong>0</strong><span>of 0 assignments</span></div><div><span class='kicker'>Pending</span><strong>0</strong><span>awaiting grade</span></div></div><p class='note'>No grades posted yet. Released assignments will appear here after you begin or submit work.</p>";
   } else if (tab === "discussions" && (machine || testCourse)) {
-    panel.innerHTML = "<div class='head'><div><h1>Discussions</h1><p>Course questions and peer explanations shared with everyone who has access to this course.</p></div><button class='open' type='button' id='new-thread'>New thread</button></div><div class='talk'><section class='card'><input class='search' id='find' type='search' aria-label='Search threads' placeholder='Search threads'><div class='filters'><button type='button' data-filter='all' aria-pressed='true'>All</button><button type='button' data-filter='open' aria-pressed='false'>Open</button><button type='button' data-filter='closed' aria-pressed='false'>Closed</button></div><div class='threads' id='threads'></div></section><section class='card' id='detail'></section></div>";
+    panel.innerHTML = "<div class='head'><div><h1>Discussions</h1><p>Course questions and peer explanations shared with everyone who has access to this course.</p></div><button class='open' type='button' id='new-thread'>New thread</button></div><div class='talk'><section class='card'><input class='search' id='find' type='search' aria-label='Search threads' placeholder='Search threads'><div class='filters'><button type='button' data-filter='all' aria-pressed='true'>All</button><button type='button' data-filter='open' aria-pressed='false'>Open</button><button type='button' data-filter='closed' aria-pressed='false'>Closed</button></div><div class='threads' id='threads'></div></section><section class='card' id='detail'></section></div><dialog class='thread-dialog' id='thread-dialog' aria-labelledby='thread-heading'><form id='thread-form'><h2 id='thread-heading'>Ask the class</h2><p class='thread-note'>Visible to everyone who has access to this course.</p><label for='thread-title'>Title</label><input id='thread-title' type='text' placeholder='A clear, specific question or topic' autocomplete='off' aria-describedby='title-error'><p class='field-error' id='title-error' hidden>Title cannot be empty.</p><label for='thread-body'>Your question</label><textarea id='thread-body' rows='6' placeholder='Add the details, context, or what you\u2019ve tried so far...' aria-describedby='body-error'></textarea><p class='field-error' id='body-error' hidden>Post cannot be empty.</p><div class='attach-row'><button class='ghost' type='button' id='thread-attach'>Attach files</button><span>Up to 8 files, 20 MB each, 50 MB total</span></div><input id='thread-file' type='file' multiple hidden><p class='field-error' id='file-error' hidden></p><div class='attachments' id='thread-chips' hidden></div><div class='thread-actions'><button class='ghost' type='button' id='thread-cancel'>Cancel</button><button class='open' type='submit'>Post thread</button></div></form></dialog>";
     var threads = machine ? [
       { title: "有人看到作业在哪里吗？", who: "YKID_2108100462792863746", when: "11月16日", replies: "1 reply", preview: "有人看到作业在哪里吗？", closed: false, posts: [{ who: "YKID_2108100462792863746", role: "Original post", when: "11月12日", body: "有人看到作业在哪里吗？" }, { who: "YKID_21105589036117785858", role: "", when: "11月16日", body: "我也没找到" }] },
       { title: "作业在哪里？又在哪里提交？", who: "YKID_2111120979793104178", when: "11月7日", replies: "1", preview: "我为什么没有找到作业？assignment里啥都没有", closed: false, posts: [{ who: "YKID_2111120979793104178", role: "Original post", when: "11月7日", body: "我为什么没有找到作业？assignment里啥都没有" }] },
@@ -584,11 +584,102 @@
         showThreads();
       });
     });
+    var threadDialog = document.getElementById("thread-dialog");
+    var threadFiles = [];
+    function showFieldError(id, input, on) {
+      var error = document.getElementById(id);
+      error.hidden = !on;
+      input.classList.toggle("is-invalid", on);
+      input.setAttribute("aria-invalid", on ? "true" : "false");
+    }
+    function renderThreadFiles() {
+      var list = document.getElementById("thread-chips");
+      list.innerHTML = "";
+      list.hidden = !threadFiles.length;
+      threadFiles.forEach(function (file, index) {
+        var chip = document.createElement("span");
+        chip.className = "file-chip";
+        var name = document.createElement("span");
+        name.textContent = file.name;
+        var remove = document.createElement("button");
+        remove.type = "button";
+        remove.setAttribute("aria-label", "Remove " + file.name);
+        remove.textContent = "×";
+        remove.addEventListener("click", function () {
+          threadFiles.splice(index, 1);
+          renderThreadFiles();
+        });
+        chip.appendChild(name);
+        chip.appendChild(remove);
+        list.appendChild(chip);
+      });
+    }
+    function resetThreadForm() {
+      document.getElementById("thread-form").reset();
+      threadFiles = [];
+      renderThreadFiles();
+      showFieldError("title-error", document.getElementById("thread-title"), false);
+      showFieldError("body-error", document.getElementById("thread-body"), false);
+      var fileError = document.getElementById("file-error");
+      fileError.hidden = true;
+      fileError.textContent = "";
+    }
     document.getElementById("new-thread").addEventListener("click", function () {
-      var title = window.prompt("Thread title");
-      if (!title || !title.trim()) return;
-      threads.unshift({ title: title.trim(), who: "张3", when: "Just now", replies: "0", preview: title.trim(), posts: [{ who: "张3", role: "Original post", when: "Just now", body: title.trim() }] });
+      resetThreadForm();
+      threadDialog.showModal();
+      document.getElementById("thread-title").focus();
+    });
+    document.getElementById("thread-cancel").addEventListener("click", function () {
+      threadDialog.close();
+    });
+    threadDialog.addEventListener("click", function (event) {
+      if (event.target === threadDialog) threadDialog.close();
+    });
+    document.getElementById("thread-title").addEventListener("input", function () {
+      if (this.value.trim()) showFieldError("title-error", this, false);
+    });
+    document.getElementById("thread-body").addEventListener("input", function () {
+      if (this.value.trim()) showFieldError("body-error", this, false);
+    });
+    document.getElementById("thread-attach").addEventListener("click", function () {
+      document.getElementById("thread-file").click();
+    });
+    document.getElementById("thread-file").addEventListener("change", function () {
+      var fileError = document.getElementById("file-error");
+      var incoming = Array.prototype.slice.call(this.files || []);
+      var next = threadFiles.slice();
+      var message = "";
+      incoming.forEach(function (file) {
+        if (next.length >= 8) message = "You can attach up to 8 files.";
+        else if (file.size > 20 * 1024 * 1024) message = "Each file must be 20 MB or smaller.";
+        else if (next.reduce(function (sum, item) { return sum + item.size; }, 0) + file.size > 50 * 1024 * 1024) message = "Attachments must stay within 50 MB total.";
+        else next.push(file);
+      });
+      threadFiles = next;
+      renderThreadFiles();
+      fileError.textContent = message;
+      fileError.hidden = !message;
+      this.value = "";
+    });
+    document.getElementById("thread-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var title = document.getElementById("thread-title");
+      var body = document.getElementById("thread-body");
+      var titleOk = !!title.value.trim();
+      var bodyOk = !!body.value.trim();
+      showFieldError("title-error", title, !titleOk);
+      showFieldError("body-error", body, !bodyOk);
+      if (!titleOk) { title.focus(); return; }
+      if (!bodyOk) { body.focus(); return; }
+      var text = body.value.trim();
+      if (threadFiles.length) text += "\n\nAttached: " + threadFiles.map(function (file) { return file.name; }).join(", ");
+      threads.unshift({ title: title.value.trim(), who: "张3", when: "Just now", replies: "0", preview: body.value.trim(), closed: false, posts: [{ who: "张3", role: "Original post", when: "Just now", body: text }] });
       current = 0;
+      replyView = "all";
+      replySort = "hot";
+      replyTo = "";
+      draft = "";
+      threadDialog.close();
       showThreads();
       showDetail();
     });
