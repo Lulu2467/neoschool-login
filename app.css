@@ -2498,6 +2498,31 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .exam-table th, .exam-table td { text-align: left; padding: 10px 8px; border-top: 1px solid #e6ecf1; }
 .exam-table th { color: var(--secondary); font-size: 12px; font-weight: 600; }
+body.is-exam-lock { overflow: hidden; background: #fff; }
+body.course.is-exam-lock .course-bar,
+body.course.is-exam-lock .tabs,
+body.course.is-exam-lock .tabs.wide,
+body.course.is-exam-lock .roland-launch,
+body.course.is-exam-lock .roland,
+body.course.is-exam-lock .skip { display: none; }
+body.is-exam-lock #exam-run:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: auto;
+  background: #fff;
+  padding: 0 32px 48px;
+}
+body.is-exam-lock .exam-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  width: min(920px, 100%);
+  margin: 0 auto 16px;
+  padding-top: 20px;
+  background: #fff;
+}
+body.is-exam-lock .exam-run { width: min(920px, 100%); margin: 0 auto; }
 .exam-top { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid #e6ecf1; }
 .exam-top-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
 .exam-top .meta { margin: 2px 0 0; }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=79">
+<link rel="stylesheet" href="app.css?v=81">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -413,10 +413,46 @@
       });
       return { got: got, total: total };
     }
+    var examLocked = false;
+    function lockExam() {
+      if (examLocked) return;
+      examLocked = true;
+      document.body.classList.add("is-exam-lock");
+      var roland = document.getElementById("roland");
+      if (roland) roland.hidden = true;
+      document.body.classList.remove("asking");
+      history.pushState({ examLock: 1 }, "");
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      }
+    }
+    function unlockExam() {
+      if (!examLocked) return;
+      examLocked = false;
+      document.body.classList.remove("is-exam-lock");
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+    }
+    window.addEventListener("beforeunload", function (event) {
+      if (!examLocked) return;
+      event.preventDefault();
+      event.returnValue = "";
+    });
+    window.addEventListener("popstate", function () {
+      if (!examLocked) return;
+      history.pushState({ examLock: 1 }, "");
+    });
+    document.addEventListener("click", function (event) {
+      if (!examLocked) return;
+      if (event.target.closest("a")) event.preventDefault();
+    }, true);
     function showExam(name) {
       ["list", "detail", "run", "result"].forEach(function (id) {
         document.getElementById("exam-" + id).hidden = id !== name;
       });
+      if (name === "run") lockExam();
+      else unlockExam();
     }
     function examTotals() {
       return { all: 3, open: 1, upcoming: 1, completed: 1 };
