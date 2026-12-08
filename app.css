@@ -499,11 +499,11 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 }
 .tabs a .pip {
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   margin-left: 6px;
   border-radius: 50%;
-  background: var(--secondary);
+  background: var(--danger);
   vertical-align: 1px;
 }
 .board .dash {
