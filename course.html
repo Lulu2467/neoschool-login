@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=125">
+<link rel="stylesheet" href="app.css?v=126">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1420,6 +1420,7 @@
       }
     } : {};
     var openSessions = {};
+    if (params.get("open")) openSessions[params.get("open")] = true;
     var shutGroups = {};
     var materialQuery = "";
     var materialType = "all";
@@ -1534,13 +1535,15 @@
       heading.appendChild(tally);
       return heading;
     }
-    function materialFile(item, kind, meta) {
+    function fileHref(session, item) {
+      return "course.html?course=" + encodeURIComponent(course.id) + "&tab=content&session=" + encodeURIComponent(session) + "&file=" + encodeURIComponent(item);
+    }
+    function materialFile(item, kind, meta, session) {
       var parts = materialRow(typeIcons[kind] || typeIcons.Other, item, meta);
-      var open = document.createElement("button");
-      open.type = "button";
+      var open = document.createElement("a");
       open.className = "item-primary";
       open.textContent = "Open file";
-      open.setAttribute("data-file", "Open file · " + item);
+      open.href = fileHref(session, item);
       parts.actions.appendChild(open);
       var download = document.createElement("button");
       download.type = "button";
@@ -1575,7 +1578,7 @@
           matchedGroups(sessionDetails[name]).forEach(function (group) {
             group.items.forEach(function (item) {
               found = true;
-              list.appendChild(materialFile(item, group.kind, name + " · " + group.kind));
+              list.appendChild(materialFile(item, group.kind, name + " · " + group.kind, name));
             });
           });
         });
@@ -1694,7 +1697,7 @@
           groups.forEach(function (group) {
             body.appendChild(materialGroup(group.kind, group.items.length));
             group.items.forEach(function (item) {
-              body.appendChild(materialFile(item, group.kind));
+              body.appendChild(materialFile(item, group.kind, "", row[0]));
             });
           });
           var status = document.createElement("p");
@@ -1807,7 +1810,11 @@
         return;
       }
       var itemRow = event.target.closest(".item-row");
-      var target = event.target.closest("button") || (itemRow && itemRow.querySelector(".item-primary")) || event.target;
+      var target = event.target.closest("button, a") || (itemRow && itemRow.querySelector(".item-primary")) || event.target;
+      if (target.tagName === "A") {
+        if (target !== event.target.closest("a")) location.href = target.href;
+        return;
+      }
       var view = target.closest("[data-recording]");
       if (view) {
         openRecording(view.getAttribute("data-recording"));
@@ -1835,6 +1842,31 @@
     recording.addEventListener("click", function (event) {
       if (event.target === recording) recording.close();
     });
+    var reopened = params.get("open") && document.querySelector("[data-session='" + params.get("open").replace(/'/g, "") + "']");
+    if (reopened) reopened.scrollIntoView({ block: "start" });
+
+    var openFile = params.get("file");
+    var fileSession = params.get("session");
+    var fileDetail = sessionDetails[fileSession];
+    var openGroup = fileDetail && fileDetail.groups.filter(function (group) { return group.items.indexOf(openFile) >= 0; })[0];
+    if (openGroup) {
+      panel.innerHTML = ""
+        + "<a class='ghost exam-back' id='file-back'>Back to Content</a>"
+        + "<div class='head'>"
+        + "  <div><div class='title-line'><h1></h1><span class='code-badge'></span></div><p class='page-sub'></p></div>"
+        + "  <button class='ghost' type='button' id='file-download'>Download</button>"
+        + "</div>"
+        + "<section class='group-card file-view'><span class='item-mark' aria-hidden='true'></span><strong class='file-name'></strong><p class='meta file-status'></p></section>";
+      panel.querySelector("h1").textContent = openFile;
+      panel.querySelector(".code-badge").textContent = course.code;
+      panel.querySelector(".page-sub").textContent = fileSession + " · " + openGroup.kind;
+      panel.querySelector(".file-view .item-mark").innerHTML = typeIcons[openGroup.kind] || typeIcons.Other;
+      panel.querySelector(".file-name").textContent = openFile;
+      document.getElementById("file-back").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content&open=" + encodeURIComponent(fileSession);
+      document.getElementById("file-download").addEventListener("click", function () {
+        panel.querySelector(".file-status").textContent = "Download · " + openFile + " stays on this page.";
+      });
+    }
   }
 
   var roland = document.getElementById("roland");
