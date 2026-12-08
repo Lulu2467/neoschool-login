@@ -874,7 +874,7 @@
   } else if (tab === "exams") {
     panel.innerHTML = "<div class='head'><div><h1>Exams</h1><p>Closed-book attempts for this course.</p></div></div><section class='card'><h2>No exams published</h2><p>Exams will appear here once this course opens an attempt.</p></section>";
   } else if (tab === "announcements" && machine) {
-    panel.innerHTML = '<div class="stats pair"><div><span class="kicker">Updates</span><strong>5</strong></div><div><span class="kicker">Latest session</span><strong>—</strong></div></div><div class="head" style="margin-top:18px"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div>'
+    panel.innerHTML = '<div class="head"><div><h1>Course announcements</h1><p>5 updates</p></div><button class="ghost" type="button" id="read">Mark all as read</button></div>'
       + '<article class="card notice"><h2>【期中考试提醒】Midterm Exam Reminder <span class="badge">NEW</span></h2><p>各位同学，期中考试即将开始。</p><p>期中考试教授有一个单独的数据包，需要学生提前下载来，部分试题会需要这个数据包。途径：Quick Entry for My Course-Lectures-My Course-小书本标签-Contents-Classroom-Week6-data.csv.请自行解压（Gunther课题期中考试材料）zip</p><p class="meta">NOV 18, 2026, 11:04 AM GMT+8 (ASIA/SHANGHAI)</p></article>'
       + '<article class="card notice"><h2>关于期中考试时间公布 <span class="badge">NEW</span></h2><p>同学们大家好，</p><p>期中考试时间已敲定，考试安排如下：</p><p>考试发布时间：11月20日（星期五）上午9:00</p><p class="meta">NOV 15, 2026, 12:44 PM GMT+8 (ASIA/SHANGHAI)</p></article>'
       + '<article class="card notice"><h2>HW2已开发 <span class="badge">NEW</span></h2><p>同学们，HW2已开</p><p class="meta">NOV 8, 2026, 1:32 PM GMT+8 (ASIA/SHANGHAI)</p></article>'
@@ -886,7 +886,7 @@
     });
     bindNotices();
   } else if (tab === "announcements" && testCourse) {
-    panel.innerHTML = '<div class="stats pair"><div><span class="kicker">Updates</span><strong>3</strong></div><div><span class="kicker">Latest session</span><strong>Week 1</strong></div></div><div class="head" style="margin-top:18px"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div>'
+    panel.innerHTML = '<div class="head"><div><h1>Course announcements</h1><p>3 updates</p></div><button class="ghost" type="button" id="read">Mark all as read</button></div>'
       + '<article class="card notice"><h2>DDDDDD <span class="badge">NEW</span></h2><p>Course update posted to CO005811 · 测试普通课程.</p><p class="meta">WEEK 1</p></article>'
       + '<article class="card notice"><h2>333 <span class="badge">NEW</span></h2><p>Course notice posted by teaching team.</p><p class="meta">WEEK 1</p></article>'
       + '<article class="card notice"><h2>222</h2><p>Course notice posted by teaching team.</p><p class="meta">WEEK 1</p></article>';
@@ -895,7 +895,7 @@
     });
     bindNotices();
   } else if (tab === "announcements") {
-    panel.innerHTML = '<div class="stats pair"><div><span class="kicker">Updates</span><strong>2</strong></div><div><span class="kicker">Latest session</span><strong>—</strong></div></div><div class="head" style="margin-top:18px"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div><article class="card notice"><h2>关于调整Lecture 8上课时间 <span class="badge">NEW</span></h2><p>各位同学：大家好~ 因为教授需要参加学术会议，原定12月4日的Lecture 8课程改为12月5日同时间段（北京时间19:00-21:15）进行，平台时间已修改。请知晓！</p><p>Dear students, due to the professor’s attendance at an academic conference, Lecture 8 originally scheduled for December 4 will be rescheduled to December 5, at the same time slot (19:00–21:15, Beijing Time). The time on the platform has been updated accordingly.</p><p class="meta">NOV 4, 2026, 11:00 AM GMT+8 (ASIA/SHANGHAI)</p></article><article class="card notice"><h2>【课程注意事项】Course Notification_2026年秋季 <span class="badge">NEW</span></h2><p>请大家对照课表按时上课，海外同学注意转换时差。课程期间的课件、作业、考试都会发布在平台上。学术问题可以填写在平台“在线答疑”板块，助教 48 小时内回复。</p><p class="meta">OCT 15, 2026, 10:17 AM GMT+8 (ASIA/SHANGHAI)</p></article>';
+    panel.innerHTML = '<div class="head"><div><h1>Course announcements</h1><p>2 updates</p></div><button class="ghost" type="button" id="read">Mark all as read</button></div><article class="card notice"><h2>关于调整Lecture 8上课时间 <span class="badge">NEW</span></h2><p>各位同学：大家好~ 因为教授需要参加学术会议，原定12月4日的Lecture 8课程改为12月5日同时间段（北京时间19:00-21:15）进行，平台时间已修改。请知晓！</p><p>Dear students, due to the professor’s attendance at an academic conference, Lecture 8 originally scheduled for December 4 will be rescheduled to December 5, at the same time slot (19:00–21:15, Beijing Time). The time on the platform has been updated accordingly.</p><p class="meta">NOV 4, 2026, 11:00 AM GMT+8 (ASIA/SHANGHAI)</p></article><article class="card notice"><h2>【课程注意事项】Course Notification_2026年秋季 <span class="badge">NEW</span></h2><p>请大家对照课表按时上课，海外同学注意转换时差。课程期间的课件、作业、考试都会发布在平台上。学术问题可以填写在平台“在线答疑”板块，助教 48 小时内回复。</p><p class="meta">OCT 15, 2026, 10:17 AM GMT+8 (ASIA/SHANGHAI)</p></article>';
     document.getElementById("read").addEventListener("click", function () {
       document.querySelectorAll(".badge, .tabs .tab-badge").forEach(function (badge) { badge.remove(); });
     });
