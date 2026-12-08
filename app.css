@@ -2488,7 +2488,7 @@ a.session-row { text-decoration: none; color: inherit; }
   white-space: nowrap;
 }
 .exam-pill i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.exam-pill.open { background: var(--accent); color: #fff; }
+.exam-pill.open { background: #e7f3f7; color: var(--accent); }
 .exam-pill.urgent { background: #fdeceb; color: var(--danger); }
 .exam-meta {
   display: grid;
