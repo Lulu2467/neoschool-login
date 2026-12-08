@@ -2490,6 +2490,8 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-pill i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .exam-pill.open { background: #e7f3f7; color: var(--accent); }
 .exam-pill.urgent { background: #fdeceb; color: var(--danger); }
+.exam-pill.upcoming { background: #fbf4e6; color: #9a6700; }
+.exam-pill.submitted { background: #e7f6ee; color: #1a7f37; }
 .exam-meta {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
