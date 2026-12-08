@@ -89,9 +89,8 @@ body.course .course-shell {
 body.course .tabs,
 body.course .tabs.wide {
   position: relative;
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(148px, 1fr));
   gap: 0;
   width: 100%;
   max-width: 100%;
@@ -120,9 +119,9 @@ body.course .tab-thumb {
 body.course .tabs a {
   position: relative;
   z-index: 1;
-  flex: 0 0 auto;
+  min-width: 0;
   margin: 0;
-  padding: 8px 14px;
+  padding: 8px 8px;
   border-radius: 8px;
   background: transparent;
   color: var(--secondary);
@@ -2799,6 +2798,9 @@ body.course .panel .exam-brief > .card { display: flex; flex-direction: column; 
   body.course .tabs,
   body.course .tabs.wide { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
   body.course .tabs::-webkit-scrollbar { display: none; }
+  body.course .tabs,
+  body.course .tabs.wide { display: flex; grid-template-columns: none; }
+  body.course .tabs a { flex: 0 0 auto; padding: 8px 14px; }
   .tabs a { flex: none; white-space: nowrap; }
   .board .dash, .board .meta-row, .board .stats, .board .stats.pair, .board .stats.stats-4, .board .talk, .board .desk-grid { grid-template-columns: 1fr; }
   .board .talk { height: auto; }
