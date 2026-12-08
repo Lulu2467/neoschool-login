@@ -448,6 +448,28 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   font-size: 13px;
 }
 .menu a:hover, .menu button:hover { background: #eef3f6; color: var(--ink); }
+.course-switch .menu { min-width: 320px; }
+.course-switch .menu a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+}
+.course-switch .menu .switch-code {
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.course-switch .menu .switch-name {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.course-switch .menu a[aria-current="page"] { background: #f4f5f6; }
+.course-switch .menu a[aria-current="page"] .switch-code { color: var(--ink); }
 .instructors {
   flex: 1;
   min-width: 0;
