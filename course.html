@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=134">
+<link rel="stylesheet" href="app.css?v=135">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -84,6 +84,7 @@
   </div>
 </div>
 <script src="courses-data.js"></script>
+<script src="toast.js?v=1"></script>
 <script src="select.js?v=1" defer></script>
 <script>
 (function () {
@@ -310,7 +311,6 @@
       + "  <div class='material-box'><div><strong>Assignment materials</strong><div class='meta'>neoschool-quick-test-guide.zh-CN.docx</div></div><div style='display:flex;gap:8px'><button class='ghost' type='button' data-mat='read'>Read</button><button class='ghost' type='button' data-mat='dl'>Download</button></div></div>"
       + "  <p class='meta' style='margin:12px 0 0'>Remaining submissions: <strong>3</strong> · The current submission deadline has passed. Ask your instructor for an extension.</p>"
       + "  <details><summary>Assignment instructions</summary><p class='meta' style='margin:8px 0 0'>Review the attached guide and upload your completed answer document before the deadline.</p></details>"
-      + "  <p class='meta' id='mat-status' style='margin:8px 0 0'></p>"
       + "</article>"
       + "<article class='assign-card'>"
       + "  <div class='title-line' style='justify-content:space-between'><h3>QA-1003-提交限制复验</h3><span class='meta'>POINTS: 100</span></div>"
@@ -337,9 +337,9 @@
     });
     panel.querySelectorAll("[data-mat]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        document.getElementById("mat-status").textContent = btn.dataset.mat === "read"
+        showToast(btn.dataset.mat === "read"
           ? "Previewing neoschool-quick-test-guide.zh-CN.docx in local copy."
-          : "Download stays local in this static preview.";
+          : "Download stays local in this static preview.");
       });
     });
   } else if (tab === "assignments") {
@@ -375,9 +375,6 @@
     var remaining = DURATION;
     var tick = null;
     var examFilter = "all";
-    var accommodationAsked = false;
-    var finalNoted = false;
-    var quizNote = "";
     function filled(value) { return value !== null && String(value).trim() !== ""; }
     function hasWork(index) { return filled(answers[index]) || (files[index] && files[index].length > 0); }
     function answeredCount() {
@@ -487,16 +484,16 @@
       var cards = [
         { state: "open", tone: "is-open", kicker: ["Exam · Midterm", "Session 6"], title: "Midterm Exam — Phase 2: Structure & Properties", copy: "Covers Sessions 1–6. Closed book, single attempt. Section A 8 single-choice items, Section B 4 short answers.", pills: [["open", "Open now", false], ["urgent", "26 min left", false]], fields: [["Exam window", "Nov 26 · 14:00 – 16:00 (UTC+8)"], ["Duration", "90 min"], ["Points", "100"], ["Weight", "25% of final grade"], ["Attempts", "1 of 1", true]], links: [{ text: "Linked to" }, { text: "Session 6 · Lecture 6", ref: true }, { text: "Announcement “Midterm seating list”", ref: true }, { text: "Posts to Grades", ref: true }], actions: [
           { label: "Check in & start", kind: "primary", run: function () { renderDetail(); showExam("detail"); } },
-          { label: "Request accommodation", kind: "quiet", run: function () { accommodationAsked = true; renderCards(); } }
-        ], note: accommodationAsked ? "Support request is a placeholder." : "" },
+          { label: "Request accommodation", kind: "quiet", run: function () { showToast("Support request is a placeholder."); } }
+        ] },
         { state: "upcoming", tone: "", kicker: ["Exam · Final", "Cumulative"], title: "Final Exam — Comprehensive", copy: "Cumulative across Sessions 1–12, with emphasis on Phase 2. Closed book, one attempt, identity check at the door.", pills: [["upcoming", "Upcoming", true], ["upcoming", "Opens in 22 days", false]], fields: [["Exam window", "Dec 18 · 09:00 – 12:00 (UTC+8)"], ["Duration", "120 min"], ["Points", "120"], ["Weight", "40% of final grade"], ["Attempts", "1 of 1", true]], links: [{ text: "Seat & rules publish on" }, { text: "Dec 11 announcement", ref: true }, { text: "review in" }, { text: "Course materials", ref: true }], actions: [
-          { label: "View details", kind: "", run: function () { finalNoted = true; renderCards(); } }
-        ], note: finalNoted ? "Final exam details open once the window is published (prototype)." : "" },
+          { label: "View details", kind: "", run: function () { showToast("Final exam details open once the window is published (prototype)."); } }
+        ] },
         { state: "completed", tone: "resolved", kicker: ["Exam · Quiz 3", "Session 5"], title: "Quiz 3 — Phase Diagrams", copy: "In-class quiz released during Lecture 5. Two attempts allowed; the higher score counts.", pills: [["submitted", "Completed", false], ["submitted", "Graded · 88 / 100", false]], fields: [["Exam window", "Nov 5 · 13:30 – 13:55 (UTC+8)"], ["Duration", "25 min"], ["Points", "20"], ["Weight", "5% of final grade"], ["Attempts", "2 of 2 used", true]], links: [{ text: "Score posted to" }, { text: "Grades · 5% component", ref: true }, { text: "Assignments & exams record", ref: true }], actions: [
-          { label: "View result", kind: "primary", run: function () { quizNote = "Quiz 3 result is archived in Grades (prototype)."; renderCards(); } },
-          { label: "Review answers", kind: "", run: function () { quizNote = "Quiz 3 answer review opens in Grades (prototype)."; renderCards(); } },
-          { label: "Request review", kind: "quiet", run: function () { quizNote = "Appeal window closes Dec 3 (prototype)."; renderCards(); } }
-        ], note: quizNote }
+          { label: "View result", kind: "primary", run: function () { showToast("Quiz 3 result is archived in Grades (prototype)."); } },
+          { label: "Review answers", kind: "", run: function () { showToast("Quiz 3 answer review opens in Grades (prototype)."); } },
+          { label: "Request review", kind: "quiet", run: function () { showToast("Appeal window closes Dec 3 (prototype)."); } }
+        ] }
       ];
       var box = document.getElementById("exam-cards");
       box.innerHTML = "";
@@ -546,12 +543,6 @@
           actions.appendChild(button);
         });
         article.appendChild(actions);
-        if (card.note) {
-          var note = document.createElement("p");
-          note.className = "exam-note";
-          note.textContent = card.note;
-          article.appendChild(note);
-        }
         box.appendChild(article);
       });
       document.getElementById("exam-count").textContent = shown + (shown === 1 ? " item" : " items");
@@ -794,7 +785,7 @@
         + "<div class='exam-bar'><p><span>Section B · pending</span><b>— / 60</b></p><div class='exam-track'><i style='width:0%'></i></div></div>"
         + "<p class='exam-note'>Provisional total updates the moment manual review is released.</p>"
         + "<button class='open' type='button' id='exam-final'>View final result →</button></section>"
-        + "<section class='card'><h2>Need help?</h2><p>Report a technical issue within 24 hours to keep the attempt valid.</p><button class='ghost' type='button' id='exam-report'>Report an issue</button><p class='exam-note' id='exam-report-note' hidden></p></section>"
+        + "<section class='card'><h2>Need help?</h2><p>Report a technical issue within 24 hours to keep the attempt valid.</p><button class='ghost' type='button' id='exam-report'>Report an issue</button></section>"
         + "</aside></div></div>"
         + "<div id='exam-graded' hidden>"
         + "<div class='head'><div><h1>Midterm Exam — Phase 2 · Result</h1><p>Session 6 · Released Nov 29, 2026 · manual review completed · posted to Grades as the 25% assessment component.</p></div><div class='exam-pills'><span class='exam-pill submitted'>Graded</span><span class='exam-pill submitted'>Posted to Grades</span></div></div>"
@@ -807,23 +798,19 @@
         + "<div class='exam-histo'><div><span class='exam-col'><i style='height:34%'></i></span><span>F</span></div><div><span class='exam-col'><i style='height:52%'></i></span><span>D</span></div><div><span class='exam-col'><i style='height:74%'></i></span><span>C</span></div><div><span class='exam-col'><i style='height:96%'></i></span><span>B</span></div><div class='is-you'><span class='exam-col'><i style='height:66%'></i></span><span>You · B+</span></div><div><span class='exam-col'><i style='height:44%'></i></span><span>A−</span></div><div><span class='exam-col'><i style='height:24%'></i></span><span>A</span></div></div></section>"
         + "</div><aside class='exam-stack'>"
         + "<section class='card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>1 of 1</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 26 · 15:14</strong></div><div><span>Weight applied</span><strong>25%</strong></div></div>"
-        + "<button class='ghost' type='button' id='exam-review'>Review answers</button><p class='exam-note' id='exam-review-note' hidden></p>"
+        + "<button class='ghost' type='button' id='exam-review'>Review answers</button>"
         + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p></section>"
         + "</aside></div></div>";
       document.getElementById("exam-result-back").addEventListener("click", function () { showExam("list"); renderCards(); });
       document.getElementById("exam-report").addEventListener("click", function () {
-        var note = document.getElementById("exam-report-note");
-        note.hidden = false;
-        note.textContent = "Support ticket created (prototype).";
+        showToast("Support ticket created (prototype).");
       });
       document.getElementById("exam-final").addEventListener("click", function () {
         document.getElementById("exam-receipt").hidden = true;
         document.getElementById("exam-graded").hidden = false;
       });
       document.getElementById("exam-review").addEventListener("click", function () {
-        var note = document.getElementById("exam-review-note");
-        note.hidden = false;
-        note.textContent = "Answer review opens read-only (prototype).";
+        showToast("Answer review opens read-only (prototype).");
       });
     }
     function openConfirm() {
@@ -1589,9 +1576,6 @@
             });
           });
         });
-        var status = document.createElement("p");
-        status.className = "meta file-status";
-        list.appendChild(status);
         if (!found) {
           var none = document.createElement("p");
           none.className = "note";
@@ -1707,9 +1691,6 @@
               body.appendChild(materialFile(item, group.kind, "", row[0]));
             });
           });
-          var status = document.createElement("p");
-          status.className = "meta file-status";
-          body.appendChild(status);
           stack.appendChild(body);
         });
         if (block.lecture && !narrowing) {
@@ -1829,8 +1810,7 @@
       }
       var fileBtn = target.closest("[data-file]");
       if (!fileBtn) return;
-      var fileStatus = fileBtn.closest(".session-body").querySelector(".file-status");
-      fileStatus.textContent = fileBtn.getAttribute("data-file") + " stays on this page.";
+      showToast(fileBtn.getAttribute("data-file") + " stays on this page.");
     });
     var recording = document.getElementById("rec-dialog");
     function openRecording(name) {
@@ -1843,8 +1823,7 @@
     }
     document.getElementById("rec-play").addEventListener("click", function () {
       document.getElementById("rec-state").textContent = "Recording not loaded";
-      document.getElementById("rec-copy").textContent = "This copy stays on this page. The recording is not loaded.";
-      document.getElementById("rec-hint").textContent = "Playback stays on this page.";
+      showToast("Playback stays on this page. The recording is not loaded.");
     });
     recording.addEventListener("click", function (event) {
       if (event.target === recording) recording.close();
@@ -1868,7 +1847,6 @@
         + "    <button class='open small-btn' type='button' id='file-symbion'>Open original in Symbion</button>"
         + "  </div>"
         + "</div>"
-        + "<p class='meta file-status' aria-live='polite'></p>"
         + "<form class='card file-note' id='file-note' hidden>"
         + "  <label for='file-note-text'>Note</label>"
         + "  <textarea class='textarea-field' id='file-note-text' rows='4' maxlength='5000' placeholder='Write a note about this file...'></textarea>"
@@ -1876,7 +1854,6 @@
         + "</form>"
         + "<section class='group-card file-view'><span class='item-mark' aria-hidden='true'></span><p class='file-msg' aria-live='polite'></p><button class='ghost' type='button' id='file-retry'>Retry preview</button></section>";
       var failedPreview = "The file preview could not be loaded. Try again or download the original.";
-      var fileStatus = panel.querySelector(".file-status");
       var fileMsg = panel.querySelector(".file-msg");
       panel.querySelector("h1").textContent = openFile;
       panel.querySelector(".code-badge").textContent = course.code;
@@ -1886,10 +1863,10 @@
       document.getElementById("file-back").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content&open=" + encodeURIComponent(fileSession);
       document.getElementById("file-ask").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=discussions&ask=" + encodeURIComponent(openFile);
       document.getElementById("file-download").addEventListener("click", function () {
-        fileStatus.textContent = "Download original · " + openFile + " stays on this page.";
+        showToast("Download original · " + openFile + " stays on this page.");
       });
       document.getElementById("file-symbion").addEventListener("click", function () {
-        fileStatus.textContent = "Open original in Symbion · " + openFile + " stays on this page.";
+        showToast("Open original in Symbion · " + openFile + " stays on this page.");
       });
       var noteKey = "neoschool-file-note:" + course.id + ":" + fileSession + ":" + openFile;
       var noteForm = document.getElementById("file-note");
