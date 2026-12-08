@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=31">
+<link rel="stylesheet" href="app.css?v=32">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -121,7 +121,7 @@
   var nav = document.getElementById("tabs");
   tabs.forEach(function (name) {
     var a = document.createElement("a");
-    a.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=" + name;
+    a.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=" + name + "&rev=32";
     a.textContent = name.charAt(0).toUpperCase() + name.slice(1);
     if (name === "assignments" && testCourse) {
       a.insertAdjacentHTML("beforeend", "<span class='tab-badge' aria-label='32 open'>32</span>");
