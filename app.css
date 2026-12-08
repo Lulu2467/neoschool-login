@@ -3023,7 +3023,6 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-bar p b { font-weight: 650; }
 .exam-track { height: 8px; overflow: hidden; border-radius: 999px; background: #f3f4f6; }
 .exam-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
-.exam-track i.is-b { background: #1a7f37; }
 .exam-stack button.open,
 .exam-stack button.ghost,
 .exam-stack a.ghost { width: 100%; }
