@@ -1404,8 +1404,10 @@ button.tieba-plus:hover { background: #e7e8ea; }
   font-size: 14px;
   line-height: 22px;
   overflow-y: auto;
+  scrollbar-width: none;
   resize: none;
 }
+.tieba-field textarea::-webkit-scrollbar { display: none; }
 .tieba-field textarea:focus { background: transparent; border-color: transparent; box-shadow: none; }
 .tieba-field .open {
   width: 36px;
@@ -1470,6 +1472,7 @@ button.tieba-plus:hover { background: #e7e8ea; }
   font-size: 14px;
   line-height: 22px;
   overflow-y: auto;
+  scrollbar-width: none;
   resize: none;
 }
 .board .reply-bar {
