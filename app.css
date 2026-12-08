@@ -1024,8 +1024,22 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   font-weight: 600;
   color: var(--ink);
 }
-.board .talk { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
-.board .talk .card { padding: 16px; }
+.board .talk {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  height: clamp(520px, calc(100vh - 220px), 720px);
+}
+.board .talk > .card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  margin-top: 0;
+  padding: 16px;
+}
+.board .talk > .card:first-child { overflow: hidden; }
 .board .talk .search {
   height: 38px;
   border: 1px solid #e2e8ee;
@@ -1033,23 +1047,41 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   font-size: 13.5px;
 }
 .board .talk .search:focus { background: #ffffff; border-color: var(--ink); }
-.board .threads { display: flex; flex-direction: column; gap: 4px; max-height: 620px; overflow: auto; }
+.board .threads { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; overflow: auto; }
 .board .threads button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  border-radius: 10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
   background: transparent;
   text-align: left;
-  transition: background .12s ease, border-color .12s ease;
+  transition: background .12s ease;
 }
-.board .threads button:hover { background: #f8fafc; }
-.board .threads button[aria-current="true"] { border-color: #e2e8ee; background: #f8fafc; }
-.board .threads strong, .board .post strong { display: block; font-size: 14px; }
-.board .detail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.board .detail-head h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
+.board .threads button:hover { background: #f6f7f8; }
+.board .threads button[aria-current="true"] { background: #f3f4f6; }
+.board .threads strong, .board .post strong { display: block; font-size: 14px; font-weight: 650; line-height: 1.4; }
+.board .threads .excerpt {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.board .threads .meta { font-size: 12px; line-height: 1.4; }
+.board #detail { overflow: auto; }
+.board .detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.board .detail-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.35; }
+.board .detail-head .state-pill,
+.board .detail-head .badge-draft { flex: none; margin-top: 2px; }
 .board .post { padding: 14px 0; border-top: 1px solid #edf1f5; }
-.board .post:first-child { border-top: 0; }
+.board .post:first-child { border-top: 0; padding-top: 4px; }
+.board .post .meta { margin: 2px 0 6px; }
 .board .talk textarea {
   margin-top: 8px;
   border: 1px solid #e2e8ee;
@@ -1072,6 +1104,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 }
 .board .notice h2 { margin: 0 0 6px; font-size: 16px; font-weight: 650; }
 .board .card + .card { margin-top: 14px; }
+.board .talk > .card + .card { margin-top: 0; }
 .board .card + .stats,
 .board .stats + .note { margin-top: 14px; }
 .row {
@@ -2098,6 +2131,9 @@ a.session-row { text-decoration: none; color: inherit; }
   body.course .tabs::-webkit-scrollbar { display: none; }
   .tabs a { flex: none; white-space: nowrap; }
   .board .dash, .board .meta-row, .board .stats, .board .stats.pair, .board .stats.stats-4, .board .talk, .board .desk-grid { grid-template-columns: 1fr; }
+  .board .talk { height: auto; }
+  .board .talk > .card { height: auto; overflow: visible; }
+  .board .threads { max-height: 420px; }
   .board .identity .meta-row { flex-direction: column; gap: 14px; }
   .board .identity .meta-row > div:last-child { max-width: none; }
   .board .dash .stats > div + div { box-shadow: inset 0 1px 0 #edf1f5; }
