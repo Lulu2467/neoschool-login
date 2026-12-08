@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=61">
+<link rel="stylesheet" href="app.css?v=62">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -832,8 +832,6 @@
     ];
     var current = 0;
     var filter = "all";
-    var replyView = "all";
-    var replySort = "hot";
     var replyTo = "";
     var draft = "";
     function replyText(value) {
@@ -865,8 +863,6 @@
         if (meta.textContent) button.appendChild(meta);
         button.addEventListener("click", function () {
           current = index;
-          replyView = "all";
-          replySort = "hot";
           replyTo = "";
           draft = "";
           showThreads();
@@ -890,25 +886,18 @@
       var detail = document.getElementById("detail");
       var op = thread.posts[0] || { who: thread.who, when: thread.when, body: thread.preview || "" };
       var floors = thread.posts.slice(1);
-      if (replyView === "op") {
-        var author = op.who || thread.who || "";
-        floors = floors.filter(function (post) { return (post.who || "") === author; });
-      }
-      if (replySort === "desc") floors = floors.slice().reverse();
-      detail.innerHTML = "<div class='tieba-scroll'><div class='detail-head'><h2></h2>" + (thread.closed ? "<span class='badge-draft'>Closed</span>" : "<span class='state-pill state-current'>Open</span>") + "</div><div class='tieba-author'><span class='tieba-avatar'></span><div><strong></strong><span class='meta'></span></div></div><div class='tieba-body'></div><p class='tieba-count'></p><div class='tieba-bar'><div class='tieba-views'><button type='button' data-view='all'>全部回复</button><button type='button' data-view='op'>只看楼主</button></div><div class='tieba-sort'><button type='button' data-sort='hot'>热门</button><button type='button' data-sort='asc'>正序</button><button type='button' data-sort='desc'>倒序</button></div></div><div id='posts'></div></div><div class='tieba-compose'><div class='tieba-field'><span class='tieba-plus' aria-hidden='true'><svg viewBox='0 0 24 24' width='16' height='16'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' d='M12 5v14M5 12h14'/></svg></span><textarea id='reply' rows='1'></textarea><button class='ghost' type='button' id='clear'>Clear</button><button class='open' type='button' id='send' disabled>Reply</button></div></div>";
+      detail.innerHTML = "<div class='tieba-scroll'><div class='detail-head'><h2></h2>" + (thread.closed ? "<span class='badge-draft'>Closed</span>" : "<span class='state-pill state-current'>Open</span>") + "</div><div class='tieba-author'><span class='tieba-avatar'></span><div><strong></strong><span class='meta'></span></div></div><div class='tieba-body'></div><p class='tieba-count'></p><div id='posts'></div></div><div class='tieba-compose'><div class='tieba-field'><span class='tieba-plus' aria-hidden='true'><svg viewBox='0 0 24 24' width='16' height='16'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' d='M12 5v14M5 12h14'/></svg></span><textarea id='reply' rows='1'></textarea><button class='ghost' type='button' id='clear'>Clear</button><button class='open' type='button' id='send' disabled>Reply</button></div></div>";
       detail.querySelector("h2").textContent = thread.title;
       detail.querySelector(".tieba-author .tieba-avatar").textContent = mark(op.who || thread.who);
       detail.querySelector(".tieba-author strong").textContent = op.who || thread.who || "Classmate";
       detail.querySelector(".tieba-author .meta").textContent = op.when || thread.when || "";
       detail.querySelector(".tieba-body").textContent = op.body || "";
       detail.querySelector(".tieba-count").textContent = (thread.posts.length - 1) + " 回复";
-      detail.querySelector("[data-view='" + replyView + "']").setAttribute("aria-pressed", "true");
-      detail.querySelector("[data-sort='" + replySort + "']").setAttribute("aria-pressed", "true");
       var posts = document.getElementById("posts");
       if (!floors.length) {
         var empty = document.createElement("p");
         empty.className = "tieba-empty";
-        empty.textContent = replyView === "op" ? "楼主还没有再回复。" : "还没有回复。";
+        empty.textContent = "还没有回复。";
         posts.appendChild(empty);
       }
       floors.forEach(function (post) {
@@ -971,18 +960,6 @@
         replyTo = "";
         draft = "";
         showDetail();
-      });
-      detail.querySelectorAll("[data-view]").forEach(function (button) {
-        button.addEventListener("click", function () {
-          replyView = button.getAttribute("data-view");
-          showDetail();
-        });
-      });
-      detail.querySelectorAll("[data-sort]").forEach(function (button) {
-        button.addEventListener("click", function () {
-          replySort = button.getAttribute("data-sort");
-          showDetail();
-        });
       });
     }
     showThreads();
@@ -1087,8 +1064,6 @@
       if (threadFiles.length) text += "\n\nAttached: " + threadFiles.map(function (file) { return file.name; }).join(", ");
       threads.unshift({ title: title.value.trim(), who: "张3", when: "Just now", replies: "0", preview: body.value.trim(), closed: false, posts: [{ who: "张3", role: "Original post", when: "Just now", body: text }] });
       current = 0;
-      replyView = "all";
-      replySort = "hot";
       replyTo = "";
       draft = "";
       threadDialog.close();
