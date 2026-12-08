@@ -2526,6 +2526,18 @@ a.session-row { text-decoration: none; color: inherit; }
 }
 .exam-pill i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .exam-pill.open { background: #e7f3f7; color: var(--accent); }
+.board .head .exam-pill.open,
+.board .head .exam-pill.open:hover {
+  width: auto;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #e7f3f7;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
 .exam-pill.urgent { background: #fdeceb; color: var(--danger); }
 .exam-pill.upcoming { background: #fbf4e6; color: #9a6700; }
 .exam-pill.submitted { background: #e7f6ee; color: #1a7f37; }
