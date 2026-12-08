@@ -2562,7 +2562,7 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-steps li { margin: 8px 0; line-height: 1.5; }
 .exam-back { margin-bottom: 14px; }
 #exam-detail .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.exam-brief { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, .7fr); gap: 16px; align-items: stretch; }
+.exam-brief { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, .7fr); gap: 28px; align-items: stretch; }
 .exam-brief h2 { margin: 0 0 12px; font-size: 16px; }
 .exam-brief aside p { margin: 0 0 8px; }
 .exam-glance-sub { margin: -6px 0 0; color: var(--secondary); font-size: 13px; }
