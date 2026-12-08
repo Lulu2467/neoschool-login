@@ -1640,11 +1640,12 @@ body.asking .roland-launch { visibility: hidden; }
   line-height: 1;
 }
 .roland .composer .plus {
-  background: transparent;
+  background: #f3f4f6;
   color: var(--secondary);
-  font-size: 22px;
 }
-.roland .composer .plus:hover { background: #f4f5f6; color: var(--ink); }
+.roland .composer .plus:hover { background: #e7e8ea; color: var(--ink); }
+.roland .composer .plus svg,
+.roland .composer .send svg { display: block; }
 .roland .composer input {
   flex: 1;
   min-width: 0;
@@ -1660,7 +1661,6 @@ body.asking .roland-launch { visibility: hidden; }
   color: var(--secondary);
 }
 .roland .composer .send:not(:disabled) { background: #09090b; color: #fff; }
-.roland .composer .send svg { display: block; }
 .dock .status { margin: 8px 0 0; }
 .ask {
   position: fixed;
