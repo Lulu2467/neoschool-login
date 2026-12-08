@@ -1101,9 +1101,36 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   background: #e7f3f7;
   color: var(--accent);
 }
-.board .file-kind { margin: 14px 0 0; font-size: 13px; font-weight: 650; }
-.board .file-kind span { margin-left: 8px; color: var(--secondary); font-weight: 500; font-variant-numeric: tabular-nums; }
+.board .file-row {
+  padding: 9px 0;
+  border-top: 0;
+}
+.board .file-row + .file-row { border-top: 1px solid #eef1f4; }
+.board .file-row strong {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.board .file-kind {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 22px 0 2px;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.board .session-body > .file-kind:first-child { margin-top: 12px; }
+.board .file-kind span { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .board .file-actions { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.board .file-actions .ghost {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
 .board .file-status { margin: 8px 0 0; }
 .rec-dialog {
   width: min(640px, calc(100% - 32px));
