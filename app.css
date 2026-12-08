@@ -1076,7 +1076,80 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .board .threads .meta { font-size: 12px; line-height: 1.4; }
 .board #detail { overflow: auto; }
 .board .detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.board .detail-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.35; }
+.board .detail-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
+.tieba-author { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.tieba-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+.tieba-author strong { display: block; font-size: 14px; font-weight: 650; }
+.tieba-author .meta { display: block; margin-top: 2px; }
+.tieba-body {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #f6f7f8;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.tieba-count { margin: 12px 0 0; color: var(--secondary); font-size: 13px; }
+.tieba-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 4px;
+  border-top: 1px solid #e6ecf1;
+}
+.tieba-views { display: flex; gap: 18px; }
+.tieba-views button,
+.tieba-sort button,
+.tieba-back {
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  font-weight: 600;
+}
+.tieba-views button { height: 36px; padding: 0; font-size: 14px; }
+.tieba-views button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.tieba-sort { display: flex; gap: 2px; margin-left: auto; }
+.tieba-sort button { height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12px; }
+.tieba-sort button[aria-pressed="true"] { background: #f3f4f6; color: var(--ink); }
+.tieba-compose { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.tieba-compose textarea {
+  flex: 1;
+  width: auto;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f5f6;
+  font-size: 14px;
+  line-height: 40px;
+  resize: none;
+}
+.tieba-compose textarea:focus { background: #f4f5f6; border-color: transparent; }
+.tieba-floor { display: flex; gap: 10px; padding: 14px 0; border-top: 1px solid #f0f2f4; }
+.tieba-floor:first-child { border-top: 0; }
+.tieba-floor > div { flex: 1; min-width: 0; }
+.tieba-floor strong { font-size: 14px; font-weight: 650; }
+.tieba-floor p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+.tieba-floor-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.tieba-back { padding: 0; font-size: 13px; font-weight: 500; }
+.tieba-back:hover { color: var(--ink); }
+.tieba-empty { margin: 8px 0 0; color: var(--secondary); font-size: 13px; }
 .board .detail-head .state-pill,
 .board .detail-head .badge-draft { flex: none; margin-top: 2px; }
 .board .post { padding: 14px 0; border-top: 1px solid #edf1f5; }
@@ -1089,6 +1162,21 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   font-size: 14px;
 }
 .board .talk textarea:focus { background: #ffffff; border-color: var(--ink); }
+.board .tieba-compose textarea,
+.board .tieba-compose textarea:focus {
+  flex: 1;
+  width: auto;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f5f6;
+  font-size: 14px;
+  line-height: 40px;
+  resize: none;
+}
 .board .reply-bar {
   display: flex;
   justify-content: space-between;
