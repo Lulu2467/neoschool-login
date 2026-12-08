@@ -143,8 +143,8 @@
       if (event.target === dialog) dialog.close();
     });
   }
-  var tab = params.get("tab") || "overview";
   var tabs = ["content", "live", "assignments", "exams", "announcements", "grades", "discussions"];
+  var tab = tabs.indexOf(params.get("tab")) >= 0 ? params.get("tab") : "content";
 
   var cleanTitle = course.heading.indexOf(course.code + " · ") === 0
     ? course.heading.slice((course.code + " · ").length)
@@ -260,95 +260,7 @@
   panel.classList.add("board", "wide");
   document.getElementById("tabs").classList.add("wide");
 
-  var contentHref = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
-  var assignHref = "course.html?course=" + encodeURIComponent(course.id) + "&tab=assignments";
-
-  if (tab === "overview" && testCourse) {
-    panel.innerHTML = ""
-      + "<div class='dash'><div class='col'>"
-      + "<section class='card identity'><div class='title-line'><h1></h1><span class='code-badge'></span></div><a class='sublink'>Browse course content →</a>"
-      + "<div class='meta-row'><div><span class='kicker'>Term</span><strong>Term not set</strong></div>"
-      + "<div><span class='kicker'>Term dates</span><strong>Dates not set</strong></div>"
-      + "<div><span class='kicker'>Instructor</span><strong>chenjin@symbionspace.com (Co), John Zhang (Co), Joan Qiu, CO005811 Teacher</strong></div></div></section>"
-      + "<section class='card move'><div class='move-body'><h2>Continue Week 1 assignments</h2>"
-      + "<p>36 released assignments still need attention. Review overdue work or jump straight to your next open task.</p></div>"
-      + "<a class='open small-btn' href='" + assignHref + "'>Open Assignments</a></section>"
-      + "<div class='stats'>"
-      + "<div><span class='kicker'>Progress</span><strong>1/37</strong><span>Submitted 1 of 37 released assignment(s). 36 still need attention.</span></div>"
-      + "<div><span class='kicker'>Due soon</span><strong>0</strong><span>Visible assignments due in the next 7 days.</span></div>"
-      + "<div><span class='kicker is-attention'>Overdue</span><strong>27</strong><span>Assignments that still need a first start.</span></div>"
-      + "</div>"
-      + "<section class='card'><h2 class='mark'>Priority assignments</h2><div class='feed'>"
-      + "<a class='note' style='text-decoration:none;color:inherit' href='" + assignHref + "'><span class='kicker'>Graded · 100 / 100</span><strong>Week 1 knowledge check (pilot)</strong><span>Submitted Sep 30</span></a>"
-      + "<a class='note' style='text-decoration:none;color:inherit' href='" + assignHref + "'><span class='kicker'>Open · Due TBD</span><strong>QA-1001-作业基础链路</strong><span>Not started</span></a>"
-      + "<a class='note' style='text-decoration:none;color:inherit' href='" + assignHref + "'><span class='kicker is-attention'>Overdue · 66 day(s) late</span><strong>测试10-1晚上</strong><span>Due Oct 1, 2026, 10:27 PM UTC · 100 pts</span></a>"
-      + "<a class='note' style='text-decoration:none;color:inherit' href='" + assignHref + "'><span class='kicker'>Open · Due TBD</span><strong>QA-1003-混合作业验收</strong><span>Not started</span></a>"
-      + "</div></section>"
-      + "</div><div class='col'>"
-      + "<section class='card'><h2 class='mark'>Newly released</h2><div class='feed'>"
-      + "<div class='note'><span class='kicker'>Announcement</span><strong>DDDDDD</strong><span>Released recently</span></div>"
-      + "<div class='note'><span class='kicker'>Material</span><strong>TESTTTTTTTTT</strong><span>Week 1</span></div>"
-      + "<div class='note'><span class='kicker'>Material</span><strong>lecture_note</strong><span>Week 1</span></div>"
-      + "</div></section>"
-      + "<section class='card'><h2 class='mark'>Recent announcements</h2><div class='feed'>"
-      + "<div class='note'><strong>DDDDDD</strong><span>Posted recently</span></div>"
-      + "<div class='note'><strong>333</strong><span>Course notice</span></div>"
-      + "<div class='note'><strong>222</strong><span>Course notice</span></div>"
-      + "</div></section>"
-      + "<section class='card'><div class='learn-side'><h2 class='mark'>How you learn best</h2><span class='pill'>On track</span></div>"
-      + "<div class='pref'><span class='kicker'>Preferred style</span><strong>Adaptive</strong></div></section>"
-      + "<section class='card'><h2 class='mark'>Study help</h2>"
-      + "<p>Ask for a deadline check, an explanation of released topics, or a plan for your next assignment.</p>"
-      + "<div class='study-meta'><p class='note'>Current session: 1 of 15</p><p class='note'>Focus mode: Off</p></div></section>"
-      + "</div></div>";
-    panel.querySelector(".identity h1").textContent = cleanTitle;
-    panel.querySelector(".identity .code-badge").textContent = course.code;
-    panel.querySelector(".sublink").href = contentHref;
-  } else if (tab === "overview") {
-    var ovInstructors = machine
-      ? "chenjin@neoscholar.com, chenjin@symbionspace.com, Gunther Roland, John Zhang, YKID_1838498848023289858"
-      : (course.instructors || course.homeInstructor);
-    var ovRecent = machine
-      ? "<div class='note'><strong>【期中考试提醒】Midterm Exam Reminder</strong><span>Posted Nov 18</span></div><div class='note'><strong>关于期中考试时间公布</strong><span>Posted Nov 15</span></div><div class='note'><strong>HW2已开发</strong><span>Posted Nov 8</span></div>"
-      : "<div class='note'><strong>关于调整Lecture 8上课时间</strong><span>Posted Nov 4</span></div><div class='note'><strong>【课程注意事项】Course Notification_2026年秋季</strong><span>Posted Oct 15</span></div>";
-    panel.innerHTML = ""
-      + "<div class='dash'><div class='col'>"
-      + "<section class='card identity'><div class='title-line'><h1></h1><span class='code-badge'></span></div><a class='sublink'>Browse course content →</a>"
-      + "<div class='meta-row'><div><span class='kicker'>Term</span><strong>Term not set</strong></div>"
-      + "<div><span class='kicker'>Term dates</span><strong>Dates not set</strong></div>"
-      + "<div><span class='kicker'>Instructor</span><strong></strong></div></div></section>"
-      + "<section class='card move'><div class='move-body'><h2>No material released yet</h2>"
-      + "<p>Your professor hasn't released any course content for this term. Check back soon.</p></div>"
-      + "<a class='ghost' href='" + assignHref + "'>Open Assignments</a></section>"
-      + "<div class='stats'>"
-      + "<div><span class='kicker'>Progress</span><strong>0/0</strong><span>No released assignments yet.</span></div>"
-      + "<div><span class='kicker'>Due soon</span><strong>0</strong><span>Visible assignments due in the next 7 days.</span></div>"
-      + "<div><span class='kicker'>Overdue</span><strong>0</strong><span>Assignments that still need a first start.</span></div>"
-      + "</div>"
-      + "<section class='card'><h2 class='mark'>What this course has unlocked for you</h2>"
-      + "<p>The assistant will only use released topics, published assignments, and visible announcements.</p>"
-      + "<div class='feed'>"
-      + "<div class='note'><span class='kicker'>Covered so far</span><strong>Nothing yet</strong></div>"
-      + "<div class='note'><strong>No weeks released yet</strong></div>"
-      + "<div class='note'><span class='kicker'>Priority assignments</span><strong>No released assignments yet</strong><span>Check back after the next course release or ask the assistant what to study first.</span></div>"
-      + "</div></section>"
-      + "</div><div class='col'>"
-      + "<section class='card'><h2 class='mark'>Newly released</h2><div class='feed'>"
-      + "<div class='note'><span class='kicker'>Announcement</span><strong>11111</strong><span>Added Oct 14</span></div>"
-      + "<div class='note'><span class='kicker'>Announcement</span><strong>A Test</strong><span>Added Oct 13</span></div>"
-      + "</div></section>"
-      + "<section class='card'><h2 class='mark'>Recent announcements</h2><div class='feed'>" + ovRecent + "</div></section>"
-      + "<section class='card'><div class='learn-side'><h2 class='mark'>How you learn best</h2><span class='pill'>On track</span></div>"
-      + "<div class='pref'><span class='kicker'>Preferred style</span><strong>Adaptive</strong></div></section>"
-      + "<section class='card'><h2 class='mark'>Study help</h2>"
-      + "<p>Ask for a deadline check, an explanation of released topics, or a plan for your next assignment.</p>"
-      + "<div class='study-meta'><p class='note'>Current session: 1 of 15</p><p class='note'>Focus mode: Off</p></div></section>"
-      + "</div></div>";
-    panel.querySelector(".identity h1").textContent = cleanTitle;
-    panel.querySelector(".identity .code-badge").textContent = course.code;
-    panel.querySelector(".sublink").href = contentHref;
-    panel.querySelectorAll(".meta-row strong")[2].textContent = ovInstructors;
-  } else if (tab === "live") {
+  if (tab === "live") {
     var portal = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
     var nextLine = machine
       ? "Next class starts Oct 1, 2026, 20:36 (Asia/Shanghai)."
