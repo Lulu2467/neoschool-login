@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=106">
+<link rel="stylesheet" href="app.css?v=107">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -545,13 +545,23 @@
       grid.appendChild(cell);
     }
     function examLinks(parent, parts) {
-      var line = document.createElement("p");
+      var line = document.createElement("div");
       line.className = "exam-links";
+      var group = null;
       parts.forEach(function (part) {
-        var span = document.createElement("span");
-        if (part.ref) span.className = "exam-ref";
-        span.textContent = part.text;
-        line.appendChild(span);
+        if (!part.ref) {
+          group = document.createElement("div");
+          group.className = "exam-link-group";
+          var label = document.createElement("span");
+          label.textContent = part.text;
+          group.appendChild(label);
+          line.appendChild(group);
+          return;
+        }
+        var chip = document.createElement("span");
+        chip.className = "exam-ref";
+        chip.textContent = part.text;
+        group.appendChild(chip);
       });
       parent.appendChild(line);
     }
@@ -583,30 +593,33 @@
         shown += 1;
         var article = document.createElement("article");
         article.className = "exam-card" + (card.tone ? " " + card.tone : "");
-        var top = document.createElement("div");
-        top.className = "exam-card-top";
+        var head = document.createElement("div");
+        head.className = "exam-card-head";
+        var main = document.createElement("div");
+        main.className = "exam-card-copy";
         var kicker = document.createElement("p");
         kicker.className = "exam-kicker";
         kicker.appendChild(document.createTextNode(card.kicker[0]));
         var dot = document.createElement("i");
         kicker.appendChild(dot);
         kicker.appendChild(document.createTextNode(card.kicker[1]));
-        var pills = document.createElement("div");
-        pills.className = "exam-pills";
-        card.pills.forEach(function (item) { pills.appendChild(examPill(item[0], item[1], item[2])); });
-        top.appendChild(kicker);
-        top.appendChild(pills);
         var title = document.createElement("h2");
         title.textContent = card.title;
         var copy = document.createElement("p");
         copy.className = "exam-desc";
         copy.textContent = card.copy;
+        main.appendChild(kicker);
+        main.appendChild(title);
+        main.appendChild(copy);
+        var pills = document.createElement("div");
+        pills.className = "exam-pills";
+        card.pills.forEach(function (item) { pills.appendChild(examPill(item[0], item[1], item[2])); });
+        head.appendChild(main);
+        head.appendChild(pills);
         var grid = document.createElement("div");
         grid.className = "exam-meta";
         card.fields.forEach(function (field) { examMeta(grid, field[0], field[1], field[2]); });
-        article.appendChild(top);
-        article.appendChild(title);
-        article.appendChild(copy);
+        article.appendChild(head);
         article.appendChild(grid);
         examLinks(article, card.links);
         var actions = document.createElement("div");
