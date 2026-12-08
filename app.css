@@ -1205,6 +1205,11 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .board .file-msg { max-width: 520px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .board .file-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .board .head + .file-status { margin: 12px 0 0; padding: 0; }
+.board .file-actions .ghost[aria-expanded="true"] { background: #eef3f6; }
+.board .file-note { display: grid; gap: 8px; margin-bottom: 16px; }
+.board .file-note[hidden] { display: none; }
+.board .file-note label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.board .file-note .action-row { justify-content: flex-end; margin-top: 4px; }
 .board .file-status:empty { display: none; }
 .rec-dialog {
   width: min(640px, calc(100% - 32px));
