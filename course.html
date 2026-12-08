@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=121">
+<link rel="stylesheet" href="app.css?v=122">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -2020,8 +2020,9 @@
   var localFiles = [];
   var fileInput = document.getElementById("local-file");
   var attachmentList = document.getElementById("attachments");
+  var replying = false;
   function refreshSend() {
-    send.disabled = question.value.trim() === "" && localFiles.length === 0;
+    send.disabled = replying || (question.value.trim() === "" && localFiles.length === 0);
   }
   function renderFiles() {
     attachmentList.innerHTML = "";
@@ -2096,24 +2097,109 @@
     if (depth === "Deep thinking") return "Deeper preview of " + topic + ". I would check the course materials, then explain the reasoning." + files;
     return "Detailed preview of " + topic + ". I would restate the question, point to the session, then explain it step by step." + files;
   }
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function thinkingSteps(depth, text, names) {
+    var steps = [];
+    if (text) steps.push("Reading the question: “" + text + "”.");
+    if (names.length) steps.push("Checking the attached file: " + names.join(", ") + ".");
+    steps.push("Looking for the matching session in this course’s Content.");
+    if (depth !== "Quick") steps.push("Planning the explanation step by step.");
+    if (depth === "Deep thinking") steps.push("Checking the reasoning against the course materials.");
+    return steps;
+  }
+  function addThinkingReply() {
+    var turn = document.createElement("div");
+    turn.className = "turn reply";
+    var avatar = document.createElement("img");
+    avatar.src = "roland.png?v=2";
+    avatar.alt = "";
+    turn.appendChild(avatar);
+    var body = document.createElement("div");
+    var think = document.createElement("details");
+    think.className = "thinking is-live";
+    think.open = true;
+    var summary = document.createElement("summary");
+    summary.textContent = "Thinking";
+    summary.addEventListener("click", function (event) {
+      if (think.classList.contains("is-live")) event.preventDefault();
+    });
+    var steps = document.createElement("ol");
+    think.appendChild(summary);
+    think.appendChild(steps);
+    var answer = document.createElement("p");
+    answer.className = "answer";
+    answer.hidden = true;
+    body.appendChild(think);
+    body.appendChild(answer);
+    turn.appendChild(body);
+    chat.appendChild(turn);
+    scrollChat();
+    return { think: think, summary: summary, steps: steps, answer: answer };
+  }
+  function typeOut(node, text, done) {
+    node.hidden = false;
+    if (reduceMotion) {
+      node.textContent = text;
+      scrollChat();
+      done();
+      return;
+    }
+    node.classList.add("is-streaming");
+    var shown = 0;
+    var timer = setInterval(function () {
+      shown = Math.min(text.length, shown + 3);
+      node.textContent = text.slice(0, shown);
+      scrollChat();
+      if (shown < text.length) return;
+      clearInterval(timer);
+      node.classList.remove("is-streaming");
+      done();
+    }, 24);
+  }
   document.getElementById("roland-form").addEventListener("submit", function (event) {
     event.preventDefault();
+    if (replying) return;
     var text = question.value.trim();
     var names = localFiles.map(function (file) { return file.name; });
     if (text === "" && names.length === 0) return;
     addTurn("mine", text, names);
-    var pending = addTurn("reply", "Writing…");
-    pending.classList.add("pending");
     var depth = depthValue.textContent;
-    var wait = depth === "Quick" ? 450 : depth === "Deep thinking" ? 1200 : 800;
+    var group = document.getElementById("mode-group").getAttribute("aria-pressed") === "true";
+    var answerText = previewReply(depth, text, names);
+    var reply = addThinkingReply();
+    replying = true;
     localFiles = [];
     question.value = "";
     renderFiles();
-    setTimeout(function () {
-      pending.classList.remove("pending");
-      pending.querySelector("p").textContent = previewReply(depth, text, names);
-      scrollChat();
-    }, wait);
+    function finish() {
+      replying = false;
+      refreshSend();
+    }
+    if (group) {
+      reply.think.remove();
+      typeOut(reply.answer, answerText, finish);
+      return;
+    }
+    var list = thinkingSteps(depth, text, names);
+    var gap = reduceMotion ? 0 : depth === "Quick" ? 450 : depth === "Deep thinking" ? 900 : 650;
+    var started = Date.now();
+    var index = 0;
+    (function nextStep() {
+      if (index < list.length) {
+        var step = document.createElement("li");
+        step.textContent = list[index];
+        index += 1;
+        reply.steps.appendChild(step);
+        scrollChat();
+        setTimeout(nextStep, gap);
+        return;
+      }
+      var seconds = Math.max(1, Math.round((Date.now() - started) / 1000));
+      reply.think.classList.remove("is-live");
+      reply.summary.textContent = "Thought for " + seconds + "s";
+      reply.think.open = false;
+      typeOut(reply.answer, answerText, finish);
+    })();
   });
 })();
 </script>

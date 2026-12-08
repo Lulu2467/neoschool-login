@@ -2057,6 +2057,72 @@ body.asking .roland-launch { visibility: hidden; }
 }
 .turn.pending p { color: var(--secondary); }
 .turn .file-chip { margin-top: 6px; }
+.thinking + .answer { margin-top: 8px; }
+.thinking summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+.thinking summary::-webkit-details-marker { display: none; }
+.thinking summary::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  -webkit-mask: center / 10px 10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75 9.5 4.25' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask: center / 10px 10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75 9.5 4.25' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  transform: rotate(-90deg);
+  transition: transform .15s ease;
+}
+.thinking[open] summary::after { transform: none; }
+.thinking.is-live summary { cursor: default; }
+.thinking.is-live summary::after { display: none; }
+.thinking.is-live summary {
+  background: linear-gradient(90deg, #656d76 0%, #656d76 35%, #c5cdd4 50%, #656d76 65%, #656d76 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: think-shimmer 1.6s linear infinite;
+}
+.thinking ol {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0 0 0 12px;
+  border-left: 2px solid #e2e8ee;
+  list-style: none;
+}
+.thinking li {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  animation: think-in .25s ease both;
+}
+.turn .answer.is-streaming::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--ink);
+  animation: caret-blink .9s steps(2) infinite;
+}
+@keyframes think-shimmer { to { background-position: -200% 0; } }
+@keyframes think-in { from { opacity: 0; transform: translateY(2px); } }
+@keyframes caret-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .thinking.is-live summary { animation: none; background: none; color: var(--secondary); }
+  .thinking li,
+  .turn .answer.is-streaming::after { animation: none; }
+}
 .group-wait { color: var(--secondary); }
 .group-need { color: var(--ink); }
 .roland .modes button {
