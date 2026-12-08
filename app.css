@@ -814,6 +814,99 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   background: #ffffff;
   border-color: #09090b;
 }
+.filter-panel {
+  margin: 0 0 16px;
+  padding: 14px 16px 16px;
+  background: #ffffff;
+  border: 1px solid #e6ecf1;
+  border-radius: 14px;
+}
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+}
+.filter-panel .filter-toggle .chev { transform: none; }
+.filter-panel .filter-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+.filter-panel h2 { margin: 12px 0 0; font-size: 16px; font-weight: 650; }
+.filter-label {
+  margin: 16px 0 8px;
+  color: var(--secondary);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.filter-panel .filter-search {
+  width: 100%;
+  max-width: none;
+  flex: none;
+}
+.filter-panel .toolbar-search {
+  height: 40px;
+  border-radius: 10px;
+}
+.type-list { border-top: 1px solid #eef1f4; }
+.type-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 1px solid #eef1f4;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  text-align: left;
+}
+.type-row[aria-pressed="true"] { background: #eef3f6; }
+.type-ico { display: grid; place-items: center; flex: none; width: 16px; color: var(--secondary); }
+.type-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 650;
+}
+.type-row[aria-pressed="true"] .type-count { background: #ffffff; color: var(--ink); }
+.view-switch {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 14px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f4f5f6;
+}
+.view-switch button {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.view-switch button[aria-pressed="true"] { background: #09090b; color: #ffffff; }
+.roadmap-strip { margin-bottom: 16px; }
 .board .roadmap-strip {
   display: flex;
   align-items: center;

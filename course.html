@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=110">
+<link rel="stylesheet" href="app.css?v=112">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1416,17 +1416,28 @@
       + "  <a class='ghost' href='desk.html?view=research'>Phase 2 · Go to Research →</a>"
       + "</div>"
       + recordingBanner
-      + "<div class='content-toolbar'>"
-      + "  <div class='search-wrap'>"
-      + "    <svg class='search-ico' viewBox='0 0 20 20' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M13.8 13.8 17 17M8.8 14.6a5.8 5.8 0 1 1 0-11.6 5.8 5.8 0 0 1 0 11.6Z'/></svg>"
-      + "    <input class='toolbar-search' id='content-search' type='search' aria-label='Search and filter sessions' placeholder='Search and filter sessions...'>"
+      + "<section class='filter-panel'>"
+      + "  <button class='filter-toggle' id='filter-toggle' type='button' aria-expanded='true'><span class='chev' aria-hidden='true'></span>Search and filters</button>"
+      + "  <div id='filter-body'><h2>Filter Content</h2>"
+      + "    <p class='filter-label'>Search</p>"
+      + "    <div class='search-wrap filter-search'>"
+      + "      <svg class='search-ico' viewBox='0 0 20 20' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M13.8 13.8 17 17M8.8 14.6a5.8 5.8 0 1 1 0-11.6 5.8 5.8 0 0 1 0 11.6Z'/></svg>"
+      + "      <input class='toolbar-search' id='content-search' type='search' aria-label='Search material titles' placeholder='Search material titles...'>"
+      + "    </div>"
+      + "    <p class='filter-label'>Type</p>"
+      + "    <div class='type-list' id='type-list'></div>"
+      + "    <div class='view-switch' id='view-switch'>"
+      + "      <button type='button' data-view='timeline' aria-pressed='true'>Timeline</button>"
+      + "      <button type='button' data-view='focus' aria-pressed='false'>Focus</button>"
+      + "      <button type='button' data-view='all' aria-pressed='false'>All</button>"
+      + "    </div>"
       + "  </div>"
-      + "  <div class='roadmap-strip' aria-label='Course roadmap'>"
-      + "    <span class='strip-label'>Roadmap</span>"
-      + "    <a class='road-chip is-past' href='#sec-past'><i aria-hidden='true'></i>" + roadLabels[0] + "</a>"
-      + "    <a class='road-chip is-current' href='#sec-current'><i aria-hidden='true'></i>" + roadLabels[1] + "</a>"
-      + "    <a class='road-chip is-upcoming' href='#sec-upcoming'><i aria-hidden='true'></i>" + roadLabels[2] + "</a>"
-      + "  </div>"
+      + "</section>"
+      + "<div class='roadmap-strip' aria-label='Course roadmap'>"
+      + "  <span class='strip-label'>Roadmap</span>"
+      + "  <a class='road-chip is-past' href='#sec-past'><i aria-hidden='true'></i>" + roadLabels[0] + "</a>"
+      + "  <a class='road-chip is-current' href='#sec-current'><i aria-hidden='true'></i>" + roadLabels[1] + "</a>"
+      + "  <a class='road-chip is-upcoming' href='#sec-upcoming'><i aria-hidden='true'></i>" + roadLabels[2] + "</a>"
       + "</div>"
       + "<div id='weeks'></div>"
       + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>"
@@ -1496,6 +1507,55 @@
     } : {};
     var openSessions = {};
     var shutGroups = {};
+    var materialQuery = "";
+    var materialType = "all";
+    var materialView = "timeline";
+    var typeIcons = {
+      Slides: "<svg width='16' height='16' viewBox='0 0 16 16' fill='none'><rect x='2' y='3' width='12' height='8' rx='1.4' stroke='currentColor' stroke-width='1.4'/><path d='M6 13h4M8 11v2' stroke='currentColor' stroke-width='1.4' stroke-linecap='round'/></svg>",
+      Reading: "<svg width='16' height='16' viewBox='0 0 16 16' fill='none'><path d='M4 2.5h6.2L13 5.2V13.5H4v-11Z' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/><path d='M6 7.5h5M6 10h5' stroke='currentColor' stroke-width='1.4' stroke-linecap='round'/></svg>",
+      Code: "<svg width='16' height='16' viewBox='0 0 16 16' fill='none'><path d='M6 4.5 2.8 8 6 11.5M10 4.5 13.2 8 10 11.5' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      Other: "<svg width='16' height='16' viewBox='0 0 16 16' fill='none'><rect x='3' y='3' width='10' height='10' rx='1.6' stroke='currentColor' stroke-width='1.4'/></svg>"
+    };
+    function materialKind(kind) {
+      return kind === "Resource" ? "Other" : kind;
+    }
+    function materialCounts() {
+      var counts = { all: 0, Slides: 0, Reading: 0, Code: 0, Other: 0 };
+      Object.keys(sessionDetails).forEach(function (name) {
+        sessionDetails[name].groups.forEach(function (group) {
+          var kind = materialKind(group.kind);
+          if (!counts.hasOwnProperty(kind)) counts[kind] = 0;
+          counts[kind] += group.items.length;
+          counts.all += group.items.length;
+        });
+      });
+      return counts;
+    }
+    function fileMatches(name, kind) {
+      if (materialType !== "all" && materialKind(kind) !== materialType) return false;
+      if (materialQuery && name.toLowerCase().indexOf(materialQuery) < 0) return false;
+      return true;
+    }
+    (function buildTypes() {
+      var counts = materialCounts();
+      var list = document.getElementById("type-list");
+      ["all"].concat(["Slides", "Reading", "Code", "Other"]).forEach(function (kind) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "type-row";
+        button.setAttribute("data-type", kind);
+        button.setAttribute("aria-pressed", kind === "all" ? "true" : "false");
+        if (kind !== "all") button.insertAdjacentHTML("beforeend", "<span class='type-ico' aria-hidden='true'>" + typeIcons[kind] + "</span>");
+        var label = document.createElement("span");
+        label.textContent = kind === "all" ? "All Types" : kind;
+        var count = document.createElement("span");
+        count.className = "type-count";
+        count.textContent = String(kind === "all" ? counts.all : (counts[kind] || 0));
+        button.appendChild(label);
+        button.appendChild(count);
+        list.appendChild(button);
+      });
+    })();
     function detailText(name) {
       var detail = sessionDetails[name];
       if (!detail) return "";
@@ -1507,25 +1567,91 @@
       });
       return bits.join(" ");
     }
-    function renderWeeks(query) {
+    function matchedGroups(detail) {
+      if (!detail) return [];
+      return detail.groups.map(function (group) {
+        var items = group.items.filter(function (item) { return fileMatches(item, group.kind); });
+        return { kind: group.kind, items: items };
+      }).filter(function (group) { return group.items.length; });
+    }
+    function matchedRooms(detail) {
+      if (!detail || materialType !== "all") return [];
+      if (!materialQuery) return detail.rooms;
+      return detail.rooms.filter(function (item) {
+        return (item.title + " " + item.kind).toLowerCase().indexOf(materialQuery) >= 0;
+      });
+    }
+    function renderWeeks() {
       var weeks = document.getElementById("weeks");
       weeks.innerHTML = "";
-      var q = (query || "").trim().toLowerCase();
+      var q = materialQuery;
+      var narrowing = !!(q || materialType !== "all" || materialView === "focus");
+      if (materialView === "all") {
+        var list = document.createElement("section");
+        list.className = "group-card session-body";
+        var found = false;
+        Object.keys(sessionDetails).forEach(function (name) {
+          matchedGroups(sessionDetails[name]).forEach(function (group) {
+            group.items.forEach(function (item) {
+              found = true;
+              var file = document.createElement("div");
+              file.className = "file-row";
+              var label = document.createElement("strong");
+              label.textContent = item;
+              var meta = document.createElement("span");
+              meta.className = "meta";
+              meta.textContent = name + " · " + group.kind;
+              var actions = document.createElement("span");
+              actions.className = "file-actions";
+              ["Open file", "Download", "More"].forEach(function (action) {
+                var button = document.createElement("button");
+                button.type = "button";
+                button.className = "ghost";
+                button.textContent = action;
+                button.setAttribute("data-file", action + " · " + item);
+                actions.appendChild(button);
+              });
+              file.appendChild(label);
+              file.appendChild(meta);
+              file.appendChild(actions);
+              list.appendChild(file);
+            });
+          });
+        });
+        var status = document.createElement("p");
+        status.className = "meta file-status";
+        list.appendChild(status);
+        if (!found) {
+          var none = document.createElement("p");
+          none.className = "note";
+          none.textContent = "No materials match that search.";
+          weeks.appendChild(none);
+          return;
+        }
+        weeks.appendChild(list);
+        return;
+      }
       sessions.forEach(function (block) {
         var matched = block.rows.filter(function (row) {
-          if (!q) return true;
-          return (row.join(" ") + " " + detailText(row[0])).toLowerCase().indexOf(q) >= 0;
+          var detail = sessionDetails[row[0]];
+          var groups = matchedGroups(detail);
+          var rooms = matchedRooms(detail);
+          if (materialView === "focus") return groups.length || rooms.length;
+          if (!narrowing) return true;
+          if (groups.length || rooms.length) return true;
+          if (q && row.join(" ").toLowerCase().indexOf(q) >= 0 && materialType === "all") return true;
+          return false;
         });
-        if (!matched.length && q) return;
+        if (!matched.length) return;
         var section = document.createElement("section");
         section.className = "group-card";
         section.id = "sec-" + block.id;
-        if (shutGroups[section.id] && !q) section.classList.add("is-shut");
+        if (shutGroups[section.id] && !narrowing) section.classList.add("is-shut");
         if (block.group) {
           var toggle = document.createElement("button");
           toggle.type = "button";
           toggle.className = "week-toggle";
-          toggle.setAttribute("aria-expanded", shutGroups[section.id] && !q ? "false" : "true");
+          toggle.setAttribute("aria-expanded", shutGroups[section.id] && !narrowing ? "false" : "true");
           var stackLabel = document.createElement("span");
           stackLabel.className = "stack";
           if (block.state) {
@@ -1552,8 +1678,9 @@
         stack.className = "session-list";
         matched.forEach(function (row) {
           var detail = sessionDetails[row[0]];
-          var matchedInside = q && detailText(row[0]).toLowerCase().indexOf(q) >= 0;
-          var expanded = !!(detail && (openSessions[row[0]] || matchedInside));
+          var groups = matchedGroups(detail);
+          var rooms = matchedRooms(detail);
+          var expanded = !!(detail && (materialView === "focus" || narrowing || openSessions[row[0]]));
           var line = detail ? document.createElement("button") : document.createElement("div");
           line.className = detail ? "session-row session-toggle" : "session-row";
           if (detail) {
@@ -1582,8 +1709,9 @@
           var end = document.createElement("span");
           end.className = "session-end";
           var count = document.createElement("span");
-          count.className = row[2].indexOf("0 ") === 0 ? "session-count is-zero" : "session-count";
-          count.textContent = row[2];
+          var shown = groups.reduce(function (sum, group) { return sum + group.items.length; }, 0) + rooms.length;
+          count.className = (!narrowing && row[2].indexOf("0 ") === 0) || (narrowing && !shown) ? "session-count is-zero" : "session-count";
+          count.textContent = narrowing ? shown + (shown === 1 ? " item" : " items") : row[2];
           end.appendChild(count);
           var rowChev = document.createElement("span");
           rowChev.className = "chev";
@@ -1596,7 +1724,7 @@
           var body = document.createElement("div");
           body.className = "session-body";
           if (!expanded) body.hidden = true;
-          detail.rooms.forEach(function (item) {
+          rooms.forEach(function (item) {
             var room = document.createElement("div");
             room.className = "room-line";
             var mark = document.createElement("span");
@@ -1629,7 +1757,7 @@
             room.appendChild(view);
             body.appendChild(room);
           });
-          detail.groups.forEach(function (group) {
+          groups.forEach(function (group) {
             var heading = document.createElement("p");
             heading.className = "file-kind";
             heading.textContent = group.kind;
@@ -1662,7 +1790,7 @@
           body.appendChild(status);
           stack.appendChild(body);
         });
-        if (block.lecture && !q) {
+        if (block.lecture && !narrowing) {
           var liveRoom = document.createElement("div");
           liveRoom.className = "session-row is-classroom";
           var liveCopy = document.createElement("div");
@@ -1688,13 +1816,37 @@
       if (!weeks.children.length) {
         var empty = document.createElement("p");
         empty.className = "note";
-        empty.textContent = "No sessions match that search.";
+        empty.textContent = "No materials match that search.";
         weeks.appendChild(empty);
       }
     }
-    renderWeeks("");
+    renderWeeks();
     document.getElementById("content-search").addEventListener("input", function () {
-      renderWeeks(this.value);
+      materialQuery = this.value.trim().toLowerCase();
+      renderWeeks();
+    });
+    document.getElementById("filter-toggle").addEventListener("click", function () {
+      var open = this.getAttribute("aria-expanded") !== "true";
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+      document.getElementById("filter-body").hidden = !open;
+    });
+    document.getElementById("type-list").addEventListener("click", function (event) {
+      var button = event.target.closest("[data-type]");
+      if (!button) return;
+      materialType = button.getAttribute("data-type");
+      document.querySelectorAll("#type-list .type-row").forEach(function (item) {
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+      });
+      renderWeeks();
+    });
+    document.getElementById("view-switch").addEventListener("click", function (event) {
+      var button = event.target.closest("[data-view]");
+      if (!button) return;
+      materialView = button.getAttribute("data-view");
+      document.querySelectorAll("#view-switch button").forEach(function (item) {
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+      });
+      renderWeeks();
     });
     document.getElementById("weeks").addEventListener("click", function (event) {
       var weekBtn = event.target.closest(".week-toggle");
