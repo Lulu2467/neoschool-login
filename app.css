@@ -1350,12 +1350,15 @@ dialog .pick { margin-top: 6px; }
   color: var(--ink);
 }
 button.tieba-plus {
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: transparent;
+  background: #ffffff;
+  color: var(--secondary);
 }
-button.tieba-plus:hover { background: #e7e8ea; }
+button.tieba-plus:hover { background: #e7e8ea; color: var(--ink); }
 .tieba-plus svg { display: block; }
 .tieba-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 .tieba-files[hidden] { display: none; }
@@ -1383,21 +1386,25 @@ button.tieba-plus:hover { background: #e7e8ea; }
 .tieba-compose { flex: none; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #f0f2f4; }
 .tieba-field {
   display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  min-height: 44px;
-  padding: 4px 4px 4px 10px;
-  border-radius: 22px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: 10px 10px 8px;
+  border-radius: 24px;
   background: #f4f5f6;
 }
+.tieba-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .tieba-field textarea {
-  flex: 1;
-  width: auto;
-  height: 36px;
-  min-height: 36px;
-  max-height: 120px;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  max-height: 140px;
   margin: 0;
-  padding: 7px 4px;
+  padding: 6px 6px 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -1458,13 +1465,12 @@ button.tieba-plus:hover { background: #e7e8ea; }
 }
 .board .tieba-field textarea,
 .board .tieba-field textarea:focus {
-  flex: 1;
-  width: auto;
-  height: 36px;
-  min-height: 36px;
-  max-height: 120px;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  max-height: 140px;
   margin: 0;
-  padding: 7px 4px;
+  padding: 6px 6px 0;
   border: 0;
   border-radius: 0;
   background: transparent;
