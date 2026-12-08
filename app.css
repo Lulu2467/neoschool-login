@@ -1616,16 +1616,58 @@ body.asking .roland-launch { visibility: hidden; }
 .depth-menu span { color: var(--secondary); font-size: 12px; font-weight: 450; }
 .roland .composer {
   display: flex;
-  align-items: center;
-  gap: 4px;
-  height: 52px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  height: auto;
   margin-top: 10px;
-  padding: 0 8px;
+  padding: 8px;
   background: #fff;
   border: 1px solid #e2e8ee;
   border-radius: 14px;
   box-shadow: none;
 }
+.composer-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+}
+.attachments { display: flex; flex-wrap: wrap; gap: 6px; }
+.attachments[hidden] { display: none; }
+.file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 4px 0 10px;
+  border-radius: 999px;
+  background: #f4f5f6;
+  color: var(--ink);
+  font-size: 12px;
+}
+.file-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1;
+}
+.file-chip button:hover { background: #e7e8ea; color: var(--ink); }
 .roland .composer .plus,
 .roland .composer .send {
   display: inline-flex;
