@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=138">
+<link rel="stylesheet" href="app.css?v=139">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -555,7 +555,7 @@
     }
     function renderDetail() {
       var root = document.getElementById("exam-detail");
-      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-back'>Back to Exams</button><div class='head'><div><p class='exam-kicker'>Exam · Midterm · Session 6</p><h1>Midterm Exam — Phase 2: Structure &amp; Properties</h1><p>Window closes today at 16:00 (UTC+8). The 90 minutes start the moment you begin, and each attempt can be used once.</p></div><div class='exam-pills'><span class='exam-pill open'>Open now</span><span class='exam-pill urgent'>26 min left</span><span class='exam-pill neutral'>Attempt 0 of 1</span></div></div><div class='exam-brief'><section class='card'><h2>Exam brief</h2><p>90 minutes · 100 points · closed book · one attempt. Autosave every 20 seconds.</p><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th><th>Grading</th></tr></thead><tbody><tr><td>A</td><td>Single choice (4 options)</td><td>8</td><td>40</td><td>Auto-graded on submit</td></tr><tr><td>B</td><td>Short answer, 3–6 sentences</td><td>4</td><td>60</td><td>Manual review · 3 working days</td></tr><tr><td>—</td><td>Total</td><td>12</td><td>100</td><td>25% of final grade</td></tr></tbody></table></section><aside class='card exam-glance'><h2>At a glance</h2><p class='exam-glance-sub'>Midterm · Session 6 · 2026 Fall</p><div class='exam-glance-grid'><div><span>Duration</span><strong>90 min</strong></div><div><span>Questions</span><strong>12</strong></div><div><span>Points</span><strong>100</strong></div><div><span>Attempts</span><strong>1 of 1</strong></div><div><span>Weight</span><strong>25%</strong></div><div><span>Window closes</span><strong>16:00</strong></div></div><button class='open' type='button' id='exam-start'>Start exam · 90 min</button><p class='exam-note'>Starting now consumes your only attempt.</p></aside></div>";
+      root.innerHTML = "<button class='ghost back-btn exam-back' type='button' id='exam-back' aria-label='Back to Exams' title='Back to Exams'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></button><div class='head'><div><p class='exam-kicker'>Exam · Midterm · Session 6</p><h1>Midterm Exam — Phase 2: Structure &amp; Properties</h1><p>Window closes today at 16:00 (UTC+8). The 90 minutes start the moment you begin, and each attempt can be used once.</p></div><div class='exam-pills'><span class='exam-pill open'>Open now</span><span class='exam-pill urgent'>26 min left</span><span class='exam-pill neutral'>Attempt 0 of 1</span></div></div><div class='exam-brief'><section class='card'><h2>Exam brief</h2><p>90 minutes · 100 points · closed book · one attempt. Autosave every 20 seconds.</p><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th><th>Grading</th></tr></thead><tbody><tr><td>A</td><td>Single choice (4 options)</td><td>8</td><td>40</td><td>Auto-graded on submit</td></tr><tr><td>B</td><td>Short answer, 3–6 sentences</td><td>4</td><td>60</td><td>Manual review · 3 working days</td></tr><tr><td>—</td><td>Total</td><td>12</td><td>100</td><td>25% of final grade</td></tr></tbody></table></section><aside class='card exam-glance'><h2>At a glance</h2><p class='exam-glance-sub'>Midterm · Session 6 · 2026 Fall</p><div class='exam-glance-grid'><div><span>Duration</span><strong>90 min</strong></div><div><span>Questions</span><strong>12</strong></div><div><span>Points</span><strong>100</strong></div><div><span>Attempts</span><strong>1 of 1</strong></div><div><span>Weight</span><strong>25%</strong></div><div><span>Window closes</span><strong>16:00</strong></div></div><button class='open' type='button' id='exam-start'>Start exam · 90 min</button><p class='exam-note'>Starting now consumes your only attempt.</p></aside></div>";
       document.getElementById("exam-back").addEventListener("click", function () { showExam("list"); });
       document.getElementById("exam-start").addEventListener("click", function () {
         currentQ = 0;
@@ -570,8 +570,10 @@
       root.innerHTML = "";
       var back = document.createElement("button");
       back.type = "button";
-      back.className = "ghost exam-back";
-      back.textContent = "Back to Exams";
+      back.className = "ghost back-btn exam-back";
+      back.setAttribute("aria-label", "Back to Exams");
+      back.title = "Back to Exams";
+      back.innerHTML = "<svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg>";
       back.addEventListener("click", function () { showExam("list"); });
       var head = document.createElement("div");
       head.className = "head";
@@ -765,7 +767,7 @@
       var kept = answeredCount();
       var missed = QUESTIONS.length - kept;
       root.innerHTML = ""
-        + "<button class='ghost exam-back' type='button' id='exam-result-back'>Back to Exams</button>"
+        + "<button class='ghost back-btn exam-back' type='button' id='exam-result-back' aria-label='Back to Exams' title='Back to Exams'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></button>"
         + "<div id='exam-receipt'>"
         + "<section class='card exam-receipt'><div class='exam-seal' aria-hidden='true'>✓</div><div><h1>Submission received</h1><p class='meta'>Nov 26, 2026 · 15:14 (UTC+8) · Receipt EXM-311-0A72F</p></div><div class='exam-pills'><span class='exam-pill submitted'>Attempt 1 of 1 used</span><span class='exam-pill neutral'>Autosave stopped</span></div></section>"
         + "<div class='exam-receipt-grid'>"
@@ -1349,7 +1351,7 @@
       + "<div id='weeks'></div>"
       + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>"
       + "<dialog class='rec-dialog' id='rec-dialog'><form method='dialog'>"
-      + "<div class='rec-head'><h2 id='rec-title'>Recording</h2><button class='ghost' type='submit' value='cancel'>Close recording</button></div>"
+      + "<div class='rec-head'><h2 id='rec-title'>Recording</h2><button class='close-x' type='submit' value='cancel' aria-label='Close recording' title='Close recording'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' d='M6 6l12 12M18 6 6 18'/></svg></button></div>"
       + "<p>Choose a segment, then Play recording to check your current course access. Closing returns to the same Content week.</p>"
       + "<label for='rec-segment'>Recording segment<select class='select-field' id='rec-segment'><option>Segment 1</option></select></label>"
       + "<p id='rec-hint'>Choose Play recording to request access to this recording.</p>"
@@ -1836,7 +1838,7 @@
     var openGroup = fileDetail && fileDetail.groups.filter(function (group) { return group.items.indexOf(openFile) >= 0; })[0];
     if (openGroup) {
       panel.innerHTML = ""
-        + "<a class='ghost exam-back' id='file-back'>Back to Content</a>"
+        + "<a class='ghost back-btn exam-back' id='file-back' aria-label='Back to Content' title='Back to Content'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a>"
         + "<div class='head'>"
         + "  <div><div class='title-line'><h1></h1><span class='code-badge'></span></div><p class='page-sub'></p></div>"
         + "  <div class='file-actions'>"

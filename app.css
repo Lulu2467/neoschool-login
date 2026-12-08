@@ -3046,6 +3046,26 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-histo .is-you > span:last-child { color: var(--accent); }
 .exam-histo > div > span:last-child { color: var(--secondary); font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center; white-space: nowrap; }
 .exam-back { margin-bottom: 14px; }
+.back-btn { align-self: flex-start; justify-self: start; margin-bottom: 14px; }
+.narrow-stack > .back-btn { margin-bottom: 0; }
+.board .ghost.back-btn { width: 36px; padding: 0; color: var(--muted); }
+.board .ghost.back-btn:hover { color: var(--ink); }
+.close-x {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.close-x:hover { background: #f4f5f6; color: var(--ink); }
+.close-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #exam-detail .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .exam-brief { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, .7fr); gap: 28px; align-items: stretch; }
 .exam-brief h2 { margin: 0 0 12px; font-size: 16px; }
