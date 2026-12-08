@@ -2426,6 +2426,11 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-opt.is-selected { border-color: #09090b; }
 .exam-opt.is-selected span:first-child { background: #09090b; color: #fff; }
 .exam-question textarea { width: 100%; min-height: 140px; margin-top: 4px; border: 1px solid #e6ecf1; border-radius: 12px; background: #fff; }
+.exam-attach { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.exam-attach span { color: var(--secondary); font-size: 13px; line-height: 1.4; }
+.exam-question .attachments { width: 100%; margin-top: 10px; }
+.exam-file-error { width: 100%; margin: 8px 0 0; color: var(--danger); }
+.exam-file-error[hidden] { display: none; }
 .exam-foot { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
 .exam-foot-gap { flex: 1; }
 #exam-confirm { width: min(420px, calc(100% - 32px)); }
