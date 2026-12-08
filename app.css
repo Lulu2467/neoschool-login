@@ -1091,7 +1091,15 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   font-size: 14px;
   font-weight: 650;
 }
-.tieba-plus { color: var(--secondary); }
+.tieba-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--ink);
+}
 .tieba-plus svg { display: block; }
 .tieba-author strong { display: block; font-size: 14px; font-weight: 650; }
 .tieba-author .meta { display: block; margin-top: 2px; }
@@ -1128,22 +1136,41 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .tieba-sort { display: flex; gap: 2px; margin-left: auto; }
 .tieba-sort button { height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12px; }
 .tieba-sort button[aria-pressed="true"] { background: #f3f4f6; color: var(--ink); }
-.tieba-compose { display: flex; align-items: center; gap: 10px; flex: none; margin-top: 12px; padding-top: 12px; padding-right: 48px; border-top: 1px solid #f0f2f4; }
-.tieba-compose textarea {
-  flex: 1;
-  width: auto;
-  height: 40px;
-  min-height: 40px;
-  margin: 0;
-  padding: 0 16px;
-  border: 0;
+.tieba-compose { flex: none; margin: 12px 48px 0 0; padding-top: 12px; border-top: 1px solid #f0f2f4; }
+.tieba-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 4px 4px 10px;
   border-radius: 999px;
   background: #f4f5f6;
+}
+.tieba-field textarea {
+  flex: 1;
+  width: auto;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   font-size: 14px;
-  line-height: 40px;
+  line-height: 36px;
   resize: none;
 }
-.tieba-compose textarea:focus { background: #f4f5f6; border-color: transparent; }
+.tieba-field textarea:focus { background: transparent; border-color: transparent; box-shadow: none; }
+.tieba-field .ghost,
+.tieba-field .open {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 550;
+  flex: none;
+}
+.tieba-field .open:disabled { opacity: .4; }
 .tieba-floor { display: flex; gap: 10px; padding: 14px 0; border-top: 1px solid #f0f2f4; }
 .tieba-floor:first-child { border-top: 0; }
 .tieba-floor > div { flex: 1; min-width: 0; }
@@ -1175,19 +1202,20 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   font-size: 14px;
 }
 .board .talk textarea:focus { background: #ffffff; border-color: var(--ink); }
-.board .tieba-compose textarea,
-.board .tieba-compose textarea:focus {
+.board .tieba-field textarea,
+.board .tieba-field textarea:focus {
   flex: 1;
   width: auto;
-  height: 40px;
-  min-height: 40px;
+  height: 36px;
+  min-height: 36px;
   margin: 0;
-  padding: 0 16px;
+  padding: 0 4px;
   border: 0;
-  border-radius: 999px;
-  background: #f4f5f6;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   font-size: 14px;
-  line-height: 40px;
+  line-height: 36px;
   resize: none;
 }
 .board .reply-bar {
