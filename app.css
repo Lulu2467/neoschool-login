@@ -2518,6 +2518,12 @@ body.course .panel .exam-brief > .card { display: flex; flex-direction: column; 
 .exam-pal button.is-answered { background: #f3f4f6; }
 .exam-pal button.is-flagged { color: var(--danger); border-color: #f3c7c3; }
 .exam-pal button.is-current { background: #09090b; color: #fff; border-color: #09090b; }
+.exam-legend { display: grid; gap: 7px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e6ecf1; }
+.exam-legend p { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--secondary); font-size: 12px; }
+.exam-legend i { width: 12px; height: 12px; border: 1px solid #e6ecf1; border-radius: 4px; background: #fff; }
+.exam-legend .is-answered { background: #f3f4f6; }
+.exam-legend .is-current { background: #09090b; border-color: #09090b; }
+.exam-legend .is-flagged { border-color: #d93025; }
 .exam-question h2 { margin: 8px 0 16px; font-size: 20px; line-height: 1.35; letter-spacing: -0.02em; text-wrap: balance; }
 .exam-opt {
   display: flex;
