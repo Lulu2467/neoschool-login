@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=57">
+<link rel="stylesheet" href="app.css?v=58">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -98,7 +98,7 @@
   var id = params.get("course") || COURSES[0].id;
   var course = COURSES.filter(function (item) { return item.id === id; })[0] || COURSES[0];
   var tab = params.get("tab") || "overview";
-  var tabs = ["content", "live", "assignments", "announcements", "grades", "discussions"];
+  var tabs = ["content", "live", "assignments", "exams", "announcements", "grades", "discussions"];
 
   var cleanTitle = course.heading.indexOf(course.code + " · ") === 0
     ? course.heading.slice((course.code + " · ").length)
@@ -362,6 +362,275 @@
     });
   } else if (tab === "assignments") {
     panel.innerHTML = "<section class='card'><h1>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p></section>";
+  } else if (tab === "exams" && machine) {
+    panel.innerHTML = "<div id='exam-list'><div class='head'><div><h1>Exams</h1><p>Closed-book attempts for this course. Answers stay on this page.</p></div></div><div class='exam-summary' id='exam-summary'></div><div class='filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All</button><button type='button' data-filter='open' aria-pressed='false'>Open</button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming</button><button type='button' data-filter='completed' aria-pressed='false'>Completed</button></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-run'><aside class='card exam-side'><p class='exam-timer' id='exam-timer'>00:45:00</p><p class='meta' id='exam-timer-note'>Time remaining</p><div class='exam-pal' id='exam-pal'></div><p class='meta' id='exam-save'>Not saved yet</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></aside><section class='card exam-question'><p class='meta' id='exam-progress'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>Once submitted, these answers stay as they are. Unanswered items score zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog>";
+    var QUESTIONS = [
+      { sec: "A", type: "Single choice", pts: 5, key: 1, stem: "A model that fits the training set closely and then misses new data is best described as:", options: ["Underfitting", "Overfitting", "A balanced fit", "A missing label"] },
+      { sec: "A", type: "Single choice", pts: 5, key: 2, stem: "Which split is held back to estimate performance on unseen data?", options: ["Training set", "Validation set", "Test set", "The full dataset"] },
+      { sec: "A", type: "Single choice", pts: 5, key: 1, stem: "Gradient descent changes parameters by moving:", options: ["Toward higher loss", "Toward lower loss", "At random each step", "Only the intercept"] },
+      { sec: "A", type: "Single choice", pts: 5, key: 0, stem: "Features are often scaled before a distance-based method so that:", options: ["Each feature shares a comparable range", "Labels become integers", "The test set grows", "Missing values are copied forward"] },
+      { sec: "B", type: "Short answer", pts: 15, stem: "Explain the difference between training error and test error.", hint: "A few sentences. Name which one tells you the model memorized the sample." },
+      { sec: "B", type: "Short answer", pts: 15, stem: "Why can one train and test split mislead you on a small dataset?", hint: "Mention what changes if the split is drawn again." }
+    ];
+    var DURATION = 45 * 60;
+    var storeKey = "neoschool-exam:" + course.id;
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(storeKey) || "null"); } catch (err) { saved = null; }
+    if (!saved || !saved.answers || saved.answers.length !== QUESTIONS.length) saved = null;
+    var answers = saved && saved.answers ? saved.answers.slice() : QUESTIONS.map(function () { return null; });
+    var flagged = new Set((saved && saved.flagged) || []);
+    var submitted = !!(saved && saved.submitted);
+    var currentQ = 0;
+    var remaining = DURATION;
+    var tick = null;
+    var examFilter = "all";
+    function filled(value) { return value !== null && String(value).trim() !== ""; }
+    function answeredCount() { return answers.filter(filled).length; }
+    function sectionA() {
+      var got = 0;
+      var total = 0;
+      QUESTIONS.forEach(function (q, i) {
+        if (!q.options) return;
+        total += q.pts;
+        if (answers[i] === q.key) got += q.pts;
+      });
+      return { got: got, total: total };
+    }
+    function showExam(name) {
+      ["list", "detail", "run", "result"].forEach(function (id) {
+        document.getElementById("exam-" + id).hidden = id !== name;
+      });
+    }
+    function paintSummary() {
+      var open = submitted ? 0 : 1;
+      var done = submitted ? 1 : 0;
+      document.getElementById("exam-summary").innerHTML = "<div><span>Open</span><strong>" + open + "</strong></div><div><span>Upcoming</span><strong>1</strong></div><div><span>Completed</span><strong>" + done + "</strong></div>";
+    }
+    function renderCards() {
+      paintSummary();
+      var cards = [
+        submitted
+          ? { state: "completed", kicker: "Exam · Session 6", title: "Midterm Exam", copy: "Attempt submitted on this page. Section A is scored here. Section B waits for review.", meta: ["45 min", "50 points", "1 of 1 used"], action: "View result", go: "result" }
+          : { state: "open", kicker: "Exam · Session 6", title: "Midterm Exam", copy: "Covers the published midterm. Closed book, one attempt. Section A is four single-choice items. Section B is two short answers.", meta: ["45 min once you start", "50 points", "1 attempt"], action: "Check in", go: "detail" },
+        { state: "upcoming", kicker: "Exam · Final module", title: "Final", copy: "Session 11 has not opened an attempt on this page.", meta: ["Not open yet", "One attempt when published"], action: "", go: "" }
+      ];
+      var box = document.getElementById("exam-cards");
+      box.innerHTML = "";
+      var shown = 0;
+      cards.forEach(function (card) {
+        if (examFilter !== "all" && card.state !== examFilter) return;
+        shown += 1;
+        var article = document.createElement("article");
+        article.className = "card exam-card";
+        var kicker = document.createElement("p");
+        kicker.className = "meta";
+        kicker.textContent = card.kicker;
+        var title = document.createElement("h2");
+        title.textContent = card.title;
+        var status = document.createElement("span");
+        status.className = "state-pill" + (card.state === "open" ? " exam-open" : "");
+        status.textContent = card.state === "open" ? "Open" : card.state === "upcoming" ? "Upcoming" : "Completed";
+        var copy = document.createElement("p");
+        copy.textContent = card.copy;
+        var meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = card.meta.join(" · ");
+        article.appendChild(kicker);
+        var row = document.createElement("div");
+        row.className = "exam-card-top";
+        row.appendChild(title);
+        row.appendChild(status);
+        article.appendChild(row);
+        article.appendChild(copy);
+        article.appendChild(meta);
+        if (card.action) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = card.state === "upcoming" ? "ghost" : "open";
+          button.textContent = card.action;
+          button.addEventListener("click", function () {
+            if (card.go === "detail") renderDetail();
+            if (card.go === "result") renderResult();
+            showExam(card.go);
+          });
+          article.appendChild(button);
+        } else {
+          var wait = document.createElement("button");
+          wait.type = "button";
+          wait.className = "ghost";
+          wait.disabled = true;
+          wait.textContent = "Not open yet";
+          article.appendChild(wait);
+        }
+        box.appendChild(article);
+      });
+      if (!shown) {
+        var empty = document.createElement("p");
+        empty.className = "note";
+        empty.textContent = "Nothing in this filter.";
+        box.appendChild(empty);
+      }
+    }
+    function renderDetail() {
+      var root = document.getElementById("exam-detail");
+      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-back'>Back to Exams</button><div class='head'><div><h1>Midterm Exam</h1><p>The 45 minutes start when you begin. This is the only attempt, and it stays on this page.</p></div></div><div class='exam-brief'><section class='card'><h2>Exam brief</h2><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th></tr></thead><tbody><tr><td>A</td><td>Single choice</td><td>4</td><td>20</td></tr><tr><td>B</td><td>Short answer</td><td>2</td><td>30</td></tr><tr><td>Total</td><td>Closed book</td><td>6</td><td>50</td></tr></tbody></table></section><aside class='card'><p class='meta'>Session 6</p><p><strong>45 min</strong></p><p class='meta'>6 questions · 50 points · 1 attempt</p><button class='open' type='button' id='exam-start'>Start exam · 45 min</button><p class='meta'>Starting uses the attempt.</p></aside></div>";
+      document.getElementById("exam-back").addEventListener("click", function () { showExam("list"); });
+      document.getElementById("exam-start").addEventListener("click", function () {
+        currentQ = 0;
+        remaining = DURATION;
+        showExam("run");
+        renderQuestion();
+        startTimer();
+      });
+    }
+    function formatTime(s) {
+      var m = String(Math.floor(s / 60)).padStart(2, "0");
+      var sec = String(s % 60).padStart(2, "0");
+      return m + ":" + sec;
+    }
+    function startTimer() {
+      clearInterval(tick);
+      var timer = document.getElementById("exam-timer");
+      var note = document.getElementById("exam-timer-note");
+      timer.textContent = formatTime(remaining);
+      timer.classList.remove("is-warn");
+      tick = setInterval(function () {
+        remaining -= 1;
+        timer.textContent = formatTime(Math.max(remaining, 0));
+        if (remaining <= 300) {
+          timer.classList.add("is-warn");
+          note.textContent = "Under 5 minutes";
+        }
+        if (remaining <= 0) {
+          clearInterval(tick);
+          openConfirm();
+        }
+      }, 1000);
+    }
+    function renderPalette() {
+      var pal = document.getElementById("exam-pal");
+      pal.innerHTML = "";
+      QUESTIONS.forEach(function (q, i) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.textContent = String(i + 1);
+        if (filled(answers[i])) button.classList.add("is-answered");
+        if (flagged.has(i)) button.classList.add("is-flagged");
+        if (i === currentQ) button.classList.add("is-current");
+        button.addEventListener("click", function () {
+          currentQ = i;
+          renderQuestion();
+        });
+        pal.appendChild(button);
+      });
+    }
+    function renderQuestion() {
+      var q = QUESTIONS[currentQ];
+      document.getElementById("exam-progress").textContent = "Section " + q.sec + " · Question " + (currentQ + 1) + " of " + QUESTIONS.length + " · " + q.pts + " pts";
+      document.getElementById("exam-stem").textContent = q.stem;
+      var body = document.getElementById("exam-body");
+      body.innerHTML = "";
+      if (q.options) {
+        q.options.forEach(function (option, index) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "exam-opt" + (answers[currentQ] === index ? " is-selected" : "");
+          var key = document.createElement("span");
+          key.textContent = String.fromCharCode(65 + index);
+          var label = document.createElement("span");
+          label.textContent = option;
+          button.appendChild(key);
+          button.appendChild(label);
+          button.addEventListener("click", function () {
+            answers[currentQ] = index;
+            document.getElementById("exam-save").textContent = "Saved on this page";
+            renderQuestion();
+          });
+          body.appendChild(button);
+        });
+      } else {
+        var area = document.createElement("textarea");
+        area.rows = 6;
+        area.placeholder = "Type your answer here";
+        area.value = answers[currentQ] || "";
+        area.addEventListener("input", function () {
+          answers[currentQ] = area.value;
+          renderPalette();
+        });
+        area.addEventListener("blur", function () {
+          document.getElementById("exam-save").textContent = "Saved on this page";
+        });
+        var hint = document.createElement("p");
+        hint.className = "meta";
+        hint.textContent = q.hint || "";
+        body.appendChild(area);
+        body.appendChild(hint);
+      }
+      var flag = document.getElementById("exam-flag");
+      flag.textContent = flagged.has(currentQ) ? "Flagged" : "Flag for review";
+      flag.setAttribute("aria-pressed", flagged.has(currentQ) ? "true" : "false");
+      document.getElementById("exam-prev").disabled = currentQ === 0;
+      document.getElementById("exam-next").textContent = currentQ === QUESTIONS.length - 1 ? "Review submit" : "Next";
+      renderPalette();
+    }
+    function renderResult() {
+      var score = sectionA();
+      var when = (saved && saved.when) || "Just now";
+      var root = document.getElementById("exam-result");
+      var kept = answeredCount();
+      var missed = QUESTIONS.length - kept;
+      root.innerHTML = "<button class='ghost exam-back' type='button' id='exam-result-back'>Back to Exams</button><div class='head'><div><h1>Submission received</h1><p>" + when + " · " + kept + (kept === 1 ? " answer" : " answers") + " kept, " + missed + " unanswered.</p></div></div><section class='card'><h2>Section A</h2><p><strong>" + score.got + " / " + score.total + "</strong></p><p class='meta'>Single-choice items scored on this page.</p><h2>Section B</h2><p class='meta'>Short answers are saved here and are not scored yet.</p></section>";
+      document.getElementById("exam-result-back").addEventListener("click", function () { showExam("list"); renderCards(); });
+    }
+    function openConfirm() {
+      document.getElementById("exam-n-answered").textContent = String(answeredCount());
+      document.getElementById("exam-n-open").textContent = String(QUESTIONS.length - answeredCount());
+      document.getElementById("exam-n-flagged").textContent = String(flagged.size);
+      var confirm = document.getElementById("exam-confirm");
+      if (!confirm.open) confirm.showModal();
+    }
+    document.getElementById("exam-filters").addEventListener("click", function (event) {
+      var button = event.target.closest("button");
+      if (!button) return;
+      examFilter = button.getAttribute("data-filter");
+      document.querySelectorAll("#exam-filters button").forEach(function (item) {
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+      });
+      renderCards();
+    });
+    document.getElementById("exam-flag").addEventListener("click", function () {
+      if (flagged.has(currentQ)) flagged.delete(currentQ);
+      else flagged.add(currentQ);
+      renderQuestion();
+    });
+    document.getElementById("exam-prev").addEventListener("click", function () {
+      if (currentQ > 0) { currentQ -= 1; renderQuestion(); }
+    });
+    document.getElementById("exam-next").addEventListener("click", function () {
+      if (currentQ < QUESTIONS.length - 1) { currentQ += 1; renderQuestion(); }
+      else openConfirm();
+    });
+    document.getElementById("exam-submit-open").addEventListener("click", openConfirm);
+    document.getElementById("exam-keep").addEventListener("click", function () {
+      document.getElementById("exam-confirm").close();
+    });
+    document.getElementById("exam-confirm").addEventListener("click", function (event) {
+      if (event.target === document.getElementById("exam-confirm")) document.getElementById("exam-confirm").close();
+    });
+    document.getElementById("exam-confirm").querySelector("form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      clearInterval(tick);
+      submitted = true;
+      saved = { submitted: true, when: "Just now", answers: answers.slice(), flagged: Array.from(flagged) };
+      sessionStorage.setItem(storeKey, JSON.stringify(saved));
+      document.getElementById("exam-confirm").close();
+      renderResult();
+      showExam("result");
+    });
+    renderCards();
+    if (submitted) showExam("list");
+  } else if (tab === "exams") {
+    panel.innerHTML = "<div class='head'><div><h1>Exams</h1><p>Closed-book attempts for this course.</p></div></div><section class='card'><h2>No exams published</h2><p>Exams will appear here once this course opens an attempt.</p></section>";
   } else if (tab === "announcements" && machine) {
     panel.innerHTML = '<div class="stats pair"><div><span class="kicker">Updates</span><strong>5</strong></div><div><span class="kicker">Latest session</span><strong>—</strong></div></div><div class="head" style="margin-top:18px"><h1>Course announcements</h1><button class="ghost" type="button" id="read">Mark all as read</button></div>'
       + '<article class="card notice"><h2>【期中考试提醒】Midterm Exam Reminder <span class="badge">NEW</span></h2><p><a href="#a1">View this announcement</a></p><p>各位同学，期中考试即将开始。</p><p>期中考试教授有一个单独的数据包，需要学生提前下载来，部分试题会需要这个数据包。途径：Quick Entry for My Course-Lectures-My Course-小书本标签-Contents-Classroom-Week6-data.csv.请自行解压（Gunther课题期中考试材料）zip</p><p class="meta">NOV 18, 2026, 11:04 AM GMT+8 (ASIA/SHANGHAI)</p></article>'
