@@ -1120,7 +1120,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   color: var(--secondary);
   font-weight: 600;
 }
-.tieba-compose { flex: none; margin: 12px 48px 0 0; padding-top: 12px; border-top: 1px solid #f0f2f4; }
+.tieba-compose { flex: none; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #f0f2f4; }
 .tieba-field {
   display: flex;
   align-items: center;
