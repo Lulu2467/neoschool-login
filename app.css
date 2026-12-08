@@ -1129,6 +1129,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   min-height: 52px;
   padding: 8px 10px;
   border-radius: 10px;
+  cursor: pointer;
   transition: background .15s ease;
 }
 .board .item-row:hover { background: #f1f4f7; }
