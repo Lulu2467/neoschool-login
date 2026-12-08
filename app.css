@@ -631,6 +631,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 }
 .board .move h2 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -0.02em; }
 .board .card p { margin: 8px 0 0; color: var(--muted); max-width: 65ch; font-size: 14px; line-height: 1.55; }
+.board .assess-card p { max-width: none; }
 .board .empty-title { font-size: 18px; line-height: 1.3; letter-spacing: -0.02em; }
 .board .stats {
   display: grid;

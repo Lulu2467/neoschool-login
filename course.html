@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=107">
+<link rel="stylesheet" href="app.css?v=108">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1000,7 +1000,7 @@
     bindNotices();
   } else if (tab === "grades" && testCourse) {
     panel.innerHTML = ""
-      + "<section class='card'><h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p></section>"
+      + "<section class='card assess-card'><h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p></section>"
       + "<div class='stats'>"
       + "  <div><span class='kicker'>Current standing — not final</span><strong style='color:var(--danger)'>3</strong><span>F</span></div>"
       + "  <div><span class='kicker'>Graded</span><strong>1</strong><span>of 37 assignments</span></div>"
@@ -1010,7 +1010,7 @@
       + "  <tr><td><strong>Week 1 knowledge check (pilot)</strong></td><td><span class='badge-ok'>Graded</span></td><td><strong style='color:#0f5c41'>100</strong></td><td class='meta'>Sep 30</td></tr>"
       + "</tbody></table></div>";
   } else if (tab === "grades") {
-    panel.innerHTML = "<section class='card'><h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p></section><div class='stats'><div><span class='kicker'>Current standing — not final</span><h2>No grades posted yet</h2></div><div><span class='kicker'>Graded</span><strong>0</strong><span>of 0 assignments</span></div><div><span class='kicker'>Pending</span><strong>0</strong><span>awaiting grade</span></div></div><p class='note'>No grades posted yet. Released assignments will appear here after you begin or submit work.</p>";
+    panel.innerHTML = "<section class='card assess-card'><h1>Your assessment percentages</h1><p>Your applicable assessment percentages are unavailable until your course identity and assignment can be verified.</p><p>Composite assessment results are not available here yet. Posted grades and feedback below remain unchanged.</p></section><div class='stats'><div><span class='kicker'>Current standing — not final</span><h2>No grades posted yet</h2></div><div><span class='kicker'>Graded</span><strong>0</strong><span>of 0 assignments</span></div><div><span class='kicker'>Pending</span><strong>0</strong><span>awaiting grade</span></div></div><p class='note'>No grades posted yet. Released assignments will appear here after you begin or submit work.</p>";
   } else if (tab === "discussions" && (machine || testCourse)) {
     panel.innerHTML = "<div class='head'><div><h1>Discussions</h1><p>Course questions and peer explanations shared with everyone who has access to this course.</p></div><button class='open' type='button' id='new-thread'>New thread</button></div><div class='talk'><section class='card'><input class='search' id='find' type='search' aria-label='Search threads' placeholder='Search threads'><div class='filters'><button type='button' data-filter='all' aria-pressed='true'>All</button><button type='button' data-filter='open' aria-pressed='false'>Open</button><button type='button' data-filter='closed' aria-pressed='false'>Closed</button></div><div class='threads' id='threads'></div></section><section class='card' id='detail'></section></div><dialog class='thread-dialog' id='thread-dialog' aria-labelledby='thread-heading'><form id='thread-form'><h2 id='thread-heading'>Ask the class</h2><p class='thread-note'>Visible to everyone who has access to this course.</p><label for='thread-title'>Title</label><input id='thread-title' type='text' placeholder='A clear, specific question or topic' autocomplete='off' aria-describedby='title-error'><p class='field-error' id='title-error' hidden>Title cannot be empty.</p><label for='thread-body'>Your question</label><textarea id='thread-body' rows='6' placeholder='Add the details, context, or what you\u2019ve tried so far...' aria-describedby='body-error'></textarea><p class='field-error' id='body-error' hidden>Post cannot be empty.</p><div class='attach-row'><button class='ghost' type='button' id='thread-attach'>Attach files</button><span>Up to 8 files, 20 MB each, 50 MB total</span></div><input id='thread-file' type='file' multiple hidden><p class='field-error' id='file-error' hidden></p><div class='attachments' id='thread-chips' hidden></div><div class='thread-actions'><button class='ghost' type='button' id='thread-cancel'>Cancel</button><button class='open' type='submit'>Post thread</button></div></form></dialog>";
     var threads = machine ? [
