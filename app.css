@@ -448,6 +448,8 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   font-size: 13px;
 }
 .menu a:hover, .menu button:hover { background: #eef3f6; color: var(--ink); }
+.menu #signout { color: var(--danger); }
+.menu #signout:hover { background: #fdecea; color: var(--danger); }
 .course-switch .menu { min-width: 320px; }
 .course-switch .menu li + li { margin-top: 4px; }
 .course-switch .menu a {
