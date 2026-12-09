@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=188">
+<link rel="stylesheet" href="app.css?v=189">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -571,7 +571,7 @@
         { state: "upcoming", tone: "", kicker: ["Exam · Final", "Cumulative"], title: "Final Exam — Comprehensive", copy: "Cumulative across Sessions 1–12, with emphasis on Phase 2. Closed book, one attempt, identity check at the door.", pills: [["upcoming", "Upcoming", true], ["neutral", "Opens in 22 days", false]], fields: [["Exam window", "Dec 18 · 09:00 – 12:00 (UTC+8)"], ["Duration", "120 min"], ["Points", "120"], ["Weight", "40% of final grade"], ["Attempts", "1 of 1", true]], links: [{ text: "Seat & rules publish on" }, { text: "Dec 11 announcement", ref: true }, { text: "review in" }, { text: "Course materials", ref: true }], actions: [
           { label: "View details", kind: "", run: function () { renderFinalDetail(); showExam("detail"); } }
         ] },
-        { state: "completed", tone: "resolved", kicker: ["Exam · Quiz 3", "Session 5"], title: "Quiz 3 — Phase Diagrams", copy: "In-class quiz released during Lecture 5. Two attempts allowed; the higher score counts.", pills: [["submitted", "Completed", false], ["submitted", "Graded · 17 / 20", false]], fields: [["Exam window", "Nov 5 · 13:30 – 13:55 (UTC+8)"], ["Duration", "25 min"], ["Points", "20"], ["Weight", "5% of final grade"], ["Attempts", "2 of 2 used", true]], links: [{ text: "Score posted to" }, { text: "Grades · 5% component", ref: true }, { text: "Assignments & exams record", ref: true }], actions: [
+        { state: "completed", tone: "resolved", kicker: ["Exam · Quiz 3", "Session 5"], title: "Quiz 3 — Phase Diagrams", copy: "In-class quiz released during Lecture 5. Two attempts allowed; the higher score counts.", pills: [["submitted", "Completed", false], ["submitted", "Graded · 88 / 100", false]], fields: [["Exam window", "Nov 5 · 13:30 – 13:55 (UTC+8)"], ["Duration", "25 min"], ["Points", "20"], ["Weight", "5% of final grade"], ["Attempts", "2 of 2 used", true]], links: [{ text: "Score posted to" }, { text: "Grades · 5% component", ref: true }, { text: "Assignments & exams record", ref: true }], actions: [
           { label: "View result", kind: "primary", run: function () { renderQuizResult(); showExam("result"); } }
         ] }
       ];
@@ -655,16 +655,16 @@
       root.innerHTML = ""
         + "<button class='ghost back-btn exam-back' type='button' id='exam-result-back' aria-label='Back to Exams' title='Back to Exams'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></button>"
         + "<div id='exam-graded'>"
-        + "<div class='head'><div><h1>Quiz 3 — Phase Diagrams · Result</h1><p>Session 5 · Released Nov 9, 2026 · higher of two attempts counts · posted to Grades as the 5% component.</p></div><div class='exam-pills'><span class='exam-pill submitted'>Graded</span><span class='exam-pill submitted'>Posted to Grades</span></div></div>"
+        + "<div class='head'><div><h1>Quiz 3 — Phase Diagrams · Result</h1><p>Session 5 · Released Nov 5, 2026 · posted to Grades as the 5% assessment component.</p></div><div class='exam-pills'><span class='exam-pill submitted'>Graded</span><span class='exam-pill submitted'>Posted to Grades</span></div></div>"
         + "<div class='exam-result-grid'>"
-        + "<section class='card'><div class='exam-score'><div><p class='exam-score-num'>17<span> / 20</span></p><div class='exam-pills'><span class='exam-pill is-open'>85% · B+</span><span class='exam-pill neutral'>Top 31% of 41 submissions</span><span class='exam-pill neutral'>Above class median 15 / 20</span></div></div></div>"
-        + "<div class='exam-bar'><p><span>Section A · single choice</span><b>14 / 16</b></p><div class='exam-track'><i style='width:88%'></i></div></div>"
-        + "<div class='exam-bar'><p><span>Section B · short answer</span><b>3 / 4</b></p><div class='exam-track'><i style='width:75%'></i></div></div>"
-        + "<p class='exam-note'>Both attempts used · the higher score counts. Appeal window closed Nov 12.</p></section>"
-        + "<section class='card exam-record-card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>2 of 2 used</strong></div><div><span>Best attempt</span><strong>17 / 20</strong></div><div><span>Submitted</span><strong>Nov 5 · 13:42</strong></div><div><span>Weight applied</span><strong>5%</strong></div></div>"
+        + "<section class='card'><div class='exam-score'><div><p class='exam-score-num'>88<span> / 100</span></p><div class='exam-pills'><span class='exam-pill is-open'>B+ · 3.3</span><span class='exam-pill neutral'>17.6 / 20 pts</span><span class='exam-pill neutral'>Top 28% of 41 submissions</span></div></div></div>"
+        + "<div class='exam-bar'><p><span>Part 1 · Phase boundaries</span><b>10 / 10</b></p><div class='exam-track'><i style='width:100%'></i></div></div>"
+        + "<div class='exam-bar'><p><span>Part 2 · Lever rule &amp; cooling curves</span><b>7.6 / 10</b></p><div class='exam-track'><i style='width:76%'></i></div></div>"
+        + "<p class='exam-note'>Higher score of 2 attempts kept. Posted to Grades on Nov 5.</p></section>"
+        + "<section class='card exam-record-card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>2 of 2</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 5 · 13:52</strong></div><div><span>Weight applied</span><strong>5%</strong></div></div>"
         + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p></section>"
         + "<section class='card exam-dist'><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p>"
-        + "<div class='exam-histo'><div><span class='exam-col'><i style='height:34%'></i></span><span>F</span></div><div><span class='exam-col'><i style='height:52%'></i></span><span>D</span></div><div><span class='exam-col'><i style='height:74%'></i></span><span>C</span></div><div><span class='exam-col'><i style='height:96%'></i></span><span>B</span></div><div class='is-you'><span class='exam-col'><i style='height:72%'></i></span><span>You · 85%</span></div><div><span class='exam-col'><i style='height:44%'></i></span><span>A−</span></div><div><span class='exam-col'><i style='height:24%'></i></span><span>A</span></div></div></section>"
+        + "<div class='exam-histo'><div><span class='exam-col'><i style='height:26%'></i></span><span>F</span></div><div><span class='exam-col'><i style='height:44%'></i></span><span>D</span></div><div><span class='exam-col'><i style='height:68%'></i></span><span>C</span></div><div><span class='exam-col'><i style='height:92%'></i></span><span>B</span></div><div class='is-you'><span class='exam-col'><i style='height:72%'></i></span><span>You · B+</span></div><div><span class='exam-col'><i style='height:54%'></i></span><span>A−</span></div><div><span class='exam-col'><i style='height:30%'></i></span><span>A</span></div></div></section>"
         + "</div></div>";
       document.getElementById("exam-result-back").addEventListener("click", function () { showExam("list"); renderCards(); });
     }
