@@ -1169,6 +1169,7 @@ body.chooser-page .course-list .when {
 .board .week-toggle .chev { margin-left: auto; transform: none; }
 .board .week-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
 .board .session-toggle[aria-expanded="true"] .chev { transform: none; }
+.board .session-row:not(.session-toggle) .chev { visibility: hidden; }
 .board .session-body {
   padding: 4px 20px 16px;
   border-top: 1px solid #f0f3f7;
@@ -1303,8 +1304,9 @@ dialog .pick { margin-top: 6px; }
 .file-doc-body p { margin: 0; }
 .file-doc-body strong { color: var(--ink); font-weight: 600; }
 .board .session-row.is-classroom {
-  background: #fafafa;
-  border-top: 1px solid #edf1f5;
+  padding-left: 36px;
+  background: #fbfcfd;
+  border-top: 1px solid #f0f3f7;
 }
 .board .classroom-info { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
 .board .classroom-info strong { font-size: 14px; font-weight: 650; color: var(--ink); }
