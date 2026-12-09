@@ -3155,10 +3155,11 @@ body.is-exam-lock #exam-run:not([hidden]) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: safe center;
+  justify-content: flex-start;
   overflow: auto;
+  scrollbar-gutter: stable;
   background: #fff;
-  padding: 40px 32px;
+  padding: clamp(40px, 12vh, 120px) 32px 40px;
 }
 body.is-exam-lock .exam-top {
   position: sticky;
@@ -3176,6 +3177,7 @@ body.is-exam-lock .exam-top .meta { font-size: clamp(13px, 1.15vw, 14px); }
 body.is-exam-lock .exam-top .exam-timer { font-size: clamp(22px, 2.2vw, 28px); }
 body.is-exam-lock .exam-question .meta { font-size: clamp(13px, 1.15vw, 14px); }
 body.is-exam-lock .exam-question h2 { font-size: clamp(20px, 2vw, 26px); line-height: 1.4; }
+body.is-exam-lock .exam-question { min-height: 560px; }
 body.is-exam-lock .exam-opt { font-size: clamp(14px, 1.35vw, 16px); padding: 14px 16px; }
 body.is-exam-lock .exam-pal button { height: 36px; font-size: 14px; }
 body.is-exam-lock .exam-legend p { font-size: 13px; }
