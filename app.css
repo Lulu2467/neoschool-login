@@ -1562,12 +1562,17 @@ button.tieba-plus:hover { background: #e7e8ea; color: var(--ink); }
 .live-btn:disabled,
 .live-btn:disabled:hover { background: #f9fafb; border-color: #e6ecf1; color: var(--secondary); cursor: default; }
 .live-row-actions { display: flex; flex: none; align-items: center; gap: 8px; }
+.board .classroom-actions { display: flex; flex: none; align-items: center; gap: 8px; }
+.board .classroom-actions .live-btn { justify-content: center; min-width: 144px; }
 .live-row-actions .live-btn { justify-content: center; min-width: 144px; }
 .leave-dialog textarea { min-height: 112px; }
 @media (max-width: 640px) {
   .live-row { flex-wrap: wrap; }
   .live-row-actions { width: 100%; }
   .live-row-actions .live-btn { flex: 1; min-width: 0; padding: 0 10px; white-space: nowrap; }
+  .board .classroom-actions { flex-wrap: wrap; }
+  .board .classroom-actions .live-btn,
+  .board .classroom-actions .open { min-width: 0; }
 }
 .live-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
 .ghost {

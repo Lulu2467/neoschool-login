@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=175">
+<link rel="stylesheet" href="app.css?v=176">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -1413,9 +1413,71 @@
       + "  </div>"
       + "</div>"
       + "<div id='weeks'></div>"
-      + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>";
+      + "<section class='activity-bar'><span>Activity</span><span class='meta'>No recent activity</span></section>"
+      + "<dialog class='thread-dialog leave-dialog' id='leave-dialog' aria-labelledby='leave-heading'><form id='leave-form' novalidate><h2 id='leave-heading'>Request leave</h2><p class='thread-note' id='leave-for'></p><label for='leave-reason'>Reason</label><textarea id='leave-reason' rows='4' placeholder='Let your instructor know why you can\u2019t attend' aria-describedby='leave-error'></textarea><p class='field-error' id='leave-error' hidden>Reason cannot be empty.</p><div class='thread-actions'><button class='ghost' type='button' id='leave-cancel'>Cancel</button><button class='open' type='submit'>Send request</button></div></form></dialog>";
     panel.querySelector("h1").textContent = cleanTitle;
     panel.querySelector(".code-badge").textContent = course.code;
+    var leaveStore = "neoschool-leave";
+    var contentLeaves = {};
+    try { contentLeaves = JSON.parse(localStorage.getItem(leaveStore)) || {}; } catch (error) { contentLeaves = {}; }
+    var leaveDialog = document.getElementById("leave-dialog");
+    var leaveReason = document.getElementById("leave-reason");
+    var leaveError = document.getElementById("leave-error");
+    var leaveFor = null;
+    function markContentLeave(button) {
+      button.textContent = "Leave requested";
+      button.disabled = true;
+    }
+    function setContentLeaveError(show) {
+      leaveError.hidden = !show;
+      leaveReason.classList.toggle("is-invalid", show);
+      leaveReason.setAttribute("aria-invalid", show ? "true" : "false");
+    }
+    document.getElementById("weeks").addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-leave]");
+      if (!button || button.disabled) return;
+      leaveFor = button;
+      document.getElementById("leave-for").textContent = button.dataset.label;
+      leaveReason.value = "";
+      setContentLeaveError(false);
+      leaveDialog.showModal();
+      leaveReason.focus();
+    });
+    leaveReason.addEventListener("input", function () {
+      if (leaveReason.value.trim()) setContentLeaveError(false);
+    });
+    document.getElementById("leave-cancel").addEventListener("click", function () {
+      leaveDialog.close();
+    });
+    leaveDialog.addEventListener("click", function (event) {
+      if (event.target === leaveDialog) leaveDialog.close();
+    });
+    leaveDialog.addEventListener("close", function () {
+      if (leaveFor) leaveFor.focus();
+    });
+    document.getElementById("leave-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var reason = leaveReason.value.trim();
+      if (!reason) {
+        setContentLeaveError(true);
+        leaveReason.focus();
+        return;
+      }
+      contentLeaves[leaveFor.dataset.leave] = {
+        student: "张3",
+        email: sessionStorage.getItem("neoschool-session") || "",
+        courseId: course.id,
+        code: course.code,
+        lecture: leaveFor.dataset.lecture,
+        when: leaveFor.dataset.when,
+        reason: reason,
+        at: new Date().toISOString()
+      };
+      try { localStorage.setItem(leaveStore, JSON.stringify(contentLeaves)); } catch (error) {}
+      markContentLeave(leaveFor);
+      leaveFor = leaveFor.closest(".session-row").querySelector("a");
+      leaveDialog.close();
+    });
 
     function roomItem(title, kind, start, end) {
       return { title: title, kind: kind, start: start, end: end };
@@ -1767,12 +1829,26 @@
           liveWhen.textContent = block.lecture.time;
           liveCopy.appendChild(liveLabel);
           liveCopy.appendChild(liveWhen);
+          var actions = document.createElement("div");
+          actions.className = "classroom-actions";
           var enter = document.createElement("a");
           enter.className = "open small-btn";
           enter.textContent = "Enter classroom";
           enter.href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(block.lecture.lecture);
+          var leaveBtn = document.createElement("button");
+          leaveBtn.type = "button";
+          leaveBtn.className = "live-btn";
+          leaveBtn.textContent = "Request leave";
+          var classWhen = String(block.lecture.time || "").slice(0, 16);
+          leaveBtn.dataset.leave = course.id + "|" + block.lecture.lecture + "|" + (sessionStorage.getItem("neoschool-session") || "");
+          leaveBtn.dataset.lecture = block.lecture.lecture;
+          leaveBtn.dataset.when = classWhen;
+          leaveBtn.dataset.label = block.lecture.lecture + " · " + classWhen;
+          if (contentLeaves[leaveBtn.dataset.leave] || contentLeaves[course.id + "|" + block.lecture.lecture]) markContentLeave(leaveBtn);
+          actions.appendChild(enter);
+          actions.appendChild(leaveBtn);
           liveRoom.appendChild(liveCopy);
-          liveRoom.appendChild(enter);
+          liveRoom.appendChild(actions);
           stack.appendChild(liveRoom);
         }
         section.appendChild(stack);
