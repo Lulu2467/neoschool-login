@@ -864,18 +864,21 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   border-radius: 50%;
   background: var(--accent);
 }
-.board .stage-chip[aria-pressed="true"],
-.board .stage-chip[aria-pressed="true"]:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
+.board .stage-chip[aria-pressed="true"] {
+  background: #e7f3f7;
+  border-color: #d3e4ec;
+  color: var(--accent);
   font-weight: 600;
 }
-.board .stage-chip[aria-pressed="true"] .stage-range {
-  color: #ffffff;
-  opacity: .7;
+.board .stage-chip[aria-pressed="true"]:hover {
+  background: #deedf3;
+  border-color: #c5dce7;
+  color: var(--accent);
 }
-.board .stage-chip[aria-pressed="true"] .stage-dot { background: #ffffff; }
+.board .stage-chip[aria-pressed="true"] .stage-range {
+  color: var(--accent);
+  opacity: .8;
+}
 .filter-tools {
   display: flex;
   align-items: center;
@@ -1194,17 +1197,17 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   white-space: nowrap;
   transition: background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
 }
-.board .item-row:hover .item-primary { border-color: #d5dde5; color: var(--ink); box-shadow: 0 1px 2px rgba(9, 9, 11, .06); }
+.board .item-row:hover .item-primary { border-color: #d5dde5; color: var(--ink); }
 .board .item-row .item-primary:hover,
-.board .item-primary:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
-  box-shadow: 0 1px 2px rgba(9, 9, 11, .12);
+.board .item-row .item-icon:hover {
+  border-color: #b9d5e1;
+  background: #e7f3f7;
+  color: var(--accent);
 }
 .board .item-row .item-primary:active,
-.board .item-primary:active { background: #27272a; border-color: #27272a; box-shadow: none; }
-.board .item-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.board .item-row .item-icon:active { border-color: #a9cbda; background: #dcecf2; }
+.board .item-primary:focus-visible,
+.board .item-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .board .item-icon {
   display: grid;
   place-items: center;
@@ -1217,7 +1220,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   color: var(--secondary);
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
-.board .item-icon:hover { border-color: #e2e8ee; background: #ffffff; color: var(--ink); }
+.board .item-row:hover .item-icon:not(:hover) { color: var(--ink); }
 .board .file-view {
   display: grid;
   justify-items: center;
