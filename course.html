@@ -860,7 +860,6 @@
         + "<div class='exam-histo'><div><span class='exam-col'><i style='height:34%'></i></span><span>F</span></div><div><span class='exam-col'><i style='height:52%'></i></span><span>D</span></div><div><span class='exam-col'><i style='height:74%'></i></span><span>C</span></div><div><span class='exam-col'><i style='height:96%'></i></span><span>B</span></div><div class='is-you'><span class='exam-col'><i style='height:66%'></i></span><span>You · B+</span></div><div><span class='exam-col'><i style='height:44%'></i></span><span>A−</span></div><div><span class='exam-col'><i style='height:24%'></i></span><span>A</span></div></div></section>"
         + "</div><aside class='exam-stack'>"
         + "<section class='card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>1 of 1</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 26 · 15:14</strong></div><div><span>Weight applied</span><strong>25%</strong></div></div>"
-        + "<button class='ghost' type='button' id='exam-review'>Review answers</button>"
         + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p></section>"
         + "</aside></div></div>";
       document.getElementById("exam-result-back").addEventListener("click", function () { showExam("list"); renderCards(); });
@@ -870,9 +869,6 @@
       document.getElementById("exam-final").addEventListener("click", function () {
         document.getElementById("exam-receipt").hidden = true;
         document.getElementById("exam-graded").hidden = false;
-      });
-      document.getElementById("exam-review").addEventListener("click", function () {
-        showToast("Answer review opens read-only (prototype).");
       });
     }
     function openConfirm() {
@@ -1324,7 +1320,7 @@
       ]},
       { id: "current", group: "Session 9", state: "Current", count: "1 session", rows: [
         ["Session 9", "Current session", "0 items", "No course materials have been released for this week."]
-      ], lecture: live[0] },
+      ]},
       { id: "upcoming", group: "Session 10", state: "Upcoming", count: "1 session", rows: [
         ["Session 10", "", "0 items", "No course materials have been released for this week."]
       ]},
@@ -1359,7 +1355,7 @@
       ]},
       { id: "current", group: "Session 8", state: "Current", count: "1 session", rows: [
         ["Session 8", "Current session", "0 items", "No course materials have been released for this week."]
-      ], lecture: live[0] || { lecture: "Lecture 8", time: "2026-12-04 19:00:00" } },
+      ]},
       { id: "upcoming", group: "Sessions 9–10", state: "Upcoming", count: "2 sessions", rows: [
         ["Sessions 9–10", "", "0 items", "No course materials have been released for this week."]
       ]},
@@ -1814,39 +1810,68 @@
           });
           stack.appendChild(body);
         });
-        if (block.lecture && !narrowing) {
-          var liveRoom = document.createElement("div");
-          liveRoom.className = "session-row is-classroom";
-          var liveCopy = document.createElement("div");
-          liveCopy.className = "classroom-info";
-          var liveLabel = document.createElement("strong");
-          liveLabel.textContent = block.lecture.lecture + " · Classroom";
-          var liveWhen = document.createElement("span");
-          liveWhen.className = "meta";
-          liveWhen.textContent = block.lecture.time;
-          liveCopy.appendChild(liveLabel);
-          liveCopy.appendChild(liveWhen);
-          var actions = document.createElement("div");
-          actions.className = "classroom-actions";
-          var enter = document.createElement("a");
-          enter.className = "open small-btn";
-          enter.textContent = "Enter classroom";
-          enter.href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(block.lecture.lecture);
-          var leaveBtn = document.createElement("button");
-          leaveBtn.type = "button";
-          leaveBtn.className = "live-btn";
-          leaveBtn.textContent = "Request leave";
-          var classWhen = String(block.lecture.time || "").slice(0, 16);
-          leaveBtn.dataset.leave = course.id + "|" + block.lecture.lecture + "|" + (sessionStorage.getItem("neoschool-session") || "");
-          leaveBtn.dataset.lecture = block.lecture.lecture;
-          leaveBtn.dataset.when = classWhen;
-          leaveBtn.dataset.label = block.lecture.lecture + " · " + classWhen;
-          if (contentLeaves[leaveBtn.dataset.leave] || contentLeaves[course.id + "|" + block.lecture.lecture]) markContentLeave(leaveBtn);
-          actions.appendChild(enter);
-          actions.appendChild(leaveBtn);
-          liveRoom.appendChild(liveCopy);
-          liveRoom.appendChild(actions);
-          stack.appendChild(liveRoom);
+        if (!narrowing) {
+          var todayKey = new Date();
+          var todayStamp = todayKey.getFullYear() + "-" + String(todayKey.getMonth() + 1).padStart(2, "0") + "-" + String(todayKey.getDate()).padStart(2, "0");
+          var upcomingLive = live.filter(function (room) { return String(room.time || "").slice(0, 10) >= todayStamp; });
+          function coveredSessions(item) {
+            var nums = [];
+            item.rows.forEach(function (row) {
+              var text = row[0];
+              var range = /(\d+)\s*[–-]\s*(\d+)/.exec(text);
+              if (range) {
+                for (var n = Number(range[1]); n <= Number(range[2]); n++) nums.push(n);
+              } else {
+                (text.match(/\d+/g) || []).forEach(function (n) { nums.push(Number(n)); });
+              }
+            });
+            return nums;
+          }
+          var covered = coveredSessions(block);
+          var claimed = [];
+          sessions.forEach(function (item) {
+            coveredSessions(item).forEach(function (n) { claimed.push(n); });
+          });
+          var roomsHere = upcomingLive.filter(function (room) {
+            var match = /Lecture\s+(\d+)/.exec(room.lecture || "");
+            var number = match ? Number(match[1]) : null;
+            if (number !== null && covered.indexOf(number) >= 0) return true;
+            return block.id === "current" && (number === null || claimed.indexOf(number) < 0);
+          });
+          roomsHere.forEach(function (room) {
+            var liveRoom = document.createElement("div");
+            liveRoom.className = "session-row is-classroom";
+            var liveCopy = document.createElement("div");
+            liveCopy.className = "classroom-info";
+            var liveLabel = document.createElement("strong");
+            liveLabel.textContent = room.lecture + " · Classroom";
+            var liveWhen = document.createElement("span");
+            liveWhen.className = "meta";
+            liveWhen.textContent = room.time;
+            liveCopy.appendChild(liveLabel);
+            liveCopy.appendChild(liveWhen);
+            var actions = document.createElement("div");
+            actions.className = "classroom-actions";
+            var enter = document.createElement("a");
+            enter.className = "open small-btn";
+            enter.textContent = "Enter classroom";
+            enter.href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(room.lecture);
+            var leaveBtn = document.createElement("button");
+            leaveBtn.type = "button";
+            leaveBtn.className = "live-btn";
+            leaveBtn.textContent = "Request leave";
+            var classWhen = String(room.time || "").slice(0, 16);
+            leaveBtn.dataset.leave = course.id + "|" + room.lecture + "|" + (sessionStorage.getItem("neoschool-session") || "");
+            leaveBtn.dataset.lecture = room.lecture;
+            leaveBtn.dataset.when = classWhen;
+            leaveBtn.dataset.label = room.lecture + " · " + classWhen;
+            if (contentLeaves[leaveBtn.dataset.leave] || contentLeaves[course.id + "|" + room.lecture]) markContentLeave(leaveBtn);
+            actions.appendChild(enter);
+            actions.appendChild(leaveBtn);
+            liveRoom.appendChild(liveCopy);
+            liveRoom.appendChild(actions);
+            stack.appendChild(liveRoom);
+          });
         }
         section.appendChild(stack);
         weeks.appendChild(section);
