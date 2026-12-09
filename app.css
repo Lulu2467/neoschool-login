@@ -3254,9 +3254,14 @@ body.is-exam-lock .exam-legend p { font-size: 13px; }
 .exam-top .exam-timer { font-size: 24px; line-height: 1.1; }
 .exam-save { display: flex; align-items: center; gap: 6px; margin: 0; white-space: nowrap; }
 .exam-save::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1a7f37; }
+.exam-save.is-warn { color: var(--danger); }
+.exam-save.is-warn::before { background: var(--danger); }
 .exam-top .open { height: 36px; border-radius: 10px; }
 .exam-run { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; }
+.exam-pal-head { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e6ecf1; }
+.exam-pal-head .meta { margin: 2px 0 0; }
 .exam-side .exam-pal { margin-top: 0; }
+.exam-pal-hint { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #e6ecf1; font-size: 12px; line-height: 1.45; }
 body.course .panel .exam-run > .card,
 body.course .panel .exam-brief > .card { display: flex; flex-direction: column; height: 100%; margin: 0; }
 .exam-timer { margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }

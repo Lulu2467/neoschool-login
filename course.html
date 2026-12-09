@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=187">
+<link rel="stylesheet" href="app.css?v=188">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -427,7 +427,7 @@
   } else if (tab === "assignments") {
     panel.innerHTML = "<section class='card'><h1 class='empty-title'>No assignments yet.</h1><p>Assignments will appear here once your instructor publishes them.</p></section>";
   } else if (tab === "exams" && machine) {
-    panel.innerHTML = "<div id='exam-list' class='exam-home'><div class='exam-summary' id='exam-summary'></div><div class='exam-schedule'><h2>Exam schedule</h2><span class='exam-count' id='exam-count'></span><div class='exam-filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All <span data-count='all'></span></button><button type='button' data-filter='open' aria-pressed='false'>Open now <span data-count='open'></span></button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming <span data-count='upcoming'></span></button><button type='button' data-filter='completed' aria-pressed='false'>Completed <span data-count='completed'></span></button></div></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-top'><div><p class='exam-top-title'>Midterm Exam — Phase 2</p><p class='meta' id='exam-progress'>Section A · Question 1 of 12</p></div><div class='exam-top-side'><div class='exam-top-clock'><p class='exam-top-label'>Time remaining</p><p class='exam-timer' id='exam-timer'>01:30:00</p></div><p class='meta exam-save' id='exam-save'>Saved just now</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></div></div><div class='exam-run'><aside class='card exam-side'><div class='exam-pal' id='exam-pal'></div><div class='exam-legend'><p><i class='is-answered'></i>Answered</p><p><i class='is-current'></i>Current question</p><p><i class='is-flagged'></i>Flagged for review</p></div></aside><section class='card exam-question'><p class='meta' id='exam-points'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>Once submitted you cannot re-enter, edit answers or start a second attempt. Unanswered items are scored zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog><dialog class='thread-dialog leave-dialog' id='issue-dialog' aria-labelledby='issue-heading'><form id='issue-form' novalidate><h2 id='issue-heading'>Report an issue</h2><p class='thread-note'>Midterm Exam — Phase 2 · Receipt EXM-311-0A72F</p><label for='issue-desc'>Issue description</label><textarea id='issue-desc' rows='4' placeholder='Describe the technical issue you encountered during the exam' aria-describedby='issue-error'></textarea><p class='field-error' id='issue-error' hidden>Description cannot be empty.</p><div class='thread-actions'><button class='ghost' type='button' id='issue-cancel'>Cancel</button><button class='open' type='submit'>Submit report</button></div></form></dialog>";
+    panel.innerHTML = "<div id='exam-list' class='exam-home'><div class='exam-summary' id='exam-summary'></div><div class='exam-schedule'><h2>Exam schedule</h2><span class='exam-count' id='exam-count'></span><div class='exam-filters' id='exam-filters'><button type='button' data-filter='all' aria-pressed='true'>All <span data-count='all'></span></button><button type='button' data-filter='open' aria-pressed='false'>Open now <span data-count='open'></span></button><button type='button' data-filter='upcoming' aria-pressed='false'>Upcoming <span data-count='upcoming'></span></button><button type='button' data-filter='completed' aria-pressed='false'>Completed <span data-count='completed'></span></button></div></div><div id='exam-cards'></div></div><div id='exam-detail' hidden></div><div id='exam-run' hidden><div class='exam-top'><div><p class='exam-top-title'>Midterm Exam — Phase 2</p><p class='meta' id='exam-progress'>Section A · Question 1 of 12</p></div><div class='exam-top-side'><div class='exam-top-clock'><p class='exam-top-label'>Time remaining</p><p class='exam-timer' id='exam-timer'>01:30:00</p></div><p class='meta exam-save' id='exam-save'>Saved just now</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></div></div><div class='exam-run'><aside class='card exam-side'><div class='exam-pal-head'><p class='exam-top-label'>Answer sheet</p><p class='meta' id='exam-pal-summary'>0 answered · 0 flagged</p></div><div class='exam-pal' id='exam-pal'></div><div class='exam-legend'><p><i class='is-answered'></i>Answered</p><p><i class='is-current'></i>Current question</p><p><i class='is-flagged'></i>Flagged for review</p></div><p class='meta exam-pal-hint'>Autosave on · attempt 1 of 1 · closed book</p></aside><section class='card exam-question'><p class='meta' id='exam-points'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div><div id='exam-result' hidden></div><dialog id='exam-confirm'><form><h2>Submit and close your attempt?</h2><p>Once submitted you cannot re-enter, edit answers or start a second attempt. Unanswered items are scored zero.</p><div class='exam-counts'><div><strong id='exam-n-answered'>0</strong><span>Answered</span></div><div><strong id='exam-n-open'>0</strong><span>Unanswered</span></div><div><strong id='exam-n-flagged'>0</strong><span>Flagged</span></div></div><div class='exam-confirm-actions'><button class='ghost' type='button' id='exam-keep'>Keep working</button><button class='open' type='submit'>Submit now</button></div></form></dialog><dialog class='thread-dialog leave-dialog' id='issue-dialog' aria-labelledby='issue-heading'><form id='issue-form' novalidate><h2 id='issue-heading'>Report an issue</h2><p class='thread-note'>Midterm Exam — Phase 2 · Receipt EXM-311-0A72F</p><label for='issue-desc'>Issue description</label><textarea id='issue-desc' rows='4' placeholder='Describe the technical issue you encountered during the exam' aria-describedby='issue-error'></textarea><p class='field-error' id='issue-error' hidden>Description cannot be empty.</p><div class='thread-actions'><button class='ghost' type='button' id='issue-cancel'>Cancel</button><button class='open' type='submit'>Submit report</button></div></form></dialog>";
     var QUESTIONS = [
       { sec: "A", type: "Single choice", pts: 5, stem: "Which crystal structure has the highest atomic packing factor at room temperature?", options: ["Face-centred cubic (FCC)", "Body-centred cubic (BCC)", "Hexagonal close-packed (HCP)", "Diamond cubic"] },
       { sec: "A", type: "Single choice", pts: 5, stem: "Plastic deformation in a ductile metal is carried mainly by which defect?", options: ["Vacancies", "Dislocations", "Interstitial atoms", "Grain boundaries"] },
@@ -566,12 +566,12 @@
       });
       var cards = [
         { state: "open", tone: "is-open", kicker: ["Exam · Midterm", "Session 6"], title: "Midterm Exam — Phase 2: Structure & Properties", copy: "Covers Sessions 1–6. Closed book, single attempt. Section A 8 single-choice items, Section B 4 short answers.", pills: [["open", "Open now", false], ["urgent", "26 min left", false]], fields: [["Exam window", "Nov 26 · 14:00 – 16:00 (UTC+8)"], ["Duration", "90 min"], ["Points", "100"], ["Weight", "25% of final grade"], ["Attempts", "1 of 1", true]], links: [{ text: "Linked to" }, { text: "Session 6 · Lecture 6", ref: true }, { text: "Announcement “Midterm seating list”", ref: true }, { text: "Posts to Grades", ref: true }], actions: [
-          { label: "Check in & start", kind: "primary", run: function () { renderDetail(); showExam("detail"); } }
+          { label: "Enter exam", kind: "primary", run: function () { renderDetail(); showExam("detail"); } }
         ] },
-        { state: "upcoming", tone: "", kicker: ["Exam · Final", "Cumulative"], title: "Final Exam — Comprehensive", copy: "Cumulative across Sessions 1–12, with emphasis on Phase 2. Closed book, one attempt, identity check at the door.", pills: [["upcoming", "Upcoming", true], ["upcoming", "Opens in 22 days", false]], fields: [["Exam window", "Dec 18 · 09:00 – 12:00 (UTC+8)"], ["Duration", "120 min"], ["Points", "120"], ["Weight", "40% of final grade"], ["Attempts", "1 of 1", true]], links: [{ text: "Seat & rules publish on" }, { text: "Dec 11 announcement", ref: true }, { text: "review in" }, { text: "Course materials", ref: true }], actions: [
+        { state: "upcoming", tone: "", kicker: ["Exam · Final", "Cumulative"], title: "Final Exam — Comprehensive", copy: "Cumulative across Sessions 1–12, with emphasis on Phase 2. Closed book, one attempt, identity check at the door.", pills: [["upcoming", "Upcoming", true], ["neutral", "Opens in 22 days", false]], fields: [["Exam window", "Dec 18 · 09:00 – 12:00 (UTC+8)"], ["Duration", "120 min"], ["Points", "120"], ["Weight", "40% of final grade"], ["Attempts", "1 of 1", true]], links: [{ text: "Seat & rules publish on" }, { text: "Dec 11 announcement", ref: true }, { text: "review in" }, { text: "Course materials", ref: true }], actions: [
           { label: "View details", kind: "", run: function () { renderFinalDetail(); showExam("detail"); } }
         ] },
-        { state: "completed", tone: "resolved", kicker: ["Exam · Quiz 3", "Session 5"], title: "Quiz 3 — Phase Diagrams", copy: "In-class quiz released during Lecture 5. Two attempts allowed; the higher score counts.", pills: [["submitted", "Completed", false], ["submitted", "Graded · 88 / 100", false]], fields: [["Exam window", "Nov 5 · 13:30 – 13:55 (UTC+8)"], ["Duration", "25 min"], ["Points", "20"], ["Weight", "5% of final grade"], ["Attempts", "2 of 2 used", true]], links: [{ text: "Score posted to" }, { text: "Grades · 5% component", ref: true }, { text: "Assignments & exams record", ref: true }], actions: [
+        { state: "completed", tone: "resolved", kicker: ["Exam · Quiz 3", "Session 5"], title: "Quiz 3 — Phase Diagrams", copy: "In-class quiz released during Lecture 5. Two attempts allowed; the higher score counts.", pills: [["submitted", "Completed", false], ["submitted", "Graded · 17 / 20", false]], fields: [["Exam window", "Nov 5 · 13:30 – 13:55 (UTC+8)"], ["Duration", "25 min"], ["Points", "20"], ["Weight", "5% of final grade"], ["Attempts", "2 of 2 used", true]], links: [{ text: "Score posted to" }, { text: "Grades · 5% component", ref: true }, { text: "Assignments & exams record", ref: true }], actions: [
           { label: "View result", kind: "primary", run: function () { renderQuizResult(); showExam("result"); } }
         ] }
       ];
@@ -647,7 +647,7 @@
     }
     function renderFinalDetail() {
       var root = document.getElementById("exam-detail");
-      root.innerHTML = "<button class='ghost back-btn exam-back' type='button' id='exam-back' aria-label='Back to Exams' title='Back to Exams'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></button><div class='head'><div><p class='exam-kicker'>Exam · Final · Cumulative</p><h1>Final Exam — Comprehensive</h1><p>Cumulative across Sessions 1–12, with emphasis on Phase 2. Closed book, one attempt, identity check at the door.</p></div><div class='exam-pills'><span class='exam-pill upcoming'><i></i>Upcoming</span><span class='exam-pill upcoming'>Opens in 22 days</span></div></div><div class='exam-brief'><section class='card'><h2>Exam brief</h2><p>120 minutes · 120 points · closed book · one attempt. Seating list and exam rules publish on Dec 11.</p><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th><th>Grading</th></tr></thead><tbody><tr><td>A</td><td>Single choice (4 options)</td><td>10</td><td>40</td><td>Auto-graded on submit</td></tr><tr><td>B</td><td>Short answer &amp; problem solving</td><td>6</td><td>80</td><td>Manual review · 5 working days</td></tr><tr><td>—</td><td>Total</td><td>16</td><td>120</td><td>40% of final grade</td></tr></tbody></table></section><aside class='card exam-glance'><h2>At a glance</h2><p class='exam-glance-sub'>Final · Sessions 1–12 · 2026 Fall</p><div class='exam-glance-grid'><div><span>Duration</span><strong>120 min</strong></div><div><span>Questions</span><strong>16</strong></div><div><span>Points</span><strong>120</strong></div><div><span>Attempts</span><strong>1 of 1</strong></div><div><span>Weight</span><strong>40%</strong></div><div><span>Window opens</span><strong>Dec 18 · 09:00</strong></div></div><p class='exam-note'>Exam window opens Dec 18 at 09:00 (UTC+8). Seat &amp; rules publish Dec 11.</p></aside></div>";
+      root.innerHTML = "<button class='ghost back-btn exam-back' type='button' id='exam-back' aria-label='Back to Exams' title='Back to Exams'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></button><div class='head'><div><p class='exam-kicker'>Exam · Final · Cumulative</p><h1>Final Exam — Comprehensive</h1><p>Cumulative across Sessions 1–12, with emphasis on Phase 2. Closed book, one attempt, identity check at the door.</p></div><div class='exam-pills'><span class='exam-pill upcoming'><i></i>Upcoming</span><span class='exam-pill neutral'>Opens in 22 days</span></div></div><div class='exam-brief'><section class='card'><h2>Exam brief</h2><p>120 minutes · 120 points · closed book · one attempt. Seating list and exam rules publish on Dec 11.</p><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th><th>Grading</th></tr></thead><tbody><tr><td>A</td><td>Single choice (4 options)</td><td>10</td><td>40</td><td>Auto-graded on submit</td></tr><tr><td>B</td><td>Short answer &amp; problem solving</td><td>6</td><td>80</td><td>Manual review · 5 working days</td></tr><tr><td>—</td><td>Total</td><td>16</td><td>120</td><td>40% of final grade</td></tr></tbody></table></section><aside class='card exam-glance'><h2>At a glance</h2><p class='exam-glance-sub'>Final · Sessions 1–12 · 2026 Fall</p><div class='exam-glance-grid'><div><span>Duration</span><strong>120 min</strong></div><div><span>Questions</span><strong>16</strong></div><div><span>Points</span><strong>120</strong></div><div><span>Attempts</span><strong>1 of 1</strong></div><div><span>Weight</span><strong>40%</strong></div><div><span>Window opens</span><strong>Dec 18 · 09:00</strong></div></div><p class='exam-note'>Final Exam has not started — opens Dec 18 at 09:00 (UTC+8). You cannot enter yet.</p></aside></div>";
       document.getElementById("exam-back").addEventListener("click", function () { showExam("list"); });
     }
     function renderQuizResult() {
@@ -655,16 +655,16 @@
       root.innerHTML = ""
         + "<button class='ghost back-btn exam-back' type='button' id='exam-result-back' aria-label='Back to Exams' title='Back to Exams'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></button>"
         + "<div id='exam-graded'>"
-        + "<div class='head'><div><h1>Quiz 3 — Phase Diagrams · Result</h1><p>Session 5 · Released Nov 5, 2026 · posted to Grades as the 5% assessment component.</p></div><div class='exam-pills'><span class='exam-pill submitted'>Graded</span><span class='exam-pill submitted'>Posted to Grades</span></div></div>"
+        + "<div class='head'><div><h1>Quiz 3 — Phase Diagrams · Result</h1><p>Session 5 · Released Nov 9, 2026 · higher of two attempts counts · posted to Grades as the 5% component.</p></div><div class='exam-pills'><span class='exam-pill submitted'>Graded</span><span class='exam-pill submitted'>Posted to Grades</span></div></div>"
         + "<div class='exam-result-grid'>"
-        + "<section class='card'><div class='exam-score'><div><p class='exam-score-num'>88<span> / 100</span></p><div class='exam-pills'><span class='exam-pill is-open'>B+ · 3.3</span><span class='exam-pill neutral'>17.6 / 20 pts</span><span class='exam-pill neutral'>Top 28% of 41 submissions</span></div></div></div>"
-        + "<div class='exam-bar'><p><span>Part 1 · Phase boundaries</span><b>10 / 10</b></p><div class='exam-track'><i style='width:100%'></i></div></div>"
-        + "<div class='exam-bar'><p><span>Part 2 · Lever rule &amp; cooling curves</span><b>7.6 / 10</b></p><div class='exam-track'><i style='width:76%'></i></div></div>"
-        + "<p class='exam-note'>Higher score of 2 attempts kept. Posted to Grades on Nov 5.</p></section>"
-        + "<section class='card exam-record-card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>2 of 2</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 5 · 13:52</strong></div><div><span>Weight applied</span><strong>5%</strong></div></div>"
+        + "<section class='card'><div class='exam-score'><div><p class='exam-score-num'>17<span> / 20</span></p><div class='exam-pills'><span class='exam-pill is-open'>85% · B+</span><span class='exam-pill neutral'>Top 31% of 41 submissions</span><span class='exam-pill neutral'>Above class median 15 / 20</span></div></div></div>"
+        + "<div class='exam-bar'><p><span>Section A · single choice</span><b>14 / 16</b></p><div class='exam-track'><i style='width:88%'></i></div></div>"
+        + "<div class='exam-bar'><p><span>Section B · short answer</span><b>3 / 4</b></p><div class='exam-track'><i style='width:75%'></i></div></div>"
+        + "<p class='exam-note'>Both attempts used · the higher score counts. Appeal window closed Nov 12.</p></section>"
+        + "<section class='card exam-record-card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>2 of 2 used</strong></div><div><span>Best attempt</span><strong>17 / 20</strong></div><div><span>Submitted</span><strong>Nov 5 · 13:42</strong></div><div><span>Weight applied</span><strong>5%</strong></div></div>"
         + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p></section>"
         + "<section class='card exam-dist'><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p>"
-        + "<div class='exam-histo'><div><span class='exam-col'><i style='height:26%'></i></span><span>F</span></div><div><span class='exam-col'><i style='height:44%'></i></span><span>D</span></div><div><span class='exam-col'><i style='height:68%'></i></span><span>C</span></div><div><span class='exam-col'><i style='height:92%'></i></span><span>B</span></div><div class='is-you'><span class='exam-col'><i style='height:72%'></i></span><span>You · B+</span></div><div><span class='exam-col'><i style='height:54%'></i></span><span>A−</span></div><div><span class='exam-col'><i style='height:30%'></i></span><span>A</span></div></div></section>"
+        + "<div class='exam-histo'><div><span class='exam-col'><i style='height:34%'></i></span><span>F</span></div><div><span class='exam-col'><i style='height:52%'></i></span><span>D</span></div><div><span class='exam-col'><i style='height:74%'></i></span><span>C</span></div><div><span class='exam-col'><i style='height:96%'></i></span><span>B</span></div><div class='is-you'><span class='exam-col'><i style='height:72%'></i></span><span>You · 85%</span></div><div><span class='exam-col'><i style='height:44%'></i></span><span>A−</span></div><div><span class='exam-col'><i style='height:24%'></i></span><span>A</span></div></div></section>"
         + "</div></div>";
       document.getElementById("exam-result-back").addEventListener("click", function () { showExam("list"); renderCards(); });
     }
@@ -715,14 +715,18 @@
     function startTimer() {
       clearInterval(tick);
       var timer = document.getElementById("exam-timer");
+      var save = document.getElementById("exam-save");
       timer.textContent = formatTime(remaining);
       timer.classList.remove("is-warn");
+      if (save) { save.classList.remove("is-warn"); save.textContent = "Saved just now"; }
       tick = setInterval(function () {
         remaining -= 1;
         timer.textContent = formatTime(Math.max(remaining, 0));
-        if (remaining <= 300) timer.classList.add("is-warn");
-        if (remaining > 0 && remaining % 20 === 0 && document.getElementById("exam-save")) {
-          document.getElementById("exam-save").textContent = "Saved just now";
+        if (remaining <= 300 && remaining > 0) {
+          timer.classList.add("is-warn");
+          if (save) { save.classList.add("is-warn"); save.textContent = "Under 5 minutes"; }
+        } else if (remaining > 0 && remaining % 20 === 0 && save) {
+          save.textContent = "Saved just now";
         }
         if (remaining <= 0) {
           clearInterval(tick);
@@ -746,11 +750,13 @@
         });
         pal.appendChild(button);
       });
+      var sum = document.getElementById("exam-pal-summary");
+      if (sum) sum.textContent = answeredCount() + " answered · " + flagged.size + " flagged";
     }
     function renderQuestion() {
       var q = QUESTIONS[currentQ];
       document.getElementById("exam-progress").textContent = "Section " + q.sec + " · Question " + (currentQ + 1) + " of " + QUESTIONS.length;
-      document.getElementById("exam-points").textContent = q.pts + " pts";
+      document.getElementById("exam-points").textContent = "Question " + (currentQ + 1) + " · Section " + q.sec + " · " + q.type + " · " + q.pts + " pts";
       document.getElementById("exam-stem").textContent = q.stem;
       var body = document.getElementById("exam-body");
       body.innerHTML = "";
@@ -794,7 +800,7 @@
         pick.className = "ghost";
         pick.textContent = "Attach files";
         var note = document.createElement("span");
-        note.textContent = "Up to 8 files, 20 MB each. They stay on this page.";
+        note.textContent = "Up to 8 files, 20 MB each.";
         var input = document.createElement("input");
         input.type = "file";
         input.multiple = true;
@@ -1062,7 +1068,14 @@
       showExam("result");
     });
     renderCards();
-    if (submitted) showExam("list");
+    if (location.hash === "#result") {
+      renderResult();
+      document.getElementById("exam-receipt").hidden = true;
+      document.getElementById("exam-graded").hidden = false;
+      showExam("result");
+    } else if (submitted) {
+      showExam("list");
+    }
   } else if (tab === "exams") {
     panel.innerHTML = "<div class='head'><div><h1>Exams</h1><p>Closed-book attempts for this course.</p></div></div><section class='card'><h2>No exams published</h2><p>Exams will appear here once this course opens an attempt.</p></section>";
   } else if (tab === "announcements" && machine) {
