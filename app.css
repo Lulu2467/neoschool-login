@@ -1559,6 +1559,16 @@ button.tieba-plus:hover { background: #e7e8ea; color: var(--ink); }
 }
 .live-btn:hover { background: #f4f5f6; border-color: #c9d2db; color: var(--ink); }
 .live-btn:active { background: #eceef0; }
+.live-btn:disabled,
+.live-btn:disabled:hover { background: #f9fafb; border-color: #e6ecf1; color: var(--secondary); cursor: default; }
+.live-row-actions { display: flex; flex: none; align-items: center; gap: 8px; }
+.live-row-actions .live-btn { justify-content: center; min-width: 144px; }
+.leave-dialog textarea { min-height: 112px; }
+@media (max-width: 640px) {
+  .live-row { flex-wrap: wrap; }
+  .live-row-actions { width: 100%; }
+  .live-row-actions .live-btn { flex: 1; min-width: 0; padding: 0 10px; white-space: nowrap; }
+}
 .live-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
 .ghost {
   display: inline-flex;
