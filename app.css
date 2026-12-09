@@ -449,6 +449,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 }
 .menu a:hover, .menu button:hover { background: #eef3f6; color: var(--ink); }
 .course-switch .menu { min-width: 320px; }
+.course-switch .menu li + li { margin-top: 4px; }
 .course-switch .menu a {
   display: flex;
   flex-direction: column;
