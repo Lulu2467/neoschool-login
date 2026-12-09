@@ -1253,6 +1253,15 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .board .file-note .action-row { justify-content: flex-end; margin-top: 4px; }
 dialog .pick { margin-top: 6px; }
 .board .rec-view { aspect-ratio: 16 / 9; min-height: 0; }
+.board .file-doc-sheet { padding: 24px; background: #ffffff; }
+.board .file-doc-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #edf1f5; }
+.board .file-doc-head strong { display: block; font-size: 15px; font-weight: 650; color: var(--ink); }
+.file-doc-body { display: grid; gap: 12px; padding-top: 16px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.file-doc-body p { margin: 0; }
+.file-doc-body strong { color: var(--ink); font-weight: 600; }
+.rec-controls { display: flex; align-items: center; gap: 12px; width: min(520px, 100%); margin-top: 8px; }
+.rec-controls input[type="range"] { flex: 1; accent-color: var(--ink); cursor: pointer; }
+.rec-controls .meta { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .board .session-row.is-classroom {
   background: #fafafa;
   border-top: 1px solid #edf1f5;
@@ -3137,10 +3146,14 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-tl-dot.is-on { border-color: #1a7f37; background: #1a7f37; }
 .exam-tl-row strong { display: block; font-size: 14px; font-weight: 650; }
 .exam-tl-row span { display: block; margin-top: 2px; color: var(--secondary); font-size: 13px; line-height: 1.45; }
-.exam-wait { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid #e6ecf1; }
+.exam-wait { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid #e6ecf1; color: var(--ink); text-decoration: none; }
 .exam-wait:first-of-type { padding-top: 0; border-top: 0; }
+.exam-wait:hover { color: var(--ink); }
+.exam-wait:hover em { color: var(--ink); }
 .exam-wait strong { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; }
-.exam-wait em { color: var(--secondary); font-style: normal; font-size: 13px; white-space: nowrap; }
+.exam-wait em { color: var(--secondary); font-style: normal; font-size: 13px; white-space: nowrap; transition: color .15s ease; }
+.exam-issue-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.exam-issue-body { margin: 8px 0 16px; color: var(--muted); font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
 .exam-bar + .exam-bar { margin-top: 14px; }
 .exam-bar p { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 6px; font-size: 13px; }
 .exam-bar p b { font-weight: 650; }

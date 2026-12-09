@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=183">
+<link rel="stylesheet" href="app.css?v=184">
 </head>
 <body class="home">
 <a class="skip" href="#home">Skip to content</a>
@@ -154,7 +154,14 @@
   document.getElementById("ask").addEventListener("click", function () { roland.showModal(); });
   question.addEventListener("input", function () { send.disabled = question.value.trim() === ""; });
   send.addEventListener("click", function () {
-    document.getElementById("roland-status").textContent = "This question stays on this page.";
+    var text = question.value.trim();
+    if (!text) return;
+    var courseSel = document.getElementById("roland-course");
+    var courseLabel = courseSel.options[courseSel.selectedIndex].textContent;
+    var mode = document.getElementById("mode-group").getAttribute("aria-pressed") === "true" ? "Group Q&A" : "Ask one avatar";
+    document.getElementById("roland-status").textContent = "Roland (" + mode + " · " + courseLabel + "): Received “" + text + "”. Open the course page to continue the full conversation thread.";
+    question.value = "";
+    send.disabled = true;
   });
   document.getElementById("mode-one").addEventListener("click", function () {
     document.getElementById("mode-one").setAttribute("aria-pressed", "true");
