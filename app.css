@@ -3401,7 +3401,7 @@ body.course .panel .exam-brief > .card { display: flex; flex-direction: column; 
   inset: auto auto 32px 50%;
   z-index: 200;
   width: max-content;
-  max-width: min(560px, calc(100vw - 32px));
+  max-width: min(680px, calc(100vw - 32px));
   margin: 0;
   padding: 12px 22px;
   overflow: visible;
