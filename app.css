@@ -3053,9 +3053,12 @@ a.session-row { text-decoration: none; color: inherit; }
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(260px, .72fr);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
   margin-top: 16px;
 }
+#exam-graded .exam-dist { grid-column: 1 / -1; }
+#exam-graded .exam-record-card { display: flex; flex-direction: column; }
+#exam-graded .exam-record-card .exam-note { margin-top: auto; padding-top: 16px; text-align: left; }
 .exam-stack { display: flex; flex-direction: column; gap: 16px; }
 .exam-receipt-grid {
   display: grid;
@@ -3064,7 +3067,8 @@ a.session-row { text-decoration: none; color: inherit; }
   margin-top: 16px;
 }
 .board .exam-receipt-grid > .card,
-.board .exam-stack > .card { margin: 0; }
+.board .exam-stack > .card,
+#exam-graded .exam-result-grid > .card { margin: 0; }
 .exam-cell { display: flex; flex-direction: column; }
 .board .card.exam-cell > p:last-of-type { margin-bottom: 16px; }
 .exam-cell > button { width: 100%; margin-top: auto; }
@@ -3112,7 +3116,6 @@ a.session-row { text-decoration: none; color: inherit; }
 .board .card .exam-score-num { margin: 0; color: var(--ink); font-size: 48px; font-weight: 650; letter-spacing: -0.03em; line-height: 1; }
 .board .card .exam-score-num span { color: var(--secondary); font-size: 20px; font-weight: 550; letter-spacing: 0; }
 #exam-graded .exam-record + .ghost { margin-top: 18px; }
-#exam-graded .exam-record ~ .exam-note { margin: 10px 0 0; text-align: center; }
 .exam-record { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 8px; }
 .exam-record span { display: block; color: var(--secondary); font-size: 12px; font-weight: 600; }
 .exam-record strong { display: block; margin-top: 4px; font-size: 16px; font-weight: 650; }
