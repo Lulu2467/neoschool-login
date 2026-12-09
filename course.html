@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=193">
+<link rel="stylesheet" href="app.css?v=195">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -656,10 +656,19 @@
         + "<div class='exam-breakdown'><div class='exam-bar'><p><span>Part 1 · Phase boundaries</span><b>10 / 10</b></p><div class='exam-track'><i style='width:100%'></i></div></div>"
         + "<div class='exam-bar'><p><span>Part 2 · Lever rule &amp; cooling curves</span><b>7.6 / 10</b></p><div class='exam-track'><i style='width:76%'></i></div></div>"
         + "<p class='exam-note'>Higher score of 2 attempts kept. Posted to Grades on Nov 5.</p></div></section>"
-        + "<section class='card exam-dist'><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p>"
-        + "<div class='exam-histo'><div><span class='exam-col'><i style='height:26%'></i></span><span>F</span></div><div><span class='exam-col'><i style='height:44%'></i></span><span>D</span></div><div><span class='exam-col'><i style='height:68%'></i></span><span>C</span></div><div><span class='exam-col'><i style='height:92%'></i></span><span>B</span></div><div class='is-you'><span class='exam-col'><i style='height:72%'></i></span><span>You · B+</span></div><div><span class='exam-col'><i style='height:54%'></i></span><span>A−</span></div><div><span class='exam-col'><i style='height:30%'></i></span><span>A</span></div></div></section>"
-        + "<section class='card exam-record-card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>2 of 2</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 5 · 13:52</strong></div><div><span>Weight applied</span><strong>5%</strong></div></div>"
-        + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p></section>"
+        + "<section class='card exam-dist'><div class='exam-card-top'><div><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p></div><span class='exam-dist-badge'><i></i>You · B+</span></div>"
+        + "<div class='exam-histo'>"
+        + "<div><span class='exam-col'><i style='height:20%'><em class='exam-val'>2</em></i></span><span class='exam-tick'>F</span></div>"
+        + "<div><span class='exam-col'><i style='height:38%'><em class='exam-val'>4</em></i></span><span class='exam-tick'>D</span></div>"
+        + "<div><span class='exam-col'><i style='height:64%'><em class='exam-val'>7</em></i></span><span class='exam-tick'>C</span></div>"
+        + "<div><span class='exam-col'><i style='height:100%'><em class='exam-val'>11</em></i></span><span class='exam-tick'>B</span></div>"
+        + "<div class='is-you'><span class='exam-col'><i style='height:74%'><em class='exam-val is-tag'>You · 8</em></i></span><span class='exam-tick'>B+</span></div>"
+        + "<div><span class='exam-col'><i style='height:56%'><em class='exam-val'>6</em></i></span><span class='exam-tick'>A−</span></div>"
+        + "<div><span class='exam-col'><i style='height:28%'><em class='exam-val'>3</em></i></span><span class='exam-tick'>A</span></div>"
+        + "</div></section>"
+        + "<section class='card exam-record-card'><div class='exam-card-top'><h2>Record</h2><span class='exam-record-meta'>Gradebook</span></div>"
+        + "<dl class='exam-record-list'><div><dt>Attempts used</dt><dd>2 of 2</dd></div><div><dt>Best attempt</dt><dd>88 / 100</dd></div><div><dt>Submitted</dt><dd>Nov 5 · 13:52</dd></div><div><dt>Weight applied</dt><dd>5%</dd></div></dl>"
+        + "<p class='exam-sync-note'><svg viewBox='0 0 20 20' width='15' height='15' aria-hidden='true'><circle cx='10' cy='10' r='8' fill='none' stroke='currentColor' stroke-width='1.7'/><path d='M6.8 10.2l2.1 2.1 4.4-4.6' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Score already synced to Grades and mirrored into Assignments &amp; exams.</span></p></section>"
         + "</div></div>";
       document.getElementById("exam-result-back").addEventListener("click", function () { showExam("list"); renderCards(); });
     }
@@ -899,10 +908,19 @@
         + "<div class='exam-breakdown'><div class='exam-bar'><p><span>Section A · single choice</span><b>36 / 40</b></p><div class='exam-track'><i style='width:90%'></i></div></div>"
         + "<div class='exam-bar'><p><span>Section B · short answer</span><b>52 / 60</b></p><div class='exam-track'><i style='width:87%'></i></div></div>"
         + "<p class='exam-note'>Attempt closed · your answers are locked. Appeal window closes Dec 3.</p></div></section>"
-        + "<section class='card exam-dist'><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p>"
-        + "<div class='exam-histo'><div><span class='exam-col'><i style='height:34%'></i></span><span>F</span></div><div><span class='exam-col'><i style='height:52%'></i></span><span>D</span></div><div><span class='exam-col'><i style='height:74%'></i></span><span>C</span></div><div><span class='exam-col'><i style='height:96%'></i></span><span>B</span></div><div class='is-you'><span class='exam-col'><i style='height:66%'></i></span><span>You · B+</span></div><div><span class='exam-col'><i style='height:44%'></i></span><span>A−</span></div><div><span class='exam-col'><i style='height:24%'></i></span><span>A</span></div></div></section>"
-        + "<section class='card exam-record-card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>1 of 1</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 26 · 15:14</strong></div><div><span>Weight applied</span><strong>25%</strong></div></div>"
-        + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p></section>"
+        + "<section class='card exam-dist'><div class='exam-card-top'><div><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p></div><span class='exam-dist-badge'><i></i>You · B+</span></div>"
+        + "<div class='exam-histo'>"
+        + "<div><span class='exam-col'><i style='height:27%'><em class='exam-val'>3</em></i></span><span class='exam-tick'>F</span></div>"
+        + "<div><span class='exam-col'><i style='height:45%'><em class='exam-val'>5</em></i></span><span class='exam-tick'>D</span></div>"
+        + "<div><span class='exam-col'><i style='height:73%'><em class='exam-val'>8</em></i></span><span class='exam-tick'>C</span></div>"
+        + "<div><span class='exam-col'><i style='height:100%'><em class='exam-val'>11</em></i></span><span class='exam-tick'>B</span></div>"
+        + "<div class='is-you'><span class='exam-col'><i style='height:64%'><em class='exam-val is-tag'>You · 7</em></i></span><span class='exam-tick'>B+</span></div>"
+        + "<div><span class='exam-col'><i style='height:45%'><em class='exam-val'>5</em></i></span><span class='exam-tick'>A−</span></div>"
+        + "<div><span class='exam-col'><i style='height:18%'><em class='exam-val'>2</em></i></span><span class='exam-tick'>A</span></div>"
+        + "</div></section>"
+        + "<section class='card exam-record-card'><div class='exam-card-top'><h2>Record</h2><span class='exam-record-meta'>Gradebook</span></div>"
+        + "<dl class='exam-record-list'><div><dt>Attempts used</dt><dd>1 of 1</dd></div><div><dt>Best attempt</dt><dd>88 / 100</dd></div><div><dt>Submitted</dt><dd>Nov 26 · 15:14</dd></div><div><dt>Weight applied</dt><dd>25%</dd></div></dl>"
+        + "<p class='exam-sync-note'><svg viewBox='0 0 20 20' width='15' height='15' aria-hidden='true'><circle cx='10' cy='10' r='8' fill='none' stroke='currentColor' stroke-width='1.7'/><path d='M6.8 10.2l2.1 2.1 4.4-4.6' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Score already synced to Grades and mirrored into Assignments &amp; exams.</span></p></section>"
         + "</div></div>";
       var issueStoreKey = "neoschool-exam-issues";
       var issueEntryKey = course.id + "|midterm|" + (sessionStorage.getItem("neoschool-session") || "");

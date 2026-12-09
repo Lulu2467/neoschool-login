@@ -3090,7 +3090,7 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-receipt .meta { margin: 0; }
 .exam-result-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
   gap: 16px;
   align-items: stretch;
   margin-top: 20px;
@@ -3111,12 +3111,85 @@ a.session-row { text-decoration: none; color: inherit; }
 .board #exam-graded .exam-breakdown .exam-note { max-width: none; margin-top: 14px; }
 #exam-graded .exam-dist,
 #exam-graded .exam-record-card { display: flex; flex-direction: column; padding: 24px 26px; }
-#exam-graded .exam-dist h2,
-#exam-graded .exam-record-card h2 { margin: 0; }
-.board #exam-graded .exam-dist .meta { max-width: none; margin: 4px 0 0; }
-#exam-graded .exam-dist .exam-histo { margin-top: auto; padding-top: 22px; }
-#exam-graded .exam-record-card .exam-record { margin-top: 18px; gap: 18px 24px; }
-.board #exam-graded .exam-record-card .exam-note { max-width: none; margin-top: auto; padding-top: 16px; border-top: 1px solid #f0f2f5; text-align: left; }
+#exam-graded .exam-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+#exam-graded .exam-card-top h2 { margin: 0; font-size: 16px; line-height: 1.3; }
+.board #exam-graded .exam-dist .meta { max-width: none; margin: 4px 0 0; font-size: 13px; }
+.exam-dist-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #ebf3f7;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.exam-dist-badge i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.exam-record-meta {
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 21px;
+}
+.exam-record-list {
+  display: flex;
+  flex-direction: column;
+  margin: 14px 0 0;
+}
+.exam-record-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+.exam-record-list > div:last-child { border-bottom: 0; }
+.exam-record-list dt {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+.exam-record-list dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.board #exam-graded .exam-sync-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: none;
+  margin: auto 0 0;
+  padding: 11px 13px;
+  border: 1px solid #eef1f4;
+  border-radius: 10px;
+  background: #f8f9fa;
+  color: var(--secondary);
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.exam-sync-note svg { flex: none; margin-top: 1px; color: #1a7f37; }
+#exam-graded .exam-dist .exam-histo { margin-top: auto; }
 .exam-stack { display: flex; flex-direction: column; gap: 16px; }
 .exam-receipt-grid {
   display: grid;
@@ -3182,13 +3255,95 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-record { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 8px; }
 .exam-record span { display: block; color: var(--secondary); font-size: 12px; font-weight: 600; }
 .exam-record strong { display: block; margin-top: 4px; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.exam-histo { display: flex; align-items: flex-end; gap: 12px; margin-top: 16px; }
-.exam-histo > div { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
-.exam-col { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 108px; }
-.exam-col i { display: block; width: min(32px, 100%); border-radius: 6px; background: #e7e8ea; }
-.exam-histo .is-you i { background: var(--accent); }
-.exam-histo .is-you > span:last-child { color: var(--accent); }
-.exam-histo > div > span:last-child { color: var(--secondary); font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center; white-space: nowrap; }
+.exam-histo {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 30px;
+}
+.exam-histo::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  right: 0;
+  left: 0;
+  height: 124px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom, #f0f2f5 1px, transparent 1px),
+    linear-gradient(to bottom, #f0f2f5 1px, transparent 1px);
+  background-size: 100% 1px;
+  background-position: 0 0, 0 50%;
+  background-repeat: no-repeat;
+}
+.exam-histo > div {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.exam-col {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 124px;
+  border-bottom: 1px solid #e6ecf1;
+}
+.exam-col i {
+  position: relative;
+  display: block;
+  width: min(36px, 76%);
+  border-radius: 6px 6px 2px 2px;
+  background: #e7e8ea;
+  transition: background-color 150ms ease;
+}
+.exam-val {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--secondary);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+.exam-val.is-tag {
+  bottom: calc(100% + 8px);
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #ebf3f7;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 650;
+}
+.exam-histo > div:hover .exam-col i { background: #d5dbe2; }
+.exam-histo > div:hover .exam-val { color: var(--ink); }
+.exam-histo .is-you .exam-col i,
+.exam-histo .is-you:hover .exam-col i { background: var(--accent); }
+.exam-histo .is-you:hover .exam-val.is-tag { color: var(--accent); }
+.exam-tick {
+  margin-top: 10px;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+.exam-histo .is-you .exam-tick { color: var(--accent); font-weight: 650; }
 .exam-back { margin-bottom: 14px; }
 .back-btn { align-self: flex-start; justify-self: start; margin-bottom: 14px; }
 .narrow-stack > .back-btn { margin-bottom: 0; }
