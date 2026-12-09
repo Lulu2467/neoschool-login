@@ -819,18 +819,15 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 12px;
   margin: 0 0 16px;
 }
 .filter-tools {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
-  flex: 0 1 324px;
-  min-width: 240px;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
 }
 .filter-bar .filter-search {
   position: relative;
