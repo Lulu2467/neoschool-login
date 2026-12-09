@@ -1578,9 +1578,9 @@ button.tieba-plus:hover { background: #e7e8ea; color: var(--ink); }
 .ghost:hover { background: #e7eef3; color: var(--ink); }
 .filters { display: flex; gap: 6px; margin: 12px 0; }
 .filters button {
-  height: 32px;
+  height: 36px;
   border: 1px solid #e2e8ee;
-  border-radius: 999px;
+  border-radius: 9px;
   background: #ffffff;
   color: var(--muted);
   padding: 0 12px;
@@ -1589,8 +1589,8 @@ button.tieba-plus:hover { background: #e7e8ea; color: var(--ink); }
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
 .filters button:hover { background: #f8fafc; border-color: #d5dee6; color: var(--ink); }
-.filters button[aria-pressed="true"],
-.filters button[aria-pressed="true"]:hover { background: #e7f3f7; border-color: #d3e4ec; color: var(--accent); font-weight: 600; }
+.filters button[aria-pressed="true"] { background: #e7f3f7; border-color: #d3e4ec; color: var(--accent); font-weight: 600; }
+.filters button[aria-pressed="true"]:hover { background: #deedf3; border-color: #c5dce7; color: var(--accent); }
 .thread-tools { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
 .search, textarea, input[type="text"], input[type="password"], input[type="search"], input:not([type]) {
   width: 100%;
@@ -2844,12 +2844,12 @@ body.course .bar-title {
 .board .sub-nav a {
   display: inline-flex;
   align-items: center;
-  height: 32px;
+  height: 36px;
   padding: 0 12px;
-  border: 1px solid #e6ecf1;
-  border-radius: 999px;
+  border: 1px solid #e2e8ee;
+  border-radius: 9px;
   background: #ffffff;
-  color: var(--secondary);
+  color: var(--muted);
   font-size: 13px;
   font-weight: 550;
   text-decoration: none;
@@ -2858,14 +2858,14 @@ body.course .bar-title {
 .board .sub-nav button:hover,
 .board .sub-nav a:hover { background: #f8fafc; border-color: #d5dee6; color: var(--ink); }
 .board .sub-nav button[aria-pressed="true"],
-.board .sub-nav a[aria-current="page"],
-.board .sub-nav button[aria-pressed="true"]:hover,
-.board .sub-nav a[aria-current="page"]:hover {
+.board .sub-nav a[aria-current="page"] {
   background: #e7f3f7;
   border-color: #d3e4ec;
   color: var(--accent);
   font-weight: 600;
 }
+.board .sub-nav button[aria-pressed="true"]:hover,
+.board .sub-nav a[aria-current="page"]:hover { background: #deedf3; border-color: #c5dce7; color: var(--accent); }
 .tabs .tab-badge {
   display: inline;
   min-width: 0;
@@ -2925,10 +2925,10 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-home, #exam-cards { overflow-anchor: none; }
 .exam-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
 .exam-filters button {
-  height: 32px;
+  height: 36px;
   padding: 0 12px;
   border: 1px solid #e2e8ee;
-  border-radius: 999px;
+  border-radius: 9px;
   background: #ffffff;
   color: var(--muted);
   font-size: 13px;
@@ -2936,8 +2936,8 @@ a.session-row { text-decoration: none; color: inherit; }
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
 .exam-filters button:hover { background: #f8fafc; border-color: #d5dee6; color: var(--ink); }
-.exam-filters button[aria-pressed="true"],
-.exam-filters button[aria-pressed="true"]:hover { background: #e7f3f7; border-color: #d3e4ec; color: var(--accent); font-weight: 600; }
+.exam-filters button[aria-pressed="true"] { background: #e7f3f7; border-color: #d3e4ec; color: var(--accent); font-weight: 600; }
+.exam-filters button[aria-pressed="true"]:hover { background: #deedf3; border-color: #c5dce7; color: var(--accent); }
 .exam-filters button[aria-pressed="true"] span { color: var(--accent); opacity: .8; }
 .exam-filters button span { margin-left: 5px; }
 .exam-schedule { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 22px 0 12px; }
