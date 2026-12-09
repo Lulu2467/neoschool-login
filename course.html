@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=169">
+<link rel="stylesheet" href="app.css?v=170">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -267,7 +267,7 @@
     var nextLine = machine
       ? "Next class starts Oct 1, 2026, 20:36 (Asia/Shanghai)."
       : "Check the Content tab for class materials and recordings.";
-    panel.innerHTML = '<h1>Course Live</h1><section class="card"><h2>Classrooms</h2><div id="rooms"></div><div class="live-actions"><button class="live-btn" type="button" id="choose-room">Choose a classroom</button><a class="live-link" href="https://www.neoschool.com/login#/home" target="_blank" rel="noopener">Open course portal in a new tab</a></div></section><section class="card"><h2>No live class right now</h2><p></p><p><a class="live-btn" href="' + portal + '">View course Content</a></p></section>';
+    panel.innerHTML = '<h1>Course Live</h1><section class="card"><h2>Classrooms</h2><div id="rooms"></div><div class="live-actions"><button class="live-btn" type="button" id="choose-room">Choose a classroom</button></div></section><section class="card"><h2>No live class right now</h2><p></p><p><a class="live-btn" href="' + portal + '">View course Content</a></p></section>';
     panel.querySelector(".card + .card p").textContent = nextLine;
     var rooms = document.getElementById("rooms");
     if (!live.length) {

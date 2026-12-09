@@ -1560,8 +1560,6 @@ button.tieba-plus:hover { background: #e7e8ea; color: var(--ink); }
 .live-btn:hover { background: #f4f5f6; border-color: #c9d2db; color: var(--ink); }
 .live-btn:active { background: #eceef0; }
 .live-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
-.live-link { color: var(--accent); font-size: 14px; font-weight: 550; text-decoration: none; }
-.live-link:hover { text-decoration: underline; }
 .ghost {
   display: inline-flex;
   align-items: center;
