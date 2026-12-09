@@ -864,21 +864,18 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   border-radius: 50%;
   background: var(--accent);
 }
-.board .stage-chip[aria-pressed="true"] {
-  background: #e7f3f7;
-  border-color: #d3e4ec;
-  color: var(--accent);
+.board .stage-chip[aria-pressed="true"],
+.board .stage-chip[aria-pressed="true"]:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
   font-weight: 600;
 }
-.board .stage-chip[aria-pressed="true"]:hover {
-  background: #deedf3;
-  border-color: #c5dce7;
-  color: var(--accent);
-}
 .board .stage-chip[aria-pressed="true"] .stage-range {
-  color: var(--accent);
-  opacity: .8;
+  color: #ffffff;
+  opacity: .7;
 }
+.board .stage-chip[aria-pressed="true"] .stage-dot { background: #ffffff; }
 .filter-tools {
   display: flex;
   align-items: center;
