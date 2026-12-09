@@ -10,7 +10,8 @@
   --danger: #d93025;
   --font: Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
 html { color-scheme: light; }
 body {
   display: flow-root;
@@ -1296,20 +1297,6 @@ dialog .pick { margin-top: 6px; }
   flex: 1;
   min-height: 0;
   overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #c5cdd4 transparent;
-}
-.board .threads::-webkit-scrollbar { width: 10px; }
-.board .threads::-webkit-scrollbar-track { background: transparent; }
-.board .threads::-webkit-scrollbar-thumb {
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background: #c5cdd4;
-  background-clip: padding-box;
-}
-.board .threads::-webkit-scrollbar-thumb:hover {
-  background: #9aa3ad;
-  background-clip: padding-box;
 }
 .board .threads button {
   display: flex;
@@ -2010,6 +1997,7 @@ body.home .upcoming .meta { margin: 3px 0 0; font-size: 13px; }
     0 0 0 1px rgba(15, 23, 42, .08);
 }
 .roland-launch img, .roland-top img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block; }
+body.asking { overflow: hidden; }
 body.asking .roland-launch { visibility: hidden; }
 .roland[hidden] { display: none; }
 .roland {
@@ -3188,7 +3176,6 @@ body.is-exam-lock #exam-run:not([hidden]) {
   align-items: center;
   justify-content: flex-start;
   overflow: auto;
-  scrollbar-gutter: stable;
   background: #fff;
   padding: clamp(40px, 12vh, 120px) 32px 40px;
 }
