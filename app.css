@@ -954,25 +954,36 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   font-size: 12px;
   font-weight: 650;
 }
-.filter-opts { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -10px; }
+.filter-opts {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 3px;
+  border: 1px solid #e6ecf1;
+  border-radius: 10px;
+  background: #f4f5f6;
+}
 .filter-opt {
   display: inline-flex;
   align-items: center;
+  flex: none;
   gap: 5px;
-  height: 30px;
-  padding: 0 10px;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
   background: transparent;
-  color: var(--ink);
+  color: var(--secondary);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 550;
   white-space: nowrap;
   cursor: pointer;
-  transition: background .12s ease, color .12s ease;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
 }
-.filter-opt:hover { background: #f4f5f6; }
+.filter-opt:hover { color: var(--ink); }
 .filter-opt .opt-count {
   color: var(--secondary);
   font-size: 12px;
@@ -980,20 +991,13 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
   font-variant-numeric: tabular-nums;
 }
 .filter-opt[aria-pressed="true"] {
-  background: #f4f5f6;
-  border-color: #d5dde5;
+  background: #ffffff;
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(9, 9, 11, .05), 0 1px 2px rgba(9, 9, 11, .06);
 }
-.filter-opt[aria-pressed="true"] .opt-count { color: var(--secondary); }
-.filter-opt[aria-pressed="true"]::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  background: currentColor;
-  -webkit-mask: center / 12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3 4.9 8.7 9.6 3.6' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  mask: center / 12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3 4.9 8.7 9.6 3.6' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
+.filter-opt[aria-pressed="true"]:hover { background: #ffffff; color: var(--ink); }
+.filter-opt[aria-pressed="true"] .opt-count { color: var(--secondary); font-weight: 550; }
 .board .group-card {
   margin-top: 16px;
   background: #ffffff;
