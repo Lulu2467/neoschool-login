@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=190">
+<link rel="stylesheet" href="app.css?v=193">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -652,14 +652,14 @@
         + "<div id='exam-graded'>"
         + "<div class='head'><div><h1>Quiz 3 — Phase Diagrams · Result</h1><p>Session 5 · Released Nov 5, 2026 · posted to Grades as the 5% assessment component.</p></div><div class='exam-pills'><span class='exam-pill submitted'>Graded</span><span class='exam-pill submitted'>Posted to Grades</span></div></div>"
         + "<div class='exam-result-grid'>"
-        + "<section class='card'><div class='exam-score'><div><p class='exam-score-num'>88<span> / 100</span></p><div class='exam-pills'><span class='exam-pill is-open'>B+ · 3.3</span><span class='exam-pill neutral'>17.6 / 20 pts</span><span class='exam-pill neutral'>Top 28% of 41 submissions</span></div></div></div>"
-        + "<div class='exam-bar'><p><span>Part 1 · Phase boundaries</span><b>10 / 10</b></p><div class='exam-track'><i style='width:100%'></i></div></div>"
+        + "<section class='card exam-score-card'><div class='exam-score'><div><p class='exam-score-num'>88<span> / 100</span></p><div class='exam-pills'><span class='exam-pill is-open'>B+ · 3.3</span><span class='exam-pill neutral'>17.6 / 20 pts</span><span class='exam-pill neutral'>Top 28% of 41 submissions</span></div></div></div>"
+        + "<div class='exam-breakdown'><div class='exam-bar'><p><span>Part 1 · Phase boundaries</span><b>10 / 10</b></p><div class='exam-track'><i style='width:100%'></i></div></div>"
         + "<div class='exam-bar'><p><span>Part 2 · Lever rule &amp; cooling curves</span><b>7.6 / 10</b></p><div class='exam-track'><i style='width:76%'></i></div></div>"
-        + "<p class='exam-note'>Higher score of 2 attempts kept. Posted to Grades on Nov 5.</p></section>"
-        + "<section class='card exam-record-card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>2 of 2</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 5 · 13:52</strong></div><div><span>Weight applied</span><strong>5%</strong></div></div>"
-        + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p></section>"
+        + "<p class='exam-note'>Higher score of 2 attempts kept. Posted to Grades on Nov 5.</p></div></section>"
         + "<section class='card exam-dist'><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p>"
         + "<div class='exam-histo'><div><span class='exam-col'><i style='height:26%'></i></span><span>F</span></div><div><span class='exam-col'><i style='height:44%'></i></span><span>D</span></div><div><span class='exam-col'><i style='height:68%'></i></span><span>C</span></div><div><span class='exam-col'><i style='height:92%'></i></span><span>B</span></div><div class='is-you'><span class='exam-col'><i style='height:72%'></i></span><span>You · B+</span></div><div><span class='exam-col'><i style='height:54%'></i></span><span>A−</span></div><div><span class='exam-col'><i style='height:30%'></i></span><span>A</span></div></div></section>"
+        + "<section class='card exam-record-card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>2 of 2</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 5 · 13:52</strong></div><div><span>Weight applied</span><strong>5%</strong></div></div>"
+        + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p></section>"
         + "</div></div>";
       document.getElementById("exam-result-back").addEventListener("click", function () { showExam("list"); renderCards(); });
     }
@@ -895,14 +895,14 @@
         + "<div id='exam-graded' hidden>"
         + "<div class='head'><div><h1>Midterm Exam — Phase 2 · Result</h1><p>Session 6 · Released Nov 29, 2026 · manual review completed · posted to Grades as the 25% assessment component.</p></div><div class='exam-pills'><span class='exam-pill submitted'>Graded</span><span class='exam-pill submitted'>Posted to Grades</span></div></div>"
         + "<div class='exam-result-grid'>"
-        + "<section class='card'><div class='exam-score'><div><p class='exam-score-num'>88<span> / 100</span></p><div class='exam-pills'><span class='exam-pill is-open'>B+ · 3.3</span><span class='exam-pill neutral'>Top 24% of 41 submissions</span><span class='exam-pill neutral'>Above class median 81</span></div></div></div>"
-        + "<div class='exam-bar'><p><span>Section A · single choice</span><b>36 / 40</b></p><div class='exam-track'><i style='width:90%'></i></div></div>"
+        + "<section class='card exam-score-card'><div class='exam-score'><div><p class='exam-score-num'>88<span> / 100</span></p><div class='exam-pills'><span class='exam-pill is-open'>B+ · 3.3</span><span class='exam-pill neutral'>Top 24% of 41 submissions</span><span class='exam-pill neutral'>Above class median 81</span></div></div></div>"
+        + "<div class='exam-breakdown'><div class='exam-bar'><p><span>Section A · single choice</span><b>36 / 40</b></p><div class='exam-track'><i style='width:90%'></i></div></div>"
         + "<div class='exam-bar'><p><span>Section B · short answer</span><b>52 / 60</b></p><div class='exam-track'><i style='width:87%'></i></div></div>"
-        + "<p class='exam-note'>Attempt closed · your answers are locked. Appeal window closes Dec 3.</p></section>"
-        + "<section class='card exam-record-card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>1 of 1</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 26 · 15:14</strong></div><div><span>Weight applied</span><strong>25%</strong></div></div>"
-        + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p></section>"
+        + "<p class='exam-note'>Attempt closed · your answers are locked. Appeal window closes Dec 3.</p></div></section>"
         + "<section class='card exam-dist'><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p>"
         + "<div class='exam-histo'><div><span class='exam-col'><i style='height:34%'></i></span><span>F</span></div><div><span class='exam-col'><i style='height:52%'></i></span><span>D</span></div><div><span class='exam-col'><i style='height:74%'></i></span><span>C</span></div><div><span class='exam-col'><i style='height:96%'></i></span><span>B</span></div><div class='is-you'><span class='exam-col'><i style='height:66%'></i></span><span>You · B+</span></div><div><span class='exam-col'><i style='height:44%'></i></span><span>A−</span></div><div><span class='exam-col'><i style='height:24%'></i></span><span>A</span></div></div></section>"
+        + "<section class='card exam-record-card'><h2>Record</h2><div class='exam-record'><div><span>Attempts used</span><strong>1 of 1</strong></div><div><span>Best attempt</span><strong>88 / 100</strong></div><div><span>Submitted</span><strong>Nov 26 · 15:14</strong></div><div><span>Weight applied</span><strong>25%</strong></div></div>"
+        + "<p class='exam-note'>Score already synced to Grades and mirrored into Assignments &amp; exams.</p></section>"
         + "</div></div>";
       var issueStoreKey = "neoschool-exam-issues";
       var issueEntryKey = course.id + "|midterm|" + (sessionStorage.getItem("neoschool-session") || "");

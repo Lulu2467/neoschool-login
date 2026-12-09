@@ -3090,13 +3090,33 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-receipt .meta { margin: 0; }
 .exam-result-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(260px, .72fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
   gap: 16px;
   align-items: stretch;
-  margin-top: 16px;
+  margin-top: 20px;
 }
-#exam-graded .exam-record-card { display: flex; flex-direction: column; }
-#exam-graded .exam-record-card .exam-note { margin-top: auto; padding-top: 16px; text-align: left; }
+#exam-graded .exam-score-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: 24px 36px;
+  align-items: center;
+  padding: 26px 28px;
+}
+#exam-graded .exam-breakdown {
+  min-width: 0;
+  padding-left: 36px;
+  border-left: 1px solid #e6ecf1;
+}
+.board #exam-graded .exam-breakdown .exam-note { max-width: none; margin-top: 14px; }
+#exam-graded .exam-dist,
+#exam-graded .exam-record-card { display: flex; flex-direction: column; padding: 24px 26px; }
+#exam-graded .exam-dist h2,
+#exam-graded .exam-record-card h2 { margin: 0; }
+.board #exam-graded .exam-dist .meta { max-width: none; margin: 4px 0 0; }
+#exam-graded .exam-dist .exam-histo { margin-top: auto; padding-top: 22px; }
+#exam-graded .exam-record-card .exam-record { margin-top: 18px; gap: 18px 24px; }
+.board #exam-graded .exam-record-card .exam-note { max-width: none; margin-top: auto; padding-top: 16px; border-top: 1px solid #f0f2f5; text-align: left; }
 .exam-stack { display: flex; flex-direction: column; gap: 16px; }
 .exam-receipt-grid {
   display: grid;
@@ -3142,9 +3162,10 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-wait em { color: var(--secondary); font-style: normal; font-size: 13px; white-space: nowrap; transition: color .15s ease; }
 .exam-issue-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
 .exam-issue-body { margin: 8px 0 16px; color: var(--muted); font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
-.exam-bar + .exam-bar { margin-top: 14px; }
-.exam-bar p { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 6px; font-size: 13px; }
-.exam-bar p b { font-weight: 650; }
+.exam-bar + .exam-bar { margin-top: 16px; }
+.board .card .exam-bar p,
+.exam-bar p { display: flex; justify-content: space-between; gap: 12px; max-width: none; margin: 0 0 8px; font-size: 13px; }
+.exam-bar p b { font-weight: 650; font-variant-numeric: tabular-nums; }
 .exam-track { height: 8px; overflow: hidden; border-radius: 999px; background: #f3f4f6; }
 .exam-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .exam-stack button.open,
@@ -3155,15 +3176,15 @@ a.session-row { text-decoration: none; color: inherit; }
 .exam-score { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .exam-score .exam-pills { margin-top: 14px; }
 .exam-score + .exam-bar { margin-top: 22px; }
-.board .card .exam-score-num { margin: 0; color: var(--ink); font-size: 48px; font-weight: 650; letter-spacing: -0.03em; line-height: 1; }
+.board .card .exam-score-num { margin: 0; color: var(--ink); font-size: 52px; font-weight: 650; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
 .board .card .exam-score-num span { color: var(--secondary); font-size: 20px; font-weight: 550; letter-spacing: 0; }
 #exam-graded .exam-record + .ghost { margin-top: 18px; }
 .exam-record { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 8px; }
 .exam-record span { display: block; color: var(--secondary); font-size: 12px; font-weight: 600; }
-.exam-record strong { display: block; margin-top: 4px; font-size: 16px; font-weight: 650; }
-.exam-histo { display: flex; align-items: flex-end; gap: 10px; margin-top: 16px; }
+.exam-record strong { display: block; margin-top: 4px; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.exam-histo { display: flex; align-items: flex-end; gap: 12px; margin-top: 16px; }
 .exam-histo > div { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
-.exam-col { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 96px; }
+.exam-col { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 108px; }
 .exam-col i { display: block; width: min(32px, 100%); border-radius: 6px; background: #e7e8ea; }
 .exam-histo .is-you i { background: var(--accent); }
 .exam-histo .is-you > span:last-child { color: var(--accent); }
@@ -3383,6 +3404,8 @@ body.course .panel .exam-brief > .card { display: flex; flex-direction: column; 
   .exam-card-head { flex-direction: column; gap: 12px; }
   .exam-card-head .exam-pills { max-width: none; justify-content: flex-start; }
   .exam-result-grid, .exam-receipt-grid { grid-template-columns: 1fr; }
+  #exam-graded .exam-score-card { grid-template-columns: 1fr; padding: 22px; }
+  #exam-graded .exam-breakdown { padding-left: 0; padding-top: 20px; border-left: 0; border-top: 1px solid #e6ecf1; }
   .exam-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
   .exam-stat:nth-child(2)::after { display: none; }
   .course-list li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
