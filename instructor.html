@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instructor Workspace · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=174">
+<link rel="stylesheet" href="app.css?v=175">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -73,9 +73,9 @@
       </div>
     </section>
 
-    <h2 class="section-label">Recent Activity</h2>
-    <section class="card">
-      <p style="margin:0">No recent activity on this account.</p>
+    <section class="group-card">
+      <div class="group-head"><h2>Leave requests</h2><span class="group-count" id="leave-count"></span></div>
+      <div class="session-list" id="leave-list"></div>
     </section>
   </main>
 </div>
@@ -84,6 +84,7 @@
 if (guardTa()) {
   document.getElementById("team").textContent = "Teaching team: " + TA_TEAM;
   bindAccount();
+  renderLeaveList(document.getElementById("leave-list"), document.getElementById("leave-count"));
 }
 </script>
 </body>

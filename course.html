@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=174">
+<link rel="stylesheet" href="app.css?v=175">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -290,9 +290,11 @@
       row.querySelector(".meta").textContent = room.time.slice(0, 16) + " · Beijing time";
       row.querySelector("a").href = href;
       var leaveBtn = row.querySelector("button");
-      leaveBtn.dataset.leave = course.id + "|" + room.lecture;
+      leaveBtn.dataset.leave = course.id + "|" + room.lecture + "|" + (sessionStorage.getItem("neoschool-session") || "");
+      leaveBtn.dataset.lecture = room.lecture;
+      leaveBtn.dataset.when = room.time.slice(0, 16);
       leaveBtn.dataset.label = room.lecture + " · " + room.time.slice(0, 16);
-      if (leaves[leaveBtn.dataset.leave]) markLeave(leaveBtn);
+      if (leaves[leaveBtn.dataset.leave] || leaves[course.id + "|" + room.lecture]) markLeave(leaveBtn);
       rooms.appendChild(row);
     });
     var leaveDialog = document.getElementById("leave-dialog");
@@ -334,7 +336,16 @@
         leaveReason.focus();
         return;
       }
-      leaves[leaveFor.dataset.leave] = { reason: reason, at: new Date().toISOString() };
+      leaves[leaveFor.dataset.leave] = {
+        student: "张3",
+        email: sessionStorage.getItem("neoschool-session") || "",
+        courseId: course.id,
+        code: course.code,
+        lecture: leaveFor.dataset.lecture,
+        when: leaveFor.dataset.when,
+        reason: reason,
+        at: new Date().toISOString()
+      };
       try { localStorage.setItem(leaveStore, JSON.stringify(leaves)); } catch (error) {}
       markLeave(leaveFor);
       leaveFor = leaveFor.closest(".live-row").querySelector("a");

@@ -15,6 +15,92 @@ function taSignOut() {
   location.href = "faculty.html";
 }
 
+function readLeaves() {
+  var raw = {};
+  try { raw = JSON.parse(localStorage.getItem("neoschool-leave")) || {}; } catch (error) { raw = {}; }
+  return Object.keys(raw).map(function (key) {
+    var item = raw[key] || {};
+    var parts = key.split("|");
+    return {
+      courseId: item.courseId || parts[0] || "",
+      lecture: item.lecture || parts[1] || "Class",
+      email: item.email || (parts.length > 2 ? parts[2] : ""),
+      student: item.student || "Student",
+      code: item.code || "",
+      when: item.when || "",
+      reason: item.reason || "",
+      at: item.at || ""
+    };
+  }).filter(function (item) { return item.reason; }).sort(function (a, b) {
+    return a.at < b.at ? 1 : a.at > b.at ? -1 : 0;
+  });
+}
+
+function leaveStamp(iso) {
+  var date = new Date(iso);
+  if (isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Shanghai",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit"
+  }).format(date);
+}
+
+function renderLeaveList(list, count) {
+  var rows = readLeaves();
+  list.innerHTML = "";
+  if (count) count.textContent = rows.length ? rows.length + (rows.length === 1 ? " request" : " requests") : "";
+  if (!rows.length) {
+    var empty = document.createElement("p");
+    empty.className = "leave-empty";
+    empty.textContent = "No leave requests.";
+    list.appendChild(empty);
+    return;
+  }
+  rows.forEach(function (item) {
+    var row = document.createElement("div");
+    row.className = "session-row";
+    var main = document.createElement("div");
+    main.className = "session-main leave-main";
+    var line = document.createElement("div");
+    line.className = "leave-line";
+    var name = document.createElement("span");
+    name.className = "session-name";
+    name.textContent = item.student;
+    line.appendChild(name);
+    if (item.email) {
+      var email = document.createElement("span");
+      email.className = "session-note";
+      email.textContent = item.email;
+      line.appendChild(email);
+    }
+    if (item.code) {
+      var code = document.createElement("span");
+      code.className = "code-badge";
+      code.textContent = item.code;
+      line.appendChild(code);
+    }
+    var klass = document.createElement("span");
+    klass.className = "session-note";
+    klass.textContent = [item.lecture, item.when].filter(Boolean).join(" · ");
+    var reason = document.createElement("p");
+    reason.className = "leave-reason";
+    reason.textContent = item.reason;
+    main.appendChild(line);
+    main.appendChild(klass);
+    main.appendChild(reason);
+    row.appendChild(main);
+    var meta = document.createElement("span");
+    meta.className = "meta";
+    meta.textContent = leaveStamp(item.at);
+    row.appendChild(meta);
+    list.appendChild(row);
+  });
+}
+
 function bindAccount() {
   var button = document.getElementById("account");
   var menu = document.getElementById("account-menu");

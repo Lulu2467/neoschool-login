@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CO005811 · Instructor</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=174">
+<link rel="stylesheet" href="app.css?v=175">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -149,7 +149,12 @@ function live() {
     + "<div class='narrow-stack'>"
     + "  <div class='head' style='margin-bottom:0'><div><h1>Classrooms</h1><p>No ongoing or upcoming classroom is shown. Ended classes and recordings remain in Content.</p></div><a class='open small-btn' href='ta-tool.html?view=sessions'>Manage class activities</a></div>"
     + "  <section class='card'><h2>Pre-class cockpit</h2><p>Manage attendance, launch polls, and monitor slide sync across live class sessions.</p><div class='action-row'><a class='ghost' href='ta-tool.html?view=sessions'>Open session controls</a><a class='ghost' href='ta-course.html?tab=content'>View recorded sessions in Content</a></div></section>"
+    + "  <section class='group-card'>"
+    + "    <div class='group-head'><h2>Leave requests</h2><span class='group-count' id='leave-count'></span></div>"
+    + "    <div class='session-list' id='leave-list'></div>"
+    + "  </section>"
     + "</div>";
+  renderLeaveList(document.getElementById("leave-list"), document.getElementById("leave-count"));
 }
 
 function content() {
