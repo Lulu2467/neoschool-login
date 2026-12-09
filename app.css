@@ -1653,14 +1653,20 @@ body.course .card.notice p:not(.meta) ~ p:not(.meta) { display: none; }
 .notice-dialog header { align-items: flex-start; }
 .notice-dialog h2 { font-size: 18px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.35; }
 .notice-dialog .icon {
+  display: inline-grid;
+  place-items: center;
   flex: none;
   width: 32px;
   height: 32px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: var(--ink);
+  cursor: pointer;
 }
+.notice-dialog .icon:hover { background: #f4f5f6; }
+.notice-dialog .icon svg { display: block; }
 .notice-dialog #notice-body p { margin: 12px 0 0; font-size: 14px; line-height: 1.6; }
 .notice-dialog .meta { color: var(--secondary); font-size: 12px; }
 .badge { color: var(--danger); font-size: 12px; font-weight: 650; }
@@ -2049,13 +2055,20 @@ body.asking .roland-launch { visibility: hidden; }
   border-bottom: 1px solid #e6ecf1;
 }
 .roland-top .icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
   width: 36px;
   height: 36px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: var(--ink);
+  cursor: pointer;
 }
+.roland-top .icon:hover { background: #f4f5f6; }
+.roland-top .icon svg { display: block; }
 .roland-top img { width: 36px; height: 36px; border-radius: 50%; }
 .roland-top strong {
   flex: none;
