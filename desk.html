@@ -11,14 +11,14 @@
 <a class="skip" href="#desk">Skip to content</a>
 <header class="course-bar">
   <div class="course-bar-inner">
-    <a class="home" href="student.html">My Courses</a>
+    <a class="home" href="courses.html">My Courses</a>
     <span class="crumb" aria-hidden="true">/</span>
     <span class="bar-title" id="bar-title">Study Desk</span>
     <div class="account">
       <button type="button" id="account" class="avatar-btn" aria-expanded="false" aria-label="Account menu for 张3"><span class="avatar" aria-hidden="true">张</span></button>
       <div class="menu" id="account-menu" hidden>
         <p class="who"><span>Account</span><strong>张3</strong><span>Institution</span><strong>Symbion</strong></p>
-        <a href="student.html">Student workspace</a>
+        <a href="courses.html">Student workspace</a>
         <a href="settings.html#profile">Update profile</a>
         <a href="settings.html">Settings</a>
         <a href="desk.html?view=inbox">Message integrations</a>
@@ -110,7 +110,7 @@
 
   if (view === "overview") {
     root.innerHTML = ""
-      + "<a class='ghost back-btn' href='student.html' aria-label='Back to My Courses' title='Back to My Courses'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a><div class='head'><div><h1>My Progress</h1><p>CO005811 Student 3 · Symbion · 4 courses this term</p></div></div>"
+      + "<a class='ghost back-btn' href='courses.html' aria-label='Back to My Courses' title='Back to My Courses'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a><div class='head'><div><h1>My Progress</h1><p>CO005811 Student 3 · Symbion · 4 courses this term</p></div></div>"
       + "<div class='stats stats-4'>"
       + "  <div><span class='kicker'>Courses</span><strong>4</strong><span>Enrolled this term</span></div>"
       + "  <div><span class='kicker'>Graded</span><strong>0</strong><span>assignments graded</span></div>"
@@ -149,7 +149,7 @@
       + "<div class='head'><div><h1>Professor digital twins</h1><p>Choose your course and professor to view Q&amp;A. Q&amp;A availability depends on the selected course's materials and current preparation.</p></div><button class='ghost' type='button' id='refresh-prof'>Refresh professors and courses</button></div>"
       + "<div class='sub-nav' role='group' aria-label='Professor twin views'>"
       + "  <span class='code-badge' style='margin-right:4px'>Symbion</span>"
-      + "  <a href='student.html'>Courses</a>"
+      + "  <a href='courses.html'>Courses</a>"
       + "  <button type='button' aria-pressed='true' data-ptab='twins'>Digital twins</button>"
       + "  <button type='button' aria-pressed='false' data-ptab='messages'>Messages</button>"
       + "</div>"
@@ -410,7 +410,7 @@
   } else if (view === "inbox") {
     root.innerHTML = ""
       + "<div class='narrow-stack'>"
-      + "  <a class='ghost back-btn' href='student.html' aria-label='Back to My Courses' title='Back to My Courses'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a><div class='head' style='margin-bottom:0'><div><h1>Message integrations</h1><p>Connect email forwarding and Telegram. Course conversations stay in your course inbox.</p></div></div>"
+      + "  <a class='ghost back-btn' href='courses.html' aria-label='Back to My Courses' title='Back to My Courses'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a><div class='head' style='margin-bottom:0'><div><h1>Message integrations</h1><p>Connect email forwarding and Telegram. Course conversations stay in your course inbox.</p></div></div>"
       + "  <section class='card'>"
       + "    <h2>Set up email forwarding</h2>"
       + "    <p>Forward your primary inbox to the address below. We never see your credentials — only the messages you choose to forward.</p>"
@@ -433,7 +433,7 @@
     });
   } else if (view === "documents") {
     root.innerHTML = ""
-      + "<a class='ghost back-btn' href='student.html' aria-label='Back to My Courses' title='Back to My Courses'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a><div class='head'><div><h1>Drive</h1><p>Course materials, uploaded documents, connected cloud drives, and research libraries.</p></div></div>"
+      + "<a class='ghost back-btn' href='courses.html' aria-label='Back to My Courses' title='Back to My Courses'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a><div class='head'><div><h1>Drive</h1><p>Course materials, uploaded documents, connected cloud drives, and research libraries.</p></div></div>"
       + "<div class='content-toolbar'>"
       + "  <div class='sub-nav' style='margin:0' role='group' aria-label='Drive views'>"
       + "    <button type='button' aria-pressed='true' data-drv='files'>Files</button>"
@@ -447,7 +447,7 @@
       + "  <select class='select-field' aria-label='Sort files' style='width:auto;min-width:150px'><option value='name'>Sort: Name</option><option value='type'>Sort: Type</option><option value='updated'>Sort: Recently updated</option></select>"
       + "</div>"
       + "<div class='desk-grid' style='margin-top:16px'>"
-      + "  <section class='card'><h2>Courses</h2><p>Lectures, syllabus, quizzes by course</p><div class='action-row'><a class='ghost' href='student.html'>Browse courses →</a></div></section>"
+      + "  <section class='card'><h2>Courses</h2><p>Lectures, syllabus, quizzes by course</p><div class='action-row'><a class='ghost' href='courses.html'>Browse courses →</a></div></section>"
       + "  <section class='card'><h2>My files</h2><p>Your uploads and documents</p><p class='meta' style='margin-top:10px'>No personal uploads yet.</p></section>"
       + "  <section class='card'><h2>Connected drives</h2><p>Google Drive, OneDrive &amp; Dropbox</p><p class='meta' style='margin-top:10px'>No external drive connected.</p></section>"
       + "  <section class='card'><h2>Research</h2><p>Spaces &amp; libraries</p><div class='action-row'><a class='ghost' href='desk.html?view=research'>Open NeoScholar →</a></div></section>"
@@ -464,7 +464,7 @@
     ];
     root.innerHTML = ""
       + "<div class='narrow-stack'>"
-      + "  <a class='ghost back-btn' href='student.html' aria-label='Back to My Courses' title='Back to My Courses'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a><div class='head' style='margin-bottom:0'><div><h1>Search your Citta work</h1><p>Find prior chats, browser runs, delegated tasks, remembered preferences, messages, approved drafts, and research artifacts without asking the assistant to guess from memory.</p></div></div>"
+      + "  <a class='ghost back-btn' href='courses.html' aria-label='Back to My Courses' title='Back to My Courses'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a><div class='head' style='margin-bottom:0'><div><h1>Search your Citta work</h1><p>Find prior chats, browser runs, delegated tasks, remembered preferences, messages, approved drafts, and research artifacts without asking the assistant to guess from memory.</p></div></div>"
       + "  <section class='card'>"
       + "    <form id='history'>"
       + "      <div class='field-group' style='margin-top:0'>"
@@ -497,7 +497,7 @@
   } else if (view === "automation") {
     root.innerHTML = ""
       + "<div class='narrow-stack'>"
-      + "  <a class='ghost back-btn' href='student.html' aria-label='Back to My Courses' title='Back to My Courses'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a><div class='head' style='margin-bottom:0'><div><h1 id='auto-title'>Scheduled Citta tasks</h1><p id='auto-sub'>Schedule recurring agent work that drafts, reports, or prepares evidence. Publishing, sending, grading, enrollment, and external actions remain approval-gated.</p></div></div>"
+      + "  <a class='ghost back-btn' href='courses.html' aria-label='Back to My Courses' title='Back to My Courses'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a><div class='head' style='margin-bottom:0'><div><h1 id='auto-title'>Scheduled Citta tasks</h1><p id='auto-sub'>Schedule recurring agent work that drafts, reports, or prepares evidence. Publishing, sending, grading, enrollment, and external actions remain approval-gated.</p></div></div>"
       + "  <div class='sub-nav' role='group' aria-label='Automation views'><button type='button' aria-pressed='true' data-auto='schedules'>Schedules</button><button type='button' aria-pressed='false' data-auto='work'>Agent Work</button></div>"
       + "  <section class='card' data-auto-pane='work' hidden><h2>Select a run</h2><p>No agent work yet. Manual delegated tasks and scheduled-task runs appear here once they are recorded. Choose an agent work item to inspect its steps, spend, artifacts, and approval boundary.</p></section>"
       + "  <div class='desk-grid' data-auto-pane='schedules'>"
@@ -530,7 +530,7 @@
       document.getElementById("del-msg").textContent = "Delegated task preview stays local on this copy.";
     });
   } else {
-    location.replace("student.html");
+    location.replace("courses.html");
   }
 })();
 </script>
