@@ -547,16 +547,14 @@
       });
       var cards = [
         { state: "open", tone: "is-open", kicker: ["Exam · Midterm", "Session 6"], title: "Midterm Exam — Phase 2: Structure & Properties", copy: "Covers Sessions 1–6. Closed book, single attempt. Section A 8 single-choice items, Section B 4 short answers.", pills: [["open", "Open now", false], ["urgent", "26 min left", false]], fields: [["Exam window", "Nov 26 · 14:00 – 16:00 (UTC+8)"], ["Duration", "90 min"], ["Points", "100"], ["Weight", "25% of final grade"], ["Attempts", "1 of 1", true]], links: [{ text: "Linked to" }, { text: "Session 6 · Lecture 6", ref: true }, { text: "Announcement “Midterm seating list”", ref: true }, { text: "Posts to Grades", ref: true }], actions: [
-          { label: "Check in & start", kind: "primary", run: function () { renderDetail(); showExam("detail"); } },
-          { label: "Request accommodation", kind: "quiet", run: function () { showToast("Support request is a placeholder."); } }
+          { label: "Check in & start", kind: "primary", run: function () { renderDetail(); showExam("detail"); } }
         ] },
         { state: "upcoming", tone: "", kicker: ["Exam · Final", "Cumulative"], title: "Final Exam — Comprehensive", copy: "Cumulative across Sessions 1–12, with emphasis on Phase 2. Closed book, one attempt, identity check at the door.", pills: [["upcoming", "Upcoming", true], ["upcoming", "Opens in 22 days", false]], fields: [["Exam window", "Dec 18 · 09:00 – 12:00 (UTC+8)"], ["Duration", "120 min"], ["Points", "120"], ["Weight", "40% of final grade"], ["Attempts", "1 of 1", true]], links: [{ text: "Seat & rules publish on" }, { text: "Dec 11 announcement", ref: true }, { text: "review in" }, { text: "Course materials", ref: true }], actions: [
           { label: "View details", kind: "", run: function () { showToast("Final exam details open once the window is published (prototype)."); } }
         ] },
         { state: "completed", tone: "resolved", kicker: ["Exam · Quiz 3", "Session 5"], title: "Quiz 3 — Phase Diagrams", copy: "In-class quiz released during Lecture 5. Two attempts allowed; the higher score counts.", pills: [["submitted", "Completed", false], ["submitted", "Graded · 88 / 100", false]], fields: [["Exam window", "Nov 5 · 13:30 – 13:55 (UTC+8)"], ["Duration", "25 min"], ["Points", "20"], ["Weight", "5% of final grade"], ["Attempts", "2 of 2 used", true]], links: [{ text: "Score posted to" }, { text: "Grades · 5% component", ref: true }, { text: "Assignments & exams record", ref: true }], actions: [
           { label: "View result", kind: "primary", run: function () { showToast("Quiz 3 result is archived in Grades (prototype)."); } },
-          { label: "Review answers", kind: "", run: function () { showToast("Quiz 3 answer review opens in Grades (prototype)."); } },
-          { label: "Request review", kind: "quiet", run: function () { showToast("Appeal window closes Dec 3 (prototype)."); } }
+          { label: "Review answers", kind: "", run: function () { showToast("Quiz 3 answer review opens in Grades (prototype)."); } }
         ] }
       ];
       var box = document.getElementById("exam-cards");
