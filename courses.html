@@ -5,18 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Choose a course · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=199">
+<link rel="stylesheet" href="app.css?v=200">
 </head>
-<body>
+<body class="course chooser-page">
 <a class="skip" href="#courses">Skip to content</a>
-<main class="chooser" id="courses">
-  <header class="chooser-brand">
-    <span class="mark" aria-hidden="true">N</span>
-    NeoSchool
-  </header>
-  <p class="kicker">Your courses</p>
-  <h1>Choose a course</h1>
-  <p class="sub">Choose a course to open its Content.</p>
+<header class="course-bar">
+  <div class="course-bar-inner">
+    <span class="home">My Courses</span>
+    <div class="account">
+      <button type="button" id="account" class="avatar-btn" aria-expanded="false" aria-label="Account menu for 张3"><span class="avatar" aria-hidden="true">张</span></button>
+      <div class="menu" id="account-menu" hidden>
+        <p class="who"><span>Account</span><strong>张3</strong><span>Institution</span><strong>Symbion</strong></p>
+        <a href="settings.html#profile">Update profile</a>
+        <a href="settings.html">Settings</a>
+        <button type="button" id="signout">Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="chooser-shell" id="courses">
+  <div class="chooser-head">
+    <div>
+      <h1>Choose a course</h1>
+      <p class="sub">Choose a course to open its Content.</p>
+    </div>
+    <span class="chooser-count" id="course-count"></span>
+  </div>
   <ul class="course-list" id="course-list"></ul>
 </main>
 <script src="courses-data.js"></script>
@@ -30,23 +44,52 @@
     location.replace("instructor.html");
     return;
   }
+  var account = document.getElementById("account");
+  var menu = document.getElementById("account-menu");
+  account.addEventListener("click", function () {
+    var open = menu.hidden;
+    menu.hidden = !open;
+    account.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function (event) {
+    if (menu.hidden || account.contains(event.target) || menu.contains(event.target)) return;
+    menu.hidden = true;
+    account.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || menu.hidden) return;
+    menu.hidden = true;
+    account.setAttribute("aria-expanded", "false");
+    account.focus();
+  });
+  document.getElementById("signout").addEventListener("click", function () {
+    sessionStorage.removeItem("neoschool-session");
+    sessionStorage.removeItem("neoschool-role");
+    location.replace("index.html");
+  });
+  document.getElementById("course-count").textContent = COURSES.length + (COURSES.length === 1 ? " course" : " courses");
   var list = document.getElementById("course-list");
   COURSES.forEach(function (course) {
     var item = document.createElement("li");
-    item.innerHTML =
-      '<div><h2></h2><p class="when"></p><p class="code"></p></div>' +
-      '<a class="open">Open course →</a>';
+    var link = document.createElement("a");
+    link.className = "course-row";
+    link.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
+    link.setAttribute("aria-label", "Open course: " + course.heading);
+    link.innerHTML =
+      '<div class="course-row-main">' +
+        '<div class="course-row-title"><h2></h2><span class="code"></span></div>' +
+        '<p class="when"></p>' +
+      '</div>' +
+      '<span class="course-row-cta" aria-hidden="true">Open course →</span>';
     var title = course.heading;
     var lead = course.code + " · ";
     if (title.indexOf(lead) === 0) title = title.slice(lead.length);
-    item.querySelector("h2").textContent = title;
-    item.querySelector(".when").textContent = String(course.schedule || "")
+    link.querySelector("h2").textContent = title;
+    link.querySelector(".code").textContent = course.code;
+    link.querySelector(".when").textContent = String(course.schedule || "")
       .replace(/^Known lecture times:\s*/, "")
       .replace(/\s*·\s*Beijing time$/, "");
-    item.querySelector(".code").textContent = course.code;
-    var link = item.querySelector(".open");
-    link.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
-    link.setAttribute("aria-label", "Open course: " + course.heading);
+    item.appendChild(link);
     list.appendChild(item);
   });
 })();
