@@ -1259,9 +1259,6 @@ dialog .pick { margin-top: 6px; }
 .file-doc-body { display: grid; gap: 12px; padding-top: 16px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .file-doc-body p { margin: 0; }
 .file-doc-body strong { color: var(--ink); font-weight: 600; }
-.rec-controls { display: flex; align-items: center; gap: 12px; width: min(520px, 100%); margin-top: 8px; }
-.rec-controls input[type="range"] { flex: 1; accent-color: var(--ink); cursor: pointer; }
-.rec-controls .meta { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .board .session-row.is-classroom {
   background: #fafafa;
   border-top: 1px solid #edf1f5;

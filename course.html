@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Courses · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=184">
+<link rel="stylesheet" href="app.css?v=185">
 </head>
 <body class="course">
 <a class="skip" href="#panel">Skip to content</a>
@@ -2203,64 +2203,19 @@
         + "<div class='head'>"
         + "  <div><div class='title-line'><h1></h1><span class='code-badge'></span></div><p class='page-sub'></p></div>"
         + "  <div class='file-actions'>"
-        + "    <select class='select-field' id='rec-segment' aria-label='Recording segment'><option value='0'>Segment 1 · 00:00</option><option value='1500'>Segment 2 · 25:00</option><option value='3000'>Segment 3 · 50:00</option></select>"
+        + "    <select class='select-field' id='rec-segment' aria-label='Recording segment'><option>Segment 1</option></select>"
         + "    <a class='ghost' id='rec-ask'>Questions</a>"
         + "  </div>"
         + "</div>"
-        + "<section class='group-card file-view rec-view'>"
-        + "  <span class='item-mark' aria-hidden='true'></span>"
-        + "  <strong id='rec-stage-title'></strong>"
-        + "  <p class='file-msg' id='rec-stage-meta'></p>"
-        + "  <div class='rec-controls'>"
-        + "    <button class='open small-btn' type='button' id='rec-play'>Play recording</button>"
-        + "    <input type='range' id='rec-seek' min='0' max='4500' value='0' aria-label='Playback position'>"
-        + "    <span class='meta' id='rec-clock'>00:00 / 75:00</span>"
-        + "  </div>"
-        + "</section>";
+        + "<section class='group-card file-view rec-view'><span class='item-mark' aria-hidden='true'></span><p class='file-msg'>Recording not loaded yet. Choose Play recording to request access to this recording.</p><button class='open small-btn' type='button' id='rec-play'>Play recording</button></section>";
       panel.querySelector("h1").textContent = recRoom.title;
       panel.querySelector(".code-badge").textContent = course.code;
       panel.querySelector(".page-sub").textContent = [cleanTitle, fileSession, recRoom.kind, recRoom.start, recRoom.end].join(" · ");
       panel.querySelector(".rec-view .item-mark").innerHTML = recordingIcon;
-      document.getElementById("rec-stage-title").textContent = recRoom.title;
-      document.getElementById("rec-stage-meta").textContent = [recRoom.start, recRoom.end].filter(Boolean).join(" – ");
       document.getElementById("rec-back").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content&open=" + encodeURIComponent(fileSession);
       document.getElementById("rec-ask").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=discussions&ask=" + encodeURIComponent(recRoom.title);
-      var recSec = 0;
-      var recMax = 4500;
-      var recTimer = 0;
-      var recPlayBtn = document.getElementById("rec-play");
-      var recSeek = document.getElementById("rec-seek");
-      var recClock = document.getElementById("rec-clock");
-      var recSeg = document.getElementById("rec-segment");
-      function fmtRec(s) {
-        return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-      }
-      function syncRec() {
-        recSeek.value = String(recSec);
-        recClock.textContent = fmtRec(recSec) + " / " + fmtRec(recMax);
-      }
-      function stopRec() {
-        clearInterval(recTimer);
-        recTimer = 0;
-        recPlayBtn.textContent = "Play recording";
-      }
-      recPlayBtn.addEventListener("click", function () {
-        if (recTimer) { stopRec(); return; }
-        if (recSec >= recMax) recSec = 0;
-        recPlayBtn.textContent = "Pause";
-        recTimer = setInterval(function () {
-          recSec += 1;
-          syncRec();
-          if (recSec >= recMax) stopRec();
-        }, 1000);
-      });
-      recSeek.addEventListener("input", function () {
-        recSec = Number(this.value) || 0;
-        syncRec();
-      });
-      recSeg.addEventListener("change", function () {
-        recSec = Number(this.value) || 0;
-        syncRec();
+      document.getElementById("rec-play").addEventListener("click", function () {
+        showToast("Playback stays on this page. The recording is not loaded.");
       });
     }
   }
