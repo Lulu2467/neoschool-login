@@ -1397,7 +1397,7 @@ button.tieba-plus:hover { background: #e7e8ea; color: var(--ink); }
   color: var(--secondary);
   font-weight: 600;
 }
-.tieba-compose { flex: none; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #f0f2f4; }
+.tieba-compose { flex: none; margin: 12px 0 0; padding-top: 12px; }
 .tieba-field {
   display: flex;
   flex-direction: column;
@@ -2201,7 +2201,6 @@ body.asking .roland-launch { visibility: hidden; }
   margin-top: auto;
   padding: 14px 16px 16px;
   background: #ffffff;
-  border-top: 1px solid #e6ecf1;
 }
 .depth { position: relative; flex: none; margin-left: auto; }
 .depth > button {
