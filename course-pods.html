@@ -7,863 +7,254 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css?v=201">
 <style>
-body.pods-page {
-  background: #ffffff;
-  color: var(--ink);
-  min-height: 100vh;
-}
-body.pods-page .course-bar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(255, 255, 255, .94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid #eef1f5;
-}
-body.pods-page .course-bar-inner,
-.pods-shell {
-  width: min(1040px, calc(100% - 64px));
-  margin: 0 auto;
-}
-.pods-shell {
-  padding: 32px 0 80px;
-}
-
-/* Course header — minimal, zero extra buttons */
-.pods-head {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 24px;
-}
-.pods-title-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.pods-head h1 {
-  margin: 0;
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-}
-.pods-code {
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
-  padding: 0 9px;
-  border-radius: 999px;
-  background: #f4f5f6;
-  color: var(--secondary);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-}
-.pods-sub {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--secondary);
-}
-
-/* Top 3 Pods cards */
-.pods-grid {
+.pod-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 32px;
+  gap: 12px;
+  margin: 0 0 16px;
 }
 .pod-card {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 14px;
+  align-items: flex-start;
+  gap: 4px;
   width: 100%;
-  padding: 18px 20px;
-  background: #ffffff;
+  padding: 16px 18px;
   border: 1px solid #e6ecf1;
   border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(9, 9, 11, .03);
   text-align: left;
-  font: inherit;
-  color: inherit;
   cursor: pointer;
-  transition: background .14s ease, border-color .14s ease;
+  transition: background .12s ease;
 }
-.pod-card:hover {
-  background: #f8fafc;
-  border-color: #d5dde5;
-}
-.pod-card:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.pod-card-top {
+.pod-card:hover { background: #fafafa; }
+.pod-card .kicker { margin: 0; }
+.pod-card strong { font-size: 15px; font-weight: 650; letter-spacing: -0.015em; color: var(--ink); }
+.pod-card .meta { margin: 0; font-size: 13px; line-height: 1.45; }
+.pod-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-}
-.pod-ico {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: #f4f5f6;
-  color: var(--ink);
-  flex: none;
-  transition: background .14s ease;
-}
-.pod-card:hover .pod-ico {
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px #e2e8ee;
-}
-.pod-arrow {
-  color: #9aa4b0;
-  font-size: 15px;
-  line-height: 1;
-  transition: color .14s ease;
-}
-.pod-card:hover .pod-arrow {
-  color: var(--ink);
-}
-.pod-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.pod-card-body strong {
-  font-size: 15.5px;
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-.pod-card-body span {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--secondary);
-}
-.pod-card-meta {
+  width: 100%;
+  margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid #f0f3f7;
+  color: var(--secondary);
   font-size: 12.5px;
-  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.pod-card-meta b {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* Lectures section */
-.lec-section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-  padding: 0 2px;
-}
-.lec-section-head h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-.lec-section-head span {
-  font-size: 12.5px;
-  color: var(--secondary);
-  font-variant-numeric: tabular-nums;
-}
-.lec-list {
-  background: #ffffff;
-  border: 1px solid #e6ecf1;
-  border-radius: 14px;
-  overflow: hidden;
-}
-.lec-block + .lec-block {
-  border-top: 1px solid #e6ecf1;
-}
-.lec-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  padding: 13px 20px;
-  border: 0;
-  background: #fbfcfd;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background .12s ease;
-}
-.lec-head:hover {
-  background: #f4f6f8;
-}
-.lec-head-left {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  min-width: 0;
-}
-.lec-num {
-  min-width: 74px;
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--secondary);
-  font-variant-numeric: tabular-nums;
-}
-.lec-title {
-  font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-.lec-pill {
-  display: inline-flex;
-  align-items: center;
-  height: 21px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: #eef2f5;
-  color: var(--secondary);
-  font-size: 11.5px;
-  font-weight: 600;
-}
-.lec-pill.is-current {
-  background: #eaf3f6;
-  color: var(--accent);
-}
-.lec-head-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  flex: none;
-  margin-left: auto;
-}
-.lec-date {
-  font-size: 12.5px;
-  color: var(--secondary);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.lec-chev {
-  width: 12px;
-  height: 12px;
-  flex: none;
-  background: center / 12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75 9.5 4.25' fill='none' stroke='%23656d76' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  transition: transform .14s ease;
-}
-.lec-block.is-collapsed .lec-chev {
-  transform: rotate(-90deg);
-}
-.lec-block.is-collapsed .lec-items {
-  display: none;
-}
-
-.lec-items {
-  border-top: 1px solid #f0f3f7;
-  background: #ffffff;
-}
-.lec-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 11px 20px 11px 32px;
-  border-top: 1px solid #f3f5f8;
-  transition: background .12s ease;
-}
-.lec-item:first-child {
-  border-top: 0;
-}
-.lec-item.is-clickable {
-  cursor: pointer;
-}
-.lec-item.is-clickable:hover {
-  background: #f8fafc;
-}
-.lec-item-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.lec-item-ico {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: #f5f7f9;
-  color: var(--muted);
-  flex: none;
-}
-.lec-item-copy {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  min-width: 0;
-}
-.lec-item-name {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink);
-}
-.lec-item-meta {
-  font-size: 12.5px;
-  color: var(--secondary);
-  font-variant-numeric: tabular-nums;
-}
-.lec-item-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  flex: none;
-  margin-left: auto;
-}
-.lec-status {
-  font-size: 12.5px;
-  color: var(--secondary);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.lec-status.is-score {
-  font-weight: 600;
-  color: var(--ink);
-}
-.lec-status.is-due {
-  font-weight: 600;
-  color: var(--accent);
-}
-.lec-link {
-  border: 0;
-  background: none;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 550;
-  color: var(--secondary);
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color .12s ease, background .12s ease;
-}
-.lec-item:hover .lec-link,
-.lec-link:hover {
-  color: var(--ink);
-  background: #eef1f5;
-}
-.lec-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 7px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: #ffffff;
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 550;
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background .12s ease;
-}
-.lec-btn-primary:hover {
-  background: #27272a;
-}
-.lec-btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 30px;
-  padding: 0 11px;
-  border-radius: 7px;
-  border: 1px solid #e2e8ee;
-  background: #ffffff;
-  color: var(--ink);
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 550;
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background .12s ease, border-color .12s ease;
-}
-.lec-btn-outline:hover {
-  background: #f4f5f6;
-  border-color: #cfd8e1;
-}
-.lec-btn-outline:disabled {
-  opacity: .55;
-  cursor: default;
-}
-.lec-empty-row {
-  padding: 12px 20px 12px 32px;
-  font-size: 13px;
-  color: #8b95a1;
-}
-
-/* Pod Dialogs — crisp monochrome Swiss modals */
+.pod-foot b { color: var(--ink); font-weight: 600; }
 dialog.pod-dialog {
-  width: min(820px, calc(100vw - 40px));
-  max-height: min(86vh, 780px);
-  padding: 0;
-  border: 1px solid #e6ecf1;
-  border-radius: 16px;
-  background: #ffffff;
-  color: var(--ink);
-  box-shadow: 0 24px 64px rgba(9, 9, 11, .14);
-  overflow: hidden;
+  width: min(820px, calc(100% - 40px));
+  max-height: min(86vh, 760px);
+  overflow: auto;
 }
-dialog.pod-dialog::backdrop {
-  background: rgba(9, 9, 11, .32);
-  backdrop-filter: blur(2px);
-}
-dialog.pod-dialog.is-narrow {
-  width: min(520px, calc(100vw - 40px));
-}
-.pod-modal-wrap {
-  display: flex;
-  flex-direction: column;
-  max-height: min(86vh, 780px);
-}
-.pod-modal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 24px;
-  border-bottom: 1px solid #eef1f5;
-  flex: none;
-}
-.pod-modal-head h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.pod-modal-head p {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--secondary);
-}
-.pod-close {
+dialog.pod-dialog.is-narrow { width: min(480px, calc(100% - 32px)); }
+dialog.pod-dialog .pod-sub { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+dialog.pod-dialog .icon {
   display: inline-grid;
   place-items: center;
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 8px;
   background: transparent;
   color: var(--secondary);
-  cursor: pointer;
-  flex: none;
-  transition: background .12s ease, color .12s ease;
 }
-.pod-close:hover {
-  background: #f4f5f6;
-  color: var(--ink);
-}
-.pod-modal-body {
-  padding: 22px 24px 26px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* Syllabus (Info Pod) */
+dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
 .syl-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 24px;
-  padding: 14px 16px;
-  background: #f8fafc;
-  border: 1px solid #edf1f5;
-  border-radius: 12px;
+  gap: 14px 28px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #edf1f5;
 }
-.syl-kv span {
-  display: block;
-  font-size: 11.5px;
-  color: var(--secondary);
-  margin-bottom: 2px;
-}
-.syl-kv strong {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.syl-sec h3 {
-  margin: 0 0 8px;
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--ink);
-}
-.syl-sec p {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.policy-bar {
-  display: flex;
-  height: 8px;
-  border-radius: 999px;
-  overflow: hidden;
-  gap: 2px;
-  margin-bottom: 12px;
-}
-.policy-seg-1 { width: 10%; background: #cbd5e1; }
-.policy-seg-2 { width: 20%; background: #94a3b8; }
-.policy-seg-3 { width: 30%; background: #3c7a94; }
-.policy-seg-4 { width: 40%; background: #09090b; }
-.policy-legend {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-.policy-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.policy-item span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--secondary);
-}
-.policy-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  flex: none;
-}
-.policy-item strong {
-  font-size: 14px;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
-.syl-notice {
+.syl-kv span { display: block; font-size: 12px; color: var(--secondary); }
+.syl-kv strong { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 600; }
+.pod-block { margin-top: 18px; }
+.pod-block h3 { margin: 0 0 8px; font-size: 13px; font-weight: 650; }
+.pod-block p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.policy-bar { display: flex; height: 8px; gap: 2px; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+.policy-legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.policy-item span { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--secondary); }
+.policy-item strong { display: block; margin-top: 2px; font-size: 14px; font-weight: 650; }
+.policy-dot { width: 7px; height: 7px; border-radius: 99px; }
+.syl-weeks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.syl-weeks li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f3f7; font-size: 13.5px; }
+.syl-weeks li span { flex: none; min-width: 58px; color: var(--secondary); font-variant-numeric: tabular-nums; }
+.notice-line {
   padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid #e6ecf1;
-  background: #ffffff;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-.syl-notice strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-.syl-weeks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.syl-weeks li {
-  display: flex;
-  gap: 10px;
-  padding: 6px 0;
-  border-bottom: 1px solid #f2f4f7;
-  font-size: 13px;
-}
-.syl-weeks li span {
-  color: var(--secondary);
-  min-width: 58px;
-  font-variant-numeric: tabular-nums;
-  flex: none;
-}
-.syl-weeks li strong {
-  font-weight: 500;
-  color: var(--ink);
-}
-
-/* Grades & Evaluations Pod */
-.grade-hero {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.grade-stat {
-  padding: 14px 16px;
   border: 1px solid #e6ecf1;
   border-radius: 12px;
   background: #fbfcfd;
-}
-.grade-stat span {
-  display: block;
-  font-size: 12px;
-  color: var(--secondary);
-  margin-bottom: 6px;
-}
-.grade-stat strong {
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-.grade-stat small {
-  display: block;
-  margin-top: 3px;
-  font-size: 12px;
-  color: var(--secondary);
-}
-.eval-table {
-  width: 100%;
-  border-collapse: collapse;
+  color: var(--muted);
   font-size: 13.5px;
+  line-height: 1.5;
 }
-.eval-table th {
-  padding: 9px 10px;
-  border-bottom: 1px solid #e6ecf1;
-  text-align: left;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--secondary);
-}
-.eval-table td {
-  padding: 11px 10px;
-  border-bottom: 1px solid #f2f4f7;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-.eval-table tr:last-child td {
-  border-bottom: 0;
-}
-.eval-table th:last-child,
-.eval-table td:last-child {
-  text-align: right;
-}
-.eval-muted {
-  color: var(--secondary);
-}
-
-/* Community Pod — strictly Join button + synced read-only subgroups + roster */
-.comm-join-bar {
+.notice-line strong { color: var(--ink); font-weight: 600; }
+.join-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 18px;
+  margin-top: 16px;
+  padding: 14px 16px;
   border: 1px solid #e6ecf1;
-  border-radius: 12px;
-  background: #f8fafc;
+  border-radius: 14px;
+  background: #fbfcfd;
 }
-.comm-join-bar strong {
-  display: block;
-  font-size: 14.5px;
-  font-weight: 650;
-  color: var(--ink);
-}
-.comm-join-bar span {
-  display: block;
-  margin-top: 2px;
-  font-size: 12.5px;
-  color: var(--secondary);
-}
-.comm-join-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 8px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: #ffffff;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  flex: none;
-  transition: background .12s ease;
-}
-.comm-join-btn:hover {
-  background: #27272a;
-}
-.comm-join-btn.is-joined {
-  background: #ffffff;
-  color: var(--ink);
-  border-color: #d5dde5;
-}
-.comm-join-btn.is-joined:hover {
-  background: #f4f5f6;
-}
-.sync-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-.sync-head h3 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--ink);
-}
-.sync-note {
-  font-size: 12px;
-  color: var(--secondary);
-}
-.subgroup-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.subgroup-chip {
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid #e6ecf1;
-  background: #ffffff;
-  color: var(--muted);
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background .12s ease, border-color .12s ease, color .12s ease;
-}
-.subgroup-chip:hover {
-  background: #f8fafc;
-  color: var(--ink);
-}
-.subgroup-chip[aria-pressed="true"] {
-  background: #f4f5f6;
-  border-color: #cfd8e1;
-  color: var(--ink);
-  font-weight: 600;
-}
-.roster-list {
-  border: 1px solid #e6ecf1;
-  border-radius: 12px;
-  overflow: hidden;
-}
+.join-row strong { display: block; font-size: 14.5px; font-weight: 650; }
+.join-row span { display: block; margin-top: 2px; color: var(--secondary); font-size: 12.5px; }
+#join-group-btn.is-joined { background: #ffffff; color: var(--ink); border: 1px solid #e2e8ee; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.roster { margin-top: 8px; border: 1px solid #e6ecf1; border-radius: 14px; overflow: hidden; }
 .roster-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  border-top: 1px solid #f2f4f7;
+  border-top: 1px solid #f0f3f7;
   background: #ffffff;
 }
-.roster-row:first-child {
-  border-top: 0;
-}
-.roster-who {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
+.roster-row:first-child { border-top: 0; }
+.roster-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .roster-av {
-  display: inline-grid;
+  display: grid;
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 999px;
-  background: #f4f5f6;
+  border-radius: 50%;
+  background: #eef3f6;
   color: var(--ink);
   font-size: 12px;
-  font-weight: 600;
-  flex: none;
+  font-weight: 650;
 }
-.roster-av.is-you {
-  background: var(--ink);
+.roster-av.is-you { background: var(--ink); color: #ffffff; }
+.roster-name { font-size: 13.5px; font-weight: 600; }
+.roster-sub { margin-left: 6px; color: var(--secondary); font-size: 12.5px; }
+.pod-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.item-status { color: var(--secondary); font-size: 13px; white-space: nowrap; }
+.item-status.is-score { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.item-status.is-due { color: var(--accent); font-weight: 600; }
+.board .session-body > .note { margin: 8px 10px 4px; }
+.board .group-card.lectures { margin-top: 0; }
+.pod-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.pod-modal-head h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.pod-modal-head p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+.pod-close {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--secondary);
+}
+.pod-close:hover { background: #f4f5f6; color: var(--ink); }
+.syl-sec { margin-top: 18px; }
+.syl-sec h3 { margin: 0 0 8px; font-size: 13px; font-weight: 650; }
+.syl-sec p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.syl-notice {
+  padding: 12px 14px;
+  border: 1px solid #e6ecf1;
+  border-radius: 12px;
+  background: #fbfcfd;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.syl-notice strong { color: var(--ink); font-weight: 600; }
+.policy-seg-1 { width: 10%; background: #d5dde5; }
+.policy-seg-2 { width: 20%; background: #a8b3bf; }
+.policy-seg-3 { width: 30%; background: #3c7a94; }
+.policy-seg-4 { width: 40%; background: #09090b; }
+.grade-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.grade-stat { padding: 16px 18px; border: 1px solid #e6ecf1; border-radius: 14px; box-shadow: 0 1px 2px rgba(9, 9, 11, .03); }
+.grade-stat span { display: block; color: var(--secondary); font-size: 11px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; }
+.grade-stat strong { display: block; margin-top: 6px; font-size: 22px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.grade-stat small { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; }
+.eval-table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 13.5px; }
+.eval-table th, .eval-table td { text-align: left; padding: 10px 6px; border-top: 1px solid #edf1f5; vertical-align: top; }
+.eval-table th { color: var(--secondary); font-size: 12px; font-weight: 600; }
+.eval-table th:last-child, .eval-table td:last-child { text-align: right; }
+.eval-muted { color: var(--secondary); }
+.comm-join-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid #e6ecf1;
+  border-radius: 14px;
+  background: #fbfcfd;
+}
+.comm-join-bar strong { display: block; font-size: 14.5px; font-weight: 650; }
+.comm-join-bar span { display: block; margin-top: 2px; color: var(--secondary); font-size: 12.5px; }
+.comm-join-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #09090b;
   color: #ffffff;
-}
-.roster-name {
   font-size: 13.5px;
   font-weight: 550;
-  color: var(--ink);
-}
-.roster-sub {
-  font-size: 12px;
-  color: var(--secondary);
-  margin-left: 6px;
-}
-.roster-tag {
-  font-size: 12px;
-  color: var(--secondary);
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #f4f5f6;
   white-space: nowrap;
 }
-
-/* Simple form in submit / leave dialogs */
-.mini-field label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-.mini-field textarea,
-.mini-field input[type="text"] {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #e2e8ee;
-  border-radius: 10px;
-  font: inherit;
-  font-size: 13.5px;
+.comm-join-btn:hover { background: #000; }
+.comm-join-btn.is-joined { background: #ffffff; color: var(--ink); border: 1px solid #e2e8ee; }
+.sync-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 18px 0 8px; }
+.sync-head h3 { margin: 0; font-size: 13px; font-weight: 650; }
+.sync-note { color: var(--secondary); font-size: 12.5px; }
+.subgroup-chip {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
   color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.subgroup-chip:hover { background: #f4f5f6; }
+.subgroup-chip[aria-pressed="true"] { background: #f4f5f6; border-color: #d5dde5; font-weight: 650; }
+.roster-tag { padding: 2px 8px; border-radius: 999px; background: #eef3f6; color: var(--secondary); font-size: 12px; font-weight: 600; }
+.mini-field label { display: block; margin-top: 14px; font-size: 13px; font-weight: 650; }
+.mini-field input, .mini-field textarea {
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #e6ecf1;
+  border-radius: 12px;
   background: #ffffff;
+  font-size: 14px;
 }
-.mini-field textarea:focus,
-.mini-field input[type="text"]:focus {
-  outline: none;
-  border-color: var(--ink);
-}
-.mini-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
+.mini-field input { height: 40px; padding: 0 12px; }
+.mini-field textarea { min-height: 112px; padding: 10px 12px; resize: vertical; }
+.mini-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 @media (max-width: 860px) {
-  .pods-grid { grid-template-columns: 1fr; }
-  .syl-grid, .syl-weeks, .grade-hero { grid-template-columns: 1fr; }
-  .policy-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 720px) {
-  body.pods-page .course-bar-inner,
-  .pods-shell { width: calc(100% - 32px); }
-  .lec-item { flex-direction: column; align-items: flex-start; padding-left: 20px; }
-  .lec-item-right { margin-left: 0; }
-  .comm-join-bar { flex-direction: column; align-items: flex-start; }
+  .pod-grid, .syl-grid, .syl-weeks { grid-template-columns: 1fr; }
+  .policy-legend { grid-template-columns: 1fr 1fr; }
 }
 </style>
 </head>
-<body class="course pods-page">
+<body class="course">
 <a class="skip" href="#main">Skip to content</a>
 <header class="course-bar">
   <div class="course-bar-inner">
     <a class="home" href="courses.html">My Courses</a>
     <span class="crumb" aria-hidden="true">/</span>
-    <span style="font-size:13.5px;font-weight:550;color:var(--ink)">Data Analysis and Machine Learning</span>
+    <span class="bar-title">Data Analysis and Machine Learning</span>
     <div class="account">
       <button type="button" id="account" class="avatar-btn" aria-expanded="false" aria-label="Account menu for 张3"><span class="avatar" aria-hidden="true">张</span></button>
       <div class="menu" id="account-menu" hidden>
@@ -877,69 +268,45 @@ dialog.pod-dialog.is-narrow {
   </div>
 </header>
 
-<main class="pods-shell" id="main">
-  <header class="pods-head">
-    <div class="pods-title-row">
-      <h1>Data Analysis and Machine Learning</h1>
-      <span class="pods-code">CO006017</span>
+<div class="course-shell">
+<main class="panel board" id="main">
+  <div class="head">
+    <div>
+      <div class="title-line"><h1>Data Analysis and Machine Learning</h1><span class="code-badge">CO006017</span></div>
+      <p class="page-sub">Prof. Gunther Roland · MIT · Fall 2026 · 12 Lectures</p>
     </div>
-    <p class="pods-sub">Prof. Gunther Roland · MIT · Fall 2026 · 12 Lectures</p>
-  </header>
+  </div>
 
-  <!-- Top 3 Pods Cards -->
-  <section class="pods-grid" aria-label="Course Pods">
+  <section class="pod-grid" aria-label="Course Pods">
     <button type="button" class="pod-card" data-pod="info">
-      <div class="pod-card-top">
-        <span class="pod-ico" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M5.5 3.25h6.5L15.75 7v9.75a1 1 0 0 1-1 1h-9.25a1 1 0 0 1-1-1V4.25a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 10h5M7.5 13h5M7.5 7h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </span>
-        <span class="pod-arrow" aria-hidden="true">→</span>
-      </div>
-      <div class="pod-card-body">
-        <strong>Info</strong>
-        <span>Syllabus, schedule &amp; grading policy</span>
-      </div>
-      <div class="pod-card-meta"><b>12 weeks</b> · Sat 09:00 UTC+8</div>
+      <span class="kicker">Info</span>
+      <strong>Syllabus</strong>
+      <span class="meta">Schedule, grading policy, and course outline</span>
+      <span class="pod-foot"><span><b>12 weeks</b> · Sat 09:00 UTC+8</span><span aria-hidden="true">→</span></span>
     </button>
-
     <button type="button" class="pod-card" data-pod="grades">
-      <div class="pod-card-top">
-        <span class="pod-ico" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M4.25 15.75v-4.5M10 15.75v-9.5M15.75 15.75v-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </span>
-        <span class="pod-arrow" aria-hidden="true">→</span>
-      </div>
-      <div class="pod-card-body">
-        <strong>Grades &amp; Evaluations</strong>
-        <span>Overall standing, scores &amp; attendance</span>
-      </div>
-      <div class="pod-card-meta">Overall <b>89.2% (A-)</b> · 4 graded</div>
+      <span class="kicker">Grades</span>
+      <strong>Evaluations</strong>
+      <span class="meta">Overall standing, scores, and attendance</span>
+      <span class="pod-foot"><span>Overall <b>89.2% (A-)</b> · 4 graded</span><span aria-hidden="true">→</span></span>
     </button>
-
     <button type="button" class="pod-card" data-pod="community">
-      <div class="pod-card-top">
-        <span class="pod-ico" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><circle cx="7.5" cy="7" r="2.6" stroke="currentColor" stroke-width="1.5"/><path d="M3.25 15.5c.45-2.3 2.1-3.5 4.25-3.5s3.8 1.2 4.25 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13.8" cy="7.5" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M13.5 12.2c1.6.2 2.9 1.15 3.25 3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        </span>
-        <span class="pod-arrow" aria-hidden="true">→</span>
-      </div>
-      <div class="pod-card-body">
-        <strong>Community</strong>
-        <span>Course group chat &amp; class roster</span>
-      </div>
-      <div class="pod-card-meta"><b>24 members</b> · 4 subgroups synced</div>
+      <span class="kicker">Community</span>
+      <strong>Group &amp; roster</strong>
+      <span class="meta">Course group chat and class roster</span>
+      <span class="pod-foot"><span><b>24 members</b> · 4 subgroups synced</span><span aria-hidden="true">→</span></span>
     </button>
   </section>
 
-  <!-- All 12 Lectures expanded directly below -->
-  <section aria-labelledby="lectures-heading">
-    <div class="lec-section-head">
+  <section class="group-card lectures" aria-labelledby="lectures-heading">
+    <div class="group-head">
       <h2 id="lectures-heading">Lectures</h2>
-      <span>12 lectures · materials &amp; assignments linked per lecture</span>
+      <span class="group-count">12 lectures</span>
     </div>
-    <div class="lec-list" id="lecture-list"></div>
+    <div class="session-list" id="lecture-list"></div>
   </section>
 </main>
+</div>
 
 <!-- Pod 1: Info (Syllabus) -->
 <dialog class="pod-dialog" id="pod-info" aria-labelledby="pod-info-title">
@@ -1304,111 +671,103 @@ dialog.pod-dialog.is-narrow {
   function renderLectures() {
     lectureList.innerHTML = "";
     LECTURES.forEach(function (lec, idx) {
-      var block = document.createElement("article");
-      block.className = "lec-block";
-
       var head = document.createElement("button");
       head.type = "button";
-      head.className = "lec-head";
+      head.className = "session-row session-toggle";
       head.setAttribute("aria-expanded", "true");
       head.innerHTML =
-        "<span class='lec-head-left'>" +
-          "<span class='lec-num'></span>" +
-          "<span class='lec-title'></span>" +
-          (lec.badge ? "<span class='lec-pill" + (lec.current ? " is-current" : "") + "'></span>" : "") +
+        "<span class='session-main'>" +
+          "<span class='session-name'></span>" +
+          "<span class='session-note'></span>" +
+          (lec.badge ? "<span class='tag'></span>" : "") +
         "</span>" +
-        "<span class='lec-head-right'>" +
-          "<span class='lec-date'></span>" +
-          "<span class='lec-chev' aria-hidden='true'></span>" +
+        "<span class='session-end'>" +
+          "<span class='session-count'></span>" +
+          "<span class='chev' aria-hidden='true'></span>" +
         "</span>";
-      head.querySelector(".lec-num").textContent = lec.num;
-      head.querySelector(".lec-title").textContent = lec.title;
-      if (lec.badge) head.querySelector(".lec-pill").textContent = lec.badge;
-      head.querySelector(".lec-date").textContent = lec.date;
-      head.addEventListener("click", function () {
-        var collapsed = block.classList.toggle("is-collapsed");
-        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
-      });
-      block.appendChild(head);
+      head.querySelector(".session-name").textContent = lec.num;
+      head.querySelector(".session-note").textContent = lec.title;
+      if (lec.badge) head.querySelector(".tag").textContent = lec.badge;
+      head.querySelector(".session-count").textContent = lec.date;
 
       var itemsWrap = document.createElement("div");
-      itemsWrap.className = "lec-items";
+      itemsWrap.className = "session-body";
+      head.addEventListener("click", function () {
+        var open = itemsWrap.hidden;
+        itemsWrap.hidden = !open;
+        head.setAttribute("aria-expanded", open ? "true" : "false");
+      });
       if (!lec.items.length) {
-        var empty = document.createElement("div");
-        empty.className = "lec-empty-row";
+        var empty = document.createElement("p");
+        empty.className = "note";
         empty.textContent = "Materials and assignments will appear here once released.";
         itemsWrap.appendChild(empty);
       } else {
         lec.items.forEach(function (item) {
           var row = document.createElement("div");
-          row.className = "lec-item";
+          row.className = "item-row";
           var clickable = !item.live && !item.upcoming && !item.submit && (item.action || item.score);
-          if (clickable) row.classList.add("is-clickable");
-
-          var left = document.createElement("div");
-          left.className = "lec-item-left";
-          left.innerHTML =
-            "<span class='lec-item-ico' aria-hidden='true'>" + (ICONS[item.type] || ICONS.slides) + "</span>" +
-            "<div class='lec-item-copy'><span class='lec-item-name'></span><span class='lec-item-meta'></span></div>";
-          left.querySelector(".lec-item-name").textContent = item.name;
-          left.querySelector(".lec-item-meta").textContent = item.meta;
-
-          var right = document.createElement("div");
-          right.className = "lec-item-right";
+          row.innerHTML =
+            "<span class='item-mark' aria-hidden='true'>" + (ICONS[item.type] || ICONS.slides) + "</span>" +
+            "<div class='item-copy'><strong></strong><span class='meta'></span></div>" +
+            "<span class='item-actions'></span>";
+          row.querySelector("strong").textContent = item.name;
+          row.querySelector(".meta").textContent = item.meta;
+          var right = row.querySelector(".item-actions");
 
           if (item.live) {
             var enter = document.createElement("a");
-            enter.className = "lec-btn-primary";
+            enter.className = "open small-btn";
             enter.textContent = "Enter classroom";
             enter.href = "classroom.html?course=symbion_7df8110335d8eaca7bb27886&lecture=" + encodeURIComponent(item.lecture);
             var leaveBtn = document.createElement("button");
             leaveBtn.type = "button";
-            leaveBtn.className = "lec-btn-outline";
+            leaveBtn.className = "live-btn";
             leaveBtn.textContent = leaveSet[item.lecture] ? "Leave requested" : "Request leave";
             leaveBtn.disabled = !!leaveSet[item.lecture];
-            leaveBtn.addEventListener("click", function () { openLeaveModal(item.lecture, item.meta); });
+            leaveBtn.addEventListener("click", function (ev) { ev.stopPropagation(); openLeaveModal(item.lecture, item.meta); });
             right.appendChild(enter);
             right.appendChild(leaveBtn);
           } else if (item.upcoming) {
             var upStatus = document.createElement("span");
-            upStatus.className = "lec-status";
+            upStatus.className = "item-status";
             upStatus.textContent = "Upcoming";
             var upLeave = document.createElement("button");
             upLeave.type = "button";
-            upLeave.className = "lec-link";
+            upLeave.className = "live-btn";
             upLeave.textContent = leaveSet[item.lecture] ? "Leave requested" : "Request leave";
             upLeave.disabled = !!leaveSet[item.lecture];
-            upLeave.addEventListener("click", function () { openLeaveModal(item.lecture, item.meta); });
+            upLeave.addEventListener("click", function (ev) { ev.stopPropagation(); openLeaveModal(item.lecture, item.meta); });
             right.appendChild(upStatus);
             right.appendChild(upLeave);
           } else if (item.submit) {
             var due = document.createElement("span");
-            due.className = submittedSet[item.name] ? "lec-status" : "lec-status is-due";
+            due.className = submittedSet[item.name] ? "item-status" : "item-status is-due";
             due.textContent = submittedSet[item.name] ? "Submitted" : item.due;
             var subBtn = document.createElement("button");
             subBtn.type = "button";
-            subBtn.className = "lec-btn-outline";
+            subBtn.className = "item-primary";
             subBtn.textContent = submittedSet[item.name] ? "View submission" : "Submit";
-            subBtn.addEventListener("click", function () { openSubmitModal(item); });
+            subBtn.addEventListener("click", function (ev) { ev.stopPropagation(); openSubmitModal(item); });
             right.appendChild(due);
             right.appendChild(subBtn);
           } else {
             if (item.status) {
               var st = document.createElement("span");
-              st.className = "lec-status";
+              st.className = "item-status";
               st.textContent = item.status;
               right.appendChild(st);
             }
             if (item.score) {
               var sc = document.createElement("span");
-              sc.className = "lec-status is-score";
+              sc.className = "item-status is-score";
               sc.textContent = item.score;
               right.appendChild(sc);
             }
             if (item.action) {
               var act = document.createElement("button");
               act.type = "button";
-              act.className = "lec-link";
+              act.className = "item-primary";
               act.textContent = item.action;
               act.addEventListener("click", function (ev) {
                 ev.stopPropagation();
@@ -1418,23 +777,16 @@ dialog.pod-dialog.is-narrow {
             }
             if (clickable) {
               row.addEventListener("click", function () {
-                if (item.score) {
-                  document.getElementById("pod-grades").showModal();
-                } else {
-                  openItemPreview(lec, item);
-                }
+                if (item.score) document.getElementById("pod-grades").showModal();
+                else openItemPreview(lec, item);
               });
             }
           }
-
-          row.appendChild(left);
-          row.appendChild(right);
           itemsWrap.appendChild(row);
         });
       }
-
-      block.appendChild(itemsWrap);
-      lectureList.appendChild(block);
+      lectureList.appendChild(head);
+      lectureList.appendChild(itemsWrap);
 
       if (syllabusList.children.length < LECTURES.length) {
         var li = document.createElement("li");
@@ -1560,8 +912,8 @@ dialog.pod-dialog.is-narrow {
           : "Course file linked directly to " + lec.num + ". You can view inline or download a local copy.") +
       "</p>" +
       "<div class='mini-actions'>" +
-        "<button type='button' class='lec-btn-outline' id='act-close'>Close</button>" +
-        "<button type='button' class='lec-btn-primary' id='act-ok'>" + (item.type === "classroom" ? "Play recording" : "Download file") + "</button>" +
+        "<button type='button' class='ghost' id='act-close'>Close</button>" +
+        "<button type='button' class='open' id='act-ok'>" + (item.type === "classroom" ? "Play recording" : "Download file") + "</button>" +
       "</div>";
     actionBody.querySelector("#act-close").addEventListener("click", function () { actionDlg.close(); });
     actionBody.querySelector("#act-ok").addEventListener("click", function () {
@@ -1580,8 +932,8 @@ dialog.pod-dialog.is-narrow {
         "<input id='sub-note' type='text' value='PS2_Classification_Zhang3.ipynb'>" +
       "</div>" +
       "<div class='mini-actions'>" +
-        "<button type='button' class='lec-btn-outline' id='sub-cancel'>Cancel</button>" +
-        "<button type='button' class='lec-btn-primary' id='sub-save'>Submit assignment</button>" +
+        "<button type='button' class='ghost' id='sub-cancel'>Cancel</button>" +
+        "<button type='button' class='open' id='sub-save'>Submit assignment</button>" +
       "</div>";
     actionBody.querySelector("#sub-cancel").addEventListener("click", function () { actionDlg.close(); });
     actionBody.querySelector("#sub-save").addEventListener("click", function () {
@@ -1602,8 +954,8 @@ dialog.pod-dialog.is-narrow {
         "<textarea id='lv-reason' rows='3' placeholder='Let your instructor know why you cannot attend'></textarea>" +
       "</div>" +
       "<div class='mini-actions'>" +
-        "<button type='button' class='lec-btn-outline' id='lv-cancel'>Cancel</button>" +
-        "<button type='button' class='lec-btn-primary' id='lv-send'>Send request</button>" +
+        "<button type='button' class='ghost' id='lv-cancel'>Cancel</button>" +
+        "<button type='button' class='open' id='lv-send'>Send request</button>" +
       "</div>";
     actionBody.querySelector("#lv-cancel").addEventListener("click", function () { actionDlg.close(); });
     actionBody.querySelector("#lv-send").addEventListener("click", function () {
