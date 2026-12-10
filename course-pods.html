@@ -266,6 +266,13 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
 .mini-field textarea { min-height: 112px; padding: 10px 12px; resize: vertical; }
 .mini-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 #course-home[hidden], #detail-view[hidden] { display: none; }
+.follow-block { padding: 4px 8px 8px; }
+.item-row.is-text { grid-template-columns: minmax(0, 1fr) auto; }
+.follow-copy { padding: 0 16px 12px 54px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+.follow-copy p { margin: 0; }
+.follow-post { padding-top: 8px; margin-top: 8px; border-top: 1px solid #f0f3f7; }
+.follow-post strong { color: var(--ink); font-weight: 600; }
+.group-head .item-primary { margin-left: auto; }
 @media (max-width: 860px) {
   .pod-grid, .syl-grid, .syl-weeks { grid-template-columns: 1fr; }
   .policy-legend { grid-template-columns: 1fr 1fr; }
@@ -329,6 +336,48 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
       <span class="group-count">12 lectures</span>
     </div>
     <div class="session-list" id="lecture-list"></div>
+  </section>
+
+  <section class="group-card" id="course-live" aria-labelledby="live-heading">
+    <div class="group-head">
+      <h2 id="live-heading">Live</h2>
+      <span class="group-count" id="live-count"></span>
+    </div>
+    <div class="follow-block" id="live-list"></div>
+  </section>
+
+  <section class="group-card" id="course-assignments" aria-labelledby="assign-heading">
+    <div class="group-head">
+      <h2 id="assign-heading">Assignments</h2>
+      <span class="group-count" id="assign-count"></span>
+    </div>
+    <div class="follow-block" id="assign-list"></div>
+  </section>
+
+  <section class="group-card" id="course-exams" aria-labelledby="exams-heading">
+    <div class="group-head">
+      <h2 id="exams-heading">Exams</h2>
+      <span class="group-count" id="exam-count"></span>
+    </div>
+    <div class="follow-block" id="exam-list"></div>
+  </section>
+
+  <section class="group-card" id="course-announcements" aria-labelledby="announce-heading">
+    <div class="group-head">
+      <h2 id="announce-heading">Announcements</h2>
+      <span class="group-count" id="announce-count">5 updates</span>
+      <button type="button" class="item-primary" id="mark-read">Mark all as read</button>
+    </div>
+    <div class="follow-block" id="announce-list"></div>
+  </section>
+
+  <section class="group-card" id="course-discussions" aria-labelledby="discuss-heading">
+    <div class="group-head">
+      <h2 id="discuss-heading">Discussions</h2>
+      <span class="group-count" id="discuss-count"></span>
+      <button type="button" class="item-primary" id="new-course-thread">New thread</button>
+    </div>
+    <div class="follow-block" id="discuss-list"></div>
   </section>
   </div>
   <div id="detail-view" hidden></div>
@@ -778,7 +827,10 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
       ]
     }
   };
-  var LIVE_ROOMS = [{ week: "Week 9", lecture: "Lecture 9", time: "2026-12-12 10:00:00" }];
+  var LIVE_ROOMS = [
+    { week: "Week 9", lecture: "Lecture 9", time: "2026-12-12 10:00:00" },
+    { week: "Week 10", lecture: "Lecture 10", time: "2026-12-19 10:00:00" }
+  ];
 
   function weekSession(lec) {
     return "Week " + ((lec.num.match(/\d+/) || ["1"])[0]);
@@ -846,9 +898,9 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     document.getElementById("file-error").hidden = true;
     document.getElementById("thread-title").classList.remove("is-invalid");
     document.getElementById("thread-body").classList.remove("is-invalid");
-    document.getElementById("thread-title").value = "Question about " + subject;
+    document.getElementById("thread-title").value = subject ? "Question about " + subject : "";
     document.getElementById("thread-dialog").showModal();
-    document.getElementById("thread-body").focus();
+    (subject ? document.getElementById("thread-body") : document.getElementById("thread-title")).focus();
   }
   function showFile(session, name, fromHistory) {
     var kind = fileKind(session, name);
@@ -1006,6 +1058,193 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     else if (state.pods === "classroom") showClassroom(state.lecture || "Classroom", true);
     else showHome(true);
   });
+
+  var noticesRead = false;
+  var NOTICES = [
+    { title: "【期中考试提醒】Midterm Exam Reminder", body: "各位同学，期中考试即将开始。期中考试教授有一个单独的数据包，需要学生提前下载来，部分试题会需要这个数据包。途径：Quick Entry for My Course-Lectures-My Course-小书本标签-Contents-Classroom-Week6-data.csv.请自行解压（Gunther课题期中考试材料）zip", when: "NOV 18, 2026, 11:04 AM GMT+8" },
+    { title: "关于期中考试时间公布", body: "同学们大家好，期中考试时间已敲定。考试发布时间：11月20日（星期五）上午9:00。", when: "NOV 15, 2026, 12:44 PM GMT+8" },
+    { title: "HW2已开发", body: "同学们，HW2已开", when: "NOV 8, 2026, 1:32 PM GMT+8" },
+    { title: "【课程注意事项】Course Notification_2026年秋季", body: "1）请大家对照课表按时上课，海外同学注意转换时差。提前在手机设置每周提醒，以免错过课程。2）课程期间的课件/作业/考试等都会发布在平台上，注意及时查看，按时提交每次作业。", when: "OCT 15, 2026, 10:17 AM GMT+8" },
+    { title: "11111", body: "11111111未", when: "OCT 14, 2026, 12:28 PM GMT+8" }
+  ];
+  var discussOpen = -1;
+  var courseThreads = [
+    { title: "有人看到作业在哪里吗？", who: "YKID_2108100462792863746", when: "11月16日", replies: "1 reply", preview: "有人看到作业在哪里吗？", posts: [{ who: "YKID_2108100462792863746", when: "11月12日", body: "有人看到作业在哪里吗？" }, { who: "YKID_21105589036117785858", when: "11月16日", body: "我也没找到" }] },
+    { title: "作业在哪里？又在哪里提交？", who: "YKID_2111120979793104178", when: "11月7日", replies: "1 reply", preview: "我为什么没有找到作业？assignment里啥都没有", posts: [{ who: "YKID_2111120979793104178", when: "11月7日", body: "我为什么没有找到作业？assignment里啥都没有" }] },
+    { title: "week 3的作业大家能看到吗", who: "YKID_210805441291547809", when: "11月6日", replies: "14 replies", preview: "目前是10月11日晚上，我这边content-week3的作业里面有显示今天助教老师发的作业", posts: [{ who: "YKID_210805441291547809", when: "11月6日", body: "目前是10月11日晚上，我这边content-week3的作业里面有显示今天助教老师发的作业 Windows用户大家能看到吗" }] },
+    { title: "PDF文件可以下载吗", who: "YKID_2109940014467178497", when: "11月6日", replies: "0 replies", preview: "PDF文件可以下载吗", posts: [{ who: "YKID_2109940014467178497", when: "11月6日", body: "PDF文件可以下载吗" }] },
+    { title: "求助", who: "YKID_2098625152711902513", when: "11月3日", replies: "1 reply", preview: "我的网页这边不知道该怎么给助教老师发消息", posts: [{ who: "YKID_2098625152711902513", when: "11月3日", body: "我的网页这边不知道该怎么给助教老师发消息" }] },
+    { title: "找不到zip文件", who: "YKID_2104274498031207902", when: "10月31日", replies: "1 reply", preview: "找不到老师上传的文件", posts: [{ who: "YKID_2104274498031207902", when: "10月31日", body: "找不到老师上传的文件" }] },
+    { title: "想看jupyter notebook文件", who: "Classmate", when: "", replies: "0 replies", preview: "想看jupyter notebook文件", posts: [{ who: "Classmate", when: "", body: "想看jupyter notebook文件" }] }
+  ];
+
+  function materialRow(lec, item) {
+    var row = document.createElement("div");
+    row.className = "item-row";
+    row.innerHTML =
+      "<span class='item-mark' aria-hidden='true'>" + (ICONS[item.type] || ICONS.assignment) + "</span>" +
+      "<div class='item-copy'><strong></strong><span class='meta'></span></div>" +
+      "<span class='item-actions'></span>";
+    row.querySelector("strong").textContent = item.name;
+    row.querySelector(".meta").textContent = lec.num + " · " + item.meta;
+    var right = row.querySelector(".item-actions");
+    if (item.score) {
+      var score = document.createElement("span");
+      score.className = "item-status is-score";
+      score.textContent = item.score;
+      right.appendChild(score);
+    } else if (item.submit) {
+      var due = document.createElement("span");
+      due.className = submittedSet[item.name] ? "item-status" : "item-status is-due";
+      due.textContent = submittedSet[item.name] ? "Submitted" : item.due;
+      right.appendChild(due);
+    } else if (item.status) {
+      var status = document.createElement("span");
+      status.className = "item-status";
+      status.textContent = item.status;
+      right.appendChild(status);
+    }
+    if (item.score || item.action || (item.submit && submittedSet[item.name])) {
+      var open = document.createElement("button");
+      open.type = "button";
+      open.className = "item-primary";
+      open.textContent = "Open file";
+      open.addEventListener("click", function () { showFile(weekSession(lec), item.name); });
+      right.appendChild(open);
+    } else if (item.submit) {
+      var submit = document.createElement("button");
+      submit.type = "button";
+      submit.className = "item-primary";
+      submit.textContent = "Submit";
+      submit.addEventListener("click", function () { openSubmitModal(item); });
+      right.appendChild(submit);
+    }
+    return row;
+  }
+
+  function renderCourseBelow() {
+    var liveList = document.getElementById("live-list");
+    var assignList = document.getElementById("assign-list");
+    var examList = document.getElementById("exam-list");
+    liveList.innerHTML = "";
+    assignList.innerHTML = "";
+    examList.innerHTML = "";
+    var assignments = [];
+    var exams = [];
+    LECTURES.forEach(function (lec) {
+      lec.items.forEach(function (item) {
+        if (item.type === "assignment") assignments.push({ lec: lec, item: item });
+        if (item.type === "exam") exams.push({ lec: lec, item: item });
+      });
+    });
+    document.getElementById("live-count").textContent = LIVE_ROOMS.length + " upcoming";
+    document.getElementById("assign-count").textContent = assignments.length + (assignments.length === 1 ? " assignment" : " assignments");
+    document.getElementById("exam-count").textContent = exams.length + (exams.length === 1 ? " exam" : " exams");
+    LIVE_ROOMS.forEach(function (room) {
+      var row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML =
+        "<span class='item-mark' aria-hidden='true'>" + ICONS.classroom + "</span>" +
+        "<div class='item-copy'><strong></strong><span class='meta'></span></div>" +
+        "<span class='item-actions'></span>";
+      row.querySelector("strong").textContent = room.lecture;
+      row.querySelector(".meta").textContent = room.week + " · " + room.time.slice(0, 16) + " · Beijing time";
+      var actions = row.querySelector(".item-actions");
+      var enter = document.createElement("button");
+      enter.type = "button";
+      enter.className = "open small-btn";
+      enter.textContent = "Enter classroom";
+      enter.addEventListener("click", function () { showClassroom(room.lecture); });
+      var leave = document.createElement("button");
+      leave.type = "button";
+      leave.className = "item-primary";
+      leave.textContent = leaveSet[room.lecture] ? "Leave requested" : "Request leave";
+      leave.disabled = !!leaveSet[room.lecture];
+      leave.addEventListener("click", function () { openLeaveModal(room.lecture, room.time.slice(0, 16) + " · Beijing time"); });
+      actions.appendChild(enter);
+      actions.appendChild(leave);
+      liveList.appendChild(row);
+    });
+    assignments.forEach(function (entry) { assignList.appendChild(materialRow(entry.lec, entry.item)); });
+    exams.forEach(function (entry) { examList.appendChild(materialRow(entry.lec, entry.item)); });
+    renderAnnouncements();
+    renderDiscussions();
+  }
+
+  function renderAnnouncements() {
+    var list = document.getElementById("announce-list");
+    var button = document.getElementById("mark-read");
+    list.innerHTML = "";
+    document.getElementById("announce-count").textContent = noticesRead ? "All read" : NOTICES.length + " updates";
+    button.textContent = noticesRead ? "All read" : "Mark all as read";
+    button.disabled = noticesRead;
+    NOTICES.forEach(function (notice, index) {
+      var row = document.createElement("div");
+      row.className = "item-row is-text";
+      row.innerHTML = "<div class='item-copy'><strong></strong><span class='meta'></span></div><span class='item-actions'></span>";
+      row.querySelector("strong").textContent = notice.title;
+      row.querySelector(".meta").textContent = notice.when;
+      if (!noticesRead) {
+        var badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = "NEW";
+        row.querySelector(".item-actions").appendChild(badge);
+      }
+      var copy = document.createElement("div");
+      copy.className = "follow-copy";
+      copy.hidden = announceOpen !== index;
+      var paragraph = document.createElement("p");
+      paragraph.textContent = notice.body;
+      copy.appendChild(paragraph);
+      row.addEventListener("click", function () {
+        announceOpen = announceOpen === index ? -1 : index;
+        renderAnnouncements();
+      });
+      list.appendChild(row);
+      list.appendChild(copy);
+    });
+  }
+
+  function renderDiscussions() {
+    var list = document.getElementById("discuss-list");
+    list.innerHTML = "";
+    document.getElementById("discuss-count").textContent = courseThreads.length + (courseThreads.length === 1 ? " thread" : " threads");
+    courseThreads.forEach(function (thread, index) {
+      var row = document.createElement("div");
+      row.className = "item-row is-text";
+      row.innerHTML = "<div class='item-copy'><strong></strong><span class='meta'></span></div>";
+      row.querySelector("strong").textContent = thread.title;
+      row.querySelector(".meta").textContent = [thread.who, thread.replies, thread.when].filter(Boolean).join(" · ");
+      var copy = document.createElement("div");
+      copy.className = "follow-copy";
+      copy.hidden = discussOpen !== index;
+      thread.posts.forEach(function (post) {
+        var block = document.createElement("div");
+        block.className = "follow-post";
+        var who = document.createElement("strong");
+        who.textContent = post.who || "Classmate";
+        var body = document.createElement("p");
+        body.textContent = post.body;
+        block.appendChild(who);
+        if (post.when) {
+          var when = document.createElement("span");
+          when.className = "meta";
+          when.textContent = " · " + post.when;
+          block.appendChild(when);
+        }
+        block.appendChild(body);
+        copy.appendChild(block);
+      });
+      row.addEventListener("click", function () {
+        discussOpen = discussOpen === index ? -1 : index;
+        renderDiscussions();
+      });
+      list.appendChild(row);
+      list.appendChild(copy);
+    });
+  }
+
+  var announceOpen = -1;
 
   function renderLectures() {
     lectureList.innerHTML = "";
@@ -1184,8 +1423,16 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
         syllabusList.appendChild(li);
       }
     });
+    renderCourseBelow();
   }
   renderLectures();
+  document.getElementById("mark-read").addEventListener("click", function () {
+    noticesRead = true;
+    renderAnnouncements();
+  });
+  document.getElementById("new-course-thread").addEventListener("click", function () {
+    openQuestion("");
+  });
 
   (function bindQuestions() {
     var threadDialog = document.getElementById("thread-dialog");
@@ -1257,6 +1504,18 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
       showFieldError("body-error", body, !bodyOk);
       if (!titleOk) { title.focus(); return; }
       if (!bodyOk) { body.focus(); return; }
+      var text = body.value.trim();
+      if (threadFiles.length) text += "\n\nAttached: " + threadFiles.map(function (file) { return file.name; }).join(", ");
+      courseThreads.unshift({
+        title: title.value.trim(),
+        who: "张3",
+        when: "Just now",
+        replies: "0 replies",
+        preview: body.value.trim(),
+        posts: [{ who: "张3", when: "Just now", body: text }]
+      });
+      discussOpen = 0;
+      renderDiscussions();
       threadDialog.close();
       showToast("Question posted for this course.");
     });
