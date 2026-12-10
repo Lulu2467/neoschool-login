@@ -2040,9 +2040,10 @@
     if (reopened) reopened.scrollIntoView({ block: "start" });
 
     var openFile = params.get("file");
-    var fileSession = params.get("session");
+    var fileSession = params.get("session") || "";
     var fileDetail = sessionDetails[fileSession];
-    var openGroup = fileDetail && fileDetail.groups.filter(function (group) { return group.items.indexOf(openFile) >= 0; })[0];
+    var openGroup = fileDetail && openFile && fileDetail.groups.filter(function (group) { return group.items.indexOf(openFile) >= 0; })[0];
+    if (!openGroup && openFile) openGroup = { kind: "Reading", items: [openFile] };
     if (openGroup) {
       document.body.classList.add("is-detail");
       panel.innerHTML = ""
@@ -2112,6 +2113,7 @@
 
     var openRec = params.get("recording");
     var recRoom = fileDetail && openRec && (fileDetail.rooms || []).filter(function (item) { return item.title === openRec; })[0];
+    if (!recRoom && openRec && !openFile) recRoom = { title: openRec, kind: "Classroom", start: "", end: "" };
     if (recRoom) {
       document.body.classList.add("is-detail");
       panel.innerHTML = ""
@@ -2126,7 +2128,7 @@
         + "<section class='group-card file-view rec-view'><span class='item-mark' aria-hidden='true'></span><p class='file-msg'>Recording not loaded yet. Choose Play recording to request access to this recording.</p><button class='open small-btn' type='button' id='rec-play'>Play recording</button></section>";
       panel.querySelector("h1").textContent = recRoom.title;
       panel.querySelector(".code-badge").textContent = course.code;
-      panel.querySelector(".page-sub").textContent = [cleanTitle, fileSession, recRoom.kind, recRoom.start, recRoom.end].join(" · ");
+      panel.querySelector(".page-sub").textContent = [cleanTitle, fileSession, recRoom.kind, recRoom.start, recRoom.end].filter(Boolean).join(" · ");
       panel.querySelector(".rec-view .item-mark").innerHTML = recordingIcon;
       document.getElementById("rec-back").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content&open=" + encodeURIComponent(fileSession);
       document.getElementById("rec-ask").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=discussions&ask=" + encodeURIComponent(recRoom.title);

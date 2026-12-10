@@ -692,6 +692,25 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
   var submittedSet = {};
   var leaveSet = {};
 
+  var COURSE_ID = "symbion_7df8110335d8eaca7bb27886";
+  function weekSession(lec) {
+    return "Week " + ((lec.num.match(/\d+/) || ["1"])[0]);
+  }
+  function courseHref(lec, key, value) {
+    return "course.html?course=" + encodeURIComponent(COURSE_ID) + "&tab=content&session=" + encodeURIComponent(weekSession(lec)) + "&" + key + "=" + encodeURIComponent(value);
+  }
+  function downloadCourseFile(filename, session) {
+    var blob = new Blob([filename + "\nCourse: CO006017 · Data Analysis and Machine Learning\nSession: " + session + "\n"], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
   function renderLectures() {
     lectureList.innerHTML = "";
     LECTURES.forEach(function (lec, idx) {
@@ -747,16 +766,11 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
             row.querySelector(".meta").textContent = item.meta;
             var right = row.querySelector(".item-actions");
 
-            function fileActions(label) {
-              var open = document.createElement("button");
-              open.type = "button";
+            function fileActions() {
+              var open = document.createElement("a");
               open.className = "item-primary";
-              open.textContent = label;
-              open.addEventListener("click", function (ev) {
-                ev.stopPropagation();
-                if (item.score) document.getElementById("pod-grades").showModal();
-                else openItemPreview(lec, item);
-              });
+              open.textContent = "Open file";
+              open.href = courseHref(lec, "file", item.name);
               var download = document.createElement("button");
               download.type = "button";
               download.className = "item-icon";
@@ -764,7 +778,7 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
               download.innerHTML = DOWNLOAD_ICON;
               download.addEventListener("click", function (ev) {
                 ev.stopPropagation();
-                if (window.showToast) window.showToast("Downloading " + item.name);
+                downloadCourseFile(item.name, weekSession(lec));
               });
               right.appendChild(open);
               right.appendChild(download);
@@ -803,7 +817,11 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
               subBtn.type = "button";
               subBtn.className = "item-primary";
               subBtn.textContent = submittedSet[item.name] ? "Open file" : "Submit";
-              subBtn.addEventListener("click", function (ev) { ev.stopPropagation(); openSubmitModal(item); });
+              subBtn.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                if (submittedSet[item.name]) location.href = courseHref(lec, "file", item.name);
+                else openSubmitModal(item);
+              });
               right.appendChild(due);
               right.appendChild(subBtn);
             } else if (item.type === "classroom") {
@@ -813,14 +831,10 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
                 st.textContent = item.status;
                 right.appendChild(st);
               }
-              var view = document.createElement("button");
-              view.type = "button";
+              var view = document.createElement("a");
               view.className = "item-primary";
               view.textContent = "View recording";
-              view.addEventListener("click", function (ev) {
-                ev.stopPropagation();
-                openItemPreview(lec, item);
-              });
+              view.href = courseHref(lec, "recording", item.name);
               right.appendChild(view);
             } else {
               if (item.score) {
@@ -834,12 +848,12 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
                 quiet.textContent = item.status;
                 right.appendChild(quiet);
               }
-              if (item.score || item.action) fileActions(item.type === "exam" ? "Open file" : "Open file");
+              if (item.score || item.action) fileActions();
             }
             row.addEventListener("click", function (ev) {
               if (ev.target.closest("button, a")) return;
-              if (item.score) document.getElementById("pod-grades").showModal();
-              else if (item.action || item.type === "classroom") openItemPreview(lec, item);
+              var primary = row.querySelector("a.item-primary, a.open");
+              if (primary) location.href = primary.href;
             });
             itemsWrap.appendChild(row);
           });
