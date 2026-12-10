@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Analysis and Machine Learning · NeoSchool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=201">
+<style>
+body.pods-page {
+  background: #ffffff;
+  color: var(--ink);
+  min-height: 100vh;
+}
+body.pods-page .course-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #eef1f5;
+}
+body.pods-page .course-bar-inner,
+.pods-shell {
+  width: min(1040px, calc(100% - 64px));
+  margin: 0 auto;
+}
+.pods-shell {
+  padding: 32px 0 80px;
+}
+
+/* Course header — minimal, zero extra buttons */
+.pods-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.pods-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pods-head h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.pods-code {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #f4f5f6;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pods-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--secondary);
+}
+
+/* Top 3 Pods cards */
+.pods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.pod-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid #e6ecf1;
+  border-radius: 14px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background .14s ease, border-color .14s ease;
+}
+.pod-card:hover {
+  background: #f8fafc;
+  border-color: #d5dde5;
+}
+.pod-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pod-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pod-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #f4f5f6;
+  color: var(--ink);
+  flex: none;
+  transition: background .14s ease;
+}
+.pod-card:hover .pod-ico {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #e2e8ee;
+}
+.pod-arrow {
+  color: #9aa4b0;
+  font-size: 15px;
+  line-height: 1;
+  transition: color .14s ease;
+}
+.pod-card:hover .pod-arrow {
+  color: var(--ink);
+}
+.pod-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pod-card-body strong {
+  font-size: 15.5px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.pod-card-body span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--secondary);
+}
+.pod-card-meta {
+  padding-top: 10px;
+  border-top: 1px solid #f0f3f7;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pod-card-meta b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Lectures section */
+.lec-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+.lec-section-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.lec-section-head span {
+  font-size: 12.5px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.lec-list {
+  background: #ffffff;
+  border: 1px solid #e6ecf1;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.lec-block + .lec-block {
+  border-top: 1px solid #e6ecf1;
+}
+.lec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 13px 20px;
+  border: 0;
+  background: #fbfcfd;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .12s ease;
+}
+.lec-head:hover {
+  background: #f4f6f8;
+}
+.lec-head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-width: 0;
+}
+.lec-num {
+  min-width: 74px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.lec-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.lec-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #eef2f5;
+  color: var(--secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.lec-pill.is-current {
+  background: #eaf3f6;
+  color: var(--accent);
+}
+.lec-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  margin-left: auto;
+}
+.lec-date {
+  font-size: 12.5px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lec-chev {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: center / 12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75 9.5 4.25' fill='none' stroke='%23656d76' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  transition: transform .14s ease;
+}
+.lec-block.is-collapsed .lec-chev {
+  transform: rotate(-90deg);
+}
+.lec-block.is-collapsed .lec-items {
+  display: none;
+}
+
+.lec-items {
+  border-top: 1px solid #f0f3f7;
+  background: #ffffff;
+}
+.lec-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 20px 11px 32px;
+  border-top: 1px solid #f3f5f8;
+  transition: background .12s ease;
+}
+.lec-item:first-child {
+  border-top: 0;
+}
+.lec-item.is-clickable {
+  cursor: pointer;
+}
+.lec-item.is-clickable:hover {
+  background: #f8fafc;
+}
+.lec-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.lec-item-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #f5f7f9;
+  color: var(--muted);
+  flex: none;
+}
+.lec-item-copy {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.lec-item-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.lec-item-meta {
+  font-size: 12.5px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.lec-item-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  margin-left: auto;
+}
+.lec-status {
+  font-size: 12.5px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lec-status.is-score {
+  font-weight: 600;
+  color: var(--ink);
+}
+.lec-status.is-due {
+  font-weight: 600;
+  color: var(--accent);
+}
+.lec-link {
+  border: 0;
+  background: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--secondary);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .12s ease, background .12s ease;
+}
+.lec-item:hover .lec-link,
+.lec-link:hover {
+  color: var(--ink);
+  background: #eef1f5;
+}
+.lec-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .12s ease;
+}
+.lec-btn-primary:hover {
+  background: #27272a;
+}
+.lec-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid #e2e8ee;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .12s ease, border-color .12s ease;
+}
+.lec-btn-outline:hover {
+  background: #f4f5f6;
+  border-color: #cfd8e1;
+}
+.lec-btn-outline:disabled {
+  opacity: .55;
+  cursor: default;
+}
+.lec-empty-row {
+  padding: 12px 20px 12px 32px;
+  font-size: 13px;
+  color: #8b95a1;
+}
+
+/* Pod Dialogs — crisp monochrome Swiss modals */
+dialog.pod-dialog {
+  width: min(820px, calc(100vw - 40px));
+  max-height: min(86vh, 780px);
+  padding: 0;
+  border: 1px solid #e6ecf1;
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(9, 9, 11, .14);
+  overflow: hidden;
+}
+dialog.pod-dialog::backdrop {
+  background: rgba(9, 9, 11, .32);
+  backdrop-filter: blur(2px);
+}
+dialog.pod-dialog.is-narrow {
+  width: min(520px, calc(100vw - 40px));
+}
+.pod-modal-wrap {
+  display: flex;
+  flex-direction: column;
+  max-height: min(86vh, 780px);
+}
+.pod-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #eef1f5;
+  flex: none;
+}
+.pod-modal-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.pod-modal-head p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.pod-close {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--secondary);
+  cursor: pointer;
+  flex: none;
+  transition: background .12s ease, color .12s ease;
+}
+.pod-close:hover {
+  background: #f4f5f6;
+  color: var(--ink);
+}
+.pod-modal-body {
+  padding: 22px 24px 26px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Syllabus (Info Pod) */
+.syl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #edf1f5;
+  border-radius: 12px;
+}
+.syl-kv span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--secondary);
+  margin-bottom: 2px;
+}
+.syl-kv strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.syl-sec h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.syl-sec p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.policy-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+.policy-seg-1 { width: 10%; background: #cbd5e1; }
+.policy-seg-2 { width: 20%; background: #94a3b8; }
+.policy-seg-3 { width: 30%; background: #3c7a94; }
+.policy-seg-4 { width: 40%; background: #09090b; }
+.policy-legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.policy-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.policy-item span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.policy-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex: none;
+}
+.policy-item strong {
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.syl-notice {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e6ecf1;
+  background: #ffffff;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.syl-notice strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.syl-weeks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.syl-weeks li {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f2f4f7;
+  font-size: 13px;
+}
+.syl-weeks li span {
+  color: var(--secondary);
+  min-width: 58px;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.syl-weeks li strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Grades & Evaluations Pod */
+.grade-hero {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.grade-stat {
+  padding: 14px 16px;
+  border: 1px solid #e6ecf1;
+  border-radius: 12px;
+  background: #fbfcfd;
+}
+.grade-stat span {
+  display: block;
+  font-size: 12px;
+  color: var(--secondary);
+  margin-bottom: 6px;
+}
+.grade-stat strong {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.grade-stat small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.eval-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.eval-table th {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e6ecf1;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secondary);
+}
+.eval-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #f2f4f7;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.eval-table tr:last-child td {
+  border-bottom: 0;
+}
+.eval-table th:last-child,
+.eval-table td:last-child {
+  text-align: right;
+}
+.eval-muted {
+  color: var(--secondary);
+}
+
+/* Community Pod — strictly Join button + synced read-only subgroups + roster */
+.comm-join-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid #e6ecf1;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.comm-join-bar strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.comm-join-bar span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--secondary);
+}
+.comm-join-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+  transition: background .12s ease;
+}
+.comm-join-btn:hover {
+  background: #27272a;
+}
+.comm-join-btn.is-joined {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: #d5dde5;
+}
+.comm-join-btn.is-joined:hover {
+  background: #f4f5f6;
+}
+.sync-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.sync-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.sync-note {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.subgroup-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.subgroup-chip {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #e6ecf1;
+  background: #ffffff;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+.subgroup-chip:hover {
+  background: #f8fafc;
+  color: var(--ink);
+}
+.subgroup-chip[aria-pressed="true"] {
+  background: #f4f5f6;
+  border-color: #cfd8e1;
+  color: var(--ink);
+  font-weight: 600;
+}
+.roster-list {
+  border: 1px solid #e6ecf1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.roster-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid #f2f4f7;
+  background: #ffffff;
+}
+.roster-row:first-child {
+  border-top: 0;
+}
+.roster-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.roster-av {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #f4f5f6;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  flex: none;
+}
+.roster-av.is-you {
+  background: var(--ink);
+  color: #ffffff;
+}
+.roster-name {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--ink);
+}
+.roster-sub {
+  font-size: 12px;
+  color: var(--secondary);
+  margin-left: 6px;
+}
+.roster-tag {
+  font-size: 12px;
+  color: var(--secondary);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f4f5f6;
+  white-space: nowrap;
+}
+
+/* Simple form in submit / leave dialogs */
+.mini-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.mini-field textarea,
+.mini-field input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e2e8ee;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: #ffffff;
+}
+.mini-field textarea:focus,
+.mini-field input[type="text"]:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+.mini-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 860px) {
+  .pods-grid { grid-template-columns: 1fr; }
+  .syl-grid, .syl-weeks, .grade-hero { grid-template-columns: 1fr; }
+  .policy-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  body.pods-page .course-bar-inner,
+  .pods-shell { width: calc(100% - 32px); }
+  .lec-item { flex-direction: column; align-items: flex-start; padding-left: 20px; }
+  .lec-item-right { margin-left: 0; }
+  .comm-join-bar { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body class="course pods-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="course-bar">
+  <div class="course-bar-inner">
+    <a class="home" href="courses.html">My Courses</a>
+    <span class="crumb" aria-hidden="true">/</span>
+    <span style="font-size:13.5px;font-weight:550;color:var(--ink)">Data Analysis and Machine Learning</span>
+    <div class="account">
+      <button type="button" id="account" class="avatar-btn" aria-expanded="false" aria-label="Account menu for 张3"><span class="avatar" aria-hidden="true">张</span></button>
+      <div class="menu" id="account-menu" hidden>
+        <p class="who"><span>Account</span><strong>张3</strong><span>Institution</span><strong>Symbion</strong></p>
+        <a href="courses.html">My Courses</a>
+        <a href="settings.html#profile">Update profile</a>
+        <a href="settings.html">Settings</a>
+        <button type="button" id="signout">Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="pods-shell" id="main">
+  <header class="pods-head">
+    <div class="pods-title-row">
+      <h1>Data Analysis and Machine Learning</h1>
+      <span class="pods-code">CO006017</span>
+    </div>
+    <p class="pods-sub">Prof. Gunther Roland · MIT · Fall 2026 · 12 Lectures</p>
+  </header>
+
+  <!-- Top 3 Pods Cards -->
+  <section class="pods-grid" aria-label="Course Pods">
+    <button type="button" class="pod-card" data-pod="info">
+      <div class="pod-card-top">
+        <span class="pod-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M5.5 3.25h6.5L15.75 7v9.75a1 1 0 0 1-1 1h-9.25a1 1 0 0 1-1-1V4.25a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 10h5M7.5 13h5M7.5 7h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="pod-arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="pod-card-body">
+        <strong>Info</strong>
+        <span>Syllabus, schedule &amp; grading policy</span>
+      </div>
+      <div class="pod-card-meta"><b>12 weeks</b> · Sat 09:00 UTC+8</div>
+    </button>
+
+    <button type="button" class="pod-card" data-pod="grades">
+      <div class="pod-card-top">
+        <span class="pod-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M4.25 15.75v-4.5M10 15.75v-9.5M15.75 15.75v-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="pod-arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="pod-card-body">
+        <strong>Grades &amp; Evaluations</strong>
+        <span>Overall standing, scores &amp; attendance</span>
+      </div>
+      <div class="pod-card-meta">Overall <b>89.2% (A-)</b> · 4 graded</div>
+    </button>
+
+    <button type="button" class="pod-card" data-pod="community">
+      <div class="pod-card-top">
+        <span class="pod-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><circle cx="7.5" cy="7" r="2.6" stroke="currentColor" stroke-width="1.5"/><path d="M3.25 15.5c.45-2.3 2.1-3.5 4.25-3.5s3.8 1.2 4.25 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13.8" cy="7.5" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M13.5 12.2c1.6.2 2.9 1.15 3.25 3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="pod-arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="pod-card-body">
+        <strong>Community</strong>
+        <span>Course group chat &amp; class roster</span>
+      </div>
+      <div class="pod-card-meta"><b>24 members</b> · 4 subgroups synced</div>
+    </button>
+  </section>
+
+  <!-- All 12 Lectures expanded directly below -->
+  <section aria-labelledby="lectures-heading">
+    <div class="lec-section-head">
+      <h2 id="lectures-heading">Lectures</h2>
+      <span>12 lectures · materials &amp; assignments linked per lecture</span>
+    </div>
+    <div class="lec-list" id="lecture-list"></div>
+  </section>
+</main>
+
+<!-- Pod 1: Info (Syllabus) -->
+<dialog class="pod-dialog" id="pod-info" aria-labelledby="pod-info-title">
+  <div class="pod-modal-wrap">
+    <div class="pod-modal-head">
+      <div>
+        <h2 id="pod-info-title">Info · Syllabus</h2>
+        <p>CO006017 · Data Analysis and Machine Learning</p>
+      </div>
+      <button type="button" class="pod-close" data-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="pod-modal-body">
+      <div class="syl-grid">
+        <div class="syl-kv"><span>Instructor</span><strong>Prof. Gunther Roland (MIT)</strong></div>
+        <div class="syl-kv"><span>Teaching Assistant</span><strong>Lin Wei</strong></div>
+        <div class="syl-kv"><span>Schedule</span><strong>Saturdays · 09:00 – 11:15 (UTC+8)</strong></div>
+        <div class="syl-kv"><span>Duration</span><strong>Oct 17 – Dec 26, 2026 · 12 Lectures</strong></div>
+      </div>
+
+      <div class="syl-sec">
+        <h3>Course overview</h3>
+        <p>An applied introduction to modern statistical data analysis and machine learning. Students move from exploratory data workflows and parameter fitting to probabilistic inference, supervised classification, and an independent final data research report.</p>
+      </div>
+
+      <div class="syl-sec">
+        <h3>Grading policy</h3>
+        <div class="policy-bar" aria-hidden="true">
+          <span class="policy-seg-1"></span>
+          <span class="policy-seg-2"></span>
+          <span class="policy-seg-3"></span>
+          <span class="policy-seg-4"></span>
+        </div>
+        <div class="policy-legend">
+          <div class="policy-item"><span><i class="policy-dot" style="background:#cbd5e1"></i>Attendance</span><strong>10%</strong></div>
+          <div class="policy-item"><span><i class="policy-dot" style="background:#94a3b8"></i>Assignments</span><strong>20%</strong></div>
+          <div class="policy-item"><span><i class="policy-dot" style="background:#3c7a94"></i>Midterm Exam</span><strong>30%</strong></div>
+          <div class="policy-item"><span><i class="policy-dot" style="background:#09090b"></i>Final Report</span><strong>40%</strong></div>
+        </div>
+      </div>
+
+      <div class="syl-sec">
+        <h3>Latest course notice</h3>
+        <div class="syl-notice">
+          <strong>Lecture 9 time confirmation (Dec 12):</strong> Live class starts at 10:00 (UTC+8). Please review the L9 notebook before class; Problem Set 2 is due Dec 15 at 23:59.
+        </div>
+      </div>
+
+      <div class="syl-sec">
+        <h3>Syllabus outline</h3>
+        <ul class="syl-weeks" id="syllabus-weeks"></ul>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Pod 2: Grades & Evaluations -->
+<dialog class="pod-dialog" id="pod-grades" aria-labelledby="pod-grades-title">
+  <div class="pod-modal-wrap">
+    <div class="pod-modal-head">
+      <div>
+        <h2 id="pod-grades-title">Grades &amp; Evaluations</h2>
+        <p>Current standing across attendance, assignments, and exams</p>
+      </div>
+      <button type="button" class="pod-close" data-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="pod-modal-body">
+      <div class="grade-hero">
+        <div class="grade-stat">
+          <span>Overall standing</span>
+          <strong>89.2 / 100</strong>
+          <small>Grade A- · GPA 3.7</small>
+        </div>
+        <div class="grade-stat">
+          <span>Attendance</span>
+          <strong>100%</strong>
+          <small>8 of 8 completed lectures</small>
+        </div>
+        <div class="grade-stat">
+          <span>Evaluations</span>
+          <strong>4 / 6</strong>
+          <small>Graded so far · Rank Top 20%</small>
+        </div>
+      </div>
+
+      <table class="eval-table">
+        <thead>
+          <tr>
+            <th>Evaluation</th>
+            <th>Lecture</th>
+            <th>Weight</th>
+            <th>Status</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Attendance (Lectures 1–8)</strong></td>
+            <td class="eval-muted">All lectures</td>
+            <td class="eval-muted">10%</td>
+            <td class="eval-muted">Normal · 8/8</td>
+            <td><strong>100 / 100</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Lab 1: Environment &amp; Data Loading</strong></td>
+            <td class="eval-muted">Lecture 1</td>
+            <td class="eval-muted">5%</td>
+            <td class="eval-muted">Graded</td>
+            <td><strong>94 / 100</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Problem Set 1: Regression &amp; Fitting</strong></td>
+            <td class="eval-muted">Lecture 3</td>
+            <td class="eval-muted">5%</td>
+            <td class="eval-muted">Graded</td>
+            <td><strong>90 / 100</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Quiz 3: Statistical Foundations</strong></td>
+            <td class="eval-muted">Lecture 4</td>
+            <td class="eval-muted">5%</td>
+            <td class="eval-muted">Graded · B+</td>
+            <td><strong>88 / 100</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Midterm Exam — Phase 1</strong></td>
+            <td class="eval-muted">Lecture 6</td>
+            <td class="eval-muted">30%</td>
+            <td class="eval-muted">Graded · B+</td>
+            <td><strong>86 / 100</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Problem Set 2: Classification Models</strong></td>
+            <td class="eval-muted">Lecture 9</td>
+            <td class="eval-muted">5%</td>
+            <td style="color:var(--accent);font-weight:550">Due Dec 15</td>
+            <td class="eval-muted">—</td>
+          </tr>
+          <tr>
+            <td><strong>Final Project Report</strong></td>
+            <td class="eval-muted">Lecture 12</td>
+            <td class="eval-muted">40%</td>
+            <td class="eval-muted">Opens Dec 18</td>
+            <td class="eval-muted">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</dialog>
+
+<!-- Pod 3: Community (Join group chat + synced read-only subgroups + roster ONLY) -->
+<dialog class="pod-dialog" id="pod-community" aria-labelledby="pod-comm-title">
+  <div class="pod-modal-wrap">
+    <div class="pod-modal-head">
+      <div>
+        <h2 id="pod-comm-title">Community</h2>
+        <p>Course group chat &amp; roster</p>
+      </div>
+      <button type="button" class="pod-close" data-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="pod-modal-body">
+      <div class="comm-join-bar">
+        <div>
+          <strong>CO006017 · Data Analysis &amp; ML Group Chat</strong>
+          <span>24 members · Synced with Community</span>
+        </div>
+        <button type="button" class="comm-join-btn" id="join-group-btn">Join group chat</button>
+      </div>
+
+      <div>
+        <div class="sync-head">
+          <h3>Subgroups</h3>
+          <span class="sync-note">Synced from Community group chat (managed in Community)</span>
+        </div>
+        <div class="subgroup-chips" id="subgroup-chips" role="group" aria-label="Filter roster by synced subgroup"></div>
+      </div>
+
+      <div>
+        <div class="sync-head">
+          <h3>Class roster</h3>
+          <span class="sync-note" id="roster-count"></span>
+        </div>
+        <div class="roster-list" id="roster-list"></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Lightweight Preview / Submit / Leave Dialog -->
+<dialog class="pod-dialog is-narrow" id="action-dialog" aria-labelledby="action-title">
+  <div class="pod-modal-wrap">
+    <div class="pod-modal-head">
+      <div>
+        <h2 id="action-title">Preview</h2>
+        <p id="action-sub"></p>
+      </div>
+      <button type="button" class="pod-close" data-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="pod-modal-body" id="action-body"></div>
+  </div>
+</dialog>
+
+<script src="toast.js"></script>
+<script>
+(function () {
+  var account = document.getElementById("account");
+  var menu = document.getElementById("account-menu");
+  account.addEventListener("click", function () {
+    var open = menu.hidden;
+    menu.hidden = !open;
+    account.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function (event) {
+    if (menu.hidden || account.contains(event.target) || menu.contains(event.target)) return;
+    menu.hidden = true;
+    account.setAttribute("aria-expanded", "false");
+  });
+  document.getElementById("signout").addEventListener("click", function () {
+    sessionStorage.removeItem("neoschool-session");
+    sessionStorage.removeItem("neoschool-role");
+    location.replace("index.html");
+  });
+
+  var LECTURES = [
+    {
+      num: "Lecture 1",
+      title: "Foundations of Data Analysis & Python Setup",
+      date: "Oct 17",
+      items: [
+        { type: "classroom", name: "Live Class · Lecture 1", meta: "Oct 17 · 09:00 – 11:15 · Prof. Gunther Roland", status: "Attended", action: "Play recording" },
+        { type: "slides", name: "DataAnalysis_2026_L1.pdf", meta: "Courseware · 4.2 MB", action: "View" },
+        { type: "code", name: "L1_JupyterNotebooks.zip", meta: "Code · 1.8 MB", action: "Download" },
+        { type: "assignment", name: "Lab 1: Environment & Data Loading", meta: "Assignment · Submitted Oct 20", score: "94 / 100" }
+      ]
+    },
+    {
+      num: "Lecture 2",
+      title: "Probability Distributions & Exploratory Visualization",
+      date: "Oct 24",
+      items: [
+        { type: "classroom", name: "Live Class · Lecture 2", meta: "Oct 24 · 09:00 – 11:15", status: "Attended", action: "Play recording" },
+        { type: "slides", name: "DataAnalysis_2026_L2.pdf", meta: "Courseware · 3.6 MB", action: "View" },
+        { type: "code", name: "L2_JupyterNotebooks.zip", meta: "Code · 2.1 MB", action: "Download" }
+      ]
+    },
+    {
+      num: "Lecture 3",
+      title: "Parameter Estimation, Regression & Curve Fitting",
+      date: "Oct 31",
+      items: [
+        { type: "classroom", name: "Live Class · Lecture 3", meta: "Oct 31 · 09:00 – 11:15", status: "Attended", action: "Play recording" },
+        { type: "slides", name: "DataAnalysis_2026_L3.pdf", meta: "Courseware · 5.1 MB", action: "View" },
+        { type: "code", name: "L3_Fitting_Notebooks.zip", meta: "Code · 1.5 MB", action: "Download" },
+        { type: "assignment", name: "Problem Set 1: Regression & Fitting", meta: "Assignment · Submitted Nov 4", score: "90 / 100" }
+      ]
+    },
+    {
+      num: "Lecture 4",
+      title: "Hypothesis Testing & Statistical Foundations",
+      date: "Nov 7",
+      items: [
+        { type: "classroom", name: "Live Class · Lecture 4", meta: "Nov 7 · 10:00 – 12:15", status: "Attended", action: "Play recording" },
+        { type: "slides", name: "DataAnalysis_2026_L4.pdf", meta: "Courseware · 3.9 MB", action: "View" },
+        { type: "exam", name: "Quiz 3: Statistical Foundations", meta: "Quiz · 20 pts · B+", score: "88 / 100" }
+      ]
+    },
+    {
+      num: "Lecture 5",
+      title: "Bayesian Inference & Uncertainty Quantification",
+      date: "Nov 14",
+      items: [
+        { type: "classroom", name: "Live Class · Lecture 5", meta: "Nov 14 · 09:00 – 11:15", status: "Attended", action: "Play recording" },
+        { type: "slides", name: "DataAnalysis_2026_L5.pdf", meta: "Courseware · 4.0 MB", action: "View" }
+      ]
+    },
+    {
+      num: "Lecture 6",
+      title: "Midterm Review & Examination",
+      badge: "Midterm",
+      date: "Nov 21",
+      items: [
+        { type: "classroom", name: "Live Class · Lecture 6", meta: "Nov 21 · 09:00 – 11:15", status: "Attended", action: "Play recording" },
+        { type: "exam", name: "Midterm Exam — Phase 1", meta: "Exam · 30% weight · B+", score: "86 / 100" }
+      ]
+    },
+    {
+      num: "Lecture 7",
+      title: "Supervised Learning: Linear & Kernel Methods",
+      date: "Nov 28",
+      items: [
+        { type: "classroom", name: "Live Class · Lecture 7", meta: "Nov 28 · 09:00 – 11:15", status: "Attended", action: "Play recording" },
+        { type: "slides", name: "DataAnalysis_2026_L7.pdf", meta: "Courseware · 4.4 MB", action: "View" }
+      ]
+    },
+    {
+      num: "Lecture 8",
+      title: "Model Selection, Cross-Validation & Regularization",
+      date: "Dec 5",
+      items: [
+        { type: "classroom", name: "Live Class · Lecture 8", meta: "Dec 5 · 09:00 – 11:15", status: "Attended", action: "Play recording" },
+        { type: "slides", name: "DataAnalysis_2026_L8.pdf", meta: "Courseware · 3.8 MB", action: "View" }
+      ]
+    },
+    {
+      num: "Lecture 9",
+      title: "Classification Models & Decision Trees",
+      badge: "Current",
+      current: true,
+      date: "Dec 12",
+      items: [
+        { type: "classroom", name: "Live Class · Lecture 9", meta: "Dec 12 · 10:00 – 12:15 (UTC+8)", live: true, lecture: "Lecture 9" },
+        { type: "slides", name: "L9_PreRead_Classification.pdf", meta: "Courseware · 2.9 MB", action: "View" },
+        { type: "assignment", name: "Problem Set 2: Classification Models", meta: "Assignment · 5% weight", due: "Due Dec 15", submit: true }
+      ]
+    },
+    {
+      num: "Lecture 10",
+      title: "Neural Networks & Feature Representations",
+      date: "Dec 19",
+      items: [
+        { type: "classroom", name: "Live Class · Lecture 10", meta: "Dec 19 · 10:00 – 12:15 (UTC+8)", upcoming: true, lecture: "Lecture 10" }
+      ]
+    },
+    {
+      num: "Lecture 11",
+      title: "Unsupervised Learning & Dimensionality Reduction",
+      date: "Dec 23",
+      items: []
+    },
+    {
+      num: "Lecture 12",
+      title: "Final Project Presentations & Report",
+      badge: "Final",
+      date: "Dec 26",
+      items: [
+        { type: "exam", name: "Final Project Report", meta: "Final · 40% weight · Opens Dec 18", status: "Upcoming" }
+      ]
+    }
+  ];
+
+  var ICONS = {
+    classroom: "<svg width='15' height='15' viewBox='0 0 16 16' fill='none'><rect x='1.6' y='4.2' width='8.2' height='7.6' rx='1.4' stroke='currentColor' stroke-width='1.4'/><path d='M9.8 6.6 14 4.7v6.6L9.8 9.4' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/></svg>",
+    slides: "<svg width='15' height='15' viewBox='0 0 16 16' fill='none'><path d='M4 2.5h6.2L13 5.2V13.5H4v-11Z' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/><path d='M6 7.5h5M6 10h4' stroke='currentColor' stroke-width='1.4' stroke-linecap='round'/></svg>",
+    code: "<svg width='15' height='15' viewBox='0 0 16 16' fill='none'><path d='M5.8 4.5 2.6 8l3.2 3.5M10.2 4.5 13.4 8l-3.2 3.5' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    assignment: "<svg width='15' height='15' viewBox='0 0 16 16' fill='none'><rect x='3' y='2.5' width='10' height='11' rx='1.5' stroke='currentColor' stroke-width='1.4'/><path d='M5.5 6.5h5M5.5 9.5h3.5' stroke='currentColor' stroke-width='1.4' stroke-linecap='round'/></svg>",
+    exam: "<svg width='15' height='15' viewBox='0 0 16 16' fill='none'><path d='M3.2 8.4 6.4 11.5 12.8 4.8' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+  };
+
+  var lectureList = document.getElementById("lecture-list");
+  var syllabusList = document.getElementById("syllabus-weeks");
+  var submittedSet = {};
+  var leaveSet = {};
+
+  function renderLectures() {
+    lectureList.innerHTML = "";
+    LECTURES.forEach(function (lec, idx) {
+      var block = document.createElement("article");
+      block.className = "lec-block";
+
+      var head = document.createElement("button");
+      head.type = "button";
+      head.className = "lec-head";
+      head.setAttribute("aria-expanded", "true");
+      head.innerHTML =
+        "<span class='lec-head-left'>" +
+          "<span class='lec-num'></span>" +
+          "<span class='lec-title'></span>" +
+          (lec.badge ? "<span class='lec-pill" + (lec.current ? " is-current" : "") + "'></span>" : "") +
+        "</span>" +
+        "<span class='lec-head-right'>" +
+          "<span class='lec-date'></span>" +
+          "<span class='lec-chev' aria-hidden='true'></span>" +
+        "</span>";
+      head.querySelector(".lec-num").textContent = lec.num;
+      head.querySelector(".lec-title").textContent = lec.title;
+      if (lec.badge) head.querySelector(".lec-pill").textContent = lec.badge;
+      head.querySelector(".lec-date").textContent = lec.date;
+      head.addEventListener("click", function () {
+        var collapsed = block.classList.toggle("is-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      });
+      block.appendChild(head);
+
+      var itemsWrap = document.createElement("div");
+      itemsWrap.className = "lec-items";
+      if (!lec.items.length) {
+        var empty = document.createElement("div");
+        empty.className = "lec-empty-row";
+        empty.textContent = "Materials and assignments will appear here once released.";
+        itemsWrap.appendChild(empty);
+      } else {
+        lec.items.forEach(function (item) {
+          var row = document.createElement("div");
+          row.className = "lec-item";
+          var clickable = !item.live && !item.upcoming && !item.submit && (item.action || item.score);
+          if (clickable) row.classList.add("is-clickable");
+
+          var left = document.createElement("div");
+          left.className = "lec-item-left";
+          left.innerHTML =
+            "<span class='lec-item-ico' aria-hidden='true'>" + (ICONS[item.type] || ICONS.slides) + "</span>" +
+            "<div class='lec-item-copy'><span class='lec-item-name'></span><span class='lec-item-meta'></span></div>";
+          left.querySelector(".lec-item-name").textContent = item.name;
+          left.querySelector(".lec-item-meta").textContent = item.meta;
+
+          var right = document.createElement("div");
+          right.className = "lec-item-right";
+
+          if (item.live) {
+            var enter = document.createElement("a");
+            enter.className = "lec-btn-primary";
+            enter.textContent = "Enter classroom";
+            enter.href = "classroom.html?course=symbion_7df8110335d8eaca7bb27886&lecture=" + encodeURIComponent(item.lecture);
+            var leaveBtn = document.createElement("button");
+            leaveBtn.type = "button";
+            leaveBtn.className = "lec-btn-outline";
+            leaveBtn.textContent = leaveSet[item.lecture] ? "Leave requested" : "Request leave";
+            leaveBtn.disabled = !!leaveSet[item.lecture];
+            leaveBtn.addEventListener("click", function () { openLeaveModal(item.lecture, item.meta); });
+            right.appendChild(enter);
+            right.appendChild(leaveBtn);
+          } else if (item.upcoming) {
+            var upStatus = document.createElement("span");
+            upStatus.className = "lec-status";
+            upStatus.textContent = "Upcoming";
+            var upLeave = document.createElement("button");
+            upLeave.type = "button";
+            upLeave.className = "lec-link";
+            upLeave.textContent = leaveSet[item.lecture] ? "Leave requested" : "Request leave";
+            upLeave.disabled = !!leaveSet[item.lecture];
+            upLeave.addEventListener("click", function () { openLeaveModal(item.lecture, item.meta); });
+            right.appendChild(upStatus);
+            right.appendChild(upLeave);
+          } else if (item.submit) {
+            var due = document.createElement("span");
+            due.className = submittedSet[item.name] ? "lec-status" : "lec-status is-due";
+            due.textContent = submittedSet[item.name] ? "Submitted" : item.due;
+            var subBtn = document.createElement("button");
+            subBtn.type = "button";
+            subBtn.className = "lec-btn-outline";
+            subBtn.textContent = submittedSet[item.name] ? "View submission" : "Submit";
+            subBtn.addEventListener("click", function () { openSubmitModal(item); });
+            right.appendChild(due);
+            right.appendChild(subBtn);
+          } else {
+            if (item.status) {
+              var st = document.createElement("span");
+              st.className = "lec-status";
+              st.textContent = item.status;
+              right.appendChild(st);
+            }
+            if (item.score) {
+              var sc = document.createElement("span");
+              sc.className = "lec-status is-score";
+              sc.textContent = item.score;
+              right.appendChild(sc);
+            }
+            if (item.action) {
+              var act = document.createElement("button");
+              act.type = "button";
+              act.className = "lec-link";
+              act.textContent = item.action;
+              act.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                openItemPreview(lec, item);
+              });
+              right.appendChild(act);
+            }
+            if (clickable) {
+              row.addEventListener("click", function () {
+                if (item.score) {
+                  document.getElementById("pod-grades").showModal();
+                } else {
+                  openItemPreview(lec, item);
+                }
+              });
+            }
+          }
+
+          row.appendChild(left);
+          row.appendChild(right);
+          itemsWrap.appendChild(row);
+        });
+      }
+
+      block.appendChild(itemsWrap);
+      lectureList.appendChild(block);
+
+      if (syllabusList.children.length < LECTURES.length) {
+        var li = document.createElement("li");
+        li.innerHTML = "<span></span><strong></strong>";
+        li.querySelector("span").textContent = "Week " + (idx + 1);
+        li.querySelector("strong").textContent = lec.title;
+        syllabusList.appendChild(li);
+      }
+    });
+  }
+  renderLectures();
+
+  /* Pod dialogs */
+  var podDialogs = {
+    info: document.getElementById("pod-info"),
+    grades: document.getElementById("pod-grades"),
+    community: document.getElementById("pod-community")
+  };
+  document.querySelectorAll("[data-pod]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var dlg = podDialogs[btn.getAttribute("data-pod")];
+      if (dlg) dlg.showModal();
+    });
+  });
+  document.querySelectorAll("dialog.pod-dialog").forEach(function (dlg) {
+    dlg.querySelectorAll("[data-close]").forEach(function (c) {
+      c.addEventListener("click", function () { dlg.close(); });
+    });
+    dlg.addEventListener("click", function (ev) {
+      if (ev.target === dlg) dlg.close();
+    });
+  });
+
+  /* Community Pod: Join group chat + synced read-only subgroups + roster */
+  var joined = false;
+  var joinBtn = document.getElementById("join-group-btn");
+  joinBtn.addEventListener("click", function () {
+    joined = !joined;
+    joinBtn.classList.toggle("is-joined", joined);
+    joinBtn.textContent = joined ? "Joined · Open in Community ↗" : "Join group chat";
+    if (window.showToast) {
+      window.showToast(joined ? "Joined CO006017 course group chat." : "Left course group chat.");
+    }
+  });
+
+  var ROSTER = [
+    { name: "Prof. Gunther Roland", role: "Instructor · MIT", group: "Staff", av: "GR" },
+    { name: "Lin Wei", role: "Teaching Assistant", group: "Staff", av: "LW" },
+    { name: "张3", role: "You", group: "Group A", av: "张", you: true },
+    { name: "Chen Yu", role: "Student", group: "Group A", av: "CY" },
+    { name: "Sarah Wang", role: "Student", group: "Group A", av: "SW" },
+    { name: "Li Ming", role: "Student", group: "Group A", av: "LM" },
+    { name: "David Kim", role: "Student", group: "Group B", av: "DK" },
+    { name: "Emma Zhou", role: "Student", group: "Group B", av: "EZ" },
+    { name: "Alex Liu", role: "Student", group: "Group B", av: "AL" },
+    { name: "Maya Patel", role: "Student", group: "Group C", av: "MP" },
+    { name: "Noah Sun", role: "Student", group: "Group C", av: "NS" },
+    { name: "Chloe Wu", role: "Student", group: "Group D", av: "CW" },
+    { name: "Ethan Zhao", role: "Student", group: "Group D", av: "EZ" }
+  ];
+  var SUBGROUPS = [
+    { id: "All", label: "All (24)" },
+    { id: "Group A", label: "Group A · Fitting (6)" },
+    { id: "Group B", label: "Group B · Bayesian (6)" },
+    { id: "Group C", label: "Group C · Classifiers (6)" },
+    { id: "Group D", label: "Group D · Time Series (6)" }
+  ];
+  var activeGroup = "All";
+  var chipsWrap = document.getElementById("subgroup-chips");
+  var rosterList = document.getElementById("roster-list");
+  var rosterCount = document.getElementById("roster-count");
+
+  function renderCommunity() {
+    chipsWrap.innerHTML = "";
+    SUBGROUPS.forEach(function (g) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "subgroup-chip";
+      chip.setAttribute("aria-pressed", activeGroup === g.id ? "true" : "false");
+      chip.textContent = g.label;
+      chip.addEventListener("click", function () {
+        activeGroup = g.id;
+        renderCommunity();
+      });
+      chipsWrap.appendChild(chip);
+    });
+    var rows = ROSTER.filter(function (m) {
+      return activeGroup === "All" || m.group === activeGroup;
+    });
+    rosterCount.textContent = activeGroup === "All" ? "Showing 13 of 24 members" : rows.length + " members in " + activeGroup;
+    rosterList.innerHTML = "";
+    rows.forEach(function (m) {
+      var row = document.createElement("div");
+      row.className = "roster-row";
+      row.innerHTML =
+        "<div class='roster-who'>" +
+          "<span class='roster-av" + (m.you ? " is-you" : "") + "'></span>" +
+          "<div><span class='roster-name'></span><span class='roster-sub'></span></div>" +
+        "</div>" +
+        "<span class='roster-tag'></span>";
+      row.querySelector(".roster-av").textContent = m.av;
+      row.querySelector(".roster-name").textContent = m.name;
+      row.querySelector(".roster-sub").textContent = m.role;
+      row.querySelector(".roster-tag").textContent = m.group;
+      rosterList.appendChild(row);
+    });
+  }
+  renderCommunity();
+
+  /* Action dialog helpers */
+  var actionDlg = document.getElementById("action-dialog");
+  var actionTitle = document.getElementById("action-title");
+  var actionSub = document.getElementById("action-sub");
+  var actionBody = document.getElementById("action-body");
+
+  function openItemPreview(lec, item) {
+    actionTitle.textContent = item.name;
+    actionSub.textContent = lec.num + " · " + item.meta;
+    actionBody.innerHTML =
+      "<p style='margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)'>" +
+        (item.type === "classroom"
+          ? "Recorded session playback is ready for " + lec.num + " (" + lec.title + ")."
+          : "Course file linked directly to " + lec.num + ". You can view inline or download a local copy.") +
+      "</p>" +
+      "<div class='mini-actions'>" +
+        "<button type='button' class='lec-btn-outline' id='act-close'>Close</button>" +
+        "<button type='button' class='lec-btn-primary' id='act-ok'>" + (item.type === "classroom" ? "Play recording" : "Download file") + "</button>" +
+      "</div>";
+    actionBody.querySelector("#act-close").addEventListener("click", function () { actionDlg.close(); });
+    actionBody.querySelector("#act-ok").addEventListener("click", function () {
+      actionDlg.close();
+      if (window.showToast) window.showToast(item.type === "classroom" ? "Opening recording: " + item.name : "Downloading " + item.name);
+    });
+    actionDlg.showModal();
+  }
+
+  function openSubmitModal(item) {
+    actionTitle.textContent = item.name;
+    actionSub.textContent = item.meta + " · " + item.due;
+    actionBody.innerHTML =
+      "<div class='mini-field'>" +
+        "<label for='sub-note'>Submission file or note</label>" +
+        "<input id='sub-note' type='text' value='PS2_Classification_Zhang3.ipynb'>" +
+      "</div>" +
+      "<div class='mini-actions'>" +
+        "<button type='button' class='lec-btn-outline' id='sub-cancel'>Cancel</button>" +
+        "<button type='button' class='lec-btn-primary' id='sub-save'>Submit assignment</button>" +
+      "</div>";
+    actionBody.querySelector("#sub-cancel").addEventListener("click", function () { actionDlg.close(); });
+    actionBody.querySelector("#sub-save").addEventListener("click", function () {
+      submittedSet[item.name] = true;
+      renderLectures();
+      actionDlg.close();
+      if (window.showToast) window.showToast("Submitted " + item.name);
+    });
+    actionDlg.showModal();
+  }
+
+  function openLeaveModal(lecture, meta) {
+    actionTitle.textContent = "Request leave";
+    actionSub.textContent = lecture + " · " + meta;
+    actionBody.innerHTML =
+      "<div class='mini-field'>" +
+        "<label for='lv-reason'>Reason</label>" +
+        "<textarea id='lv-reason' rows='3' placeholder='Let your instructor know why you cannot attend'></textarea>" +
+      "</div>" +
+      "<div class='mini-actions'>" +
+        "<button type='button' class='lec-btn-outline' id='lv-cancel'>Cancel</button>" +
+        "<button type='button' class='lec-btn-primary' id='lv-send'>Send request</button>" +
+      "</div>";
+    actionBody.querySelector("#lv-cancel").addEventListener("click", function () { actionDlg.close(); });
+    actionBody.querySelector("#lv-send").addEventListener("click", function () {
+      var val = actionBody.querySelector("#lv-reason").value.trim();
+      if (!val) {
+        actionBody.querySelector("#lv-reason").focus();
+        return;
+      }
+      leaveSet[lecture] = true;
+      renderLectures();
+      actionDlg.close();
+      if (window.showToast) window.showToast("Leave request sent for " + lecture);
+    });
+    actionDlg.showModal();
+  }
+})();
+</script>
+</body>
+</html>
