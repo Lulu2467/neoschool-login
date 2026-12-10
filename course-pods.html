@@ -45,7 +45,8 @@
   font-variant-numeric: tabular-nums;
 }
 .pod-foot b { color: var(--ink); font-weight: 600; }
-dialog.pod-dialog {
+dialog.pod-dialog:not([open]) { display: none; }
+dialog.pod-dialog[open] {
   display: flex;
   flex-direction: column;
   width: min(820px, calc(100% - 40px));
@@ -71,7 +72,7 @@ dialog.pod-dialog .pod-modal-body {
   min-height: 0;
   padding: 0 22px 22px;
 }
-#pod-community { height: min(86vh, 760px); }
+#pod-community[open] { height: min(86vh, 760px); }
 #pod-community .pod-modal-wrap,
 #pod-community .pod-modal-body { flex: 1; }
 dialog.pod-dialog .pod-sub { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
