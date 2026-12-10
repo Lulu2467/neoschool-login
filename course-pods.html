@@ -265,6 +265,7 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
 .mini-field input { height: 40px; padding: 0 12px; }
 .mini-field textarea { min-height: 112px; padding: 10px 12px; resize: vertical; }
 .mini-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+#course-home[hidden], #detail-view[hidden] { display: none; }
 @media (max-width: 860px) {
   .pod-grid, .syl-grid, .syl-weeks { grid-template-columns: 1fr; }
   .policy-legend { grid-template-columns: 1fr 1fr; }
@@ -293,6 +294,7 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
 
 <div class="course-shell">
 <main class="panel board" id="main">
+  <div id="course-home">
   <div class="head">
     <div>
       <div class="title-line"><h1>Data Analysis and Machine Learning</h1><span class="code-badge">CO006017</span></div>
@@ -328,6 +330,8 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     </div>
     <div class="session-list" id="lecture-list"></div>
   </section>
+  </div>
+  <div id="detail-view" hidden></div>
 </main>
 </div>
 
@@ -540,6 +544,25 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
   </div>
 </dialog>
 
+<dialog class="thread-dialog" id="thread-dialog" aria-labelledby="thread-heading">
+  <form id="thread-form">
+    <h2 id="thread-heading">Ask the class</h2>
+    <p class="thread-note">Visible to everyone who has access to this course.</p>
+    <label for="thread-title">Title</label>
+    <input id="thread-title" type="text" placeholder="A clear, specific question or topic" autocomplete="off" aria-describedby="title-error">
+    <p class="field-error" id="title-error" hidden>Title cannot be empty.</p>
+    <label for="thread-body">Your question</label>
+    <textarea id="thread-body" rows="6" placeholder="Add the details, context, or what you've tried so far..." aria-describedby="body-error"></textarea>
+    <p class="field-error" id="body-error" hidden>Post cannot be empty.</p>
+    <div class="attach-row"><button class="ghost" type="button" id="thread-attach">Attach files</button><span>Up to 8 files, 20 MB each, 50 MB total</span></div>
+    <input id="thread-file" type="file" multiple hidden>
+    <p class="field-error" id="file-error" hidden></p>
+    <div class="attachments" id="thread-chips" hidden></div>
+    <div class="thread-actions"><button class="ghost" type="button" id="thread-cancel">Cancel</button><button class="open" type="submit">Post thread</button></div>
+  </form>
+</dialog>
+
+<script src="select.js?v=1"></script>
 <script src="toast.js"></script>
 <script>
 (function () {
@@ -700,14 +723,68 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
   var leaveSet = {};
 
   var COURSE_ID = "symbion_7df8110335d8eaca7bb27886";
+  var COURSE_CODE = "CO006017";
+  var CLEAN_TITLE = "Data Analysis and Machine Learning";
+  var courseHome = document.getElementById("course-home");
+  var detailView = document.getElementById("detail-view");
+  var homeScroll = 0;
+  var openedHere = false;
+  var BACK_ICON = "<svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg>";
+  var TYPE_ICONS = {
+    Slides: ICONS.slides,
+    Reading: ICONS.assignment,
+    Code: ICONS.code,
+    Other: ICONS.exam,
+    Resource: "<svg width='16' height='16' viewBox='0 0 16 16' fill='none'><path d='M2.2 5.2c0-.7.6-1.2 1.3-1.2h2.4l1.1 1.3H12.5c.7 0 1.3.6 1.3 1.3v5.2c0 .7-.6 1.2-1.3 1.2H3.5c-.7 0-1.3-.5-1.3-1.2V5.2Z' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/></svg>"
+  };
+  var SESSION_DETAILS = {
+    "Week 1": {
+      rooms: [
+        { title: "Test for 研课", kind: "Classroom", start: "2026-10-10 17:05 · Gunther Roland", end: "Ends 2026-10-11 09:44 · 16h 39m" },
+        { title: "Test 5", kind: "Classroom", start: "2026-10-09 14:40", end: "Ends 2026-10-10 07:19 · 16h 39m" },
+        { title: "Test 6", kind: "Classroom", start: "2026-10-09 14:50", end: "Ends 2026-10-10 07:29 · 16h 39m" },
+        { title: "Test4", kind: "Classroom", start: "2026-10-09 11:07", end: "Ends 2026-10-10 03:46 · 16h 39m" },
+        { title: "BugFix", kind: "Classroom", start: "2026-10-08 22:21:00", end: "Ends 2026-10-09 00:21:00 · 2h" },
+        { title: "Lecture 1", kind: "Professor class", start: "2026-10-17 09:00:00", end: "Ends 2026-10-17 11:15:00 · 2h 15m" }
+      ],
+      groups: [
+        { kind: "Slides", items: ["Tutorial1"] },
+        { kind: "Reading", items: ["DataAnalysis 2026 L1", "L1_JupyterNotebooks.zip"] },
+        { kind: "Code", items: ["L1 JupyterNotebooks"] },
+        { kind: "Resource", items: ["DataAnalysis_2026_L1.pdf", "Tutorial1.pptx"] }
+      ]
+    },
+    "Week 2": {
+      rooms: [{ title: "Lecture 2", kind: "Classroom", start: "2026-10-24 09:00:00", end: "Ends 2026-10-24 11:15:00 · 2h 15m" }],
+      groups: [
+        { kind: "Reading", items: ["DataAnalysis 20260713 L2", "L2_JupyterNotebooks 2.zip", "Tutorial2.zip"] },
+        { kind: "Resource", items: ["DataAnalysis_2026_L2.pdf"] }
+      ]
+    },
+    "Week 3": {
+      rooms: [{ title: "Lecture 3", kind: "Classroom", start: "2026-10-31 09:00:00", end: "Ends 2026-10-31 11:15:00 · 2h 15m" }],
+      groups: [
+        { kind: "Reading", items: ["DataAnalysis Lecture 20260713 L3", "HW1-answers.pdf", "L3_JupyterNotebooks.zip", "TopRight_20230803.txt"] },
+        { kind: "Code", items: ["DataAnalysis L3a Fitting"] },
+        { kind: "Other", items: ["DataAnalysis 2026 L3"] },
+        { kind: "Resource", items: ["DataAnalysis_2026_L3.pdf", "TA Session 3_stats.pdf", "TA Session 3.pdf"] }
+      ]
+    },
+    "Week 4": {
+      rooms: [{ title: "Lecture 4", kind: "Classroom", start: "2026-11-07 10:00:00", end: "Ends 2026-11-07 12:15:00 · 2h 15m" }],
+      groups: [
+        { kind: "Reading", items: ["L4_JupyterNotebooks.zip", "Tutorial-4.pptx"] },
+        { kind: "Resource", items: ["DataAnalysis_2026_L4.pdf"] }
+      ]
+    }
+  };
+  var LIVE_ROOMS = [{ week: "Week 9", lecture: "Lecture 9", time: "2026-12-12 10:00:00" }];
+
   function weekSession(lec) {
     return "Week " + ((lec.num.match(/\d+/) || ["1"])[0]);
   }
-  function courseHref(lec, key, value) {
-    return "course.html?course=" + encodeURIComponent(COURSE_ID) + "&tab=content&session=" + encodeURIComponent(weekSession(lec)) + "&" + key + "=" + encodeURIComponent(value);
-  }
-  function downloadCourseFile(filename, session) {
-    var blob = new Blob([filename + "\nCourse: CO006017 · Data Analysis and Machine Learning\nSession: " + session + "\n"], { type: "text/plain;charset=utf-8" });
+  function downloadCourseFile(filename, content) {
+    var blob = new Blob([content], { type: "text/plain;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var link = document.createElement("a");
     link.href = url;
@@ -717,6 +794,218 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     link.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
+  function fileKind(session, name) {
+    var detail = SESSION_DETAILS[session];
+    var group = detail && detail.groups.filter(function (item) { return item.items.indexOf(name) >= 0; })[0];
+    return group ? group.kind : "Reading";
+  }
+  function recordingRoom(session, name) {
+    var detail = SESSION_DETAILS[session];
+    var room = detail && detail.rooms.filter(function (item) { return item.title === name; })[0];
+    return room || { title: name, kind: "Classroom", start: "", end: "" };
+  }
+  function showHome(keepUrl) {
+    courseHome.hidden = false;
+    detailView.hidden = true;
+    detailView.innerHTML = "";
+    openedHere = false;
+    if (!keepUrl) history.replaceState({ pods: "home" }, "", "course-pods.html");
+    window.scrollTo(0, homeScroll);
+  }
+  function leaveDetail() {
+    if (openedHere) history.back();
+    else showHome(false);
+  }
+  function mountDetail(render, url, state) {
+    homeScroll = window.scrollY;
+    courseHome.hidden = true;
+    detailView.hidden = false;
+    detailView.innerHTML = "";
+    render();
+    openedHere = true;
+    history.pushState(state, "", url);
+    window.scrollTo(0, 0);
+  }
+  function detailQuery(view, extra) {
+    var params = new URLSearchParams();
+    params.set("view", view);
+    Object.keys(extra).forEach(function (key) {
+      if (extra[key]) params.set(key, extra[key]);
+    });
+    return "course-pods.html?" + params.toString();
+  }
+  var threadFiles = [];
+  function openQuestion(subject) {
+    var form = document.getElementById("thread-form");
+    form.reset();
+    threadFiles = [];
+    document.getElementById("thread-chips").hidden = true;
+    document.getElementById("thread-chips").innerHTML = "";
+    document.getElementById("title-error").hidden = true;
+    document.getElementById("body-error").hidden = true;
+    document.getElementById("file-error").hidden = true;
+    document.getElementById("thread-title").classList.remove("is-invalid");
+    document.getElementById("thread-body").classList.remove("is-invalid");
+    document.getElementById("thread-title").value = "Question about " + subject;
+    document.getElementById("thread-dialog").showModal();
+    document.getElementById("thread-body").focus();
+  }
+  function showFile(session, name, fromHistory) {
+    var kind = fileKind(session, name);
+    function render() {
+      detailView.innerHTML = ""
+        + "<button type='button' class='ghost back-btn exam-back' id='detail-back' aria-label='Back to Content' title='Back to Content'>" + BACK_ICON + "</button>"
+        + "<div class='head'>"
+        + "  <div><div class='title-line'><h1></h1><span class='code-badge'></span></div><p class='page-sub'></p></div>"
+        + "  <div class='file-actions'>"
+        + "    <button class='ghost' type='button' id='file-note-btn' aria-expanded='false' aria-controls='file-note'>Note</button>"
+        + "    <button class='ghost' type='button' id='file-ask'>Questions</button>"
+        + "    <button class='open small-btn' type='button' id='file-download'>Download original</button>"
+        + "  </div>"
+        + "</div>"
+        + "<form class='card file-note' id='file-note' hidden>"
+        + "  <label for='file-note-text'>Note</label>"
+        + "  <textarea class='textarea-field' id='file-note-text' rows='4' maxlength='5000' placeholder='Write a note about this file...'></textarea>"
+        + "  <div class='action-row'><span class='meta' id='file-note-status'></span><button class='open small-btn' type='submit'>Save note</button></div>"
+        + "</form>"
+        + "<section class='group-card file-doc-sheet'>"
+        + "  <div class='file-doc-head'><span class='item-mark' aria-hidden='true'></span><div><strong id='file-doc-name'></strong><span class='meta' id='file-doc-meta'></span></div></div>"
+        + "  <div class='file-doc-body' id='file-doc-body'></div>"
+        + "</section>";
+      detailView.querySelector("h1").textContent = name;
+      detailView.querySelector(".code-badge").textContent = COURSE_CODE;
+      detailView.querySelector(".page-sub").textContent = CLEAN_TITLE + " · " + session + " · " + kind;
+      detailView.querySelector(".file-doc-head .item-mark").innerHTML = TYPE_ICONS[kind] || TYPE_ICONS.Other;
+      document.getElementById("file-doc-name").textContent = name;
+      document.getElementById("file-doc-meta").textContent = COURSE_CODE + " · " + session + " · " + kind;
+      var docBody = document.getElementById("file-doc-body");
+      docBody.innerHTML = "<p><strong>Course material</strong><br></p><p><strong>Session</strong><br></p><p><strong>Format</strong><br></p>";
+      docBody.querySelectorAll("p")[0].appendChild(document.createTextNode(name));
+      docBody.querySelectorAll("p")[1].appendChild(document.createTextNode(session + " · " + CLEAN_TITLE));
+      docBody.querySelectorAll("p")[2].appendChild(document.createTextNode(kind + " — use Download original above to save a local copy, or open Note to record study notes for this file."));
+      document.getElementById("detail-back").addEventListener("click", leaveDetail);
+      document.getElementById("file-ask").addEventListener("click", function () { openQuestion(name); });
+      document.getElementById("file-download").addEventListener("click", function () {
+        downloadCourseFile(name, name + "\nCourse: " + COURSE_CODE + " · " + CLEAN_TITLE + "\nSession: " + session + "\nType: " + kind + "\n");
+      });
+      var noteKey = "neoschool-file-note:" + COURSE_ID + ":" + session + ":" + name;
+      var noteForm = document.getElementById("file-note");
+      var noteText = document.getElementById("file-note-text");
+      var noteButton = document.getElementById("file-note-btn");
+      var noteStatus = document.getElementById("file-note-status");
+      function showNote(open) {
+        noteForm.hidden = !open;
+        noteButton.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      noteText.value = localStorage.getItem(noteKey) || "";
+      if (noteText.value) {
+        showNote(true);
+        noteStatus.textContent = "Saved";
+      }
+      noteButton.addEventListener("click", function () {
+        var open = noteForm.hidden;
+        showNote(open);
+        if (open) noteText.focus();
+      });
+      noteText.addEventListener("input", function () { noteStatus.textContent = "Not yet saved"; });
+      noteForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (noteText.value.trim()) localStorage.setItem(noteKey, noteText.value);
+        else localStorage.removeItem(noteKey);
+        noteStatus.textContent = "Saved";
+      });
+    }
+    if (fromHistory) {
+      courseHome.hidden = true;
+      detailView.hidden = false;
+      detailView.innerHTML = "";
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    mountDetail(render, detailQuery("file", { session: session, name: name }), { pods: "file", session: session, name: name });
+  }
+  function showRecording(session, name, fromHistory) {
+    var room = recordingRoom(session, name);
+    function render() {
+      detailView.innerHTML = ""
+        + "<button type='button' class='ghost back-btn exam-back' id='detail-back' aria-label='Back to Content' title='Back to Content'>" + BACK_ICON + "</button>"
+        + "<div class='head'>"
+        + "  <div><div class='title-line'><h1></h1><span class='code-badge'></span></div><p class='page-sub'></p></div>"
+        + "  <div class='file-actions'>"
+        + "    <select class='select-field' id='rec-segment' aria-label='Recording segment'><option>Segment 1</option></select>"
+        + "    <button class='ghost' type='button' id='rec-ask'>Questions</button>"
+        + "  </div>"
+        + "</div>"
+        + "<section class='group-card file-view rec-view'><span class='item-mark' aria-hidden='true'></span><p class='file-msg'>Recording not loaded yet. Choose Play recording to request access to this recording.</p><button class='open small-btn' type='button' id='rec-play'>Play recording</button></section>";
+      detailView.querySelector("h1").textContent = room.title;
+      detailView.querySelector(".code-badge").textContent = COURSE_CODE;
+      detailView.querySelector(".page-sub").textContent = [CLEAN_TITLE, session, room.kind, room.start, room.end].filter(Boolean).join(" · ");
+      detailView.querySelector(".rec-view .item-mark").innerHTML = ICONS.classroom;
+      document.getElementById("detail-back").addEventListener("click", leaveDetail);
+      document.getElementById("rec-ask").addEventListener("click", function () { openQuestion(room.title); });
+      document.getElementById("rec-play").addEventListener("click", function () {
+        showToast("Playback stays on this page. The recording is not loaded.");
+      });
+    }
+    if (fromHistory) {
+      courseHome.hidden = true;
+      detailView.hidden = false;
+      detailView.innerHTML = "";
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    mountDetail(render, detailQuery("recording", { session: session, name: name }), { pods: "recording", session: session, name: name });
+  }
+  function showClassroom(lecture, fromHistory) {
+    var room = LIVE_ROOMS.filter(function (item) { return item.lecture === lecture; })[0];
+    function render() {
+      detailView.innerHTML = ""
+        + "<div class='narrow-stack'>"
+        + "  <div class='head' style='margin-bottom:0'>"
+        + "    <div><div class='title-line'><h1></h1><span class='code-badge'></span></div><p class='page-sub'></p></div>"
+        + "    <span class='state-pill state-current'>Local preview</span>"
+        + "  </div>"
+        + "  <section class='stage-card'>"
+        + "    <div class='stage-banner'>"
+        + "      <div><span class='kicker'>Scheduled session</span><h2 id='session-title' style='margin:6px 0 0;font-size:18px;font-weight:650'></h2><p class='meta' id='session-when' style='margin-top:4px'></p></div>"
+        + "      <span class='badge-draft'>Live stream offline</span>"
+        + "    </div>"
+        + "    <p style='margin:0;color:var(--muted);font-size:14px;line-height:1.55'>You are in this classroom on the local copy. The live class site is not opened.</p>"
+        + "    <div class='action-row' style='margin-top:4px'>"
+        + "      <button class='open small-btn' type='button' id='back-live'>Back to Course Live</button>"
+        + "      <button class='ghost' type='button' id='back-content'>View Course Content</button>"
+        + "      <a class='ghost' href='courses.html'>My Courses</a>"
+        + "    </div>"
+        + "  </section>"
+        + "</div>";
+      detailView.querySelector("h1").textContent = lecture + " · Classroom";
+      detailView.querySelector(".code-badge").textContent = COURSE_CODE;
+      detailView.querySelector(".page-sub").textContent = CLEAN_TITLE;
+      document.getElementById("session-title").textContent = (room ? room.week + " · " : "") + lecture;
+      document.getElementById("session-when").textContent = room ? room.time + " (Asia/Shanghai)" : "Schedule not confirmed";
+      document.getElementById("back-live").addEventListener("click", leaveDetail);
+      document.getElementById("back-content").addEventListener("click", leaveDetail);
+    }
+    if (fromHistory) {
+      courseHome.hidden = true;
+      detailView.hidden = false;
+      detailView.innerHTML = "";
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    mountDetail(render, detailQuery("classroom", { lecture: lecture }), { pods: "classroom", lecture: lecture });
+  }
+  window.addEventListener("popstate", function (event) {
+    var state = event.state || {};
+    openedHere = false;
+    if (state.pods === "file") showFile(state.session || "", state.name || "", true);
+    else if (state.pods === "recording") showRecording(state.session || "", state.name || "", true);
+    else if (state.pods === "classroom") showClassroom(state.lecture || "Classroom", true);
+    else showHome(true);
+  });
 
   function renderLectures() {
     lectureList.innerHTML = "";
@@ -774,10 +1063,15 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
             var right = row.querySelector(".item-actions");
 
             function fileActions() {
-              var open = document.createElement("a");
+              var open = document.createElement("button");
+              open.type = "button";
               open.className = "item-primary";
               open.textContent = "Open file";
-              open.href = courseHref(lec, "file", item.name);
+              open.setAttribute("data-open", "file");
+              open.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                showFile(weekSession(lec), item.name);
+              });
               var download = document.createElement("button");
               download.type = "button";
               download.className = "item-icon";
@@ -785,17 +1079,24 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
               download.innerHTML = DOWNLOAD_ICON;
               download.addEventListener("click", function (ev) {
                 ev.stopPropagation();
-                downloadCourseFile(item.name, weekSession(lec));
+                var session = weekSession(lec);
+                var kind = fileKind(session, item.name);
+                downloadCourseFile(item.name, item.name + "\nCourse: " + COURSE_CODE + " · " + CLEAN_TITLE + "\nSession: " + session + "\nType: " + kind + "\n");
               });
               right.appendChild(open);
               right.appendChild(download);
             }
 
             if (item.live) {
-              var enter = document.createElement("a");
+              var enter = document.createElement("button");
+              enter.type = "button";
               enter.className = "open small-btn";
               enter.textContent = "Enter classroom";
-              enter.href = "classroom.html?course=symbion_7df8110335d8eaca7bb27886&lecture=" + encodeURIComponent(item.lecture);
+              enter.setAttribute("data-open", "classroom");
+              enter.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                showClassroom(item.lecture);
+              });
               var leaveBtn = document.createElement("button");
               leaveBtn.type = "button";
               leaveBtn.className = "live-btn";
@@ -824,9 +1125,10 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
               subBtn.type = "button";
               subBtn.className = "item-primary";
               subBtn.textContent = submittedSet[item.name] ? "Open file" : "Submit";
+              if (submittedSet[item.name]) subBtn.setAttribute("data-open", "file");
               subBtn.addEventListener("click", function (ev) {
                 ev.stopPropagation();
-                if (submittedSet[item.name]) location.href = courseHref(lec, "file", item.name);
+                if (submittedSet[item.name]) showFile(weekSession(lec), item.name);
                 else openSubmitModal(item);
               });
               right.appendChild(due);
@@ -838,10 +1140,15 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
                 st.textContent = item.status;
                 right.appendChild(st);
               }
-              var view = document.createElement("a");
+              var view = document.createElement("button");
+              view.type = "button";
               view.className = "item-primary";
               view.textContent = "View recording";
-              view.href = courseHref(lec, "recording", item.name);
+              view.setAttribute("data-open", "recording");
+              view.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                showRecording(weekSession(lec), item.name);
+              });
               right.appendChild(view);
             } else {
               if (item.score) {
@@ -859,8 +1166,8 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
             }
             row.addEventListener("click", function (ev) {
               if (ev.target.closest("button, a")) return;
-              var primary = row.querySelector("a.item-primary, a.open");
-              if (primary) location.href = primary.href;
+              var primary = row.querySelector("[data-open]");
+              if (primary) primary.click();
             });
             itemsWrap.appendChild(row);
           });
@@ -879,6 +1186,98 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     });
   }
   renderLectures();
+
+  (function bindQuestions() {
+    var threadDialog = document.getElementById("thread-dialog");
+    function showFieldError(id, input, on) {
+      var error = document.getElementById(id);
+      error.hidden = !on;
+      input.classList.toggle("is-invalid", on);
+      input.setAttribute("aria-invalid", on ? "true" : "false");
+    }
+    function renderThreadFiles() {
+      var list = document.getElementById("thread-chips");
+      list.innerHTML = "";
+      list.hidden = !threadFiles.length;
+      threadFiles.forEach(function (file, index) {
+        var chip = document.createElement("span");
+        chip.className = "file-chip";
+        var label = document.createElement("span");
+        label.textContent = file.name;
+        var remove = document.createElement("button");
+        remove.type = "button";
+        remove.setAttribute("aria-label", "Remove " + file.name);
+        remove.textContent = "×";
+        remove.addEventListener("click", function () {
+          threadFiles.splice(index, 1);
+          renderThreadFiles();
+        });
+        chip.appendChild(label);
+        chip.appendChild(remove);
+        list.appendChild(chip);
+      });
+    }
+    document.getElementById("thread-cancel").addEventListener("click", function () { threadDialog.close(); });
+    threadDialog.addEventListener("click", function (event) {
+      if (event.target === threadDialog) threadDialog.close();
+    });
+    document.getElementById("thread-title").addEventListener("input", function () {
+      if (this.value.trim()) showFieldError("title-error", this, false);
+    });
+    document.getElementById("thread-body").addEventListener("input", function () {
+      if (this.value.trim()) showFieldError("body-error", this, false);
+    });
+    document.getElementById("thread-attach").addEventListener("click", function () {
+      document.getElementById("thread-file").click();
+    });
+    document.getElementById("thread-file").addEventListener("change", function () {
+      var fileError = document.getElementById("file-error");
+      var incoming = Array.prototype.slice.call(this.files || []);
+      var next = threadFiles.slice();
+      var message = "";
+      incoming.forEach(function (file) {
+        if (next.length >= 8) message = "You can attach up to 8 files.";
+        else if (file.size > 20 * 1024 * 1024) message = "Each file must be 20 MB or smaller.";
+        else if (next.reduce(function (sum, item) { return sum + item.size; }, 0) + file.size > 50 * 1024 * 1024) message = "Attachments must stay within 50 MB total.";
+        else next.push(file);
+      });
+      threadFiles = next;
+      renderThreadFiles();
+      fileError.textContent = message;
+      fileError.hidden = !message;
+      this.value = "";
+    });
+    document.getElementById("thread-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var title = document.getElementById("thread-title");
+      var body = document.getElementById("thread-body");
+      var titleOk = !!title.value.trim();
+      var bodyOk = !!body.value.trim();
+      showFieldError("title-error", title, !titleOk);
+      showFieldError("body-error", body, !bodyOk);
+      if (!titleOk) { title.focus(); return; }
+      if (!bodyOk) { body.focus(); return; }
+      threadDialog.close();
+      showToast("Question posted for this course.");
+    });
+  })();
+
+  (function applyRoute() {
+    var params = new URLSearchParams(location.search);
+    var view = params.get("view");
+    if (view === "file" && params.get("name")) {
+      history.replaceState({ pods: "file", session: params.get("session") || "", name: params.get("name") }, "", location.pathname + location.search);
+      showFile(params.get("session") || "", params.get("name"), true);
+    } else if (view === "recording" && params.get("name")) {
+      history.replaceState({ pods: "recording", session: params.get("session") || "", name: params.get("name") }, "", location.pathname + location.search);
+      showRecording(params.get("session") || "", params.get("name"), true);
+    } else if (view === "classroom" && params.get("lecture")) {
+      history.replaceState({ pods: "classroom", lecture: params.get("lecture") }, "", location.pathname + location.search);
+      showClassroom(params.get("lecture"), true);
+    } else {
+      history.replaceState({ pods: "home" }, "", "course-pods.html");
+    }
+  })();
 
   /* Pod dialogs */
   var podDialogs = {
