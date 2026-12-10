@@ -28,14 +28,12 @@
   cursor: pointer;
   transition: background .12s ease;
 }
-.pod-card:hover { background: #fafafa; }
+.pod-card:hover { background: #fafafa; border-color: #d5dde5; }
 .pod-card .kicker { margin: 0; }
 .pod-card strong { font-size: 15px; font-weight: 650; letter-spacing: -0.015em; color: var(--ink); }
 .pod-card .meta { margin: 0; font-size: 13px; line-height: 1.45; }
 .pod-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: block;
   width: 100%;
   margin-top: 12px;
   padding-top: 10px;
@@ -307,19 +305,19 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
       <span class="kicker">Info</span>
       <strong>Syllabus</strong>
       <span class="meta">Schedule, grading policy, and course outline</span>
-      <span class="pod-foot"><span><b>12 weeks</b> · Sat 09:00 UTC+8</span><span aria-hidden="true">→</span></span>
+      <span class="pod-foot"><b>12 weeks</b> · Sat 09:00 UTC+8</span>
     </button>
     <button type="button" class="pod-card" data-pod="grades">
       <span class="kicker">Grades</span>
       <strong>Evaluations</strong>
       <span class="meta">Overall standing, scores, and attendance</span>
-      <span class="pod-foot"><span>Overall <b>89.2% (A-)</b> · 4 graded</span><span aria-hidden="true">→</span></span>
+      <span class="pod-foot">Overall <b>89.2% (A-)</b> · 4 graded</span>
     </button>
     <button type="button" class="pod-card" data-pod="community">
       <span class="kicker">Community</span>
       <strong>Group &amp; roster</strong>
       <span class="meta">Course group chat and class roster</span>
-      <span class="pod-foot"><span><b>24 members</b> · 4 subgroups synced</span><span aria-hidden="true">→</span></span>
+      <span class="pod-foot"><b>24 members</b> · 4 subgroups synced</span>
     </button>
   </section>
 
