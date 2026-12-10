@@ -46,26 +46,34 @@
 }
 .pod-foot b { color: var(--ink); font-weight: 600; }
 dialog.pod-dialog {
+  display: flex;
+  flex-direction: column;
   width: min(820px, calc(100% - 40px));
   max-height: min(86vh, 760px);
-  overflow: auto;
+  overflow: hidden;
+  padding: 0;
 }
 dialog.pod-dialog.is-narrow { width: min(480px, calc(100% - 32px)); }
-#pod-community {
+dialog.pod-dialog .pod-modal-wrap {
   display: flex;
   flex-direction: column;
-  height: min(86vh, 760px);
-  overflow: hidden;
-}
-#pod-community .pod-modal-wrap,
-#pod-community .pod-modal-body,
-#pod-community .roster-pane {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
   min-height: 0;
+  max-height: min(86vh, 760px);
 }
-#pod-community .roster-list { flex: 1; min-height: 0; overflow: auto; }
+dialog.pod-dialog .pod-modal-head {
+  flex: none;
+  padding: 22px 22px 0;
+  background: #ffffff;
+}
+dialog.pod-dialog .pod-modal-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 0 22px 22px;
+}
+#pod-community { height: min(86vh, 760px); }
+#pod-community .pod-modal-wrap,
+#pod-community .pod-modal-body { flex: 1; }
 dialog.pod-dialog .pod-sub { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
 dialog.pod-dialog .icon {
   display: inline-grid;
