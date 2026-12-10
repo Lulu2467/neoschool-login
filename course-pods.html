@@ -51,6 +51,21 @@ dialog.pod-dialog {
   overflow: auto;
 }
 dialog.pod-dialog.is-narrow { width: min(480px, calc(100% - 32px)); }
+#pod-community {
+  display: flex;
+  flex-direction: column;
+  height: min(86vh, 760px);
+  overflow: hidden;
+}
+#pod-community .pod-modal-wrap,
+#pod-community .pod-modal-body,
+#pod-community .roster-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+#pod-community .roster-list { flex: 1; min-height: 0; overflow: auto; }
 dialog.pod-dialog .pod-sub { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
 dialog.pod-dialog .icon {
   display: inline-grid;
@@ -230,7 +245,7 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
   cursor: pointer;
 }
 .subgroup-chip:hover { background: #f4f5f6; }
-.subgroup-chip[aria-pressed="true"] { background: #f4f5f6; border-color: #d5dde5; font-weight: 650; }
+.subgroup-chip[aria-pressed="true"] { background: #f4f5f6; border-color: #d5dde5; }
 .roster-tag { padding: 2px 8px; border-radius: 999px; background: #eef3f6; color: var(--secondary); font-size: 12px; font-weight: 600; }
 .mini-field label { display: block; margin-top: 14px; font-size: 13px; font-weight: 650; }
 .mini-field input, .mini-field textarea {
@@ -492,7 +507,7 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
         <div class="subgroup-chips" id="subgroup-chips" role="group" aria-label="Filter roster by synced subgroup"></div>
       </div>
 
-      <div>
+      <div class="roster-pane">
         <div class="sync-head">
           <h3>Class roster</h3>
           <span class="sync-note" id="roster-count"></span>
