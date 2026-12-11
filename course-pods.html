@@ -1012,12 +1012,34 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     }
     mountDetail(render, detailQuery("classroom", { lecture: lecture }), { pods: "classroom", lecture: lecture });
   }
+  function showExam(fromHistory) {
+    function render() {
+      detailView.innerHTML = ""
+        + "<button type='button' class='ghost back-btn exam-back' id='detail-back' aria-label='Back to Content' title='Back to Content'>" + BACK_ICON + "</button>"
+        + "<div class='head'><div><p class='exam-kicker'>Exam · Midterm · Session 6</p><h1>Midterm Exam — Phase 2: Structure &amp; Properties</h1><p>Window closes today at 16:00 (UTC+8). The 90 minutes start the moment you begin, and each attempt can be used once.</p></div><div class='exam-pills'><span class='exam-pill open'>Open now</span><span class='exam-pill urgent'>26 min left</span><span class='exam-pill neutral'>Attempt 0 of 1</span></div></div>"
+        + "<div class='exam-brief'><section class='card'><h2>Exam brief</h2><p>90 minutes · 100 points · closed book · one attempt. Autosave every 20 seconds.</p><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th><th>Grading</th></tr></thead><tbody><tr><td>A</td><td>Single choice (4 options)</td><td>8</td><td>40</td><td>Auto-graded on submit</td></tr><tr><td>B</td><td>Short answer, 3–6 sentences</td><td>4</td><td>60</td><td>Manual review · 3 working days</td></tr><tr><td>—</td><td>Total</td><td>12</td><td>100</td><td>25% of final grade</td></tr></tbody></table></section><aside class='card exam-glance'><h2>At a glance</h2><p class='exam-glance-sub'>Midterm · Session 6 · 2026 Fall</p><div class='exam-glance-grid'><div><span>Duration</span><strong>90 min</strong></div><div><span>Questions</span><strong>12</strong></div><div><span>Points</span><strong>100</strong></div><div><span>Attempts</span><strong>1 of 1</strong></div><div><span>Weight</span><strong>25%</strong></div><div><span>Window closes</span><strong>16:00</strong></div></div><button class='open' type='button' id='exam-start'>Start exam · 90 min</button><p class='exam-note'>Starting now consumes your only attempt.</p></aside></div>";
+      document.getElementById("detail-back").addEventListener("click", leaveDetail);
+      document.getElementById("exam-start").addEventListener("click", function () {
+        showToast("Starting now consumes your only attempt.");
+      });
+    }
+    if (fromHistory) {
+      courseHome.hidden = true;
+      detailView.hidden = false;
+      detailView.innerHTML = "";
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    mountDetail(render, detailQuery("exam", { name: "Midterm Exam — Phase 2: Structure & Properties" }), { pods: "exam" });
+  }
   window.addEventListener("popstate", function (event) {
     var state = event.state || {};
     openedHere = false;
     if (state.pods === "file") showFile(state.session || "", state.name || "", true);
     else if (state.pods === "recording") showRecording(state.session || "", state.name || "", true);
     else if (state.pods === "classroom") showClassroom(state.lecture || "Classroom", true);
+    else if (state.pods === "exam") showExam(true);
     else showHome(true);
   });
 
@@ -1081,10 +1103,12 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
               open.type = "button";
               open.className = "item-primary";
               open.textContent = "Open file";
-              open.setAttribute("data-open", "file");
+              var isMidterm = item.type === "exam" && item.name.indexOf("Midterm") === 0;
+              open.setAttribute("data-open", isMidterm ? "exam" : "file");
               open.addEventListener("click", function (ev) {
                 ev.stopPropagation();
-                showFile(weekSession(lec), item.name);
+                if (isMidterm) showExam();
+                else showFile(weekSession(lec), item.name);
               });
               var download = document.createElement("button");
               download.type = "button";
@@ -1288,6 +1312,9 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     } else if (view === "classroom" && params.get("lecture")) {
       history.replaceState({ pods: "classroom", lecture: params.get("lecture") }, "", location.pathname + location.search);
       showClassroom(params.get("lecture"), true);
+    } else if (view === "exam") {
+      history.replaceState({ pods: "exam" }, "", location.pathname + location.search);
+      showExam(true);
     } else {
       history.replaceState({ pods: "home" }, "", "course-pods.html");
     }
