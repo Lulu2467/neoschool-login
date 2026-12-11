@@ -1033,6 +1033,43 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     }
     mountDetail(render, detailQuery("exam", { name: "Midterm Exam — Phase 2: Structure & Properties" }), { pods: "exam" });
   }
+  function showQuizResult(fromHistory) {
+    function render() {
+      detailView.innerHTML = ""
+        + "<button type='button' class='ghost back-btn exam-back' id='detail-back' aria-label='Back to Content' title='Back to Content'>" + BACK_ICON + "</button>"
+        + "<div id='exam-graded'>"
+        + "<div class='head'><div><h1>Quiz 3 — Phase Diagrams · Result</h1><p>Session 5 · Released Nov 5, 2026 · posted to Grades as the 5% assessment component.</p></div><div class='exam-pills'><span class='exam-pill submitted'>Graded</span><span class='exam-pill submitted'>Posted to Grades</span></div></div>"
+        + "<div class='exam-result-grid'>"
+        + "<section class='card exam-score-card'><div class='exam-score'><div><p class='exam-score-num'>88<span> / 100</span></p><div class='exam-pills'><span class='exam-pill is-open'>B+ · 3.3</span><span class='exam-pill neutral'>17.6 / 20 pts</span><span class='exam-pill neutral'>Top 28% of 41 submissions</span></div></div></div>"
+        + "<div class='exam-breakdown'><div class='exam-bar'><p><span>Part 1 · Phase boundaries</span><b>10 / 10</b></p><div class='exam-track'><i style='width:100%'></i></div></div>"
+        + "<div class='exam-bar'><p><span>Part 2 · Lever rule &amp; cooling curves</span><b>7.6 / 10</b></p><div class='exam-track'><i style='width:76%'></i></div></div>"
+        + "<p class='exam-note'>Higher score of 2 attempts kept. Posted to Grades on Nov 5.</p></div></section>"
+        + "<section class='card exam-dist'><div class='exam-card-top'><div><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p></div><span class='exam-dist-badge'><i></i>You · B+</span></div>"
+        + "<div class='exam-histo'>"
+        + "<div><span class='exam-col'><i style='height:20%'><em class='exam-val'>2</em></i></span><span class='exam-tick'>F</span></div>"
+        + "<div><span class='exam-col'><i style='height:38%'><em class='exam-val'>4</em></i></span><span class='exam-tick'>D</span></div>"
+        + "<div><span class='exam-col'><i style='height:64%'><em class='exam-val'>7</em></i></span><span class='exam-tick'>C</span></div>"
+        + "<div><span class='exam-col'><i style='height:100%'><em class='exam-val'>11</em></i></span><span class='exam-tick'>B</span></div>"
+        + "<div class='is-you'><span class='exam-col'><i style='height:74%'><em class='exam-val is-tag'>You · 8</em></i></span><span class='exam-tick'>B+</span></div>"
+        + "<div><span class='exam-col'><i style='height:56%'><em class='exam-val'>6</em></i></span><span class='exam-tick'>A−</span></div>"
+        + "<div><span class='exam-col'><i style='height:28%'><em class='exam-val'>3</em></i></span><span class='exam-tick'>A</span></div>"
+        + "</div></section>"
+        + "<section class='card exam-record-card'><div class='exam-card-top'><h2>Record</h2><span class='exam-record-meta'>Gradebook</span></div>"
+        + "<dl class='exam-record-list'><div><dt>Attempts used</dt><dd>2 of 2</dd></div><div><dt>Best attempt</dt><dd>88 / 100</dd></div><div><dt>Submitted</dt><dd>Nov 5 · 13:52</dd></div><div><dt>Weight applied</dt><dd>5%</dd></div></dl>"
+        + "<p class='exam-sync-note'><svg viewBox='0 0 20 20' width='15' height='15' aria-hidden='true'><circle cx='10' cy='10' r='8' fill='none' stroke='currentColor' stroke-width='1.7'/><path d='M6.8 10.2l2.1 2.1 4.4-4.6' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Score already synced to Grades and mirrored into Assignments &amp; exams.</span></p></section>"
+        + "</div></div>";
+      document.getElementById("detail-back").addEventListener("click", leaveDetail);
+    }
+    if (fromHistory) {
+      courseHome.hidden = true;
+      detailView.hidden = false;
+      detailView.innerHTML = "";
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    mountDetail(render, detailQuery("result", { name: "Quiz 3 — Phase Diagrams" }), { pods: "result" });
+  }
   window.addEventListener("popstate", function (event) {
     var state = event.state || {};
     openedHere = false;
@@ -1040,6 +1077,7 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     else if (state.pods === "recording") showRecording(state.session || "", state.name || "", true);
     else if (state.pods === "classroom") showClassroom(state.lecture || "Classroom", true);
     else if (state.pods === "exam") showExam(true);
+    else if (state.pods === "result") showQuizResult(true);
     else showHome(true);
   });
 
@@ -1104,10 +1142,12 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
               open.className = "item-primary";
               open.textContent = "Open file";
               var isMidterm = item.type === "exam" && item.name.indexOf("Midterm") === 0;
-              open.setAttribute("data-open", isMidterm ? "exam" : "file");
+              var isGradedQuiz = item.type === "exam" && item.name.indexOf("Quiz") === 0 && !!item.score;
+              open.setAttribute("data-open", isMidterm ? "exam" : isGradedQuiz ? "result" : "file");
               open.addEventListener("click", function (ev) {
                 ev.stopPropagation();
                 if (isMidterm) showExam();
+                else if (isGradedQuiz) showQuizResult();
                 else showFile(weekSession(lec), item.name);
               });
               var download = document.createElement("button");
@@ -1315,6 +1355,9 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     } else if (view === "exam") {
       history.replaceState({ pods: "exam" }, "", location.pathname + location.search);
       showExam(true);
+    } else if (view === "result") {
+      history.replaceState({ pods: "result" }, "", location.pathname + location.search);
+      showQuizResult(true);
     } else {
       history.replaceState({ pods: "home" }, "", "course-pods.html");
     }
