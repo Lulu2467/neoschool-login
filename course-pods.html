@@ -576,6 +576,9 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
   </form>
 </dialog>
 
+<dialog id="exam-confirm"><form><h2>Submit and close your attempt?</h2><p>Once submitted you cannot re-enter, edit answers or start a second attempt. Unanswered items are scored zero.</p><div class="exam-counts"><div><strong id="exam-n-answered">0</strong><span>Answered</span></div><div><strong id="exam-n-open">0</strong><span>Unanswered</span></div><div><strong id="exam-n-flagged">0</strong><span>Flagged</span></div></div><div class="exam-confirm-actions"><button class="ghost" type="button" id="exam-keep">Keep working</button><button class="open" type="submit">Submit now</button></div></form></dialog>
+<dialog class="thread-dialog leave-dialog" id="issue-dialog" aria-labelledby="issue-heading"><form id="issue-form" novalidate><h2 id="issue-heading">Report an issue</h2><p class="thread-note">Midterm Exam — Phase 2 · Receipt EXM-311-0A72F</p><label for="issue-desc">Issue description</label><textarea id="issue-desc" rows="4" placeholder="Describe the technical issue you encountered during the exam" aria-describedby="issue-error"></textarea><p class="field-error" id="issue-error" hidden>Description cannot be empty.</p><div class="thread-actions"><button class="ghost" type="button" id="issue-cancel">Cancel</button><button class="open" type="submit">Submit report</button></div></form></dialog>
+
 <script src="select.js?v=1"></script>
 <script src="toast.js"></script>
 <script>
@@ -1019,9 +1022,7 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
         + "<div class='head'><div><p class='exam-kicker'>Exam · Midterm · Session 6</p><h1>Midterm Exam — Phase 2: Structure &amp; Properties</h1><p>Window closes today at 16:00 (UTC+8). The 90 minutes start the moment you begin, and each attempt can be used once.</p></div><div class='exam-pills'><span class='exam-pill open'>Open now</span><span class='exam-pill urgent'>26 min left</span><span class='exam-pill neutral'>Attempt 0 of 1</span></div></div>"
         + "<div class='exam-brief'><section class='card'><h2>Exam brief</h2><p>90 minutes · 100 points · closed book · one attempt. Autosave every 20 seconds.</p><table class='exam-table'><thead><tr><th>Section</th><th>Format</th><th>Items</th><th>Points</th><th>Grading</th></tr></thead><tbody><tr><td>A</td><td>Single choice (4 options)</td><td>8</td><td>40</td><td>Auto-graded on submit</td></tr><tr><td>B</td><td>Short answer, 3–6 sentences</td><td>4</td><td>60</td><td>Manual review · 3 working days</td></tr><tr><td>—</td><td>Total</td><td>12</td><td>100</td><td>25% of final grade</td></tr></tbody></table></section><aside class='card exam-glance'><h2>At a glance</h2><p class='exam-glance-sub'>Midterm · Session 6 · 2026 Fall</p><div class='exam-glance-grid'><div><span>Duration</span><strong>90 min</strong></div><div><span>Questions</span><strong>12</strong></div><div><span>Points</span><strong>100</strong></div><div><span>Attempts</span><strong>1 of 1</strong></div><div><span>Weight</span><strong>25%</strong></div><div><span>Window closes</span><strong>16:00</strong></div></div><button class='open' type='button' id='exam-start'>Start exam · 90 min</button><p class='exam-note'>Starting now consumes your only attempt.</p></aside></div>";
       document.getElementById("detail-back").addEventListener("click", leaveDetail);
-      document.getElementById("exam-start").addEventListener("click", function () {
-        showToast("Starting now consumes your only attempt.");
-      });
+      document.getElementById("exam-start").addEventListener("click", beginExam);
     }
     if (fromHistory) {
       courseHome.hidden = true;
@@ -1033,6 +1034,437 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     }
     mountDetail(render, detailQuery("exam", { name: "Midterm Exam — Phase 2: Structure & Properties" }), { pods: "exam" });
   }
+  var EXAM_QUESTIONS = [
+    { sec: "A", type: "Single choice", pts: 5, stem: "Which crystal structure has the highest atomic packing factor at room temperature?", options: ["Face-centred cubic (FCC)", "Body-centred cubic (BCC)", "Hexagonal close-packed (HCP)", "Diamond cubic"] },
+    { sec: "A", type: "Single choice", pts: 5, stem: "Plastic deformation in a ductile metal is carried mainly by which defect?", options: ["Vacancies", "Dislocations", "Interstitial atoms", "Grain boundaries"] },
+    { sec: "A", type: "Single choice", pts: 5, stem: "Which of the following is NOT a point defect?", options: ["Schottky vacancy pair", "Frenkel interstitial", "Substitutional solute atom", "Twin boundary"] },
+    { sec: "A", type: "Single choice", pts: 5, stem: "The Hall–Petch relationship predicts that yield strength increases as:", options: ["Grain size decreases", "Grain size increases", "Temperature increases", "Porosity increases"] },
+    { sec: "A", type: "Single choice", pts: 5, stem: "At the eutectic point of a binary phase diagram, how many phases coexist in equilibrium?", options: ["One", "Two", "Three", "Four"] },
+    { sec: "A", type: "Single choice", pts: 5, stem: "Which diffusion mechanism dominates in most metals at high homologous temperature?", options: ["Vacancy-mediated diffusion", "Interstitial diffusion", "Surface diffusion", "Pipe diffusion along dislocations"] },
+    { sec: "A", type: "Single choice", pts: 5, stem: "The exceptional hardness of as-quenched martensite is primarily caused by:", options: ["Carbon supersaturation and lattice distortion", "Large equiaxed grains", "Coarse pearlite colonies", "A high volume fraction of voids"] },
+    { sec: "A", type: "Single choice", pts: 5, stem: "Which heat treatment relieves residual stress while leaving the microstructure essentially unchanged?", options: ["Stress-relief annealing", "Full annealing", "Normalising", "Quenching"] },
+    { sec: "B", type: "Short answer", pts: 15, stem: "Explain how grain size affects both strength and ductility in an FCC metal. Refer to at least one strengthening mechanism and one failure mode.", hint: "3–6 sentences. Partial credit is given for correctly named mechanisms." },
+    { sec: "B", type: "Short answer", pts: 15, stem: "Describe the microstructural changes that occur during isothermal ageing of an Al–Cu alloy, from supersaturated solid solution to peak hardness.", hint: "Name the precipitation sequence and state why peak hardness precedes over-ageing." },
+    { sec: "B", type: "Short answer", pts: 15, stem: "Why do ceramics fail catastrophically under tensile loading? Use Weibull statistics in your explanation.", hint: "Address flaw size distribution, scatter in strength, and design implications." },
+    { sec: "B", type: "Short answer", pts: 15, stem: "Compare lattice diffusion with grain-boundary diffusion, and give one engineering application that exploits the difference.", hint: "One application is enough — for example sintering or creep-resistant alloy design." }
+  ];
+  var examStoreKey = "neoschool-exam:" + COURSE_ID;
+  var examSaved = null;
+  try { examSaved = JSON.parse(sessionStorage.getItem(examStoreKey) || "null"); } catch (err) { examSaved = null; }
+  if (!examSaved || !examSaved.answers || examSaved.answers.length !== EXAM_QUESTIONS.length) examSaved = null;
+  var examAnswers = examSaved && examSaved.answers ? examSaved.answers.slice() : EXAM_QUESTIONS.map(function () { return null; });
+  var examFiles = EXAM_QUESTIONS.map(function (_, index) {
+    return examSaved && examSaved.files && examSaved.files[index] ? examSaved.files[index].slice() : [];
+  });
+  var examFlagged = new Set((examSaved && examSaved.flagged) || []);
+  var examCurrent = 0;
+  var examRemaining = 90 * 60;
+  var examTick = null;
+  var examLocked = false;
+  function examFilled(value) { return value !== null && String(value).trim() !== ""; }
+  function examHasWork(index) { return examFilled(examAnswers[index]) || (examFiles[index] && examFiles[index].length > 0); }
+  function examAnsweredCount() {
+    var count = 0;
+    examAnswers.forEach(function (_, index) { if (examHasWork(index)) count += 1; });
+    return count;
+  }
+  function lockExam() {
+    if (examLocked) return;
+    examLocked = true;
+    document.body.classList.add("is-exam-lock");
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+  }
+  function unlockExam() {
+    if (!examLocked) return;
+    examLocked = false;
+    document.body.classList.remove("is-exam-lock");
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+  }
+  function formatExamTime(s) {
+    var h = String(Math.floor(s / 3600)).padStart(2, "0");
+    var m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+    var sec = String(s % 60).padStart(2, "0");
+    return h + ":" + m + ":" + sec;
+  }
+  function renderExamPalette() {
+    var pal = document.getElementById("exam-pal");
+    if (!pal) return;
+    pal.innerHTML = "";
+    EXAM_QUESTIONS.forEach(function (q, i) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = String(i + 1);
+      if (examHasWork(i)) button.classList.add("is-answered");
+      if (examFlagged.has(i)) button.classList.add("is-flagged");
+      if (i === examCurrent) button.classList.add("is-current");
+      button.addEventListener("click", function () {
+        examCurrent = i;
+        renderExamQuestion();
+      });
+      pal.appendChild(button);
+    });
+    var sum = document.getElementById("exam-pal-summary");
+    if (sum) sum.textContent = examAnsweredCount() + " answered · " + examFlagged.size + " flagged";
+  }
+  function renderExamQuestion() {
+    var q = EXAM_QUESTIONS[examCurrent];
+    document.getElementById("exam-progress").textContent = "Section " + q.sec + " · Question " + (examCurrent + 1) + " of " + EXAM_QUESTIONS.length;
+    document.getElementById("exam-points").textContent = "Question " + (examCurrent + 1) + " · Section " + q.sec + " · " + q.type + " · " + q.pts + " pts";
+    document.getElementById("exam-stem").textContent = q.stem;
+    var body = document.getElementById("exam-body");
+    body.innerHTML = "";
+    if (q.options) {
+      q.options.forEach(function (option, index) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "exam-opt" + (examAnswers[examCurrent] === index ? " is-selected" : "");
+        var key = document.createElement("span");
+        key.textContent = String.fromCharCode(65 + index);
+        var label = document.createElement("span");
+        label.textContent = option;
+        button.appendChild(key);
+        button.appendChild(label);
+        button.addEventListener("click", function () {
+          examAnswers[examCurrent] = index;
+          document.getElementById("exam-save").textContent = "Saved just now";
+          renderExamQuestion();
+        });
+        body.appendChild(button);
+      });
+    } else {
+      var area = document.createElement("textarea");
+      area.rows = 6;
+      area.placeholder = "Type your answer here";
+      area.value = examAnswers[examCurrent] || "";
+      area.addEventListener("input", function () {
+        examAnswers[examCurrent] = area.value;
+        renderExamPalette();
+      });
+      area.addEventListener("blur", function () {
+        document.getElementById("exam-save").textContent = "Saved just now";
+      });
+      var hint = document.createElement("p");
+      hint.className = "meta";
+      hint.textContent = q.hint || "";
+      var attach = document.createElement("div");
+      attach.className = "exam-attach";
+      var pick = document.createElement("button");
+      pick.type = "button";
+      pick.className = "ghost";
+      pick.textContent = "Attach files";
+      var note = document.createElement("span");
+      note.textContent = "Up to 8 files, 20 MB each.";
+      var input = document.createElement("input");
+      input.type = "file";
+      input.multiple = true;
+      input.hidden = true;
+      var error = document.createElement("p");
+      error.className = "meta exam-file-error";
+      error.hidden = true;
+      var chips = document.createElement("div");
+      chips.className = "attachments";
+      var questionIndex = examCurrent;
+      function paintFiles() {
+        chips.innerHTML = "";
+        chips.hidden = !examFiles[questionIndex].length;
+        examFiles[questionIndex].forEach(function (file, index) {
+          var chip = document.createElement("span");
+          chip.className = "file-chip";
+          var name = document.createElement("span");
+          name.textContent = file.name;
+          var remove = document.createElement("button");
+          remove.type = "button";
+          remove.setAttribute("aria-label", "Remove " + file.name);
+          remove.textContent = "×";
+          remove.addEventListener("click", function () {
+            examFiles[questionIndex].splice(index, 1);
+            paintFiles();
+            renderExamPalette();
+            document.getElementById("exam-save").textContent = "Saved just now";
+          });
+          chip.appendChild(name);
+          chip.appendChild(remove);
+          chips.appendChild(chip);
+        });
+      }
+      pick.addEventListener("click", function () { input.click(); });
+      input.addEventListener("change", function () {
+        var incoming = Array.prototype.slice.call(input.files || []);
+        var next = examFiles[questionIndex].slice();
+        var message = "";
+        incoming.forEach(function (file) {
+          if (next.length >= 8) message = "You can attach up to 8 files.";
+          else if (file.size > 20 * 1024 * 1024) message = "Each file must be 20 MB or smaller.";
+          else next.push(file);
+        });
+        examFiles[questionIndex] = next;
+        error.textContent = message;
+        error.hidden = !message;
+        input.value = "";
+        paintFiles();
+        renderExamPalette();
+        document.getElementById("exam-save").textContent = "Saved just now";
+      });
+      paintFiles();
+      attach.appendChild(pick);
+      attach.appendChild(note);
+      attach.appendChild(input);
+      body.appendChild(area);
+      body.appendChild(attach);
+      body.appendChild(error);
+      body.appendChild(chips);
+      body.appendChild(hint);
+    }
+    var flag = document.getElementById("exam-flag");
+    flag.textContent = examFlagged.has(examCurrent) ? "Flagged" : "Flag for review";
+    flag.setAttribute("aria-pressed", examFlagged.has(examCurrent) ? "true" : "false");
+    document.getElementById("exam-prev").disabled = examCurrent === 0;
+    document.getElementById("exam-next").textContent = examCurrent === EXAM_QUESTIONS.length - 1 ? "Last item" : "Next";
+    renderExamPalette();
+  }
+  function startExamTimer() {
+    clearInterval(examTick);
+    var timer = document.getElementById("exam-timer");
+    var save = document.getElementById("exam-save");
+    timer.textContent = formatExamTime(examRemaining);
+    timer.classList.remove("is-warn");
+    if (save) { save.classList.remove("is-warn"); save.textContent = "Saved just now"; }
+    examTick = setInterval(function () {
+      examRemaining -= 1;
+      var clock = document.getElementById("exam-timer");
+      if (!clock) { clearInterval(examTick); return; }
+      clock.textContent = formatExamTime(Math.max(examRemaining, 0));
+      if (examRemaining <= 300 && examRemaining > 0) {
+        clock.classList.add("is-warn");
+        if (save) { save.classList.add("is-warn"); save.textContent = "Under 5 minutes"; }
+      } else if (examRemaining > 0 && examRemaining % 20 === 0 && save) {
+        save.textContent = "Saved just now";
+      }
+      if (examRemaining <= 0) {
+        clearInterval(examTick);
+        openExamConfirm();
+      }
+    }, 1000);
+  }
+  function openExamConfirm() {
+    document.getElementById("exam-n-answered").textContent = String(examAnsweredCount());
+    document.getElementById("exam-n-open").textContent = String(EXAM_QUESTIONS.length - examAnsweredCount());
+    document.getElementById("exam-n-flagged").textContent = String(examFlagged.size);
+    document.getElementById("exam-keep").disabled = examRemaining <= 0;
+    var confirm = document.getElementById("exam-confirm");
+    if (!confirm.open) confirm.showModal();
+  }
+  function renderExamReceipt() {
+    var kept = examAnsweredCount();
+    var missed = EXAM_QUESTIONS.length - kept;
+    unlockExam();
+    clearInterval(examTick);
+    detailView.innerHTML = ""
+      + "<button class='ghost back-btn exam-back' type='button' id='detail-back' aria-label='Back to Content' title='Back to Content'>" + BACK_ICON + "</button>"
+      + "<div id='exam-receipt'>"
+      + "<section class='card exam-receipt'><div class='exam-seal' aria-hidden='true'>✓</div><div><h1>Submission received</h1><p class='meta'>Nov 26, 2026 · 15:14 (UTC+8) · Receipt EXM-311-0A72F</p></div><div class='exam-pills'><span class='exam-pill submitted'>Attempt 1 of 1 used</span><span class='exam-pill neutral'>Autosave stopped</span></div></section>"
+      + "<div class='exam-receipt-grid'>"
+      + "<section class='card'><h2>Grading progress</h2>"
+      + "<div class='exam-tl-row'><i class='exam-tl-dot is-on'></i><div><strong>Submission locked · 15:14</strong><span>" + kept + " answers captured, " + missed + " unanswered.</span></div></div>"
+      + "<div class='exam-tl-row'><i class='exam-tl-dot is-on'></i><div><strong>Section A auto-graded · 36 / 40</strong><span>2 of 8 single-choice items incorrect. Answer key visible after the window closes.</span></div></div>"
+      + "<div class='exam-tl-row'><i class='exam-tl-dot'></i><div><strong>Section B queued for manual review</strong><span>TA review within 3 working days · rubric feedback per item.</span></div></div>"
+      + "<div class='exam-tl-row'><i class='exam-tl-dot'></i><div><strong>Grades update</strong><span>Score posts automatically to Grades and mirrors into Assignments &amp; exams.</span></div></div>"
+      + "</section>"
+      + "<section class='card exam-cell'><h2>Section A snapshot</h2>"
+      + "<div class='exam-bar'><p><span>Section A · auto</span><b>36 / 40</b></p><div class='exam-track'><i style='width:90%'></i></div></div>"
+      + "<div class='exam-bar'><p><span>Section B · pending</span><b>— / 60</b></p><div class='exam-track'><i style='width:0%'></i></div></div>"
+      + "<p class='exam-note'>Provisional total updates the moment manual review is released.</p>"
+      + "<button class='open' type='button' id='exam-final'>View final result →</button></section>"
+      + "<section class='card'><h2>While you wait</h2>"
+      + "<a class='exam-wait' href='#' id='exam-wait-talk'><span class='exam-pill neutral'>Exam</span><strong>Midterm discussion thread opened</strong><em>Thread in Discussions →</em></a>"
+      + "<a class='exam-wait' href='#' id='exam-wait-files'><span class='exam-pill is-open'>Open</span><strong>Session 7 materials published</strong><em>In Course Content →</em></a>"
+      + "</section>"
+      + "<section class='card exam-cell' id='exam-help-card'></section>"
+      + "</div></div>"
+      + "<div id='exam-graded' hidden>"
+      + "<div class='head'><div><h1>Midterm Exam — Phase 2 · Result</h1><p>Session 6 · Released Nov 29, 2026 · manual review completed · posted to Grades as the 25% assessment component.</p></div><div class='exam-pills'><span class='exam-pill submitted'>Graded</span><span class='exam-pill submitted'>Posted to Grades</span></div></div>"
+      + "<div class='exam-result-grid'>"
+      + "<section class='card exam-score-card'><div class='exam-score'><div><p class='exam-score-num'>88<span> / 100</span></p><div class='exam-pills'><span class='exam-pill is-open'>B+ · 3.3</span><span class='exam-pill neutral'>Top 24% of 41 submissions</span><span class='exam-pill neutral'>Above class median 81</span></div></div></div>"
+      + "<div class='exam-breakdown'><div class='exam-bar'><p><span>Section A · single choice</span><b>36 / 40</b></p><div class='exam-track'><i style='width:90%'></i></div></div>"
+      + "<div class='exam-bar'><p><span>Section B · short answer</span><b>52 / 60</b></p><div class='exam-track'><i style='width:87%'></i></div></div>"
+      + "<p class='exam-note'>Attempt closed · your answers are locked. Appeal window closes Dec 3.</p></div></section>"
+      + "<section class='card exam-dist'><div class='exam-card-top'><div><h2>Score distribution</h2><p class='meta'>All 41 submissions · your position highlighted</p></div><span class='exam-dist-badge'><i></i>You · B+</span></div>"
+      + "<div class='exam-histo'>"
+      + "<div><span class='exam-col'><i style='height:27%'><em class='exam-val'>3</em></i></span><span class='exam-tick'>F</span></div>"
+      + "<div><span class='exam-col'><i style='height:45%'><em class='exam-val'>5</em></i></span><span class='exam-tick'>D</span></div>"
+      + "<div><span class='exam-col'><i style='height:73%'><em class='exam-val'>8</em></i></span><span class='exam-tick'>C</span></div>"
+      + "<div><span class='exam-col'><i style='height:100%'><em class='exam-val'>11</em></i></span><span class='exam-tick'>B</span></div>"
+      + "<div class='is-you'><span class='exam-col'><i style='height:64%'><em class='exam-val is-tag'>You · 7</em></i></span><span class='exam-tick'>B+</span></div>"
+      + "<div><span class='exam-col'><i style='height:45%'><em class='exam-val'>5</em></i></span><span class='exam-tick'>A−</span></div>"
+      + "<div><span class='exam-col'><i style='height:18%'><em class='exam-val'>2</em></i></span><span class='exam-tick'>A</span></div>"
+      + "</div></section>"
+      + "<section class='card exam-record-card'><div class='exam-card-top'><h2>Record</h2><span class='exam-record-meta'>Gradebook</span></div>"
+      + "<dl class='exam-record-list'><div><dt>Attempts used</dt><dd>1 of 1</dd></div><div><dt>Best attempt</dt><dd>88 / 100</dd></div><div><dt>Submitted</dt><dd>Nov 26 · 15:14</dd></div><div><dt>Weight applied</dt><dd>25%</dd></div></dl>"
+      + "<p class='exam-sync-note'><svg viewBox='0 0 20 20' width='15' height='15' aria-hidden='true'><circle cx='10' cy='10' r='8' fill='none' stroke='currentColor' stroke-width='1.7'/><path d='M6.8 10.2l2.1 2.1 4.4-4.6' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Score already synced to Grades and mirrored into Assignments &amp; exams.</span></p></section>"
+      + "</div></div>";
+    document.getElementById("detail-back").addEventListener("click", leaveDetail);
+    document.getElementById("exam-final").addEventListener("click", function () {
+      document.getElementById("exam-receipt").hidden = true;
+      document.getElementById("exam-graded").hidden = false;
+      window.scrollTo(0, 0);
+    });
+    document.getElementById("exam-wait-talk").addEventListener("click", function (event) {
+      event.preventDefault();
+      openQuestion("Midterm Exam — Phase 2");
+    });
+    document.getElementById("exam-wait-files").addEventListener("click", function (event) {
+      event.preventDefault();
+      leaveDetail();
+    });
+    renderIssueCard();
+    window.scrollTo(0, 0);
+  }
+  function renderIssueCard() {
+    var card = document.getElementById("exam-help-card");
+    if (!card) return;
+    var issueStoreKey = "neoschool-exam-issues";
+    var issueEntryKey = COURSE_ID + "|midterm|" + (sessionStorage.getItem("neoschool-session") || "");
+    function readIssues() {
+      try { return JSON.parse(localStorage.getItem(issueStoreKey) || "{}"); }
+      catch (e) { return {}; }
+    }
+    var entry = readIssues()[issueEntryKey];
+    card.innerHTML = "";
+    var h2 = document.createElement("h2");
+    h2.textContent = "Need help?";
+    card.appendChild(h2);
+    function openIssueDialog() {
+      var current = readIssues()[issueEntryKey];
+      var issueDesc = document.getElementById("issue-desc");
+      var issueError = document.getElementById("issue-error");
+      issueDesc.value = current ? current.text : "";
+      issueError.hidden = true;
+      issueDesc.setAttribute("aria-invalid", "false");
+      document.getElementById("issue-dialog").showModal();
+      issueDesc.focus();
+    }
+    if (entry) {
+      var status = document.createElement("p");
+      status.className = "exam-issue-meta";
+      var pill = document.createElement("span");
+      pill.className = "exam-pill submitted";
+      pill.textContent = "Reported";
+      var ref = document.createElement("span");
+      ref.className = "meta";
+      ref.textContent = entry.ref + " · " + entry.when;
+      status.appendChild(pill);
+      status.appendChild(ref);
+      var note = document.createElement("p");
+      note.className = "exam-issue-body";
+      note.textContent = entry.text;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ghost";
+      btn.textContent = "Edit report";
+      btn.addEventListener("click", openIssueDialog);
+      card.appendChild(status);
+      card.appendChild(note);
+      card.appendChild(btn);
+    } else {
+      var copy = document.createElement("p");
+      copy.textContent = "Report a technical issue within 24 hours to keep the attempt valid.";
+      var btn2 = document.createElement("button");
+      btn2.type = "button";
+      btn2.className = "ghost";
+      btn2.textContent = "Report an issue";
+      btn2.addEventListener("click", openIssueDialog);
+      card.appendChild(copy);
+      card.appendChild(btn2);
+    }
+    if (!document.getElementById("issue-dialog").dataset.bound) {
+      document.getElementById("issue-dialog").dataset.bound = "1";
+      var issueDesc = document.getElementById("issue-desc");
+      var issueError = document.getElementById("issue-error");
+      document.getElementById("issue-cancel").addEventListener("click", function () { document.getElementById("issue-dialog").close(); });
+      document.getElementById("issue-dialog").addEventListener("click", function (event) {
+        if (event.target === document.getElementById("issue-dialog")) document.getElementById("issue-dialog").close();
+      });
+      issueDesc.addEventListener("input", function () {
+        if (issueDesc.value.trim()) {
+          issueError.hidden = true;
+          issueDesc.setAttribute("aria-invalid", "false");
+        }
+      });
+      document.getElementById("issue-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var text = issueDesc.value.trim();
+        if (!text) {
+          issueError.hidden = false;
+          issueDesc.setAttribute("aria-invalid", "true");
+          issueDesc.focus();
+          return;
+        }
+        var all = readIssues();
+        var prev = all[issueEntryKey];
+        var now = new Date();
+        var stamp = now.toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+        all[issueEntryKey] = { ref: (prev && prev.ref) || ("ISS-" + String(now.getTime()).slice(-5)), text: text, when: stamp };
+        localStorage.setItem(issueStoreKey, JSON.stringify(all));
+        document.getElementById("issue-dialog").close();
+        renderIssueCard();
+      });
+    }
+  }
+  function beginExam() {
+    examCurrent = 0;
+    examRemaining = 90 * 60;
+    detailView.innerHTML = ""
+      + "<div id='exam-run'><div class='exam-top'><div><p class='exam-top-title'>Midterm Exam — Phase 2</p><p class='meta' id='exam-progress'>Section A · Question 1 of 12</p></div><div class='exam-top-side'><div class='exam-top-clock'><p class='exam-top-label'>Time remaining</p><p class='exam-timer' id='exam-timer'>01:30:00</p></div><p class='meta exam-save' id='exam-save'>Saved just now</p><button class='open' type='button' id='exam-submit-open'>Submit exam</button></div></div><div class='exam-run'><aside class='card exam-side'><div class='exam-pal-head'><p class='exam-top-label'>Answer sheet</p><p class='meta' id='exam-pal-summary'>0 answered · 0 flagged</p></div><div class='exam-pal' id='exam-pal'></div><div class='exam-legend'><p><i class='is-answered'></i>Answered</p><p><i class='is-current'></i>Current question</p><p><i class='is-flagged'></i>Flagged for review</p></div><p class='meta exam-pal-hint'>Autosave on · attempt 1 of 1 · closed book</p></aside><section class='card exam-question'><p class='meta' id='exam-points'></p><h2 id='exam-stem'></h2><div id='exam-body'></div><div class='exam-foot'><button class='ghost' type='button' id='exam-flag'>Flag for review</button><span class='exam-foot-gap'></span><button class='ghost' type='button' id='exam-prev'>Previous</button><button class='open' type='button' id='exam-next'>Next</button></div></section></div></div>";
+    document.getElementById("exam-flag").addEventListener("click", function () {
+      if (examFlagged.has(examCurrent)) examFlagged.delete(examCurrent);
+      else examFlagged.add(examCurrent);
+      renderExamQuestion();
+    });
+    document.getElementById("exam-prev").addEventListener("click", function () {
+      if (examCurrent > 0) { examCurrent -= 1; renderExamQuestion(); }
+    });
+    document.getElementById("exam-next").addEventListener("click", function () {
+      if (examCurrent < EXAM_QUESTIONS.length - 1) { examCurrent += 1; renderExamQuestion(); }
+      else openExamConfirm();
+    });
+    document.getElementById("exam-submit-open").addEventListener("click", openExamConfirm);
+    renderExamQuestion();
+    startExamTimer();
+    lockExam();
+    window.scrollTo(0, 0);
+  }
+  if (!document.getElementById("exam-confirm").dataset.bound) {
+    document.getElementById("exam-confirm").dataset.bound = "1";
+    document.getElementById("exam-keep").addEventListener("click", function () {
+      document.getElementById("exam-confirm").close();
+    });
+    document.getElementById("exam-confirm").addEventListener("click", function (event) {
+      if (event.target === document.getElementById("exam-confirm")) document.getElementById("exam-confirm").close();
+    });
+    document.getElementById("exam-confirm").querySelector("form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      clearInterval(examTick);
+      examSaved = {
+        submitted: true,
+        when: "Just now",
+        answers: examAnswers.slice(),
+        flagged: Array.from(examFlagged),
+        files: examFiles.map(function (list) { return list.map(function (file) { return { name: file.name, size: file.size }; }); })
+      };
+      sessionStorage.setItem(examStoreKey, JSON.stringify(examSaved));
+      document.getElementById("exam-confirm").close();
+      renderExamReceipt();
+    });
+  }
+  window.addEventListener("beforeunload", function (event) {
+    if (!examLocked) return;
+    event.preventDefault();
+    event.returnValue = "";
+  });
+  document.addEventListener("click", function (event) {
+    if (!examLocked) return;
+    if (event.target.closest("a")) event.preventDefault();
+  }, true);
   function showQuizResult(fromHistory) {
     function render() {
       detailView.innerHTML = ""
@@ -1071,6 +1503,10 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     mountDetail(render, detailQuery("result", { name: "Quiz 3 — Phase Diagrams" }), { pods: "result" });
   }
   window.addEventListener("popstate", function (event) {
+    if (examLocked) {
+      history.pushState({ pods: "exam", examLock: 1 }, "", location.pathname + location.search);
+      return;
+    }
     var state = event.state || {};
     openedHere = false;
     if (state.pods === "file") showFile(state.session || "", state.name || "", true);
@@ -1141,14 +1577,10 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
               open.type = "button";
               open.className = "item-primary";
               open.textContent = "Open file";
-              var isMidterm = item.type === "exam" && item.name.indexOf("Midterm") === 0;
-              var isGradedQuiz = item.type === "exam" && item.name.indexOf("Quiz") === 0 && !!item.score;
-              open.setAttribute("data-open", isMidterm ? "exam" : isGradedQuiz ? "result" : "file");
+              open.setAttribute("data-open", "file");
               open.addEventListener("click", function (ev) {
                 ev.stopPropagation();
-                if (isMidterm) showExam();
-                else if (isGradedQuiz) showQuizResult();
-                else showFile(weekSession(lec), item.name);
+                showFile(weekSession(lec), item.name);
               });
               var download = document.createElement("button");
               download.type = "button";
@@ -1228,6 +1660,44 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
                 showRecording(weekSession(lec), item.name);
               });
               right.appendChild(view);
+            } else if (item.type === "exam") {
+              if (item.score) {
+                var examScore = document.createElement("span");
+                examScore.className = "item-status is-score";
+                examScore.textContent = item.score;
+                right.appendChild(examScore);
+              } else if (item.status) {
+                var examStatus = document.createElement("span");
+                examStatus.className = "item-status";
+                examStatus.textContent = item.status;
+                right.appendChild(examStatus);
+              }
+              var examBtn = document.createElement("button");
+              examBtn.type = "button";
+              examBtn.className = "item-primary";
+              if (item.name.indexOf("Midterm") === 0) {
+                examBtn.textContent = "Enter exam";
+                examBtn.setAttribute("data-open", "exam");
+                examBtn.addEventListener("click", function (ev) {
+                  ev.stopPropagation();
+                  showExam();
+                });
+              } else if (item.name.indexOf("Quiz") === 0 && item.score) {
+                examBtn.textContent = "View result";
+                examBtn.setAttribute("data-open", "result");
+                examBtn.addEventListener("click", function (ev) {
+                  ev.stopPropagation();
+                  showQuizResult();
+                });
+              } else {
+                examBtn.textContent = "Enter exam";
+                examBtn.setAttribute("data-open", "soon");
+                examBtn.addEventListener("click", function (ev) {
+                  ev.stopPropagation();
+                  showToast("Final Exam has not started — opens Dec 18 at 09:00 (UTC+8). You cannot enter yet.");
+                });
+              }
+              right.appendChild(examBtn);
             } else {
               if (item.score) {
                 var sc = document.createElement("span");
