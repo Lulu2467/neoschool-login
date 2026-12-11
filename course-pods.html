@@ -235,6 +235,8 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
 }
 .comm-join-btn:hover { background: #000; }
 .comm-join-btn.is-joined { background: #ffffff; color: var(--ink); border: 1px solid #e2e8ee; }
+.comm-join-btn.is-joined:hover { background: #f4f5f6; }
+.comm-join-btn svg { display: block; width: 15px; height: 15px; margin-left: 6px; flex: none; }
 .sync-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 18px 0 8px; }
 .sync-head h3 { margin: 0; font-size: 13px; font-weight: 650; }
 .sync-note { color: var(--secondary); font-size: 12.5px; }
@@ -1857,10 +1859,12 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
   /* Community Pod: Join group chat + synced read-only subgroups + roster */
   var joined = false;
   var joinBtn = document.getElementById("join-group-btn");
+  var JOIN_ARROW = "<svg viewBox='0 0 1024 1024' aria-hidden='true'><path fill='currentColor' d='M816 753.92a42.666667 42.666667 0 0 1-85.312 0V391.018667L318.186667 803.498667a42.666667 42.666667 0 0 1-60.373334-60.309334L670.314667 330.666667h-362.88a42.709333 42.709333 0 0 1 0-85.376H773.333333c23.573333 0 42.688 19.114667 42.688 42.688v465.92z'></path></svg>";
   joinBtn.addEventListener("click", function () {
     joined = !joined;
     joinBtn.classList.toggle("is-joined", joined);
-    joinBtn.textContent = joined ? "Joined · Open in Community ↗" : "Join group chat";
+    if (joined) joinBtn.innerHTML = "Joined · Open in Community" + JOIN_ARROW;
+    else joinBtn.textContent = "Join group chat";
     if (window.showToast) {
       window.showToast(joined ? "Joined CO006017 course group chat." : "Left course group chat.");
     }
