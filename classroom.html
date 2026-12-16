@@ -5,61 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=201">
+<link rel="stylesheet" href="app.css?v=203">
 </head>
-<body class="course">
-<a class="skip" href="#panel">Skip to content</a>
+<body class="course board room">
+<a class="skip" href="#stage">Skip to lecture</a>
 <header class="course-bar">
   <div class="course-bar-inner">
     <a class="home" href="courses.html">My Courses</a>
     <span class="crumb" aria-hidden="true">/</span>
     <a class="home" id="course-link" href="course.html">Course</a>
     <span class="crumb" aria-hidden="true">/</span>
-    <span class="bar-title">Classroom</span>
+    <span class="bar-title" id="bar-title">Classroom</span>
     <div class="account">
       <button type="button" id="account" class="avatar-btn" aria-expanded="false" aria-label="Account menu for 张3"><span class="avatar" aria-hidden="true">张</span></button>
       <div class="menu" id="account-menu" hidden>
         <p class="who"><span>Account</span><strong>张3</strong><span>Institution</span><strong>Symbion</strong></p>
         <a href="courses.html">Student workspace</a>
-        <a href="settings.html#profile">Update profile</a>
         <a href="settings.html">Settings</a>
-        <a href="desk.html?view=inbox">Message integrations</a>
-        <a href="desk.html?view=documents">Documents</a>
-        <a href="desk.html?view=history">History search</a>
-        <a href="desk.html?view=automation">Scheduled tasks</a>
         <button type="button" id="signout">Sign out</button>
       </div>
     </div>
   </div>
 </header>
 <div class="course-shell">
-  <main class="panel board wide" id="panel">
-    <div class="narrow-stack">
-      <div class="head" style="margin-bottom:0">
-        <div>
-          <div class="title-line"><h1 id="title">Classroom</h1><span class="code-badge" id="code"></span></div>
-          <p class="page-sub" id="course-name"></p>
-        </div>
-        <span class="state-pill state-current">Local preview</span>
-      </div>
-      <section class="stage-card">
-        <div class="stage-banner">
-          <div>
-            <span class="kicker">Scheduled session</span>
-            <h2 id="session-title" style="margin:6px 0 0;font-size:18px;font-weight:650"></h2>
-            <p class="meta" id="when" style="margin-top:4px"></p>
-          </div>
-          <span class="badge-draft">Live stream offline</span>
-        </div>
-        <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.55">You are in this classroom on the local copy. The live class site is not opened.</p>
-        <div class="action-row" style="margin-top:4px">
-          <a class="open small-btn" id="back-live" href="course.html">Back to Course Live</a>
-          <a class="ghost" id="back-content" href="course.html">View Course Content</a>
-          <a class="ghost" href="courses.html">My Courses</a>
-        </div>
-      </section>
+  <div class="room-head">
+    <div>
+      <div class="title-line"><h1 id="title">Classroom</h1><span class="code-badge" id="code"></span></div>
+      <p class="page-sub" id="sub"></p>
     </div>
-  </main>
+    <p class="room-state" id="state"><span class="room-dot" aria-hidden="true"></span><span id="state-label">Live</span></p>
+  </div>
+  <section class="room-stage" id="stage" aria-label="Lecture">
+    <div class="room-slide">
+      <p class="room-kicker" id="kicker">Lecture</p>
+      <h2 id="slide-title"></h2>
+      <p class="room-line" id="slide-line"></p>
+      <ol class="room-points">
+        <li>The question this session answers</li>
+        <li>The assumption behind the formula</li>
+        <li>The check against the data</li>
+      </ol>
+      <p class="room-caption" id="caption" hidden></p>
+    </div>
+    <aside class="room-person">
+      <img src="roland.png?v=2" alt="">
+      <strong>Prof. Roland</strong>
+      <span>This course</span>
+    </aside>
+    <div class="room-controls">
+      <button class="room-play" id="play" type="button" aria-pressed="false" aria-label="Play">
+        <svg class="icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5.2 3.4c-.6-.4-1.4 0-1.4.8v7.6c0 .8.8 1.2 1.4.8l6.4-3.8c.6-.3.6-1.2 0-1.6L5.2 3.4Z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4.2 3.2h2.2v9.6H4.2V3.2Zm5.4 0h2.2v9.6H9.6V3.2Z"/></svg>
+      </button>
+      <span class="room-time" id="time">00:00 / 02:15</span>
+      <input class="room-scrub" id="scrub" type="range" min="0" max="135" value="0" step="1" aria-label="Lecture position" aria-valuemin="0" aria-valuemax="135" aria-valuenow="0">
+      <button class="room-cc" id="captions" type="button" aria-pressed="false" aria-controls="caption" aria-label="Captions">CC</button>
+    </div>
+  </section>
+  <form class="room-ask" id="ask-form">
+    <label for="ask">Question</label>
+    <div class="room-ask-row">
+      <input id="ask" type="text" maxlength="500" placeholder="Ask about this lecture" autocomplete="off">
+      <button class="open" id="ask-send" type="submit" disabled>Send</button>
+    </div>
+    <ul class="room-q" id="questions"></ul>
+    <p class="room-note" id="ask-note" hidden>Saved on this page.</p>
+  </form>
 </div>
 <script src="courses-data.js"></script>
 <script>
@@ -72,26 +83,44 @@
     location.replace("instructor.html");
     return;
   }
+
   var params = new URLSearchParams(location.search);
   var course = COURSES.filter(function (item) { return item.id === params.get("course"); })[0] || COURSES[0];
   var lecture = params.get("lecture") || "Classroom";
-  var rooms = course ? (LIVE[course.id] || []) : [];
-  var room = rooms.filter(function (item) { return item.lecture === lecture; })[0];
+  var from = params.get("from") || "content";
+  var mode = params.get("mode");
+  if (mode !== "live" && mode !== "avatar" && mode !== "replay") {
+    var today = new Date();
+    var todayKey = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+    var upcoming = (LIVE[course.id] || []).some(function (room) {
+      return room.lecture === lecture && String(room.time || "").slice(0, 10) >= todayKey;
+    });
+    mode = upcoming ? "live" : "replay";
+  }
+  var labels = { live: "Live", avatar: "Avatar lecture", replay: "Replay" };
   var cleanTitle = course.heading.indexOf(course.code + " · ") === 0
     ? course.heading.slice((course.code + " · ").length)
     : course.heading;
+  var when = params.get("when") || "";
+  var listed = (LIVE[course.id] || []).filter(function (room) { return room.lecture === lecture; })[0];
+  if (!when && listed) when = listed.time.slice(0, 16) + " · Beijing time";
 
-  document.getElementById("title").textContent = lecture + " · Classroom";
+  document.body.setAttribute("data-mode", mode);
+  document.title = lecture + " · Classroom · NeoSchool";
+  document.getElementById("title").textContent = lecture;
+  document.getElementById("bar-title").textContent = lecture;
   document.getElementById("code").textContent = course.code;
-  document.getElementById("course-name").textContent = cleanTitle;
-  document.getElementById("session-title").textContent = (room ? room.week + " · " : "") + lecture;
-  document.getElementById("when").textContent = room ? room.time + " (Asia/Shanghai)" : "Schedule not confirmed";
+  document.getElementById("kicker").textContent = course.code;
+  document.getElementById("slide-title").textContent = lecture;
+  document.getElementById("slide-line").textContent = cleanTitle;
+  document.getElementById("state-label").textContent = labels[mode];
+  document.getElementById("sub").textContent = when ? cleanTitle + " · " + when : cleanTitle;
 
-  var clink = document.getElementById("course-link");
-  clink.textContent = course.code;
-  clink.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
-  document.getElementById("back-live").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=live";
-  document.getElementById("back-content").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
+  var back = document.getElementById("course-link");
+  back.textContent = course.code;
+  if (from === "pods") back.href = "course-pods.html";
+  else if (from === "live") back.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=live";
+  else back.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
 
   var button = document.getElementById("account");
   var menu = document.getElementById("account-menu");
@@ -109,6 +138,98 @@
     sessionStorage.removeItem("neoschool-role");
     location.href = "index.html";
   });
+
+  var DURATION = 135;
+  var lines = [
+    "Follow the slide, then the example.",
+    "Write down the assumption before the formula.",
+    "The question at the end is the one to keep."
+  ];
+  var play = document.getElementById("play");
+  var time = document.getElementById("time");
+  var scrub = document.getElementById("scrub");
+  var caption = document.getElementById("caption");
+  var captions = document.getElementById("captions");
+  var at = 0;
+  var playing = false;
+  var timer = 0;
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function paint() {
+    var whole = Math.floor(at);
+    var shown = Math.min(DURATION, whole);
+    time.textContent = pad(Math.floor(shown / 60)) + ":" + pad(shown % 60) + " / 02:15";
+    scrub.value = String(shown);
+    scrub.setAttribute("aria-valuenow", String(shown));
+    caption.textContent = lines[Math.min(lines.length - 1, Math.floor(at / 45))];
+  }
+  function setPlaying(on) {
+    playing = on && at < DURATION;
+    play.setAttribute("aria-pressed", playing ? "true" : "false");
+    play.setAttribute("aria-label", playing ? "Pause" : "Play");
+    if (timer) window.clearInterval(timer);
+    if (!playing) return;
+    timer = window.setInterval(function () {
+      at = Math.min(DURATION, at + 0.25);
+      if (at >= DURATION) setPlaying(false);
+      paint();
+    }, 250);
+  }
+  play.addEventListener("click", function () {
+    if (at >= DURATION) at = 0;
+    setPlaying(!playing);
+  });
+  scrub.addEventListener("input", function () {
+    at = Number(scrub.value);
+    paint();
+  });
+  captions.addEventListener("click", function () {
+    var on = captions.getAttribute("aria-pressed") !== "true";
+    captions.setAttribute("aria-pressed", on ? "true" : "false");
+    caption.hidden = !on;
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== " " || event.target.closest("input, textarea, button")) return;
+    event.preventDefault();
+    if (at >= DURATION) at = 0;
+    setPlaying(!playing);
+  });
+  paint();
+
+  var store = "neoschool-room-q:" + course.id + ":" + lecture;
+  var questions = [];
+  try { questions = JSON.parse(localStorage.getItem(store)) || []; } catch (error) { questions = []; }
+  if (!Array.isArray(questions)) questions = [];
+  var list = document.getElementById("questions");
+  var note = document.getElementById("ask-note");
+  var field = document.getElementById("ask");
+  var send = document.getElementById("ask-send");
+  function paintQuestions() {
+    list.replaceChildren();
+    questions.forEach(function (item) {
+      var li = document.createElement("li");
+      var who = document.createElement("span");
+      who.textContent = "You";
+      li.appendChild(who);
+      li.appendChild(document.createTextNode(item.text));
+      list.appendChild(li);
+    });
+    note.hidden = !questions.length;
+  }
+  field.addEventListener("input", function () {
+    send.disabled = !field.value.trim();
+  });
+  document.getElementById("ask-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var text = field.value.trim();
+    if (!text) return;
+    questions.push({ text: text });
+    try { localStorage.setItem(store, JSON.stringify(questions)); } catch (error) {}
+    field.value = "";
+    send.disabled = true;
+    paintQuestions();
+  });
+  paintQuestions();
 })();
 </script>
 </body>

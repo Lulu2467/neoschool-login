@@ -294,7 +294,7 @@
     upcoming.forEach(function (room) {
       var row = document.createElement("div");
       row.className = "live-room";
-      var href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(room.lecture);
+      var href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(room.lecture) + "&mode=live&from=live";
       row.innerHTML = "<p class='live-week'></p><div class='live-row'><span class='live-mark' aria-hidden='true'><svg width='18' height='18' viewBox='0 0 18 18' fill='none'><rect x='2.25' y='3.25' width='13.5' height='9.5' rx='1.5' stroke='currentColor' stroke-width='1.4'/><path d='M6.25 15.25h5.5M9 12.75v2.5' stroke='currentColor' stroke-width='1.4' stroke-linecap='round'/></svg></span><div class='live-copy'><p class='live-name'><strong></strong><span>Classroom</span></p><p class='meta'></p></div><div class='live-row-actions'><a class='live-btn'>Enter classroom</a><button class='live-btn' type='button'>Request leave</button></div></div>";
       row.querySelector(".live-week").textContent = room.week;
       row.querySelector("strong").textContent = room.lecture;
@@ -1502,7 +1502,7 @@
       ["Weeks 11–15", "", "0 items", "No visible materials for this week."]
     ];
     var recordingBanner = testCourse
-      ? "<section class='group-card' style='margin-top:0;margin-bottom:16px'><div class='group-head'><h2>Unassigned recordings</h2><span class='badge-draft'>Ended</span></div><div class='session-list'><div class='session-row is-classroom'><div class='classroom-info'><strong>Test Class Live · Classroom</strong><span class='meta'>2026-10-02 15:09 · Ends 2026-10-02 17:09 · 2h</span></div><a class='ghost' href='classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=Test%20Class%20Live'>View recording</a></div></div></section>"
+      ? "<section class='group-card' style='margin-top:0;margin-bottom:16px'><div class='group-head'><h2>Unassigned recordings</h2><span class='badge-draft'>Ended</span></div><div class='session-list'><div class='session-row is-classroom'><div class='classroom-info'><strong>Test Class Live · Classroom</strong><span class='meta'>2026-10-02 15:09 · Ends 2026-10-02 17:09 · 2h</span></div><a class='ghost' href='classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=Test%20Class%20Live&mode=replay&from=content'>View recording</a></div></div></section>"
       : "";
     panel.innerHTML = ""
       + "<div class='head'>"
@@ -1787,15 +1787,18 @@
       parts.actions.appendChild(download);
       return parts.row;
     }
-    function recordingHref(session, title) {
-      return "course.html?course=" + encodeURIComponent(course.id) + "&tab=content&session=" + encodeURIComponent(session) + "&recording=" + encodeURIComponent(title);
+    function recordingHref(item) {
+      var mode = item.kind === "Professor class" ? "avatar" : "replay";
+      var href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(item.title) + "&mode=" + mode + "&from=content";
+      if (item.start) href += "&when=" + encodeURIComponent(item.start);
+      return href;
     }
-    function materialRecording(item, session) {
+    function materialRecording(item) {
       var parts = materialRow(recordingIcon, item.title, [item.kind, item.start, item.end + " · Ended"].join(" · "));
       var view = document.createElement("a");
       view.className = "item-primary";
-      view.textContent = "View recording";
-      view.href = recordingHref(session, item.title);
+      view.textContent = item.kind === "Professor class" ? "Enter lecture" : "View recording";
+      view.href = recordingHref(item);
       parts.actions.appendChild(view);
       return parts.row;
     }
@@ -1911,7 +1914,7 @@
           if (rooms.length) {
             body.appendChild(materialGroup("Recordings", rooms.length));
             rooms.forEach(function (item) {
-              body.appendChild(materialRecording(item, row[0]));
+              body.appendChild(materialRecording(item));
             });
           }
           groups.forEach(function (group) {
@@ -1946,7 +1949,7 @@
           var enter = document.createElement("a");
           enter.className = "open small-btn";
           enter.textContent = "Enter classroom";
-          enter.href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(room.lecture);
+          enter.href = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(room.lecture) + "&mode=live&from=content";
           var leaveBtn = document.createElement("button");
           leaveBtn.type = "button";
           leaveBtn.className = "live-btn";
@@ -2114,27 +2117,11 @@
     var openRec = params.get("recording");
     var recRoom = fileDetail && openRec && (fileDetail.rooms || []).filter(function (item) { return item.title === openRec; })[0];
     if (!recRoom && openRec && !openFile) recRoom = { title: openRec, kind: "Classroom", start: "", end: "" };
-    if (recRoom) {
-      document.body.classList.add("is-detail");
-      panel.innerHTML = ""
-        + "<a class='ghost back-btn exam-back' id='rec-back' aria-label='Back to Content' title='Back to Content'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M19 12H5m6-6-6 6 6 6'/></svg></a>"
-        + "<div class='head'>"
-        + "  <div><div class='title-line'><h1></h1><span class='code-badge'></span></div><p class='page-sub'></p></div>"
-        + "  <div class='file-actions'>"
-        + "    <select class='select-field' id='rec-segment' aria-label='Recording segment'><option>Segment 1</option></select>"
-        + "    <a class='ghost' id='rec-ask'>Questions</a>"
-        + "  </div>"
-        + "</div>"
-        + "<section class='group-card file-view rec-view'><span class='item-mark' aria-hidden='true'></span><p class='file-msg'>Recording not loaded yet. Choose Play recording to request access to this recording.</p><button class='open small-btn' type='button' id='rec-play'>Play recording</button></section>";
-      panel.querySelector("h1").textContent = recRoom.title;
-      panel.querySelector(".code-badge").textContent = course.code;
-      panel.querySelector(".page-sub").textContent = [cleanTitle, fileSession, recRoom.kind, recRoom.start, recRoom.end].filter(Boolean).join(" · ");
-      panel.querySelector(".rec-view .item-mark").innerHTML = recordingIcon;
-      document.getElementById("rec-back").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content&open=" + encodeURIComponent(fileSession);
-      document.getElementById("rec-ask").href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=discussions&ask=" + encodeURIComponent(recRoom.title);
-      document.getElementById("rec-play").addEventListener("click", function () {
-        showToast("Playback stays on this page. The recording is not loaded.");
-      });
+    if (recRoom && !openFile) {
+      var recMode = recRoom.kind === "Professor class" ? "avatar" : "replay";
+      var recNext = "classroom.html?course=" + encodeURIComponent(course.id) + "&lecture=" + encodeURIComponent(recRoom.title) + "&mode=" + recMode + "&from=content";
+      if (recRoom.start) recNext += "&when=" + encodeURIComponent(recRoom.start);
+      location.replace(recNext);
     }
   }
 
