@@ -4246,11 +4246,35 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   text-align: left;
   pointer-events: none;
 }
-.room-lecturer-card img {
+.room-lecturer-card video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center bottom;
+  pointer-events: none;
+  background: #f3f5f7;
+}
+.room-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 20;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid #e6ecf1;
+  border-radius: 50%;
+  background: #f3f5f7;
+  box-shadow: 0 8px 22px rgba(9, 9, 11, 0.14);
+  pointer-events: none;
+}
+.room-float img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
 }
 .room-lecturer-status {
   display: flex;
@@ -4539,6 +4563,7 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 }
 .room-side .room-tabs { gap: 4px; padding: 2px; border-radius: 8px; }
 .room-side .room-tabs button { height: 22px; padding: 0 4px; border-radius: 6px; font-size: 11px; white-space: nowrap; }
+.room-side .room-chat-log { margin-top: 0; }
 .room-side .room-chat-form { align-items: center; gap: 6px; }
 .room-side .room-chat-form input {
   height: 32px;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=257">
+<link rel="stylesheet" href="app.css?v=259">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -193,7 +193,7 @@
     <aside class="room-side" id="room-side">
       <div class="room-lecturer" id="lecturer">
         <div class="room-lecturer-card">
-          <img id="lecturer-photo" alt="" src="roland.png?v=2">
+          <video id="lecturer-video" src="roland-talk.mp4?v=1" poster="roland.png?v=2" muted loop playsinline preload="auto" aria-hidden="true"></video>
           <div class="room-lecturer-label">
             <p class="room-lecturer-status"><span class="room-dot" aria-hidden="true"></span><span id="lecturer-status">Speaking</span></p>
             <strong id="lecturer-name">Prof. Roland</strong>
@@ -201,11 +201,6 @@
         </div>
       </div>
       <aside class="room-chat" id="chat">
-        <div class="room-tabs" id="chat-tabs" role="group" aria-label="Chat">
-          <button type="button" data-tab="group" aria-pressed="true">Group chat</button>
-          <button type="button" data-tab="translation" aria-pressed="false">Translation</button>
-          <button type="button" data-tab="records" aria-pressed="false">Records</button>
-        </div>
         <ul class="room-chat-log" id="chat-log"></ul>
         <form class="room-chat-form" id="chat-form">
           <input id="chat-input" type="text" maxlength="2500" placeholder="Say something" autocomplete="off" aria-label="Message">
@@ -275,6 +270,7 @@
     </div>
   </div>
   <p class="room-banner" id="banner">The online course is currently in progress. Please pay attention to your appearance and avoid uncivilized behavior.<span id="permit-note" hidden> Student audio and video are closed.</span></p>
+  <div class="room-float" aria-hidden="true"><img src="roland.png?v=2" alt=""></div>
 </div>
 
 <dialog class="room-dialog" id="sign-dialog" aria-labelledby="sign-title">
@@ -773,15 +769,13 @@
   var isAvatar = mode === "avatar";
   var lecturerName = isAvatar ? "Avatar" : "Prof. Roland";
   document.getElementById("lecturer-name").textContent = lecturerName;
-  var lecturerPhoto = document.getElementById("lecturer-photo");
-  lecturerPhoto.alt = lecturerName;
+  document.getElementById("lecturer-video").setAttribute("aria-label", lecturerName);
   var meName = isTeacher ? lecturerName : "张3";
   var records = [];
   var allowStage = true;
   function addRecord(text) {
     var node = document.getElementById("clock");
     records.unshift({ when: node ? node.textContent : "00:00:00", text: text });
-    if (typeof chatTab !== "undefined" && chatTab === "records") paintChat();
   }
   document.body.classList.toggle("is-teacher", isTeacher);
   document.getElementById("room").classList.toggle("is-live", inClass);
@@ -1033,8 +1027,61 @@
   }
   cc.addEventListener("click", function () { setCaptions(caption.hidden); });
   document.getElementById("caption-close").addEventListener("click", function () { setCaptions(false); });
+  var answering = false;
+  var answerTimer = 0;
+  var lecturerVideo = document.getElementById("lecturer-video");
+  function setSpeaking(on) {
+    if (!lecturerVideo) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!on || reduce) {
+      lecturerVideo.pause();
+      if (!on) {
+        try { lecturerVideo.currentTime = 0; } catch (error) {}
+      }
+      return;
+    }
+    var play = lecturerVideo.play();
+    if (play && play.catch) play.catch(function () {});
+  }
+  function sayLine(line) {
+    setCaptions(true);
+    captionText.textContent = lineText(line);
+  }
+  function answerQuestion(text) {
+    clearTimeout(answerTimer);
+    answering = true;
+    setSpeaking(false);
+    document.getElementById("lecturer-status").textContent = "Listening";
+    sayLine({ en: "Let me stop there.", zh: "我先停一下。" });
+    var short = text.length > 72 ? text.slice(0, 72) + "…" : text;
+    var script = [
+      { en: "You asked: " + short, zh: "你问的是：" + short },
+      { en: "Keep the assumption visible. The formula only holds while that assumption is still true.", zh: "假设要留在看得见的地方。公式成立，是因为这个假设还在。" },
+      { en: "That is the check against the data. We can go back to the slide.", zh: "这就是拿数据做的核对。我们回到这一页。" }
+    ];
+    var step = 0;
+    function next() {
+      if (step >= script.length) {
+        answering = false;
+        document.getElementById("lecturer-status").textContent = "Speaking";
+        setSpeaking(true);
+        paintCaption();
+        return;
+      }
+      if (step === 0) {
+        setSpeaking(true);
+        document.getElementById("lecturer-status").textContent = "Answering";
+      }
+      sayLine(script[step]);
+      step += 1;
+      answerTimer = setTimeout(next, 4200);
+    }
+    answerTimer = setTimeout(next, 900);
+  }
   if (inClass) {
+    setSpeaking(true);
     setInterval(function () {
+      if (answering) return;
       lineAt = (lineAt + 1) % LINES.length;
       if (!caption.hidden) paintCaption();
     }, 8000);
@@ -1139,6 +1186,7 @@
     questions.unshift({ text: text, when: pad(now.getHours()) + ":" + pad(now.getMinutes()) });
     localStorage.setItem(qKey, JSON.stringify(questions));
     addRecord("Question submitted");
+    answerQuestion(text);
     handText.value = "";
     handSend.disabled = true;
     document.getElementById("hand-count").textContent = "0 / 1000";
@@ -1249,7 +1297,6 @@
 
   var chat = document.getElementById("chat");
   var chatBtn = document.getElementById("chat-btn");
-  var chatTab = "group";
   var messages = [
     { who: "Lin Wei", text: "We start with the decision boundary." },
     { who: lecturerName, text: "Keep the assumption visible while you fit the model." }
@@ -1259,12 +1306,7 @@
   function paintChat() {
     var log = document.getElementById("chat-log");
     log.innerHTML = "";
-    document.getElementById("chat-form").hidden = chatTab !== "group";
-    var rows = [];
-    if (chatTab === "group") rows = messages.map(function (item) { return { who: item.who, text: item.text }; });
-    else if (chatTab === "translation") rows = LINES.map(function (item) { return { who: "Caption", text: lineText(item) }; });
-    else rows = records.map(function (item) { return { who: item.when, text: item.text }; });
-    rows.forEach(function (item) {
+    messages.forEach(function (item) {
       var li = document.createElement("li");
       var who = document.createElement("span");
       who.textContent = item.who;
@@ -1273,13 +1315,6 @@
       log.appendChild(li);
     });
   }
-  document.getElementById("chat-tabs").addEventListener("click", function (event) {
-    var button = event.target.closest("[data-tab]");
-    if (!button) return;
-    chatTab = button.getAttribute("data-tab");
-    pressGroup(this, "data-tab", chatTab);
-    paintChat();
-  });
   function setChat(open) {
     chat.hidden = !open;
     chatBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -1460,6 +1495,7 @@
   }
 
   document.getElementById("share-btn").addEventListener("click", function () {
+    if (this.disabled) return;
     var on = this.getAttribute("aria-pressed") !== "true";
     this.setAttribute("aria-pressed", on ? "true" : "false");
     this.setAttribute("aria-label", on ? "Stop sharing" : "Share screen");
@@ -2100,12 +2136,14 @@
   });
 
   function applyAllow() {
-    var allowed = true;
-    try { allowed = localStorage.getItem(allowKey) !== "0"; } catch (error) {}
+    var allowed = false;
+    try { allowed = localStorage.getItem(allowKey) === "1"; } catch (error) {}
     allowStage = allowed;
     document.getElementById("permit-note").hidden = allowed || !isTeacher;
     var allowBtn = document.getElementById("allow-stage");
     allowBtn.setAttribute("aria-pressed", allowed ? "true" : "false");
+    var share = document.getElementById("share-btn");
+    if (!isTeacher) share.disabled = true;
     if (isTeacher) return;
     var mic = document.getElementById("mic");
     var cam = document.getElementById("cam");
