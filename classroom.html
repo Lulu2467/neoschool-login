@@ -193,7 +193,7 @@
     <aside class="room-side" id="room-side">
       <div class="room-lecturer" id="lecturer">
         <div class="room-lecturer-card">
-          <video id="lecturer-video" src="roland-talk.mp4?v=1" poster="roland.png?v=2" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <video id="lecturer-video" src="roland-talk.mp4?v=3" poster="roland.png?v=2" muted loop playsinline preload="auto" aria-hidden="true"></video>
           <div class="room-lecturer-label">
             <p class="room-lecturer-status"><span class="room-dot" aria-hidden="true"></span><span id="lecturer-status">Speaking</span></p>
             <strong id="lecturer-name">Prof. Roland</strong>
@@ -1032,18 +1032,24 @@
   var scriptPlaying = false;
   var answerTimer = 0;
   var lecturerVideo = document.getElementById("lecturer-video");
+  var wantSpeaking = false;
   function setSpeaking(on) {
+    wantSpeaking = !!on;
     if (!lecturerVideo) return;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!on || reduce) {
+    lecturerVideo.muted = true;
+    lecturerVideo.loop = true;
+    lecturerVideo.playsInline = true;
+    if (!on) {
       lecturerVideo.pause();
-      if (!on) {
-        try { lecturerVideo.currentTime = 0; } catch (error) {}
-      }
       return;
     }
     var play = lecturerVideo.play();
     if (play && play.catch) play.catch(function () {});
+  }
+  if (lecturerVideo) {
+    lecturerVideo.addEventListener("canplay", function () {
+      if (wantSpeaking && lecturerVideo.paused) setSpeaking(true);
+    });
   }
   function sayLine(line) {
     setCaptions(true);
