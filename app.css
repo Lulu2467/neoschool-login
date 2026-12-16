@@ -3963,7 +3963,8 @@ body.room:has(.room-body.has-chat) .course-shell {
   width: calc(min(1180px, 100% - 48px) + 312px);
 }
 .room-head,
-.room-bar {
+.room-bar,
+.room-banner {
   align-self: flex-start;
   width: min(1180px, calc(100vw - 48px));
 }
@@ -3976,7 +3977,7 @@ body.room:has(.room-body.has-chat) .course-shell {
   row-gap: 8px;
   min-height: 44px;
 }
-.is-live .room-head { grid-template-areas: "identity facts" "banner banner"; }
+.is-live .room-head { grid-template-areas: "identity facts"; }
 .room-identity { grid-area: identity; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 body.room .room-head h1 {
   font-size: 18px;
@@ -4050,7 +4051,6 @@ button.room-fact {
   background: var(--accent);
 }
 .room-banner {
-  grid-area: banner;
   min-width: 0;
   margin: 0;
   color: #24556b;
@@ -5048,9 +5048,10 @@ body.room.is-teacher .is-student-only { display: none !important; }
     margin-left: auto;
     margin-right: auto;
   }
-  .room-head, .room-bar { width: 100%; flex-direction: column; align-items: stretch; }
-  .room-head, .is-live .room-head { grid-template-columns: 1fr; grid-template-areas: "identity" "facts" "banner"; }
-  .room-banner { text-align: left; }
+  .room-head, .room-bar, .room-banner { width: 100%; }
+  .room-head, .room-bar { flex-direction: column; align-items: stretch; }
+  .room-head, .is-live .room-head { grid-template-columns: 1fr; grid-template-areas: "identity" "facts"; }
+  .room-banner { text-align: center; }
   .room-stage { height: 480px; min-height: 480px; }
   .room-facts, .room-bar-side { justify-content: flex-start; }
   .room-body,
