@@ -311,7 +311,6 @@
     </div>
     <div class="room-actions">
       <button class="ghost" type="button" id="hand-list">My questions</button>
-      <button class="ghost" type="button" id="hand-tutor">AI Tutor</button>
       <button class="ghost" type="button" data-close>Cancel</button>
       <button class="open" type="button" id="hand-send" disabled>Submit</button>
     </div>
@@ -320,17 +319,6 @@
     <ul class="room-q-list" id="question-list"></ul>
     <p class="room-note" id="question-empty">No Question</p>
     <div class="room-actions"><button class="open" type="button" id="hand-back">Ask a question</button></div>
-  </div>
-  <div id="hand-ai" hidden>
-    <div class="room-field">
-      <label for="tutor-text">Ask the tutor</label>
-      <textarea id="tutor-text" maxlength="1000" placeholder="Ask about this lecture"></textarea>
-    </div>
-    <p class="room-note" id="tutor-reply" hidden></p>
-    <div class="room-actions">
-      <button class="ghost" type="button" id="tutor-back">Back</button>
-      <button class="open" type="button" id="tutor-send" disabled>Ask</button>
-    </div>
   </div>
 </dialog>
 
@@ -1172,12 +1160,10 @@
   function showHand(which) {
     document.getElementById("hand-form").hidden = which !== "form";
     document.getElementById("hand-questions").hidden = which !== "list";
-    document.getElementById("hand-ai").hidden = which !== "ai";
-    document.getElementById("hand-title").textContent = isTeacher ? "Student questions" : which === "list" ? "My questions" : which === "ai" ? "AI Tutor" : "Raise hands & ask questions";
+    document.getElementById("hand-title").textContent = isTeacher ? "Student questions" : which === "list" ? "My questions" : "Raise hands & ask questions";
     if (isTeacher) {
       document.getElementById("hand-form").hidden = true;
       document.getElementById("hand-questions").hidden = false;
-      document.getElementById("hand-ai").hidden = true;
       document.getElementById("hand-back").parentNode.hidden = true;
     }
   }
@@ -1222,18 +1208,6 @@
   });
   document.getElementById("hand-list").addEventListener("click", function () { paintQuestions(); showHand("list"); });
   document.getElementById("hand-back").addEventListener("click", function () { showHand("form"); });
-  document.getElementById("hand-tutor").addEventListener("click", function () { showHand("ai"); });
-  document.getElementById("tutor-back").addEventListener("click", function () { showHand("form"); });
-  var tutorText = document.getElementById("tutor-text");
-  var tutorSend = document.getElementById("tutor-send");
-  tutorText.addEventListener("input", function () { tutorSend.disabled = !tutorText.value.trim(); });
-  tutorSend.addEventListener("click", function () {
-    var reply = document.getElementById("tutor-reply");
-    reply.hidden = false;
-    reply.textContent = "From this lecture: " + topic + ". " + tutorText.value.trim();
-    tutorText.value = "";
-    tutorSend.disabled = true;
-  });
 
   var group = "Teaching team";
   var presence = "online";
