@@ -161,7 +161,6 @@
         </div>
       </div>
       </div>
-      <div class="room-live" id="bubbles" hidden></div>
       <div class="room-caption is-h6" id="caption" hidden>
         <p id="caption-text"></p>
         <div class="room-caption-tools">
@@ -1202,21 +1201,6 @@
       li.appendChild(document.createTextNode(item.text));
       log.appendChild(li);
     });
-    paintBubbles();
-  }
-  function paintBubbles() {
-    var box = document.getElementById("bubbles");
-    var recent = messages.slice(-2);
-    box.hidden = !inClass || !chat.hidden || !recent.length;
-    box.replaceChildren();
-    recent.forEach(function (item) {
-      var row = document.createElement("p");
-      var who = document.createElement("strong");
-      who.textContent = item.who;
-      row.appendChild(who);
-      row.appendChild(document.createTextNode(item.text));
-      box.appendChild(row);
-    });
   }
   document.getElementById("chat-tabs").addEventListener("click", function (event) {
     var button = event.target.closest("[data-tab]");
@@ -1229,7 +1213,6 @@
     chat.hidden = !chat.hidden;
     document.getElementById("room-body").classList.toggle("has-chat", !chat.hidden);
     chatBtn.setAttribute("aria-expanded", chat.hidden ? "false" : "true");
-    paintBubbles();
     if (!chat.hidden) { paintChat(); chatInput.focus(); }
   });
   chatInput.addEventListener("input", function () { chatSend.disabled = !chatInput.value.trim(); });
@@ -1243,7 +1226,6 @@
     chatSend.disabled = true;
     paintChat();
   });
-  paintBubbles();
 
   var feedbackKey = "neoschool-feedback:" + course.id + ":" + lecture;
   var feedback = [];
