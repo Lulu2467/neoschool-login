@@ -4921,7 +4921,11 @@ body.room.is-teacher .is-student-only { display: none !important; }
   font-size: 13px;
 }
 #poll-q { height: 64px; padding: 8px 12px; resize: none; }
-.room-attend-filters { display: flex; gap: 8px; }
+.room-attend-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
 .room-attend-filters input,
 .room-attend-filters select,
 .room-attend-filters .pick,
@@ -4959,9 +4963,25 @@ body.room.is-teacher .is-student-only { display: none !important; }
 #feedback-form:has(.pick-btn[aria-expanded="true"]),
 #sub-dialog:has(.pick-btn[aria-expanded="true"]) { overflow: visible; }
 .room-attend-scroll { flex: 1; min-height: 0; overflow: auto; margin-top: 12px; }
-.room-attend { width: 100%; border-collapse: collapse; font-size: 13px; }
+.room-attend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 8px;
+  width: 100%;
+  border-collapse: separate;
+  font-size: 13px;
+}
+.room-attend thead,
+.room-attend tbody { display: contents; }
+.room-attend tr {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  border-bottom: 1px solid #e6ecf1;
+}
 .room-attend th,
-.room-attend td { padding: 8px 10px; border-bottom: 1px solid #e6ecf1; text-align: left; }
+.room-attend td { padding: 10px 12px; border: 0; text-align: left; }
 .room-attend th { color: var(--secondary); font-size: 12px; font-weight: 600; }
 #history-dialog[open],
 #poll-manage[open],
