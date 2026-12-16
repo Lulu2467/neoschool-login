@@ -4247,7 +4247,8 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   text-align: left;
   pointer-events: none;
 }
-.room-lecturer-card video {
+.room-lecturer-card .lecturer-motion,
+.room-lecturer-card .lecturer-still {
   position: absolute;
   inset: 0;
   width: 100%;
