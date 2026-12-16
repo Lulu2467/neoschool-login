@@ -5469,6 +5469,14 @@ body.room.is-teacher .is-student-only { display: none !important; }
   background: #e6e8ec;
   color: #52525b;
 }
+#hand-form .room-note {
+  margin: 2px 0 0;
+  color: #09090b;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+}
 .hand-mic {
   display: grid;
   place-items: center;
