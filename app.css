@@ -4461,27 +4461,6 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
   padding: 12px;
   overflow: hidden;
 }
-.room-chat-edge {
-  position: absolute;
-  z-index: 5;
-  top: 50%;
-  right: 8px;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 48px;
-  margin: 0;
-  padding: 0;
-  border: 1px solid #e6ecf1;
-  border-radius: 10px;
-  background: #fff;
-  color: var(--ink);
-  transform: translateY(-50%);
-}
-.room-chat-edge:hover { background: #f4f5f6; }
-.room-chat-edge:active { transform: translateY(-50%); }
-.room-chat-edge svg { width: 20px; height: 20px; fill: currentColor; display: block; }
-.room-chat-edge.is-open svg { transform: rotate(180deg); }
 .room-tabs { display: flex; gap: 8px; padding: 4px; border-radius: 10px; background: #f4f5f6; }
 .room-tabs button {
   flex: 1;

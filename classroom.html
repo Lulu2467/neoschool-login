@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=245">
+<link rel="stylesheet" href="app.css?v=246">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -181,9 +181,6 @@
         <button type="button" data-size="h6" aria-pressed="true">H6</button>
         <button type="button" data-size="h7">H7</button>
       </div>
-      <button class="room-chat-edge" id="chat-edge" type="button" aria-expanded="false" aria-controls="chat" aria-label="Chat">
-        <svg viewBox="7.2 4.8 9.6 14.4" aria-hidden="true"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"/></svg>
-      </button>
       <div class="room-playbar" id="playbar" hidden>
         <button class="room-play" id="play" type="button" aria-pressed="false" aria-label="Play">
           <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.376 12.4161L8.77735 19.4818C8.54759 19.635 8.23715 19.5729 8.08397 19.3432C8.02922 19.261 8 19.1645 8 19.0658V4.93433C8 4.65818 8.22386 4.43433 8.5 4.43433C8.59871 4.43433 8.69522 4.46355 8.77735 4.5183L19.376 11.584C19.6057 11.7372 19.6678 12.0477 19.5146 12.2774C19.478 12.3323 19.4309 12.3795 19.376 12.4161Z"/></svg>
@@ -1257,7 +1254,6 @@
     pressGroup(this, "data-tab", chatTab);
     paintChat();
   });
-  var chatEdge = document.getElementById("chat-edge");
   function placeChat() {
     if (chat.hidden) return;
     var rect = document.getElementById("room-body").getBoundingClientRect();
@@ -1272,12 +1268,9 @@
   function setChat(open) {
     chat.hidden = !open;
     chatBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    chatEdge.setAttribute("aria-expanded", open ? "true" : "false");
-    chatEdge.classList.toggle("is-open", open);
     if (open) { placeChat(); paintChat(); chatInput.focus(); }
   }
   chatBtn.addEventListener("click", function () { setChat(chat.hidden); });
-  chatEdge.addEventListener("click", function () { setChat(chat.hidden); });
   window.addEventListener("resize", placeChat);
   chatInput.addEventListener("input", function () { chatSend.disabled = !chatInput.value.trim(); });
   document.getElementById("chat-form").addEventListener("submit", function (event) {
