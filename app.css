@@ -4589,6 +4589,17 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
   background: #09090b;
   color: #fff;
 }
+.room-bar #mic[aria-pressed="true"],
+.room-bar #cam[aria-pressed="true"] {
+  background: transparent;
+  border: 1px solid #e6ecf1;
+  color: var(--ink);
+}
+.room-bar #mic[aria-pressed="true"]:hover,
+.room-bar #cam[aria-pressed="true"]:hover {
+  background: #f4f5f6;
+  border-color: #c9d2db;
+}
 .room-bar .room-tool.is-muted { background: var(--danger); color: #fff; }
 .room-bar .room-tool.is-muted:hover { background: #c5221f; }
 .room-tool svg { display: block; width: 20px; height: 20px; flex: none; fill: currentColor; }
