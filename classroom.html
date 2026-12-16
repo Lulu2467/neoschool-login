@@ -1205,7 +1205,7 @@
     handSend.disabled = true;
     document.getElementById("hand-count").textContent = "0 / 1000";
     paintQuestions();
-    showHand("list");
+    closeDialog(document.getElementById("hand-dialog"));
   });
   document.getElementById("hand-btn").addEventListener("click", function () {
     holdLecture();
