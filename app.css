@@ -4256,7 +4256,13 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   object-fit: cover;
   object-position: center bottom;
   pointer-events: none;
-  background: #f3f5f7;
+  background-color: #f3f5f7;
+}
+.room-lecturer-card .lecturer-motion {
+  background-image: url("roland-sprite.jpg?v=1");
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 1300% 100%;
 }
 .room-lecturer-status {
   display: flex;

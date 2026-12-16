@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=263">
+<link rel="stylesheet" href="app.css?v=264">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -193,7 +193,7 @@
     <aside class="room-side" id="room-side">
       <div class="room-lecturer" id="lecturer">
         <div class="room-lecturer-card">
-          <img class="lecturer-motion" id="lecturer-motion" alt="" src="roland-talk.webp?v=2">
+          <div class="lecturer-motion" id="lecturer-motion" role="img"></div>
           <img class="lecturer-still" id="lecturer-still" alt="" src="roland.png?v=2" hidden>
           <div class="room-lecturer-label">
             <p class="room-lecturer-status"><span class="room-dot" aria-hidden="true"></span><span id="lecturer-status">Speaking</span></p>
@@ -757,7 +757,7 @@
   var isAvatar = mode === "avatar";
   var lecturerName = isAvatar ? "Avatar" : "Prof. Roland";
   document.getElementById("lecturer-name").textContent = lecturerName;
-  document.getElementById("lecturer-motion").alt = lecturerName;
+  document.getElementById("lecturer-motion").setAttribute("aria-label", lecturerName);
   var meName = isTeacher ? lecturerName : "张3";
   var records = [];
   var allowStage = true;
@@ -997,9 +997,24 @@
   var answerTimer = 0;
   var lecturerMotion = document.getElementById("lecturer-motion");
   var lecturerStill = document.getElementById("lecturer-still");
+  var talkFrame = 0;
+  var talkFrames = 13;
+  var talkTimer = 0;
   function setSpeaking(on) {
-    if (lecturerMotion) lecturerMotion.hidden = !on;
-    if (lecturerStill) lecturerStill.hidden = !!on;
+    clearInterval(talkTimer);
+    if (!lecturerMotion || !lecturerStill) return;
+    if (!on) {
+      lecturerMotion.hidden = true;
+      lecturerStill.hidden = false;
+      return;
+    }
+    lecturerStill.hidden = true;
+    lecturerMotion.hidden = false;
+    talkTimer = setInterval(function () {
+      talkFrame = (talkFrame + 1) % talkFrames;
+      var pct = talkFrame / (talkFrames - 1) * 100;
+      lecturerMotion.style.backgroundPosition = pct + "% 0";
+    }, 125);
   }
   function sayLine(line) {
     setCaptions(true);
