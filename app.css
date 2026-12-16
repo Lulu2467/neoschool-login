@@ -2710,6 +2710,9 @@ body.course .bar-title {
   top: calc(100% + 6px);
   left: 0;
   z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   min-width: 100%;
   max-height: 280px;
   margin: 0;
@@ -3959,9 +3962,6 @@ body.room .course-shell {
   margin-right: auto;
   padding: 16px 0 28px;
 }
-body.room:has(.room-body.has-chat) .course-shell {
-  width: calc(min(1180px, 100% - 48px) + 312px);
-}
 .room-head,
 .room-bar,
 .room-banner {
@@ -4086,7 +4086,6 @@ button.room-fact {
   flex: none;
   min-height: 0;
 }
-.room-body.has-chat { grid-template-columns: 260px minmax(0, 1fr) 300px; }
 .room-people,
 .room-chat,
 .room-stage {
@@ -4217,6 +4216,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   min-height: 0;
 }
 .room-canvas {
+  position: relative;
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -4387,6 +4387,8 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 .room-bar-main,
 .room-bar-side,
 .room-caption-tools { display: flex; align-items: center; gap: 8px; }
+.room-bar-side { position: relative; }
+#break-return-menu { right: 0; bottom: 52px; }
 .room-tool {
   display: grid;
   place-items: center;
@@ -4450,14 +4452,36 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 .room-leave svg { width: 20px; height: 20px; flex: none; fill: currentColor; display: block; }
 .room-leave:hover { background: #c5221f; }
 .room-chat {
-  position: static;
+  position: fixed;
+  z-index: 8;
   display: flex;
   flex-direction: column;
-  width: auto;
+  width: 300px;
   min-height: 0;
   padding: 12px;
   overflow: hidden;
 }
+.room-chat-edge {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e6ecf1;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  transform: translateY(-50%);
+}
+.room-chat-edge:hover { background: #f4f5f6; }
+.room-chat-edge:active { transform: translateY(-50%); }
+.room-chat-edge svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+.room-chat-edge.is-open svg { transform: rotate(180deg); }
 .room-tabs { display: flex; gap: 8px; padding: 4px; border-radius: 10px; background: #f4f5f6; }
 .room-tabs button {
   flex: 1;
@@ -4732,12 +4756,27 @@ body.room.is-teacher .is-student-only { display: none !important; }
   font-size: 13px;
   font-weight: 600;
 }
-.room-poll-live {
-  margin-top: 18px;
+.room-poll-live,
+.room-poll-record {
   padding: 12px;
   border: 1px solid #e6ecf1;
   border-radius: 12px;
+  background: #fff;
 }
+.room-poll-live {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 4;
+  box-shadow: 0 8px 18px rgba(9, 9, 11, .08);
+}
+.room-poll-record + .room-poll-record { margin-top: 8px; }
+.room-poll-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.room-poll-head .room-note { margin: 0; }
+.room-poll-q { margin: 8px 0 0; font-weight: 650; }
+.poll-letter { flex: none; width: 16px; font-size: 13px; font-weight: 650; }
+#poll-add { width: 36px; padding: 0; font-size: 18px; line-height: 1; }
 .room-canvas:has(#ware:not([hidden])) ~ .room-live { bottom: 92px; }
 .room-bar-stat {
   display: grid;
@@ -4899,7 +4938,38 @@ body.room.is-teacher .is-student-only { display: none !important; }
   padding: 8px 10px;
   border-radius: 10px;
 }
+.room-break-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 12px;
+}
+.room-break-list li.room-break-item:hover { background: transparent; }
+.room-break-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+}
+.room-break-head:hover,
+.room-break-head[aria-expanded="true"] { background: #f4f5f6; }
+.room-break-head svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.room-break-head[aria-expanded="true"] svg { transform: rotate(90deg); }
+.room-break-people { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.room-break-item > .ghost { align-self: flex-end; }
 .room-break-list li:hover { background: #f7f8fa; }
+.room-break-item:hover { background: transparent; }
 .room-break-list strong { font-weight: 650; }
 .room-break-list span { color: var(--secondary); font-size: 12px; }
 .room-break-list .ghost,
@@ -4925,8 +4995,7 @@ body.room.is-teacher .is-student-only { display: none !important; }
 #poll-fields .poll-remove[hidden],
 #poll-add[hidden] { display: none; }
 #poll-fields input,
-.room-attend-filters input,
-.room-attend-filters select,
+.room-attend-search input,
 #poll-q {
   width: 100%;
   height: 36px;
@@ -4939,14 +5008,53 @@ body.room.is-teacher .is-student-only { display: none !important; }
   font-size: 13px;
 }
 #poll-q { height: 64px; padding: 8px 12px; resize: none; }
-.room-attend-filters {
+.room-attend-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
 }
-.room-attend-filters input,
-.room-attend-filters select,
-.room-attend-filters .pick,
+.room-attend-main { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.room-attend-search { display: flex; align-items: center; gap: 8px; }
+.room-attend-search .pick { width: 132px; flex: none; }
+.room-attend-search input { flex: 1; min-width: 0; width: auto; }
+.room-attend-search .ghost { height: 36px; padding: 0 12px; border-radius: 10px; }
+.room-attend-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+.room-attend-groups button {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #e6ecf1;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.room-attend-groups button[aria-pressed="true"] { background: #f4f5f6; }
+.room-attend-pager { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.room-attend-pager button {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #e6ecf1;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.room-attend-pager button:disabled { color: #a1a1aa; }
+.room-attend-pager .pick { width: 72px; flex: none; }
+.room-attend-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #e6ecf1;
+  border-radius: 12px;
+}
+.room-attend-side p { margin: 0; color: var(--secondary); font-size: 13px; }
+.room-attend-side .open { margin-top: auto; }
 .room-field .pick { flex: 1; min-width: 0; width: 100%; }
 .pick-btn {
   width: 100%;
@@ -5042,8 +5150,7 @@ body.room.is-teacher .is-student-only { display: none !important; }
   color: var(--ink);
 }
 @media (max-width: 860px) {
-  body.room .course-shell,
-  body.room:has(.room-body.has-chat) .course-shell {
+  body.room .course-shell {
     width: min(1180px, calc(100% - 32px));
     margin-left: auto;
     margin-right: auto;
@@ -5055,8 +5162,8 @@ body.room.is-teacher .is-student-only { display: none !important; }
   .room-stage { height: 480px; min-height: 480px; }
   .room-facts, .room-bar-side { justify-content: flex-start; }
   .room-body,
-  .room-body.has-chat,
-  .room-member-grid { grid-template-columns: 1fr; }
+  .room-member-grid,
+  .room-attend-layout { grid-template-columns: 1fr; }
   .room-people ul { flex-direction: row; gap: 8px; overflow: auto; }
   .room-card { width: 180px; flex: none; }
   .room-stage, .room-chat { min-height: 0; }

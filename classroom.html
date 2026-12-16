@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=243">
+<link rel="stylesheet" href="app.css?v=245">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -113,8 +113,8 @@
           <li>The assumption behind the formula</li>
           <li>The check against the data</li>
         </ol>
-        <div class="room-poll-live" id="poll-live" hidden></div>
       </div>
+      <div class="room-poll-live" id="poll-live" hidden></div>
       <div class="room-share" id="share-view" hidden>
         <strong>Sharing this window</strong>
         <p>Others in the room can see your screen.</p>
@@ -181,6 +181,9 @@
         <button type="button" data-size="h6" aria-pressed="true">H6</button>
         <button type="button" data-size="h7">H7</button>
       </div>
+      <button class="room-chat-edge" id="chat-edge" type="button" aria-expanded="false" aria-controls="chat" aria-label="Chat">
+        <svg viewBox="7.2 4.8 9.6 14.4" aria-hidden="true"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"/></svg>
+      </button>
       <div class="room-playbar" id="playbar" hidden>
         <button class="room-play" id="play" type="button" aria-pressed="false" aria-label="Play">
           <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.376 12.4161L8.77735 19.4818C8.54759 19.635 8.23715 19.5729 8.08397 19.3432C8.02922 19.261 8 19.1645 8 19.0658V4.93433C8 4.65818 8.22386 4.43433 8.5 4.43433C8.59871 4.43433 8.69522 4.46355 8.77735 4.5183L19.376 11.584C19.6057 11.7372 19.6678 12.0477 19.5146 12.2774C19.478 12.3323 19.4309 12.3795 19.376 12.4161Z"/></svg>
@@ -214,7 +217,7 @@
         <svg class="icon-off" viewBox="0.12 0.12 23.76 23.76" aria-hidden="true"><path d="M17 18.4142L21.1925 22.6067L22.6067 21.1925L2.80769 1.39349L1.39348 2.80771L2.58579 4.00001H2C1.44772 4.00001 1 4.44773 1 5.00001V19C1 19.5523 1.44772 20 2 20H16C16.5523 20 17 19.5523 17 19V18.4142ZM15 16.4142V18H3V6.00001H4.58579L15 16.4142ZM23 18.0397C23 18.2517 22.875 18.4176 22.7083 18.4943L21 16.786V8.84133L17 11.6413V12.786L15 10.786V6.00001H10.214L8.21402 4.00001H16C16.5523 4.00001 17 4.44773 17 5.00001V9.20001L22.2133 5.55073C22.5447 5.31876 23 5.55583 23 5.96034V18.0397Z"/></svg>
       </button>
       <button class="room-tool is-teacher-only" id="ware-btn" type="button" aria-pressed="false" aria-label="Courseware">
-        <svg viewBox="51.2 93.867 921.6 921.6" aria-hidden="true"><path d="M554.666667 896v85.333333h-85.333334v-85.333333H128c-25.6 0-42.666667-17.066667-42.666667-42.666667V170.666667c0-25.6 17.066667-42.666667 42.666667-42.666667h256c51.2 0 98.133333 21.333333 128 59.733333 29.866667-38.4 76.8-59.733333 128-59.733333h256c25.6 0 42.666667 17.066667 42.666667 42.666667v682.666666c0 25.6-17.066667 42.666667-42.666667 42.666667h-341.333333z m298.666666-85.333333V213.333333h-213.333333c-46.933333 0-85.333333 38.4-85.333333 85.333334v512h298.666666z m-384 0V298.666667c0-46.933333-38.4-85.333333-85.333333-85.333334H170.666667v597.333334h298.666666z"/></svg>
+        <svg viewBox="-15.826 -15.825 1055.651 1055.651" aria-hidden="true"><path d="M877.474909 216.180364H212.573091A96.349091 96.349091 0 0 1 116.363636 119.714909 96.349091 96.349091 0 0 1 212.573091 23.272727h571.578182c16.500364 0 30.138182 13.684364 30.138182 30.231273s-13.637818 30.231273-30.161455 30.231273H212.573091c-20.107636 0-35.886545 16.546909-35.886546 35.979636 0 20.154182 16.523636 36.002909 35.886546 36.002909h664.901818c16.523636 0 30.161455 13.661091 30.161455 30.231273-0.698182 16.546909-13.637818 30.231273-30.161455 30.231273z m0 784.546909H212.573091A96.349091 96.349091 0 0 1 116.363636 904.285091c0-16.570182 13.637818-30.254545 30.161455-30.254546 16.523636 0 30.161455 13.684364 30.161454 30.254546 0 20.154182 16.523636 36.701091 35.886546 36.701091h664.901818c16.523636 0 30.161455 13.684364 30.161455 30.231273-0.698182 15.825455-13.637818 29.509818-30.161455 29.509818zM146.525091 934.516364c-16.523636 0-30.161455-13.684364-30.161455-30.254546V119.761455c0-16.570182 13.637818-30.254545 30.161455-30.254546 16.523636 0 30.161455 13.684364 30.161454 30.254546v784.523636c-0.721455 16.570182-13.661091 30.254545-30.161454 30.254545zM877.474909 1000.727273c-16.523636 0-30.161455-13.684364-30.161454-30.231273V185.949091c0-16.570182 13.661091-30.254545 30.161454-30.254546 16.523636 0 30.161455 13.684364 30.161455 30.254546V970.472727c-0.698182 16.546909-13.637818 30.231273-30.161455 30.231273zM783.406545 216.180364c-16.523636 0-30.138182-13.684364-30.138181-30.254546V53.527273c0-16.546909 13.637818-30.231273 30.138181-30.231273 16.523636 0 30.161455 13.684364 30.161455 30.231273v132.421818c0 16.570182-12.916364 30.254545-30.161455 30.254545z m-98.350545 195.048727H325.306182c-16.523636 0-30.161455-13.684364-30.161455-30.231273s13.661091-30.231273 30.161455-30.231273h359.749818c16.523636 0 30.138182 13.684364 30.138182 30.254546 0 16.523636-13.637818 30.208-30.138182 30.208zM512 546.56h-186.693818c-16.523636 0-30.161455-13.684364-30.161455-30.254545 0-16.523636 13.661091-30.208 30.161455-30.208H512c16.523636 0 30.161455 13.661091 30.161455 30.231272-0.721455 17.268364-13.637818 30.231273-30.161455 30.231273z"/></svg>
       </button>
       <button class="room-tool" id="share-btn" type="button" aria-pressed="false" aria-label="Share screen">
         <svg viewBox="36.091 32.443 959.178 959.178" aria-hidden="true"><path d="M889.6 127.488H141.696c-38.656 0-70.08 31.488-70.08 70.144v467.392c0 38.656 31.488 70.144 70.08 70.144h342.976v99.456H368.384c-18.688 0-33.792 13.888-33.792 30.976s15.104 30.976 33.792 30.976h294.592c18.688 0 33.792-13.888 33.792-30.976s-15.104-30.976-33.792-30.976H546.688v-99.456H889.6c38.656 0 70.144-31.424 70.144-70.144V197.568c0-38.592-31.424-70.08-70.144-70.08z m4.864 526.592a22.272 22.272 0 0 1-22.272 22.336H159.168a22.272 22.272 0 0 1-22.272-22.336V208.512c0-12.352 10.048-22.272 22.272-22.272h713.024c12.288 0 22.272 9.92 22.272 22.272V654.08zM566.976 313.984c-13.184-10.624-23.936-2.88-23.936 15.872v49.984h-2.176c-77.056 0-208.128 89.024-209.216 168.192 0 6.336 5.12 8.128 10.048 0 24.896-44.416 129.536-67.456 182.848-67.456h18.496v52.736c0 15.744 11.648 26.496 24.896 15.872l121.856-97.792c13.184-10.56 13.184-27.904 0-38.528l-122.816-98.88z"/></svg>
@@ -232,7 +235,7 @@
         <svg viewBox="1.2 1.2 21.6 21.6" aria-hidden="true"><path d="M21 3C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H21ZM20 5H4V19H20V5ZM9 8C10.1045 8 11.1049 8.44841 11.829 9.173L10.4153 10.5866C10.0534 10.2241 9.55299 10 9 10C7.895 10 7 10.895 7 12C7 13.105 7.895 14 9 14C9.5525 14 10.0525 13.7762 10.4144 13.4144L11.828 14.828C11.104 15.552 10.104 16 9 16C6.792 16 5 14.208 5 12C5 9.792 6.792 8 9 8ZM16 8C17.1045 8 18.1049 8.44841 18.829 9.173L17.4153 10.5866C17.0534 10.2241 16.553 10 16 10C14.895 10 14 10.895 14 12C14 13.105 14.895 14 16 14C16.5525 14 17.0525 13.7762 17.4144 13.4144L18.828 14.828C18.104 15.552 17.104 16 16 16C13.792 16 12 14.208 12 12C12 9.792 13.792 8 16 8Z"/></svg>
       </button>
       <button class="room-tool is-teacher-only" id="questions-btn" type="button" aria-label="Student questions">
-        <svg viewBox="1.7 1.2 21.6 21.6" aria-hidden="true"><path d="M12.5002 2C12.2241 2 12.0002 2.22386 12.0002 2.5V12H10.0002V4.5C10.0002 4.22386 9.77634 4 9.5002 4C9.22405 4 9.0002 4.22386 9.0002 4.5V14H7.0002V8.5C7.0002 8.22386 6.77634 8 6.5002 8C6.22406 8 6.0002 8.22386 6.0002 8.5V15.5C6.0002 19.0899 8.91015 22 12.5 22C16.0899 22 19 19.0899 19 15.5V8.5C19 8.22386 18.7763 8 18.5002 8C18.2241 8 18.0002 8.22386 18.0002 8.5V12H16.0002V4C16.0002 3.72386 15.7763 3.5 15.5002 3.5C15.2241 3.5 15.0002 3.72386 15.0002 4V12H13.0002V2.5C13.0002 2.22386 12.7763 2 12.5002 2Z"/></svg>
+        <svg viewBox="96.824 93.044 837.891 837.891" aria-hidden="true"><path d="M212.437333 202.282667c39.338667-5.632 71.509333 9.386667 93.653334 37.546666 13.312 16.896 21.12 35.413333 25.429333 52.48l0.768 3.072 1.536 10.666667c2.474667 15.701333 7.893333 38.314667 17.408 64.298667 17.621333 48.256 44.074667 92.245333 80.725333 127.573333 25.728 24.746667 63.701333 44.8 110.634667 60.074667 35.84 11.562667 74.581333 19.626667 113.408 24.746666 13.610667 1.834667 26.24 3.114667 37.546667 3.968l5.12 0.384 10.368 0.597334c78.421333 7.125333 155.733333 71.125333 191.317333 212.949333l1.024 4.010667A73.130667 73.130667 0 0 1 830.549333 896H351.829333a73.130667 73.130667 0 0 1-73.088-73.130667l0.256-11.221333 0.341334-17.365333c0.170667-14.122667 0.085333-27.52-0.256-40.106667l-0.512-14.762667a723.626667 723.626667 0 0 0-0.768-13.994666l-0.981334-13.226667c-2.730667-32.170667-7.594667-57.216-14.421333-74.965333a185.813333 185.813333 0 0 0-7.509333-16.768l-0.768-1.408-2.176-3.968-4.864-8.405334-34.986667-59.264-9.770667-16.810666-6.058666-10.837334-3.157334-5.973333c-27.306667-52.736-47.786667-109.952-62.464-181.76a133.376 133.376 0 0 1 1.365334-60.16c9.813333-36.864 37.034667-63.317333 80.426666-69.546667z m15.189334 72.021333l-4.778667 0.426667c-13.013333 1.834667-17.578667 6.229333-20.138667 15.872a64.170667 64.170667 0 0 0-0.384 26.88c13.226667 65.024 31.445333 115.84 55.722667 162.645333l3.285333 6.144 4.266667 7.552 7.68 13.397333 32.512 55.04 9.898667 16.981334 2.602666 4.693333 1.92 3.626667c4.010667 7.936 7.466667 15.658667 10.453334 23.338666 16.341333 42.410667 23.253333 106.069333 21.674666 192.426667l-0.469333 19.541333h478.72l-3.114667-11.861333c-16.213333-60.330667-40.874667-100.693333-70.570666-125.269333-19.797333-16.341333-39.424-23.893333-54.485334-25.216l0.597334 0.042666-6.4-0.341333-16.384-1.237333a787.2 787.2 0 0 1-33.792-3.712 715.093333 715.093333 0 0 1-126.378667-27.733334c-56.618667-18.346667-103.978667-43.392-138.837333-76.970666-45.397333-43.690667-77.482667-97.109333-98.688-155.136-7.552-20.608-13.226667-40.533333-17.28-59.221334l-2.048-9.813333a304.469333 304.469333 0 0 1-2.133334-12.544l-0.597333-4.138667-0.853333-2.986666a72.448 72.448 0 0 0-8.576-18.304l-2.389334-3.328c-6.912-8.746667-14.08-12.074667-25.813333-10.410667zM594.261333 128a182.869333 182.869333 0 1 1 0.042667 365.696 182.869333 182.869333 0 0 1 0-365.696z m0 73.130667a109.696 109.696 0 1 0 0 219.434666 109.696 109.696 0 0 0 0-219.434666z"/></svg>
       </button>
       <button class="room-tool is-teacher-only" id="poll-btn" type="button" aria-label="Poll">
         <svg viewBox="172.579 -39.796 1104.521 1104.521" aria-hidden="true"><path d="M1203.28257 737.691816c-0.765489-42.224002-20.305228-71.488026-48.038275-71.488026h-234.428706L1136.414998 421.01868c22.715226-25.86147 20.162451-65.391641-5.699019-88.112028L809.470555 50.441392c-25.820185-22.728988-65.364118-20.183094-88.120629 5.657734L343.632092 485.674076c-11.016154 12.526488-16.496707 28.591426-15.426743 45.237791s8.556269 31.873565 21.082757 42.875957l105.098993 92.417686h-139.963984c-27.41481 0-46.810052 28.582825-47.993549 69.998334l-52.942562 175.900658v3.841204c0 43.600161 19.758205 74.056283 48.052036 74.056283h926.600619c28.300712 0 48.052036-30.456121 48.052036-74.056283l-32.909125-178.25389zM380.36866 527.559199a10.149173 10.149173 0 0 1 2.50977-7.365892l377.704072-429.569789c3.729391-4.211047 10.150894-4.651418 14.375703-0.935788l321.245424 282.472141c4.224808 3.708749 4.635936 10.152614 0.949549 14.35678l-245.928235 279.687139h-4.15428v4.720226l-104.594974 118.944873h-71.205913l1.262626-1.432926L383.793576 534.526005a10.097568 10.097568 0 0 1-3.424916-6.966806z m800.042145 410.179707H269.266174c-1.460449-3.743153-3.061954-9.982314-3.431797-18.204865l52.801505-175.446526v-3.841204c0-9.997796 1.850934-17.525386 3.516087-21.779438h191.666281l81.200269 71.405456H468.289746l-18.672759 47.241822H993.948125l-14.334417-47.241822h-167.549093l62.797581-71.405456h272.654966c1.673754 4.254052 3.516087 11.783362 3.516086 21.779438l32.86612 177.954576c-0.254589 8.876226-1.943825 15.610805-3.488563 19.538019z"/><path d="M704.287273 569.747077c1.551619 0 3.098078-0.197823 4.622175-0.467894 0.60207 0.041285 1.190378 0.156538 1.787286 0.156538 7.125064 0 14.227765-2.893375 19.383201-8.592393l180.244161-199.166349c9.68472-10.704798 8.860745-27.230749-1.842333-36.913748-10.718559-9.712243-27.237629-8.869346-36.920629 1.835452l-165.741164 183.153017-70.092944-63.435775c-10.704798-9.698481-27.237629-8.860745-36.913748 1.835453-9.68472 10.704798-8.862465 27.230749 1.835452 36.913748l86.106276 77.931891a26.059293 26.059293 0 0 0 17.532267 6.75006z"/></svg>
@@ -247,6 +250,10 @@
       <button class="room-leave" id="leave" type="button"><svg viewBox="2.28 2.28 19.44 19.44" aria-hidden="true"><path d="M9.36556 10.6821C10.302 12.3288 11.6712 13.698 13.3179 14.6344L14.2024 13.3961C14.4965 12.9845 15.0516 12.8573 15.4956 13.0998C16.9024 13.8683 18.4571 14.3353 20.0789 14.4637C20.599 14.5049 21 14.9389 21 15.4606V19.9234C21 20.4361 20.6122 20.8657 20.1022 20.9181C19.5723 20.9726 19.0377 21 18.5 21C9.93959 21 3 14.0604 3 5.5C3 4.96227 3.02742 4.42771 3.08189 3.89776C3.1343 3.38775 3.56394 3 4.07665 3H8.53942C9.0611 3 9.49513 3.40104 9.5363 3.92109C9.66467 5.54288 10.1317 7.09764 10.9002 8.50444C11.1427 8.9484 11.0155 9.50354 10.6039 9.79757L9.36556 10.6821ZM6.84425 10.0252L8.7442 8.66809C8.20547 7.50514 7.83628 6.27183 7.64727 5H5.00907C5.00303 5.16632 5 5.333 5 5.5C5 12.9558 11.0442 19 18.5 19C18.667 19 18.8337 18.997 19 18.9909V16.3527C17.7282 16.1637 16.4949 15.7945 15.3319 15.2558L13.9748 17.1558C13.4258 16.9425 12.8956 16.6915 12.3874 16.4061L12.3293 16.373C10.3697 15.2587 8.74134 13.6303 7.627 11.6707L7.59394 11.6126C7.30849 11.1044 7.05754 10.5742 6.84425 10.0252Z"/></svg>Leave</button>
     </div>
     <div class="room-bar-side">
+      <button class="room-tool" id="break-return" type="button" hidden aria-expanded="false" aria-label="Return">
+        <svg viewBox="3.2 3.2 17.6 17.6" aria-hidden="true"><path d="M7.82843 10.9997H20V12.9997H7.82843L13.1924 18.3637L11.7782 19.7779L4 11.9997L11.7782 4.22168L13.1924 5.63589L7.82843 10.9997Z"/></svg>
+      </button>
+      <div class="room-pop" id="break-return-menu" hidden></div>
       <button class="room-tool" id="chat-btn" type="button" aria-expanded="false" aria-controls="chat" aria-label="Chat">
         <svg viewBox="1.2 1.95 21.6 21.6" aria-hidden="true"><path d="M10 3H14C18.4183 3 22 6.58172 22 11C22 15.4183 18.4183 19 14 19V22.5C9 20.5 2 17.5 2 11C2 6.58172 5.58172 3 10 3ZM12 17H14C17.3137 17 20 14.3137 20 11C20 7.68629 17.3137 5 14 5H10C6.68629 5 4 7.68629 4 11C4 14.61 6.46208 16.9656 12 19.4798V17Z"/></svg>
       </button>
@@ -308,7 +315,7 @@
   </div>
   <div id="hand-questions" hidden>
     <ul class="room-q-list" id="question-list"></ul>
-    <p class="room-note" id="question-empty">No questions yet</p>
+    <p class="room-note" id="question-empty">No Question</p>
     <div class="room-actions"><button class="open" type="button" id="hand-back">Ask a question</button></div>
   </div>
   <div id="hand-ai" hidden>
@@ -499,7 +506,7 @@
   </header>
   <div class="room-tabs" id="poll-tabs">
     <button type="button" data-pane="make" aria-pressed="true">Launch</button>
-    <button type="button" data-pane="stats" aria-pressed="false">Live stats</button>
+    <button type="button" id="poll-record-tab" data-pane="records" aria-pressed="false">Records 0</button>
   </div>
   <div id="poll-make">
     <div class="room-field">
@@ -512,7 +519,7 @@
     </div>
     <div id="poll-fields"></div>
     <div class="room-actions">
-      <button class="ghost" type="button" id="poll-add">Add option</button>
+      <button class="ghost" type="button" id="poll-add" aria-label="Add option">+</button>
       <button class="open" type="button" id="poll-launch" disabled>Confirm</button>
     </div>
   </div>
@@ -526,27 +533,47 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
     </button>
   </header>
-  <div class="room-attend-filters">
-    <input id="attend-name" type="search" placeholder="Name" aria-label="Name">
-    <select id="attend-group" aria-label="Group">
-      <option value="">All groups</option>
-      <option>Group A</option>
-      <option>Ungrouped</option>
-    </select>
-    <select id="attend-status" aria-label="Status">
-      <option value="">All statuses</option>
-      <option>Normal</option>
-      <option>Late</option>
-      <option>Absence</option>
-      <option>Leave</option>
-      <option>Pending</option>
-    </select>
-  </div>
-  <div class="room-attend-scroll">
-    <table class="room-attend">
-      <thead><tr><th>Name</th><th>Group</th><th>Status</th></tr></thead>
-      <tbody id="attend-rows"></tbody>
-    </table>
+  <div class="room-attend-layout">
+    <div class="room-attend-main">
+      <div class="room-attend-search">
+        <select id="attend-by" aria-label="Search by">
+          <option value="name">Name</option>
+          <option value="group">Group</option>
+        </select>
+        <input id="attend-name" type="search" placeholder="Search" aria-label="Search">
+        <button class="ghost" type="button" id="attend-search" aria-label="Search">Search</button>
+      </div>
+      <div class="room-attend-groups" id="attend-groups"></div>
+      <select id="attend-status" aria-label="Status">
+        <option value="">All statuses</option>
+        <option>Normal</option>
+        <option>Late</option>
+        <option>Absence</option>
+        <option>Leave</option>
+        <option>Pending</option>
+      </select>
+      <div class="room-attend-scroll">
+        <table class="room-attend">
+          <thead><tr><th>Name</th><th>Sign-in</th><th>Status</th></tr></thead>
+          <tbody id="attend-rows"></tbody>
+        </table>
+      </div>
+      <div class="room-attend-pager">
+        <span id="attend-count"></span>
+        <button type="button" id="attend-prev">Previous</button>
+        <span id="attend-page"></span>
+        <button type="button" id="attend-next">Next</button>
+        <select id="attend-size" aria-label="Rows per page">
+          <option value="5" selected>5</option>
+          <option value="10">10</option>
+        </select>
+      </div>
+    </div>
+    <aside class="room-attend-side">
+      <strong id="attend-side-title">Sign-in in progress</strong>
+      <p id="attend-side-time"></p>
+      <button class="open" type="button" id="attend-continue" hidden>Continue class</button>
+    </aside>
   </div>
 </dialog>
 
@@ -735,7 +762,9 @@
   var topic = params.get("topic") || lecture;
   var inClass = mode !== "replay";
   var isTeacher = params.get("role") === "teacher" && inClass;
-  var meName = isTeacher ? "Prof. Roland" : "张3";
+  var isAvatar = mode === "avatar";
+  var lecturerName = isAvatar ? "Avatar" : "Prof. Roland";
+  var meName = isTeacher ? lecturerName : "张3";
   var records = [];
   var allowStage = true;
   function addRecord(text) {
@@ -751,9 +780,9 @@
     document.getElementById("break-btn").hidden = true;
   }
   if (isTeacher) {
-    document.querySelector("#account .avatar").textContent = "R";
-    document.getElementById("account").setAttribute("aria-label", "Account menu for Prof. Roland");
-    document.querySelector("#account-menu .who strong").textContent = "Prof. Roland";
+    document.querySelector("#account .avatar").textContent = isAvatar ? "A" : "R";
+    document.getElementById("account").setAttribute("aria-label", "Account menu for " + lecturerName);
+    document.querySelector("#account-menu .who strong").textContent = lecturerName;
   }
 
   document.title = lecture + " · Classroom · NeoSchool";
@@ -799,7 +828,7 @@
   });
 
   var PEOPLE = [
-    { name: "Prof. Roland", role: "Lecturer", group: "Teaching team", stage: "On stage", mic: true, online: true, img: "roland.png?v=2" },
+    { name: lecturerName, role: "Lecturer", group: "Teaching team", stage: "On stage", mic: true, online: true, img: isAvatar ? "" : "roland.png?v=2" },
     { name: "Lin Wei", role: "Teaching assistant", group: "Teaching team", stage: "On stage", mic: true, online: true },
     { name: "张3", role: "You", group: "Group A", stage: "Off stage", mic: false, online: true, me: true },
     { name: "Chen Yu", role: "Student", group: "Group A", stage: "Off stage", mic: false, online: true },
@@ -824,9 +853,19 @@
     return "<svg class='room-mic " + (on ? "is-live" : "is-off") + "' viewBox='0 0 24 24' aria-label='" + (on ? "Microphone on" : "Microphone off") + "'><path d='" + (on ? MIC_ON : MIC_OFF) + "'/></svg>";
   }
   var peopleList = document.getElementById("people");
+  function currentBreak() {
+    try { return JSON.parse(localStorage.getItem("neoschool-room-break:" + course.id + ":" + lecture)) || {}; }
+    catch (error) { return {}; }
+  }
   function paintPeople() {
+    var here = currentBreak().here || "";
     peopleList.innerHTML = "";
-    online.forEach(function (person) {
+    var shown = online.filter(function (person) {
+      if (!here) return true;
+      return person.group === here || person.me;
+    });
+    document.getElementById("people-count").textContent = String(shown.length);
+    shown.forEach(function (person) {
       var item = document.createElement("li");
       item.className = "room-card" + (person.me ? " is-me" : "");
       var face = person.img ? "<img src='" + person.img + "' alt=''>" : "<span class='room-av'>" + initial(person.name) + "</span>";
@@ -876,7 +915,11 @@
         var nowBtn = document.getElementById("sign-now");
         nowBtn.disabled = true;
         nowBtn.textContent = "Sign-in ended";
-        try { localStorage.setItem(signEndKey, "1"); } catch (error) {}
+        try {
+          localStorage.setItem(signEndKey, "1");
+          var endedAt = new Date();
+          localStorage.setItem(signEndKey + "-when", pad(endedAt.getHours()) + ":" + pad(endedAt.getMinutes()));
+        } catch (error) {}
         if (!document.getElementById("sign-done").hidden) return;
         document.getElementById("sign-title").textContent = "Sign-in ended";
       }
@@ -1113,6 +1156,30 @@
     });
     groupList.appendChild(button);
   });
+  function memberTools(person, withStage) {
+    var tools = document.createElement("span");
+    tools.className = "room-member-tools";
+    var teaching = person.host || person.group === "Teaching team";
+    var micOn = !!person.mic && (teaching || allowStage);
+    var camOn = person.cam === true && (teaching || allowStage);
+    tools.innerHTML = micMark(micOn) + "<svg class='" + (camOn ? "is-live" : "is-off") + "' viewBox='0 0 24 24' aria-label='" + (camOn ? "Camera on" : "Camera off") + "'><path d='M4 6h10v12H4zM15 10l5-3v10l-5-3z'/></svg><svg viewBox='0 0 24 24' aria-label='Network'><path d='M3 18h2v3H3zM8 14h2v7H8zM13 9h2v12h-2zM18 4h2v17h-2z'/></svg><span class='room-net'>" + (person.online ? "Good" : "—") + "</span>";
+    if (withStage) {
+      var stageBtn = document.createElement("button");
+      stageBtn.type = "button";
+      stageBtn.className = "room-stage-btn";
+      stageBtn.textContent = person.stage === "On stage" ? "Off stage" : "On stage";
+      stageBtn.disabled = !allowStage;
+      stageBtn.addEventListener("click", function () {
+        person.stage = person.stage === "On stage" ? "Off stage" : "On stage";
+        if (person.stage === "Off stage") person.mic = false;
+        paintPeople();
+        paintMembers();
+        addRecord(person.name + (person.stage === "On stage" ? " on stage" : " off stage"));
+      });
+      tools.appendChild(stageBtn);
+    }
+    return tools;
+  }
   function paintMembers() {
     var query = document.getElementById("member-search").value.trim().toLowerCase();
     var rows = document.getElementById("member-rows");
@@ -1142,27 +1209,7 @@
       li.querySelector(".room-av").textContent = initial(person.name);
       li.querySelector("strong").textContent = person.name + (person.me ? " (me)" : "");
       li.querySelector(".meta").textContent = person.role + " · " + (person.online ? "Online" : "Offline");
-      if (isTeacher && !person.host) {
-        var tools = document.createElement("span");
-        tools.className = "room-member-tools";
-        var micOn = !!person.mic && allowStage;
-        var camOn = person.cam === true && allowStage;
-        tools.innerHTML = micMark(micOn) + "<svg class='" + (camOn ? "is-live" : "is-off") + "' viewBox='0 0 24 24' aria-label='" + (camOn ? "Camera on" : "Camera off") + "'><path d='M4 6h10v12H4zM15 10l5-3v10l-5-3z'/></svg><span class='room-net'>Good</span>";
-        var stageBtn = document.createElement("button");
-        stageBtn.type = "button";
-        stageBtn.className = "room-stage-btn";
-        stageBtn.textContent = person.stage === "On stage" ? "Off stage" : "On stage";
-        stageBtn.disabled = !allowStage;
-        stageBtn.addEventListener("click", function () {
-          person.stage = person.stage === "On stage" ? "Off stage" : "On stage";
-          if (person.stage === "Off stage") person.mic = false;
-          paintPeople();
-          paintMembers();
-          addRecord(person.name + (person.stage === "On stage" ? " on stage" : " off stage"));
-        });
-        tools.appendChild(stageBtn);
-        li.appendChild(tools);
-      }
+      li.appendChild(memberTools(person, isTeacher && !person.host && person.group !== "Teaching team"));
       rows.appendChild(li);
     });
     document.getElementById("member-empty").hidden = shown.length > 0;
@@ -1182,7 +1229,7 @@
   var chatTab = "group";
   var messages = [
     { who: "Lin Wei", text: "We start with the decision boundary." },
-    { who: "Prof. Roland", text: "Keep the assumption visible while you fit the model." }
+    { who: lecturerName, text: "Keep the assumption visible while you fit the model." }
   ];
   var chatInput = document.getElementById("chat-input");
   var chatSend = document.getElementById("chat-send");
@@ -1210,12 +1257,28 @@
     pressGroup(this, "data-tab", chatTab);
     paintChat();
   });
-  chatBtn.addEventListener("click", function () {
-    chat.hidden = !chat.hidden;
-    document.getElementById("room-body").classList.toggle("has-chat", !chat.hidden);
-    chatBtn.setAttribute("aria-expanded", chat.hidden ? "false" : "true");
-    if (!chat.hidden) { paintChat(); chatInput.focus(); }
-  });
+  var chatEdge = document.getElementById("chat-edge");
+  function placeChat() {
+    if (chat.hidden) return;
+    var rect = document.getElementById("room-body").getBoundingClientRect();
+    var width = Math.min(300, window.innerWidth - 32);
+    var left = rect.right + 12;
+    if (left + width > window.innerWidth - 16) left = Math.max(16, window.innerWidth - width - 16);
+    chat.style.top = rect.top + "px";
+    chat.style.left = left + "px";
+    chat.style.height = rect.height + "px";
+    chat.style.width = width + "px";
+  }
+  function setChat(open) {
+    chat.hidden = !open;
+    chatBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    chatEdge.setAttribute("aria-expanded", open ? "true" : "false");
+    chatEdge.classList.toggle("is-open", open);
+    if (open) { placeChat(); paintChat(); chatInput.focus(); }
+  }
+  chatBtn.addEventListener("click", function () { setChat(chat.hidden); });
+  chatEdge.addEventListener("click", function () { setChat(chat.hidden); });
+  window.addEventListener("resize", placeChat);
   chatInput.addEventListener("input", function () { chatSend.disabled = !chatInput.value.trim(); });
   document.getElementById("chat-form").addEventListener("submit", function (event) {
     event.preventDefault();
@@ -1357,6 +1420,7 @@
 
   var roomKey = course.id + ":" + lecture;
   var pollKey = "neoschool-room-poll:" + roomKey;
+  var pollLogKey = "neoschool-room-polls:" + roomKey;
   var breakKey = "neoschool-room-break:" + roomKey;
   var allowKey = "neoschool-allow-stage:" + roomKey;
   var signStore = "neoschool-signin:" + roomKey;
@@ -1536,6 +1600,60 @@
     else stage.requestFullscreen().catch(function () {});
   });
 
+  var breakOpen = {};
+  var breakNames = ["Group A", "Ungrouped"];
+  function saveBreak(data) { localStorage.setItem(breakKey, JSON.stringify(data)); }
+  function applyBreakChrome() {
+    var here = currentBreak().here || "";
+    var sub = document.getElementById("sub");
+    sub.hidden = !here;
+    sub.textContent = here;
+    document.getElementById("break-return").hidden = !here;
+    if (!here) document.getElementById("break-return-menu").hidden = true;
+    paintPeople();
+  }
+  function paintBreakReturn() {
+    var data = currentBreak();
+    var menu = document.getElementById("break-return-menu");
+    menu.innerHTML = "";
+    breakNames.forEach(function (name) {
+      if (name === data.here) return;
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Go to " + name;
+      button.addEventListener("click", function () {
+        data.here = name;
+        saveBreak(data);
+        menu.hidden = true;
+        document.getElementById("break-return").setAttribute("aria-expanded", "false");
+        addRecord("Joined " + name);
+        applyBreakChrome();
+      });
+      menu.appendChild(button);
+    });
+    var home = document.createElement("button");
+    home.type = "button";
+    home.textContent = "Return to main hall";
+    home.addEventListener("click", function () {
+      data.here = "";
+      saveBreak(data);
+      menu.hidden = true;
+      document.getElementById("break-return").setAttribute("aria-expanded", "false");
+      addRecord("Returned to the main hall");
+      applyBreakChrome();
+    });
+    menu.appendChild(home);
+  }
+  function breakPerson(person, started) {
+    var li = document.createElement("li");
+    li.className = "room-member-row";
+    li.innerHTML = "<span class='room-av'></span><span><strong></strong><span class='meta'></span></span>";
+    li.querySelector(".room-av").textContent = initial(person.name);
+    li.querySelector("strong").textContent = person.name + (person.me ? " (me)" : "");
+    li.querySelector(".meta").textContent = started && person.online ? "Main hall · Online" : (person.online ? "Online" : "Offline");
+    li.appendChild(memberTools(person, false));
+    return li;
+  }
   function renderBreak() {
     var data = readJSON(breakKey) || { started: false, here: "", broadcast: "" };
     var state = document.getElementById("break-state");
@@ -1543,7 +1661,8 @@
     var actions = document.getElementById("break-actions");
     list.innerHTML = "";
     actions.innerHTML = "";
-    var names = ["Group A", "Ungrouped"];
+    var phase = data.started ? "In progress" : "Not started";
+    document.getElementById("break-title").textContent = "Breakout rooms – " + phase;
     function act(label, primary, run) {
       var button = document.createElement("button");
       button.type = "button";
@@ -1555,88 +1674,79 @@
     function membersOf(name) {
       return PEOPLE.filter(function (person) { return person.group === name; });
     }
-    if (!isTeacher) {
-      state.textContent = data.started ? "In progress · Group A" : "Not started";
-      membersOf("Group A").forEach(function (person) {
-        var li = document.createElement("li");
-        li.textContent = person.name;
-        list.appendChild(li);
-      });
-      if (data.broadcast) {
-        var note = document.createElement("li");
-        note.textContent = "Broadcast: " + data.broadcast;
-        list.appendChild(note);
-      }
-      return;
-    }
-    if (data.here) {
-      state.textContent = data.here;
-      membersOf(data.here).forEach(function (person) {
-        var li = document.createElement("li");
-        li.textContent = person.name;
-        list.appendChild(li);
-      });
-      names.forEach(function (name) {
-        if (name === data.here) return;
-        act("Switch to " + name, false, function () {
-          data.here = name;
-          localStorage.setItem(breakKey, JSON.stringify(data));
-          renderBreak();
-        });
-      });
-      act("Return to main hall", true, function () {
-        data.here = "";
-        localStorage.setItem(breakKey, JSON.stringify(data));
-        addRecord("Returned to the main hall");
-        renderBreak();
-      });
-      return;
-    }
-    state.textContent = data.started ? "In progress" : "Not started";
+    var names = isTeacher ? breakNames : ["Group A"];
+    state.textContent = isTeacher ? phase : "Group A · " + membersOf("Group A").length;
     names.forEach(function (name) {
       var members = membersOf(name);
       var li = document.createElement("li");
-      var title = document.createElement("strong");
-      title.textContent = name + " · " + members.length;
-      var who = document.createElement("span");
-      who.textContent = members.map(function (person) { return person.name; }).join(", ");
-      li.appendChild(title);
-      li.appendChild(who);
-      if (data.started) {
+      li.className = "room-break-item";
+      if (isTeacher) {
+        var head = document.createElement("button");
+        head.type = "button";
+        head.className = "room-break-head";
+        head.setAttribute("aria-expanded", breakOpen[name] ? "true" : "false");
+        head.innerHTML = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z'/></svg><span></span>";
+        head.querySelector("span").textContent = name + " · " + members.length;
+        head.addEventListener("click", function () {
+          breakOpen[name] = !breakOpen[name];
+          renderBreak();
+        });
+        li.appendChild(head);
+      } else {
+        var title = document.createElement("strong");
+        title.textContent = name + " · " + members.length;
+        li.appendChild(title);
+        breakOpen[name] = true;
+      }
+      if (!isTeacher || breakOpen[name]) {
+        var people = document.createElement("ul");
+        people.className = "room-break-people";
+        members.forEach(function (person) { people.appendChild(breakPerson(person, data.started)); });
+        li.appendChild(people);
+      }
+      if (isTeacher && data.started) {
         var join = document.createElement("button");
         join.type = "button";
         join.className = "ghost";
         join.textContent = "Join";
         join.addEventListener("click", function () {
           data.here = name;
-          localStorage.setItem(breakKey, JSON.stringify(data));
+          saveBreak(data);
           addRecord("Joined " + name);
-          renderBreak();
+          applyBreakChrome();
+          closeDialog(document.getElementById("breakout-dialog"));
         });
         li.appendChild(join);
       }
       list.appendChild(li);
     });
+    if (data.broadcast) {
+      var note = document.createElement("li");
+      note.textContent = "Broadcast: " + data.broadcast;
+      list.appendChild(note);
+    }
+    if (!isTeacher) return;
     if (!data.started) {
       act("Start", true, function () {
         data.started = true;
-        localStorage.setItem(breakKey, JSON.stringify(data));
+        saveBreak(data);
         addRecord("Breakout started");
         toast("Done");
         renderBreak();
       });
     } else {
-      act("Broadcast", false, function () {
+      act("Start broadcast", false, function () {
         data.broadcast = "Come back to the question on the slide.";
-        localStorage.setItem(breakKey, JSON.stringify(data));
+        saveBreak(data);
         addRecord("Broadcast sent");
         toast("Done");
         renderBreak();
       });
       act("End", true, function () {
         data = { started: false, here: "", broadcast: "" };
-        localStorage.setItem(breakKey, JSON.stringify(data));
+        saveBreak(data);
         addRecord("Breakout ended");
+        applyBreakChrome();
         renderBreak();
       });
     }
@@ -1645,6 +1755,13 @@
     renderBreak();
     openDialog("breakout-dialog");
   });
+  document.getElementById("break-return").addEventListener("click", function () {
+    var menu = document.getElementById("break-return-menu");
+    menu.hidden = !menu.hidden;
+    this.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+    if (!menu.hidden) paintBreakReturn();
+  });
+  applyBreakChrome();
 
   var pollType = "single";
   function pollInputs() {
@@ -1653,6 +1770,8 @@
   function makePollField(value) {
     var row = document.createElement("div");
     row.className = "poll-option";
+    var letter = document.createElement("span");
+    letter.className = "poll-letter";
     var input = document.createElement("input");
     input.type = "text";
     input.maxLength = 80;
@@ -1670,6 +1789,7 @@
       row.remove();
       paintLaunchState();
     });
+    row.appendChild(letter);
     row.appendChild(input);
     row.appendChild(remove);
     return row;
@@ -1677,6 +1797,10 @@
   function paintLaunchState() {
     var question = document.getElementById("poll-q").value.trim();
     var inputs = pollInputs();
+    inputs.forEach(function (input, index) {
+      var mark = input.parentNode.querySelector(".poll-letter");
+      if (mark) mark.textContent = String.fromCharCode(65 + index);
+    });
     var filled = inputs.filter(function (input) { return input.value.trim(); });
     var multi = pollType === "multi";
     document.getElementById("poll-launch").disabled = !question || filled.length < 2;
@@ -1700,21 +1824,48 @@
     document.getElementById("poll-fields").appendChild(makePollField(""));
     paintLaunchState();
   }
-  function paintPollStats(target) {
-    var poll = readJSON(pollKey);
-    target.innerHTML = "";
-    if (!poll) {
-      var empty = document.createElement("p");
-      empty.className = "room-note";
-      empty.textContent = "No poll yet.";
-      target.appendChild(empty);
-      return;
+  var pollLiveDismissed = "";
+  var pollLiveSig = "";
+  function pollLog() {
+    var log = readJSON(pollLogKey);
+    return Array.isArray(log) ? log : [];
+  }
+  function writePoll(poll) {
+    localStorage.setItem(pollKey, JSON.stringify(poll));
+    var log = pollLog();
+    var index = -1;
+    log.forEach(function (item, i) { if (item.id === poll.id) index = i; });
+    if (index >= 0) {
+      log[index] = poll;
+      localStorage.setItem(pollLogKey, JSON.stringify(log));
     }
-    var total = Object.keys(poll.answers || {}).length;
-    var head = document.createElement("p");
-    head.className = "room-note";
-    head.textContent = poll.question + " · " + total + " answered";
+  }
+  function paintPollCard(target, poll, closable) {
+    target.innerHTML = "";
+    var head = document.createElement("div");
+    head.className = "room-poll-head";
+    var kind = document.createElement("p");
+    kind.className = "room-note";
+    kind.textContent = poll.type === "multi" ? "Multiple choice" : "Single choice";
+    head.appendChild(kind);
+    if (closable) {
+      var close = document.createElement("button");
+      close.type = "button";
+      close.className = "room-x";
+      close.setAttribute("aria-label", "Close");
+      close.innerHTML = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z'/></svg>";
+      close.addEventListener("click", function () {
+        pollLiveDismissed = poll.id;
+        target.hidden = true;
+      });
+      head.appendChild(close);
+    }
     target.appendChild(head);
+    var question = document.createElement("p");
+    question.className = "room-poll-q";
+    question.textContent = poll.question;
+    target.appendChild(question);
+    var total = Object.keys(poll.answers || {}).length;
     poll.options.forEach(function (option, index) {
       var letter = String.fromCharCode(65 + index);
       var count = (poll.votes && poll.votes[letter]) || 0;
@@ -1724,10 +1875,31 @@
       row.innerHTML = "<span></span><span class='room-bar-track'><span></span></span><b></b>";
       row.querySelector("span").textContent = letter + "  " + option;
       row.querySelector(".room-bar-track span").style.width = pct + "%";
-      row.querySelector("b").textContent = String(count);
+      row.querySelector("b").textContent = pct + "%";
       target.appendChild(row);
     });
   }
+  function paintPollRecords() {
+    var log = pollLog();
+    var tab = document.getElementById("poll-record-tab");
+    if (tab) tab.textContent = "Records " + log.length;
+    var target = document.getElementById("poll-stats");
+    target.innerHTML = "";
+    if (!log.length) {
+      var empty = document.createElement("p");
+      empty.className = "room-note";
+      empty.textContent = "No polls yet.";
+      target.appendChild(empty);
+      return;
+    }
+    log.forEach(function (poll) {
+      var card = document.createElement("div");
+      card.className = "room-poll-record";
+      paintPollCard(card, poll, false);
+      target.appendChild(card);
+    });
+  }
+  paintPollRecords();
   setPollFields(["", ""]);
   document.getElementById("poll-q").addEventListener("input", paintLaunchState);
   document.getElementById("poll-add").addEventListener("click", addPollField);
@@ -1744,23 +1916,29 @@
     var pane = button.getAttribute("data-pane");
     pressGroup(this, "data-pane", pane);
     document.getElementById("poll-make").hidden = pane !== "make";
-    document.getElementById("poll-stats").hidden = pane !== "stats";
-    if (pane === "stats") paintPollStats(document.getElementById("poll-stats"));
+    document.getElementById("poll-stats").hidden = pane !== "records";
+    if (pane === "records") paintPollRecords();
   });
   document.getElementById("poll-launch").addEventListener("click", function () {
     var options = Array.prototype.map.call(document.querySelectorAll("#poll-fields input"), function (input) { return input.value.trim(); }).filter(Boolean);
     var question = document.getElementById("poll-q").value.trim();
     if (!question || options.length < 2) return;
     var poll = { id: String(Date.now()), question: question, type: pollType, options: options, votes: {}, answers: {}, open: true };
+    var log = pollLog();
+    log.unshift(poll);
+    localStorage.setItem(pollLogKey, JSON.stringify(log));
     localStorage.setItem(pollKey, JSON.stringify(poll));
+    pollLiveDismissed = "";
+    pollLiveSig = "";
     addRecord("Poll launched");
     toast("Done");
     document.getElementById("poll-stats").hidden = false;
     document.getElementById("poll-make").hidden = true;
-    pressGroup(document.getElementById("poll-tabs"), "data-pane", "stats");
-    paintPollStats(document.getElementById("poll-stats"));
-    paintPollStats(document.getElementById("poll-live"));
-    document.getElementById("poll-live").hidden = true;
+    pressGroup(document.getElementById("poll-tabs"), "data-pane", "records");
+    paintPollRecords();
+    paintPollCard(document.getElementById("poll-live"), poll, true);
+    document.getElementById("poll-live").hidden = false;
+    closeDialog(document.getElementById("poll-manage"));
   });
   document.getElementById("poll-btn").addEventListener("click", function () {
     paintLaunchState();
@@ -1798,7 +1976,7 @@
       if (live.answers[meName]) { closeDialog(document.getElementById("poll-dialog")); return; }
       live.answers[meName] = choice;
       choice.forEach(function (letter) { live.votes[letter] = (live.votes[letter] || 0) + 1; });
-      localStorage.setItem(pollKey, JSON.stringify(live));
+      writePoll(live);
       addRecord("Poll answered");
       closeDialog(document.getElementById("poll-dialog"));
     };
@@ -1809,38 +1987,74 @@
     if (poll) dismissedPoll = poll.id;
   });
 
+  var attendPage = 1;
+  var attendGroupCard = "";
+  ["All", "Group A", "Ungrouped"].forEach(function (name) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name === "All" ? "All groups" : name;
+    button.setAttribute("aria-pressed", name === "All" ? "true" : "false");
+    button.addEventListener("click", function () {
+      attendGroupCard = name === "All" ? "" : name;
+      attendPage = 1;
+      document.querySelectorAll("#attend-groups button").forEach(function (item) {
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+      });
+      paintAttend();
+    });
+    document.getElementById("attend-groups").appendChild(button);
+  });
   function paintAttend() {
     var stamp = "";
     var ended = false;
+    var endedWhen = "";
     try {
       stamp = localStorage.getItem(signStore) || "";
       ended = localStorage.getItem(signEndStore) === "1";
+      endedWhen = localStorage.getItem(signEndStore + "-when") || "";
     } catch (error) {}
     var rows = [
-      { name: "张3", group: "Group A", status: stamp ? "Normal" : ended ? "Absence" : "Pending" },
-      { name: "Chen Yu", group: "Group A", status: "Normal" },
-      { name: "Hao Ming", group: "Group A", status: "Late" },
-      { name: "Aisha Khan", group: "Ungrouped", status: "Absence" }
+      { name: "张3", group: "Group A", sign: stamp || "—", status: stamp ? "Normal" : ended ? "Absence" : "Pending" },
+      { name: "Chen Yu", group: "Group A", sign: "10:01", status: "Normal" },
+      { name: "Hao Ming", group: "Group A", sign: "10:12", status: "Late" },
+      { name: "Aisha Khan", group: "Ungrouped", sign: "—", status: "Absence" },
+      { name: "Wei Lan", group: "Group A", sign: "10:02", status: "Normal" },
+      { name: "Omar Said", group: "Ungrouped", sign: "—", status: "Leave" },
+      { name: "Nora Berg", group: "Group A", sign: "10:04", status: "Normal" },
+      { name: "Ken Ito", group: "Ungrouped", sign: "—", status: "Pending" }
     ];
-    var name = document.getElementById("attend-name").value.trim().toLowerCase();
-    var groupName = document.getElementById("attend-group").value;
+    var query = document.getElementById("attend-name").value.trim().toLowerCase();
+    var by = document.getElementById("attend-by").value;
     var status = document.getElementById("attend-status").value;
-    var body = document.getElementById("attend-rows");
-    body.innerHTML = "";
-    rows.filter(function (row) {
-      if (name && row.name.toLowerCase().indexOf(name) < 0) return false;
-      if (groupName && row.group !== groupName) return false;
+    var matched = rows.filter(function (row) {
+      if (attendGroupCard && row.group !== attendGroupCard) return false;
+      if (query && by === "name" && row.name.toLowerCase().indexOf(query) < 0) return false;
+      if (query && by === "group" && row.group.toLowerCase().indexOf(query) < 0) return false;
       if (status && row.status !== status) return false;
       return true;
-    }).forEach(function (row) {
+    });
+    var size = Number(document.getElementById("attend-size").value) || 5;
+    var pages = Math.max(1, Math.ceil(matched.length / size));
+    if (attendPage > pages) attendPage = pages;
+    if (attendPage < 1) attendPage = 1;
+    var body = document.getElementById("attend-rows");
+    body.innerHTML = "";
+    matched.slice((attendPage - 1) * size, attendPage * size).forEach(function (row) {
       var tr = document.createElement("tr");
-      [row.name, row.group, row.status].forEach(function (value) {
+      [row.name, row.sign, row.status].forEach(function (value) {
         var td = document.createElement("td");
         td.textContent = value;
         tr.appendChild(td);
       });
       body.appendChild(tr);
     });
+    document.getElementById("attend-count").textContent = matched.length + " records";
+    document.getElementById("attend-page").textContent = attendPage + " / " + pages;
+    document.getElementById("attend-prev").disabled = attendPage <= 1;
+    document.getElementById("attend-next").disabled = attendPage >= pages;
+    document.getElementById("attend-side-title").textContent = ended ? "Sign-in ended" : "Sign-in in progress";
+    document.getElementById("attend-side-time").textContent = ended ? endedWhen : "";
+    document.getElementById("attend-continue").hidden = !ended;
   }
   document.getElementById("attend-open").addEventListener("click", function () {
     document.getElementById("more-menu").hidden = true;
@@ -1848,9 +2062,15 @@
     paintAttend();
     openDialog("attend-dialog");
   });
-  ["attend-name", "attend-group", "attend-status"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", paintAttend);
-    document.getElementById(id).addEventListener("change", paintAttend);
+  document.getElementById("attend-search").addEventListener("click", function () { attendPage = 1; paintAttend(); });
+  ["attend-name", "attend-by", "attend-status", "attend-size"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () { attendPage = 1; paintAttend(); });
+    document.getElementById(id).addEventListener("change", function () { attendPage = 1; paintAttend(); });
+  });
+  document.getElementById("attend-prev").addEventListener("click", function () { attendPage -= 1; paintAttend(); });
+  document.getElementById("attend-next").addEventListener("click", function () { attendPage += 1; paintAttend(); });
+  document.getElementById("attend-continue").addEventListener("click", function () {
+    closeDialog(document.getElementById("attend-dialog"));
   });
 
   function applyAllow() {
@@ -1957,6 +2177,12 @@
       emojiPop.hidden = true;
       emojiBtn.setAttribute("aria-expanded", "false");
     }
+    var backMenu = document.getElementById("break-return-menu");
+    var backBtn = document.getElementById("break-return");
+    if (backMenu && !backMenu.hidden && !backMenu.contains(event.target) && !backBtn.contains(event.target)) {
+      backMenu.hidden = true;
+      backBtn.setAttribute("aria-expanded", "false");
+    }
   });
 
   function syncRoom() {
@@ -1981,10 +2207,17 @@
     }
     if (isTeacher) {
       var poll = readJSON(pollKey);
-      document.getElementById("poll-live").hidden = !poll || document.getElementById("poll-manage").open;
-      if (poll) paintPollStats(document.getElementById("poll-live"));
+      var showPoll = !!(poll && poll.open && pollLiveDismissed !== poll.id);
+      var live = document.getElementById("poll-live");
+      live.hidden = !showPoll;
+      var sig = showPoll ? poll.id + ":" + JSON.stringify(poll.votes || {}) : "";
+      if (showPoll && sig !== pollLiveSig) {
+        pollLiveSig = sig;
+        paintPollCard(live, poll, true);
+      }
+      if (!showPoll) pollLiveSig = "";
       if (document.getElementById("hand-dialog").open) reloadQuestions();
-      if (document.getElementById("poll-manage").open && !document.getElementById("poll-stats").hidden) paintPollStats(document.getElementById("poll-stats"));
+      if (document.getElementById("poll-manage").open && !document.getElementById("poll-stats").hidden) paintPollRecords();
       if (document.getElementById("attend-dialog").open) paintAttend();
     } else {
       var livePoll = readJSON(pollKey);
