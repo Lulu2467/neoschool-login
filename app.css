@@ -4888,6 +4888,24 @@ body.room.is-teacher .is-student-only { display: none !important; }
 #break-actions .ghost,
 #break-actions .open { height: 36px; border-radius: 10px; }
 #poll-fields { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+#poll-fields .poll-option { display: flex; align-items: center; gap: 8px; }
+#poll-fields .poll-option input { flex: 1; width: auto; min-width: 0; }
+#poll-fields .poll-remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #e6ecf1;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+#poll-fields .poll-remove:hover { background: #f4f5f6; }
+#poll-fields .poll-remove svg { width: 20px; height: 20px; fill: currentColor; }
+#poll-fields .poll-remove[hidden],
+#poll-add[hidden] { display: none; }
 #poll-fields input,
 .room-attend-filters input,
 .room-attend-filters select,
