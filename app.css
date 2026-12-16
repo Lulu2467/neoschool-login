@@ -3955,10 +3955,10 @@ body.room .course-shell {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: min(1180px, calc(100% - 48px));
+  width: min(1232px, calc(100% - 48px));
   height: auto;
   min-height: 0;
-  margin-left: max(24px, calc(50vw - 590px));
+  margin-left: max(24px, calc(50vw - 616px));
   margin-right: auto;
   padding: 16px 0 28px;
 }
@@ -3966,7 +3966,7 @@ body.room .course-shell {
 .room-bar,
 .room-banner {
   align-self: flex-start;
-  width: min(1180px, calc(100vw - 48px));
+  width: min(1232px, calc(100vw - 48px));
 }
 .room-head {
   display: grid;
@@ -4194,7 +4194,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
 .room-stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 188px;
+  grid-template-columns: minmax(0, 1fr) 240px;
   column-gap: 12px;
   height: min(620px, calc(100dvh - 220px));
   min-height: min(620px, calc(100dvh - 220px));
@@ -4202,8 +4202,16 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   overflow: hidden;
   background: #f4f6f8;
 }
+.room-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
 .room-lecturer {
-  align-self: start;
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4289,7 +4297,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   max-width: min(420px, 70%);
   pointer-events: none;
 }
-.room-stage:has(.room-caption:not([hidden])) .room-live { bottom: 84px; }
+.room-stage:has(.room-caption:not([hidden])) .room-poll-live { bottom: 84px; }
 .room-live p {
   margin: 0;
   padding: 8px 10px;
@@ -4359,7 +4367,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
 .room-share p { margin: 8px 0 0; color: var(--muted); }
 .room-caption {
   left: 16px;
-  right: 216px;
+  right: 268px;
   bottom: 16px;
   display: flex;
   align-items: flex-start;
@@ -4374,7 +4382,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   line-height: 1.45;
 }
 #font-menu { left: 16px; bottom: 76px; width: max-content; }
-.room-playbar { left: 16px; right: 216px; bottom: 16px; }
+.room-playbar { left: 16px; right: 268px; bottom: 16px; }
 .room-caption.is-h4 { font-size: 20px; }
 .room-caption.is-h5 { font-size: 18px; }
 .room-caption.is-h6 { font-size: 16px; }
@@ -4501,15 +4509,21 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 .room-leave svg { width: 20px; height: 20px; flex: none; fill: currentColor; display: block; }
 .room-leave:hover { background: #c5221f; }
 .room-chat {
-  position: fixed;
-  z-index: 8;
+  position: relative;
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  width: 300px;
+  width: auto;
   min-height: 0;
-  padding: 12px;
+  margin: 0;
+  padding: 10px;
   overflow: hidden;
+  border-radius: 14px;
 }
+.room-side .room-tabs { gap: 4px; padding: 3px; }
+.room-side .room-tabs button { height: 28px; padding: 0 6px; font-size: 12px; white-space: nowrap; }
+.room-side .room-chat-form input { min-width: 0; padding: 0 8px; font-size: 12px; }
+.room-side .room-chat-form .open { flex: none; padding: 0 10px; }
 .room-tabs { display: flex; gap: 8px; padding: 4px; border-radius: 10px; background: #f4f5f6; }
 .room-tabs button {
   flex: 1;
@@ -4805,7 +4819,7 @@ body.room.is-teacher .is-student-only { display: none !important; }
 .room-poll-q { margin: 8px 0 0; font-weight: 650; }
 .poll-letter { flex: none; width: 16px; font-size: 13px; font-weight: 650; }
 #poll-add { width: 36px; padding: 0; font-size: 18px; line-height: 1; }
-.room-canvas:has(#ware:not([hidden])) ~ .room-live { bottom: 92px; }
+.room-canvas:has(#ware:not([hidden])) .room-poll-live { bottom: 92px; }
 .room-bar-stat {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 88px auto;
@@ -4889,7 +4903,7 @@ body.room.is-teacher .is-student-only { display: none !important; }
   background: #fff;
   box-shadow: 0 8px 18px rgba(9, 9, 11, .08);
 }
-#room.is-menu .room-live { bottom: 128px; }
+#room.is-menu .room-poll-live { bottom: 128px; }
 #ware-menu { right: 72px; bottom: 64px; pointer-events: auto; }
 #more-menu { bottom: 52px; }
 .room-bar .room-tool:disabled { opacity: 0.4; }
@@ -5139,6 +5153,7 @@ body.room.is-teacher .is-student-only { display: none !important; }
 .room-attend th { color: var(--secondary); font-size: 12px; font-weight: 600; }
 #history-dialog[open],
 #poll-manage[open],
+#poll-dialog[open],
 #attend-dialog[open],
 #breakout-dialog[open] {
   display: flex;
@@ -5147,6 +5162,9 @@ body.room.is-teacher .is-student-only { display: none !important; }
 }
 #history-dialog { height: min(360px, calc(100dvh - 48px)); }
 #poll-manage { height: min(460px, calc(100dvh - 48px)); }
+#poll-dialog { height: min(420px, calc(100dvh - 48px)); }
+#poll-options { flex: 1; min-height: 0; overflow: auto; }
+#poll-dialog .room-actions { margin-top: auto; }
 #attend-dialog { height: min(480px, calc(100dvh - 48px)); }
 #breakout-dialog { height: min(420px, calc(100dvh - 48px)); }
 #history-list,

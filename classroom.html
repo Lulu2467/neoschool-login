@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=249">
+<link rel="stylesheet" href="app.css?v=250">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -160,12 +160,26 @@
         </div>
       </div>
       </div>
-      <aside class="room-lecturer" id="lecturer">
+      <aside class="room-side" id="room-side">
+      <div class="room-lecturer" id="lecturer">
         <div class="room-lecturer-card">
           <img id="lecturer-photo" alt="" src="roland.png?v=2">
         </div>
         <p class="room-lecturer-status"><span class="room-dot" aria-hidden="true"></span><span id="lecturer-status">Speaking</span></p>
         <strong id="lecturer-name">Prof. Roland</strong>
+      </div>
+      <aside class="room-chat" id="chat">
+        <div class="room-tabs" id="chat-tabs" role="group" aria-label="Chat">
+          <button type="button" data-tab="group" aria-pressed="true">Group chat</button>
+          <button type="button" data-tab="translation" aria-pressed="false">Translation</button>
+          <button type="button" data-tab="records" aria-pressed="false">Records</button>
+        </div>
+        <ul class="room-chat-log" id="chat-log"></ul>
+        <form class="room-chat-form" id="chat-form">
+          <input id="chat-input" type="text" maxlength="2500" placeholder="Say something (Maximum 500 words)" autocomplete="off" aria-label="Message">
+          <button class="open" type="submit" id="chat-send" disabled>Send</button>
+        </form>
+      </aside>
       </aside>
       <div class="room-caption is-h6" id="caption" hidden>
         <p id="caption-text"></p>
@@ -197,18 +211,6 @@
         <input class="room-scrub" id="scrub" type="range" min="0" max="135" value="0" step="1" aria-label="Lecture position">
       </div>
     </section>
-    <aside class="room-chat" id="chat" hidden>
-      <div class="room-tabs" id="chat-tabs" role="group" aria-label="Chat">
-        <button type="button" data-tab="group" aria-pressed="true">Group chat</button>
-        <button type="button" data-tab="translation" aria-pressed="false">Translation</button>
-        <button type="button" data-tab="records" aria-pressed="false">Records</button>
-      </div>
-      <ul class="room-chat-log" id="chat-log"></ul>
-      <form class="room-chat-form" id="chat-form">
-        <input id="chat-input" type="text" maxlength="2500" placeholder="Say something (Maximum 500 words)" autocomplete="off" aria-label="Message">
-        <button class="open" type="submit" id="chat-send" disabled>Send</button>
-      </form>
-    </aside>
   </div>
   <div class="room-bar">
     <div class="room-bar-main">
@@ -254,11 +256,11 @@
       <button class="room-leave" id="leave" type="button"><svg viewBox="2.28 2.28 19.44 19.44" aria-hidden="true"><path d="M9.36556 10.6821C10.302 12.3288 11.6712 13.698 13.3179 14.6344L14.2024 13.3961C14.4965 12.9845 15.0516 12.8573 15.4956 13.0998C16.9024 13.8683 18.4571 14.3353 20.0789 14.4637C20.599 14.5049 21 14.9389 21 15.4606V19.9234C21 20.4361 20.6122 20.8657 20.1022 20.9181C19.5723 20.9726 19.0377 21 18.5 21C9.93959 21 3 14.0604 3 5.5C3 4.96227 3.02742 4.42771 3.08189 3.89776C3.1343 3.38775 3.56394 3 4.07665 3H8.53942C9.0611 3 9.49513 3.40104 9.5363 3.92109C9.66467 5.54288 10.1317 7.09764 10.9002 8.50444C11.1427 8.9484 11.0155 9.50354 10.6039 9.79757L9.36556 10.6821ZM6.84425 10.0252L8.7442 8.66809C8.20547 7.50514 7.83628 6.27183 7.64727 5H5.00907C5.00303 5.16632 5 5.333 5 5.5C5 12.9558 11.0442 19 18.5 19C18.667 19 18.8337 18.997 19 18.9909V16.3527C17.7282 16.1637 16.4949 15.7945 15.3319 15.2558L13.9748 17.1558C13.4258 16.9425 12.8956 16.6915 12.3874 16.4061L12.3293 16.373C10.3697 15.2587 8.74134 13.6303 7.627 11.6707L7.59394 11.6126C7.30849 11.1044 7.05754 10.5742 6.84425 10.0252Z"/></svg>Leave</button>
     </div>
     <div class="room-bar-side">
-      <button class="room-tool" id="break-return" type="button" hidden aria-expanded="false" aria-label="Return">
+      <button class="room-tool is-teacher-only" id="break-return" type="button" hidden aria-expanded="false" aria-label="Return">
         <svg viewBox="3.2 3.2 17.6 17.6" aria-hidden="true"><path d="M7.82843 10.9997H20V12.9997H7.82843L13.1924 18.3637L11.7782 19.7779L4 11.9997L11.7782 4.22168L13.1924 5.63589L7.82843 10.9997Z"/></svg>
       </button>
-      <div class="room-pop" id="break-return-menu" hidden></div>
-      <button class="room-tool" id="chat-btn" type="button" aria-expanded="false" aria-controls="chat" aria-label="Chat">
+      <div class="room-pop is-teacher-only" id="break-return-menu" hidden></div>
+      <button class="room-tool" id="chat-btn" type="button" aria-expanded="true" aria-controls="chat" aria-label="Chat">
         <svg viewBox="1.2 1.95 21.6 21.6" aria-hidden="true"><path d="M10 3H14C18.4183 3 22 6.58172 22 11C22 15.4183 18.4183 19 14 19V22.5C9 20.5 2 17.5 2 11C2 6.58172 5.58172 3 10 3ZM12 17H14C17.3137 17 20 14.3137 20 11C20 7.68629 17.3137 5 14 5H10C6.68629 5 4 7.68629 4 11C4 14.61 6.46208 16.9656 12 19.4798V17Z"/></svg>
       </button>
       <button class="room-tool is-student-only" id="feedback-btn" type="button" aria-label="Classroom feedback">
@@ -864,8 +866,20 @@
     try { return JSON.parse(localStorage.getItem("neoschool-room-break:" + course.id + ":" + lecture)) || {}; }
     catch (error) { return {}; }
   }
+  function roomHere() {
+    if (!isTeacher || !currentBreak().started) return "";
+    try { return sessionStorage.getItem("neoschool-room-here:" + course.id + ":" + lecture) || ""; }
+    catch (error) { return ""; }
+  }
+  function setHere(name) {
+    try {
+      var key = "neoschool-room-here:" + course.id + ":" + lecture;
+      if (name) sessionStorage.setItem(key, name);
+      else sessionStorage.removeItem(key);
+    } catch (error) {}
+  }
   function paintPeople() {
-    var here = currentBreak().here || "";
+    var here = roomHere();
     peopleList.innerHTML = "";
     var shown = online.filter(function (person) {
       if (!here) return true;
@@ -1264,24 +1278,13 @@
     pressGroup(this, "data-tab", chatTab);
     paintChat();
   });
-  function placeChat() {
-    if (chat.hidden) return;
-    var rect = document.getElementById("room-body").getBoundingClientRect();
-    var width = Math.min(300, window.innerWidth - 32);
-    var left = rect.right + 12;
-    if (left + width > window.innerWidth - 16) left = Math.max(16, window.innerWidth - width - 16);
-    chat.style.top = rect.top + "px";
-    chat.style.left = left + "px";
-    chat.style.height = rect.height + "px";
-    chat.style.width = width + "px";
-  }
   function setChat(open) {
     chat.hidden = !open;
     chatBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) { placeChat(); paintChat(); chatInput.focus(); }
+    if (open) { paintChat(); chatInput.focus(); }
   }
   chatBtn.addEventListener("click", function () { setChat(chat.hidden); });
-  window.addEventListener("resize", placeChat);
+  paintChat();
   chatInput.addEventListener("input", function () { chatSend.disabled = !chatInput.value.trim(); });
   document.getElementById("chat-form").addEventListener("submit", function (event) {
     event.preventDefault();
@@ -1605,28 +1608,36 @@
 
   var breakOpen = {};
   var breakNames = ["Group A", "Ungrouped"];
-  function saveBreak(data) { localStorage.setItem(breakKey, JSON.stringify(data)); }
+  function saveBreak(data) {
+    localStorage.setItem(breakKey, JSON.stringify({ started: !!data.started, broadcast: data.broadcast || "" }));
+  }
+  var breakSig = "";
   function applyBreakChrome() {
-    var here = currentBreak().here || "";
+    var shared = currentBreak();
+    if (shared.here) saveBreak(shared);
+    if (!currentBreak().started) setHere("");
+    var here = roomHere();
     var sub = document.getElementById("sub");
     sub.hidden = !here;
     sub.textContent = here;
     document.getElementById("break-return").hidden = !here;
     if (!here) document.getElementById("break-return-menu").hidden = true;
+    var sig = (currentBreak().started ? "1" : "0") + "|" + here;
+    if (sig === breakSig) return;
+    breakSig = sig;
     paintPeople();
   }
   function paintBreakReturn() {
-    var data = currentBreak();
+    var here = roomHere();
     var menu = document.getElementById("break-return-menu");
     menu.innerHTML = "";
     breakNames.forEach(function (name) {
-      if (name === data.here) return;
+      if (name === here) return;
       var button = document.createElement("button");
       button.type = "button";
       button.textContent = "Go to " + name;
       button.addEventListener("click", function () {
-        data.here = name;
-        saveBreak(data);
+        setHere(name);
         menu.hidden = true;
         document.getElementById("break-return").setAttribute("aria-expanded", "false");
         addRecord("Joined " + name);
@@ -1638,8 +1649,7 @@
     home.type = "button";
     home.textContent = "Return to main hall";
     home.addEventListener("click", function () {
-      data.here = "";
-      saveBreak(data);
+      setHere("");
       menu.hidden = true;
       document.getElementById("break-return").setAttribute("aria-expanded", "false");
       addRecord("Returned to the main hall");
@@ -1713,8 +1723,7 @@
         join.className = "ghost";
         join.textContent = "Join";
         join.addEventListener("click", function () {
-          data.here = name;
-          saveBreak(data);
+          setHere(name);
           addRecord("Joined " + name);
           applyBreakChrome();
           closeDialog(document.getElementById("breakout-dialog"));
@@ -1746,7 +1755,8 @@
         renderBreak();
       });
       act("End", true, function () {
-        data = { started: false, here: "", broadcast: "" };
+        data = { started: false, broadcast: "" };
+        setHere("");
         saveBreak(data);
         addRecord("Breakout ended");
         applyBreakChrome();
@@ -1800,9 +1810,16 @@
   function paintLaunchState() {
     var question = document.getElementById("poll-q").value.trim();
     var inputs = pollInputs();
-    inputs.forEach(function (input, index) {
+    var letter = 0;
+    inputs.forEach(function (input) {
       var mark = input.parentNode.querySelector(".poll-letter");
-      if (mark) mark.textContent = String.fromCharCode(65 + index);
+      if (!mark) return;
+      if (!input.value.trim()) {
+        mark.textContent = "";
+        return;
+      }
+      mark.textContent = String.fromCharCode(65 + letter);
+      letter += 1;
     });
     var filled = inputs.filter(function (input) { return input.value.trim(); });
     var multi = pollType === "multi";
@@ -2189,6 +2206,7 @@
   });
 
   function syncRoom() {
+    applyBreakChrome();
     applyAllow();
     var deviceKey = "neoschool-device:" + roomKey;
     if (!isTeacher) {
