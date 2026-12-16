@@ -96,7 +96,6 @@
         <p class="room-fact">Online users <b id="online-count">5</b></p>
         <p class="room-fact" id="clock">00:00:00</p>
       </div>
-      <p class="room-state"><span class="room-dot" aria-hidden="true"></span><span id="state-label">Live</span></p>
     </div>
   </div>
   <div class="room-body" id="room-body">
@@ -778,7 +777,6 @@
   document.getElementById("bar-title").textContent = lecture;
   document.getElementById("code").textContent = course.code;
   document.getElementById("slide-title").textContent = topic;
-  document.getElementById("state-label").textContent = labels[mode];
   document.getElementById("sub").textContent = when ? cleanTitle + " · " + when : cleanTitle;
   document.getElementById("sub").hidden = inClass;
   document.getElementById("banner").hidden = !inClass;
