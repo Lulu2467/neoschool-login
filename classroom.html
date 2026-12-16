@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=251">
+<link rel="stylesheet" href="app.css?v=252">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -160,27 +160,6 @@
         </div>
       </div>
       </div>
-      <aside class="room-side" id="room-side">
-      <div class="room-lecturer" id="lecturer">
-        <div class="room-lecturer-card">
-          <img id="lecturer-photo" alt="" src="roland.png?v=2">
-        </div>
-        <p class="room-lecturer-status"><span class="room-dot" aria-hidden="true"></span><span id="lecturer-status">Speaking</span></p>
-        <strong id="lecturer-name">Prof. Roland</strong>
-      </div>
-      <aside class="room-chat" id="chat">
-        <div class="room-tabs" id="chat-tabs" role="group" aria-label="Chat">
-          <button type="button" data-tab="group" aria-pressed="true">Group chat</button>
-          <button type="button" data-tab="translation" aria-pressed="false">Translation</button>
-          <button type="button" data-tab="records" aria-pressed="false">Records</button>
-        </div>
-        <ul class="room-chat-log" id="chat-log"></ul>
-        <form class="room-chat-form" id="chat-form">
-          <input id="chat-input" type="text" maxlength="2500" placeholder="Say something (Maximum 500 words)" autocomplete="off" aria-label="Message">
-          <button class="open" type="submit" id="chat-send" disabled>Send</button>
-        </form>
-      </aside>
-      </aside>
       <div class="room-caption is-h6" id="caption" hidden>
         <p id="caption-text"></p>
         <div class="room-caption-tools">
@@ -211,6 +190,27 @@
         <input class="room-scrub" id="scrub" type="range" min="0" max="135" value="0" step="1" aria-label="Lecture position">
       </div>
     </section>
+    <aside class="room-side" id="room-side">
+      <div class="room-lecturer" id="lecturer">
+        <div class="room-lecturer-card">
+          <img id="lecturer-photo" alt="" src="roland.png?v=2">
+        </div>
+        <p class="room-lecturer-status"><span class="room-dot" aria-hidden="true"></span><span id="lecturer-status">Speaking</span></p>
+        <strong id="lecturer-name">Prof. Roland</strong>
+      </div>
+      <aside class="room-chat" id="chat">
+        <div class="room-tabs" id="chat-tabs" role="group" aria-label="Chat">
+          <button type="button" data-tab="group" aria-pressed="true">Group chat</button>
+          <button type="button" data-tab="translation" aria-pressed="false">Translation</button>
+          <button type="button" data-tab="records" aria-pressed="false">Records</button>
+        </div>
+        <ul class="room-chat-log" id="chat-log"></ul>
+        <form class="room-chat-form" id="chat-form">
+          <input id="chat-input" type="text" maxlength="2500" placeholder="Say something (Maximum 500 words)" autocomplete="off" aria-label="Message">
+          <button class="open" type="submit" id="chat-send" disabled>Send</button>
+        </form>
+      </aside>
+    </aside>
   </div>
   <div class="room-bar">
     <div class="room-bar-main">

@@ -3955,10 +3955,10 @@ body.room .course-shell {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: min(1232px, calc(100% - 48px));
+  width: min(1484px, calc(100% - 48px));
   height: auto;
   min-height: 0;
-  margin-left: max(24px, calc(50vw - 616px));
+  margin-left: max(24px, calc(50vw - 742px));
   margin-right: auto;
   padding: 16px 0 28px;
 }
@@ -3966,7 +3966,7 @@ body.room .course-shell {
 .room-bar,
 .room-banner {
   align-self: flex-start;
-  width: min(1232px, calc(100vw - 48px));
+  width: min(1484px, calc(100vw - 48px));
 }
 .room-head {
   display: grid;
@@ -4081,7 +4081,7 @@ button.room-fact {
 .room-body {
   position: relative;
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr) 240px;
   gap: 12px;
   flex: none;
   min-height: 0;
@@ -4193,9 +4193,8 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
 .room-mic.is-off { color: var(--secondary); }
 .room-stage {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  column-gap: 12px;
+  display: flex;
+  flex-direction: column;
   height: min(620px, calc(100dvh - 220px));
   min-height: min(620px, calc(100dvh - 220px));
   padding: 16px;
@@ -4367,7 +4366,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
 .room-share p { margin: 8px 0 0; color: var(--muted); }
 .room-caption {
   left: 16px;
-  right: 268px;
+  right: 16px;
   bottom: 16px;
   display: flex;
   align-items: flex-start;
@@ -4382,7 +4381,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   line-height: 1.45;
 }
 #font-menu { left: 16px; bottom: 76px; width: max-content; }
-.room-playbar { left: 16px; right: 268px; bottom: 16px; }
+.room-playbar { left: 16px; right: 16px; bottom: 16px; }
 .room-caption.is-h4 { font-size: 20px; }
 .room-caption.is-h5 { font-size: 18px; }
 .room-caption.is-h6 { font-size: 16px; }
@@ -5206,8 +5205,8 @@ body.room.is-teacher .is-student-only { display: none !important; }
   .room-head, .room-bar { flex-direction: column; align-items: stretch; }
   .room-head, .is-live .room-head { grid-template-columns: 1fr; grid-template-areas: "identity" "facts"; }
   .room-banner { text-align: center; }
-  .room-stage { height: 480px; min-height: 480px; grid-template-columns: minmax(0, 1fr) 132px; }
-  .room-caption, .room-playbar { right: 160px; }
+  .room-stage { height: 480px; min-height: 480px; }
+  .room-caption, .room-playbar { right: 16px; }
   .room-facts, .room-bar-side { justify-content: flex-start; }
   .room-body,
   .room-member-grid,
