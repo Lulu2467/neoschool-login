@@ -3952,6 +3952,9 @@ body.room .course-shell {
   min-height: 0;
   padding: 16px 0 28px;
 }
+body.room:has(.room-body.has-chat) .course-shell {
+  width: calc(min(1180px, 100% - 48px) + 312px);
+}
 .room-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -4071,6 +4074,7 @@ button.room-fact {
   flex: none;
   min-height: 0;
 }
+.room-body.has-chat { grid-template-columns: 260px minmax(0, 1fr) 300px; }
 .room-people,
 .room-chat,
 .room-stage {
@@ -4186,22 +4190,21 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   background: #f4f6f8;
 }
 .room-canvas {
-  flex: 1;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  min-height: 0;
   width: 100%;
+  height: min(588px, calc(100dvh - 252px));
+  min-height: 0;
 }
 .room-live {
-  position: absolute;
-  left: 28px;
-  bottom: 20px;
-  z-index: 2;
+  position: static;
   display: flex;
+  flex: none;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  max-width: min(340px, 46%);
+  max-width: min(420px, 100%);
   pointer-events: none;
 }
 .room-live p {
@@ -4235,7 +4238,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   justify-content: flex-start;
   min-height: 0;
 }
-.is-live .room-slide { padding-bottom: 108px; }
+.is-live .room-slide { padding-bottom: 32px; }
 .room-slide h2 {
   margin: 0;
   font-size: 32px;
@@ -4273,6 +4276,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
 .room-share p { margin: 8px 0 0; color: var(--muted); }
 .room-caption {
   display: flex;
+  flex: none;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
@@ -4405,18 +4409,13 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 .room-leave svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 .room-leave:hover { background: #c5221f; }
 .room-chat {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 4;
+  position: static;
   display: flex;
   flex-direction: column;
-  width: 300px;
+  width: auto;
   min-height: 0;
   padding: 12px;
   overflow: hidden;
-  box-shadow: -12px 0 28px rgba(9, 9, 11, .06);
 }
 .room-tabs { display: flex; gap: 8px; padding: 4px; border-radius: 10px; background: #f4f5f6; }
 .room-tabs button {
@@ -4669,10 +4668,10 @@ body.room.is-teacher .is-student-only { display: none !important; }
 .room-share strong { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
 .room-share p { margin: 0; color: var(--secondary); }
 .room-toast {
-  position: absolute;
-  top: 16px;
+  position: fixed;
+  top: 72px;
   right: 16px;
-  z-index: 4;
+  z-index: 20;
   margin: 0;
   padding: 8px 12px;
   border-radius: 999px;
