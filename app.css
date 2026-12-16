@@ -4257,7 +4257,9 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   pointer-events: none;
 }
 .room-lecturer-card .lecturer-motion,
-.room-lecturer-card .lecturer-still {
+.room-lecturer-card .lecturer-still,
+.people-host-frame .lecturer-motion,
+.people-host-frame .lecturer-still {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -4267,11 +4269,59 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   pointer-events: none;
   background-color: #f3f5f7;
 }
-.room-lecturer-card .lecturer-motion {
+.lecturer-motion {
   background-image: url("roland-sprite.jpg?v=1");
   background-repeat: no-repeat;
   background-position: 0 0;
   background-size: 1300% 100%;
+}
+.people-host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.people-host-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #e6ecf1;
+  border-radius: 14px;
+  background: #f3f5f7;
+}
+.people-host strong { font-size: 14px; font-weight: 650; line-height: 1.3; }
+.people-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.people-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid #e6ecf1;
+  border-radius: 8px;
+  background: #f3f5f7;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+}
+.people-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.people-row strong {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .room-lecturer-status {
   display: flex;

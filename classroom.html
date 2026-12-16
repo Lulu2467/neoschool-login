@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=266">
+<link rel="stylesheet" href="app.css?v=267">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -832,19 +832,40 @@
     return "<svg class='room-mic " + (on ? "is-live" : "is-off") + "' viewBox='0 0 24 24' aria-label='" + (on ? "Microphone on" : "Microphone off") + "'><path d='" + (on ? MIC_ON : MIC_OFF) + "'/></svg>";
   }
   var peopleList = document.getElementById("people");
+  var speakingOn = true;
+  function applyTalkFaces() {
+    document.querySelectorAll(".lecturer-motion").forEach(function (el) { el.hidden = !speakingOn; });
+    document.querySelectorAll(".lecturer-still").forEach(function (el) { el.hidden = speakingOn; });
+  }
   function paintPeople() {
     peopleList.innerHTML = "";
-    var shown = online.slice();
-    shown.forEach(function (person) {
+    online.forEach(function (person) {
       var item = document.createElement("li");
-      item.className = "room-card" + (person.me ? " is-me" : "");
-      var face = person.img ? "<img src='" + person.img + "' alt=''>" : "<span class='room-av'>" + initial(person.name) + "</span>";
-      item.innerHTML = face + "<span><strong></strong><span></span></span>" + micMark(person.mic);
-      item.querySelector("strong").textContent = person.name;
-      item.querySelector("span span").textContent = person.stage;
-      item.querySelector("span span").className = person.stage === "On stage" ? "is-on" : "is-off";
+      if (person.host) {
+        item.className = "people-host";
+        item.innerHTML = "<div class='people-host-frame'><div class='lecturer-motion' role='img'></div><img class='lecturer-still' alt='' src='roland.png?v=2' hidden></div><strong></strong>";
+        item.querySelector("strong").textContent = person.name;
+        item.querySelector(".lecturer-motion").setAttribute("aria-label", person.name);
+      } else {
+        item.className = "people-row";
+        var frame = document.createElement("span");
+        frame.className = "people-thumb";
+        if (person.img) {
+          var img = document.createElement("img");
+          img.alt = "";
+          img.src = person.img;
+          frame.appendChild(img);
+        } else {
+          frame.textContent = initial(person.name);
+        }
+        var name = document.createElement("strong");
+        name.textContent = person.name;
+        item.appendChild(frame);
+        item.appendChild(name);
+      }
       peopleList.appendChild(item);
     });
+    applyTalkFaces();
   }
   function paintMyMic(on) {
     var me = PEOPLE.filter(function (person) { return person.me; })[0];
@@ -990,18 +1011,15 @@
   var talkTimer = 0;
   function setSpeaking(on) {
     clearInterval(talkTimer);
-    if (!lecturerMotion || !lecturerStill) return;
-    if (!on) {
-      lecturerMotion.hidden = true;
-      lecturerStill.hidden = false;
-      return;
-    }
-    lecturerStill.hidden = true;
-    lecturerMotion.hidden = false;
+    speakingOn = !!on;
+    applyTalkFaces();
+    if (!on) return;
     talkTimer = setInterval(function () {
       talkFrame = (talkFrame + 1) % talkFrames;
       var pct = talkFrame / (talkFrames - 1) * 100;
-      lecturerMotion.style.backgroundPosition = pct + "% 0";
+      document.querySelectorAll(".lecturer-motion").forEach(function (el) {
+        el.style.backgroundPosition = pct + "% 0";
+      });
     }, 125);
   }
   function sayLine(line) {
