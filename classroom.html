@@ -252,9 +252,6 @@
       <button class="room-tool" id="chat-btn" type="button" aria-expanded="true" aria-controls="chat" aria-label="Chat">
         <svg viewBox="1.2 1.95 21.6 21.6" aria-hidden="true"><path d="M10 3H14C18.4183 3 22 6.58172 22 11C22 15.4183 18.4183 19 14 19V22.5C9 20.5 2 17.5 2 11C2 6.58172 5.58172 3 10 3ZM12 17H14C17.3137 17 20 14.3137 20 11C20 7.68629 17.3137 5 14 5H10C6.68629 5 4 7.68629 4 11C4 14.61 6.46208 16.9656 12 19.4798V17Z"/></svg>
       </button>
-      <button class="room-tool is-student-only" id="feedback-btn" type="button" aria-label="Classroom feedback">
-        <svg viewBox="1.2 2.2 21.6 21.6" aria-hidden="true"><path d="M6.45455 19L2 22.5V4C2 3.44772 2.44772 3 3 3H21C21.5523 3 22 3.44772 22 4V18C22 18.5523 21.5523 19 21 19H6.45455ZM4 18.3851L5.76282 17H20V5H4V18.3851ZM11 13H13V15H11V13ZM11 7H13V12H11V7Z"/></svg>
-      </button>
       <button class="room-tool" id="full" type="button" aria-pressed="false" aria-label="Full screen">
         <svg class="icon-enter" viewBox="1.2 1.2 21.6 21.6" aria-hidden="true"><path d="M8 3V5H4V9H2V3H8ZM2 21V15H4V19H8V21H2ZM22 21H16V19H20V15H22V21ZM22 9H20V5H16V3H22V9Z"/></svg>
         <svg class="icon-exit" viewBox="1.2 1.2 21.6 21.6" aria-hidden="true"><path d="M18 7H22V9H16V3H18V7ZM8 9H2V7H6V3H8V9ZM18 17V21H16V15H22V17H18ZM8 15V21H6V17H2V15H8Z"/></svg>
@@ -1427,7 +1424,6 @@
     paintFeedback();
     showFeedback(true);
   });
-  document.getElementById("feedback-btn").addEventListener("click", function () { showFeedback(false); openDialog("feedback-dialog"); });
   document.getElementById("feedback-records").addEventListener("click", function () { paintFeedback(); showFeedback(true); });
   document.getElementById("feedback-back").addEventListener("click", function () { showFeedback(false); });
 
