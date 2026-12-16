@@ -4481,7 +4481,8 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 .room-bar .room-tool.is-muted { background: var(--danger); color: #fff; }
 .room-bar .room-tool.is-muted:hover { background: #c5221f; }
 .room-tool svg { display: block; width: 20px; height: 20px; flex: none; fill: currentColor; }
-#share-btn svg { width: 24px; height: 24px; }
+#share-btn svg,
+#ware-btn svg { width: 24px; height: 24px; }
 .room-bar .room-tool:active,
 .room-bar .room-leave:active { transform: none; }
 #mic .icon-off,
