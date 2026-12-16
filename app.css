@@ -4257,26 +4257,6 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   pointer-events: none;
   background: #f3f5f7;
 }
-.room-float {
-  position: absolute;
-  right: 10px;
-  bottom: 58px;
-  z-index: 3;
-  width: 44px;
-  height: 44px;
-  overflow: hidden;
-  border: 1px solid #e6ecf1;
-  border-radius: 50%;
-  background: #f3f5f7;
-  box-shadow: 0 8px 22px rgba(9, 9, 11, 0.14);
-  pointer-events: none;
-}
-.room-float img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-}
 .room-lecturer-status {
   display: flex;
   align-items: center;
