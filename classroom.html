@@ -261,7 +261,6 @@
       </button>
     </div>
   </div>
-  <p class="room-banner" id="banner">The online course is currently in progress. Please pay attention to your appearance and avoid uncivilized behavior.<span id="permit-note" hidden> Student audio and video are closed.</span></p>
 </div>
 
 <dialog class="room-dialog" id="sign-dialog" aria-labelledby="sign-title">
@@ -778,7 +777,6 @@
   document.getElementById("slide-title").textContent = topic;
   document.getElementById("sub").textContent = when ? cleanTitle + " · " + when : cleanTitle;
   document.getElementById("sub").hidden = inClass;
-  document.getElementById("banner").hidden = !inClass;
   document.getElementById("playbar").hidden = inClass;
 
   var back = document.getElementById("course-link");
@@ -1994,7 +1992,6 @@
     var allowed = false;
     try { allowed = localStorage.getItem(allowKey) === "1"; } catch (error) {}
     allowStage = allowed;
-    document.getElementById("permit-note").hidden = allowed || !isTeacher;
     var allowBtn = document.getElementById("allow-stage");
     allowBtn.setAttribute("aria-pressed", allowed ? "true" : "false");
     var share = document.getElementById("share-btn");
