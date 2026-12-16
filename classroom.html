@@ -2076,9 +2076,13 @@
     document.getElementById("attend-side-time").textContent = ended ? endedWhen : "";
     document.getElementById("attend-continue").hidden = !ended;
   }
-  document.getElementById("attend-open").addEventListener("click", function () {
+  function closeMore() {
     document.getElementById("more-menu").hidden = true;
+    document.getElementById("more-btn").setAttribute("aria-expanded", "false");
     document.getElementById("room").classList.remove("is-menu");
+  }
+  document.getElementById("attend-open").addEventListener("click", function () {
+    closeMore();
     paintAttend();
     openDialog("attend-dialog");
   });
@@ -2127,6 +2131,7 @@
     if (document.getElementById("members-dialog").open) paintMembers();
     applyAllow();
     this.setAttribute("aria-pressed", allowed ? "true" : "false");
+    closeMore();
   });
   document.getElementById("more-btn").addEventListener("click", function () {
     var menu = document.getElementById("more-menu");
@@ -2184,14 +2189,12 @@
   document.addEventListener("click", function (event) {
     var more = document.getElementById("more-menu");
     var moreBtn = document.getElementById("more-btn");
-    if (more && !more.hidden && !more.contains(event.target) && !moreBtn.contains(event.target)) {
-      more.hidden = true;
-      moreBtn.setAttribute("aria-expanded", "false");
-      document.getElementById("room").classList.remove("is-menu");
-    }
+    if (more && !more.hidden && !more.contains(event.target) && !moreBtn.contains(event.target)) closeMore();
     var wareMenu = document.getElementById("ware-menu");
-    if (wareMenu && !wareMenu.hidden && !wareMenu.contains(event.target) && !document.getElementById("ware-more").contains(event.target)) {
+    var wareMore = document.getElementById("ware-more");
+    if (wareMenu && !wareMenu.hidden && !wareMenu.contains(event.target) && !wareMore.contains(event.target)) {
       wareMenu.hidden = true;
+      wareMore.setAttribute("aria-expanded", "false");
     }
     if (emojiPop && !emojiPop.hidden && !emojiPop.contains(event.target) && !emojiBtn.contains(event.target)) {
       emojiPop.hidden = true;
