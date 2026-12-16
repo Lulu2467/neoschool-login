@@ -944,78 +944,15 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     }
     mountDetail(render, detailQuery("file", { session: session, name: name }), { pods: "file", session: session, name: name });
   }
-  function showRecording(session, name, fromHistory) {
+  function showRecording(session, name) {
     var room = recordingRoom(session, name);
-    function render() {
-      detailView.innerHTML = ""
-        + "<button type='button' class='ghost back-btn exam-back' id='detail-back' aria-label='Back to Content' title='Back to Content'>" + BACK_ICON + "</button>"
-        + "<div class='head'>"
-        + "  <div><div class='title-line'><h1></h1><span class='code-badge'></span></div><p class='page-sub'></p></div>"
-        + "  <div class='file-actions'>"
-        + "    <select class='select-field' id='rec-segment' aria-label='Recording segment'><option>Segment 1</option></select>"
-        + "    <button class='ghost' type='button' id='rec-ask'>Questions</button>"
-        + "  </div>"
-        + "</div>"
-        + "<section class='group-card file-view rec-view'><span class='item-mark' aria-hidden='true'></span><p class='file-msg'>Recording not loaded yet. Choose Play recording to request access to this recording.</p><button class='open small-btn' type='button' id='rec-play'>Play recording</button></section>";
-      detailView.querySelector("h1").textContent = room.title;
-      detailView.querySelector(".code-badge").textContent = COURSE_CODE;
-      detailView.querySelector(".page-sub").textContent = [CLEAN_TITLE, session, room.kind, room.start, room.end].filter(Boolean).join(" · ");
-      detailView.querySelector(".rec-view .item-mark").innerHTML = ICONS.classroom;
-      document.getElementById("detail-back").addEventListener("click", leaveDetail);
-      document.getElementById("rec-ask").addEventListener("click", function () { openQuestion(room.title); });
-      document.getElementById("rec-play").addEventListener("click", function () {
-        showToast("Playback stays on this page. The recording is not loaded.");
-      });
-    }
-    if (fromHistory) {
-      courseHome.hidden = true;
-      detailView.hidden = false;
-      detailView.innerHTML = "";
-      render();
-      window.scrollTo(0, 0);
-      return;
-    }
-    mountDetail(render, detailQuery("recording", { session: session, name: name }), { pods: "recording", session: session, name: name });
+    var mode = room.kind === "Professor class" ? "avatar" : "replay";
+    var next = "classroom.html?course=" + encodeURIComponent(COURSE_ID) + "&lecture=" + encodeURIComponent(room.title) + "&mode=" + mode + "&from=pods";
+    if (room.start) next += "&when=" + encodeURIComponent(room.start);
+    location.href = next;
   }
-  function showClassroom(lecture, fromHistory) {
-    var room = LIVE_ROOMS.filter(function (item) { return item.lecture === lecture; })[0];
-    function render() {
-      detailView.innerHTML = ""
-        + "<div class='narrow-stack'>"
-        + "  <div class='head' style='margin-bottom:0'>"
-        + "    <div><div class='title-line'><h1></h1><span class='code-badge'></span></div><p class='page-sub'></p></div>"
-        + "    <span class='state-pill state-current'>Local preview</span>"
-        + "  </div>"
-        + "  <section class='stage-card'>"
-        + "    <div class='stage-banner'>"
-        + "      <div><span class='kicker'>Scheduled session</span><h2 id='session-title' style='margin:6px 0 0;font-size:18px;font-weight:650'></h2><p class='meta' id='session-when' style='margin-top:4px'></p></div>"
-        + "      <span class='badge-draft'>Live stream offline</span>"
-        + "    </div>"
-        + "    <p style='margin:0;color:var(--muted);font-size:14px;line-height:1.55'>You are in this classroom on the local copy. The live class site is not opened.</p>"
-        + "    <div class='action-row' style='margin-top:4px'>"
-        + "      <button class='open small-btn' type='button' id='back-live'>Back to Course Live</button>"
-        + "      <button class='ghost' type='button' id='back-content'>View Course Content</button>"
-        + "      <a class='ghost' href='courses.html'>My Courses</a>"
-        + "    </div>"
-        + "  </section>"
-        + "</div>";
-      detailView.querySelector("h1").textContent = lecture + " · Classroom";
-      detailView.querySelector(".code-badge").textContent = COURSE_CODE;
-      detailView.querySelector(".page-sub").textContent = CLEAN_TITLE;
-      document.getElementById("session-title").textContent = room && room.week && room.week !== lecture ? room.week + " · " + lecture : lecture;
-      document.getElementById("session-when").textContent = room ? room.time + " (Asia/Shanghai)" : "Schedule not confirmed";
-      document.getElementById("back-live").addEventListener("click", leaveDetail);
-      document.getElementById("back-content").addEventListener("click", leaveDetail);
-    }
-    if (fromHistory) {
-      courseHome.hidden = true;
-      detailView.hidden = false;
-      detailView.innerHTML = "";
-      render();
-      window.scrollTo(0, 0);
-      return;
-    }
-    mountDetail(render, detailQuery("classroom", { lecture: lecture }), { pods: "classroom", lecture: lecture });
+  function showClassroom(lecture) {
+    location.href = "classroom.html?course=" + encodeURIComponent(COURSE_ID) + "&lecture=" + encodeURIComponent(lecture) + "&mode=live&from=pods";
   }
   function showExam(fromHistory) {
     function render() {
