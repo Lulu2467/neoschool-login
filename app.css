@@ -4064,13 +4064,13 @@ button.room-fact {
 .room-caption[hidden],
 .room-chat[hidden] { display: none; }
 .room-body {
+  position: relative;
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 12px;
   flex: none;
   min-height: 0;
 }
-.room-body.has-chat { grid-template-columns: 260px minmax(0, 1fr) 300px; }
 .room-people,
 .room-chat,
 .room-stage {
@@ -4404,7 +4404,20 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 }
 .room-leave svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 .room-leave:hover { background: #c5221f; }
-.room-chat { display: flex; flex-direction: column; min-height: 0; padding: 12px; overflow: hidden; }
+.room-chat {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  min-height: 0;
+  padding: 12px;
+  overflow: hidden;
+  box-shadow: -12px 0 28px rgba(9, 9, 11, .06);
+}
 .room-tabs { display: flex; gap: 8px; padding: 4px; border-radius: 10px; background: #f4f5f6; }
 .room-tabs button {
   flex: 1;
