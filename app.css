@@ -3913,10 +3913,15 @@ body.room[data-mode="live"] .room-dot { background: var(--danger); }
 .room-play:focus-visible,
 .room-cc:focus-visible,
 .room-scrub:focus-visible,
-.room-ask input:focus-visible,
 .room-ask .open:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+.room-ask input:focus,
+.room-ask input:focus-visible {
+  outline: none;
+  border-color: #e6ecf1;
+  box-shadow: none;
 }
 @media (max-width: 720px) {
   body.room .course-shell { width: min(1040px, calc(100% - 32px)); }
@@ -4676,7 +4681,18 @@ dialog.room-dialog .room-editor { height: 120px; }
   border-radius: 12px;
   background: #fff;
 }
-.room-editor:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+.room-editor:focus,
+.room-editor:focus-visible,
+.pick-btn:focus,
+.pick-btn:focus-visible {
+  outline: none;
+  border-color: #e6ecf1;
+  box-shadow: none;
+}
 .room-format { display: flex; gap: 8px; margin-top: 8px; }
 .room-choice { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .room-choice button {
