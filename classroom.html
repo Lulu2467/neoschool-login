@@ -304,7 +304,7 @@
     </button>
   </header>
   <div id="hand-form">
-    <p class="room-note">Ask about the class. A TA may invite you to speak if the question is selected. Private questions stay out of this list.</p>
+    <p class="room-note">The lecture is paused. Write the question, and the lecturer will answer it before going back to the slide.</p>
     <div class="room-field">
       <label for="hand-text">Question</label>
       <textarea id="hand-text" maxlength="1000" placeholder="Describe the question"></textarea>
@@ -1029,6 +1029,7 @@
   cc.addEventListener("click", function () { setCaptions(caption.hidden); });
   document.getElementById("caption-close").addEventListener("click", function () { setCaptions(false); });
   var answering = false;
+  var scriptPlaying = false;
   var answerTimer = 0;
   var lecturerVideo = document.getElementById("lecturer-video");
   function setSpeaking(on) {
@@ -1048,12 +1049,27 @@
     setCaptions(true);
     captionText.textContent = lineText(line);
   }
-  function answerQuestion(text) {
+  function holdLecture() {
+    if (scriptPlaying) return;
     clearTimeout(answerTimer);
     answering = true;
     setSpeaking(false);
     document.getElementById("lecturer-status").textContent = "Listening";
     sayLine({ en: "Let me stop there.", zh: "我先停一下。" });
+  }
+  function resumeLecture() {
+    if (scriptPlaying) return;
+    answering = false;
+    document.getElementById("lecturer-status").textContent = "Speaking";
+    setSpeaking(true);
+    paintCaption();
+  }
+  function answerQuestion(text) {
+    clearTimeout(answerTimer);
+    answering = true;
+    scriptPlaying = true;
+    setSpeaking(true);
+    document.getElementById("lecturer-status").textContent = "Answering";
     var short = text.length > 72 ? text.slice(0, 72) + "…" : text;
     var script = [
       { en: "You asked: " + short, zh: "你问的是：" + short },
@@ -1063,21 +1079,18 @@
     var step = 0;
     function next() {
       if (step >= script.length) {
+        scriptPlaying = false;
         answering = false;
         document.getElementById("lecturer-status").textContent = "Speaking";
         setSpeaking(true);
         paintCaption();
         return;
       }
-      if (step === 0) {
-        setSpeaking(true);
-        document.getElementById("lecturer-status").textContent = "Answering";
-      }
       sayLine(script[step]);
       step += 1;
       answerTimer = setTimeout(next, 4200);
     }
-    answerTimer = setTimeout(next, 900);
+    next();
   }
   if (inClass) {
     setSpeaking(true);
@@ -1194,7 +1207,14 @@
     paintQuestions();
     showHand("list");
   });
-  document.getElementById("hand-btn").addEventListener("click", function () { showHand("form"); openDialog("hand-dialog"); });
+  document.getElementById("hand-btn").addEventListener("click", function () {
+    holdLecture();
+    showHand("form");
+    openDialog("hand-dialog");
+  });
+  document.getElementById("hand-dialog").addEventListener("close", function () {
+    if (!scriptPlaying) resumeLecture();
+  });
   document.getElementById("hand-list").addEventListener("click", function () { paintQuestions(); showHand("list"); });
   document.getElementById("hand-back").addEventListener("click", function () { showHand("form"); });
   document.getElementById("hand-tutor").addEventListener("click", function () { showHand("ai"); });
