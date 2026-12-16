@@ -4202,6 +4202,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   background: #f4f6f8;
 }
 .room-side {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -4257,12 +4258,12 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   background: #f3f5f7;
 }
 .room-float {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 20;
-  width: 52px;
-  height: 52px;
+  position: absolute;
+  right: 10px;
+  bottom: 58px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
   overflow: hidden;
   border: 1px solid #e6ecf1;
   border-radius: 50%;
