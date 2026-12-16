@@ -3950,10 +3950,17 @@ body.room .course-shell {
   width: min(1180px, calc(100% - 48px));
   height: auto;
   min-height: 0;
+  margin-left: max(24px, calc(50vw - 590px));
+  margin-right: auto;
   padding: 16px 0 28px;
 }
 body.room:has(.room-body.has-chat) .course-shell {
   width: calc(min(1180px, 100% - 48px) + 312px);
+}
+.room-head,
+.room-bar {
+  align-self: flex-start;
+  width: min(1180px, calc(100vw - 48px));
 }
 .room-head {
   display: grid;
@@ -4185,28 +4192,38 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   display: flex;
   flex-direction: column;
   gap: 12px;
+  height: min(620px, calc(100dvh - 220px));
   min-height: min(620px, calc(100dvh - 220px));
   padding: 16px;
+  overflow: hidden;
   background: #f4f6f8;
 }
 .room-canvas {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: min(588px, calc(100dvh - 252px));
+  height: auto;
   min-height: 0;
 }
+.room-live,
+.room-caption,
+.room-playbar,
+#font-menu {
+  position: absolute;
+  z-index: 3;
+}
 .room-live {
-  position: static;
+  left: 28px;
+  bottom: 20px;
   display: flex;
-  flex: none;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  max-width: min(420px, 100%);
+  max-width: min(420px, 70%);
   pointer-events: none;
 }
+.room-stage:has(.room-caption:not([hidden])) .room-live { bottom: 84px; }
 .room-live p {
   margin: 0;
   padding: 8px 10px;
@@ -4275,8 +4292,10 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
 .room-share strong { font-size: 20px; letter-spacing: -0.02em; }
 .room-share p { margin: 8px 0 0; color: var(--muted); }
 .room-caption {
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
   display: flex;
-  flex: none;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
@@ -4288,6 +4307,8 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   font-size: 15px;
   line-height: 1.45;
 }
+#font-menu { left: 16px; bottom: 76px; width: max-content; }
+.room-playbar { left: 16px; right: 16px; bottom: 16px; }
 .room-caption.is-h4 { font-size: 20px; }
 .room-caption.is-h5 { font-size: 18px; }
 .room-caption.is-h6 { font-size: 16px; }
@@ -4918,11 +4939,16 @@ body.room.is-teacher .is-student-only { display: none !important; }
   color: var(--ink);
 }
 @media (max-width: 860px) {
-  body.room .course-shell { width: min(1180px, calc(100% - 32px)); }
-  .room-head, .room-bar { flex-direction: column; align-items: stretch; }
+  body.room .course-shell,
+  body.room:has(.room-body.has-chat) .course-shell {
+    width: min(1180px, calc(100% - 32px));
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .room-head, .room-bar { width: 100%; flex-direction: column; align-items: stretch; }
   .room-head, .is-live .room-head { grid-template-columns: 1fr; grid-template-areas: "identity" "facts" "banner"; }
   .room-banner { text-align: left; }
-  .room-stage { min-height: 480px; }
+  .room-stage { height: 480px; min-height: 480px; }
   .room-facts, .room-bar-side { justify-content: flex-start; }
   .room-body,
   .room-body.has-chat,
