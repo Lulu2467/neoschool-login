@@ -4417,7 +4417,9 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 }
 .room-bar .room-tool.is-muted { background: var(--danger); color: #fff; }
 .room-bar .room-tool.is-muted:hover { background: #c5221f; }
-.room-tool svg { display: block; width: 20px; height: 20px; fill: currentColor; }
+.room-tool svg { display: block; width: 20px; height: 20px; flex: none; fill: currentColor; }
+.room-bar .room-tool:active,
+.room-bar .room-leave:active { transform: none; }
 #mic .icon-off,
 #cam .icon-off,
 #full .icon-exit { display: none; }
@@ -4431,7 +4433,7 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 36px;
+  height: 40px;
   padding: 0 14px;
   border: 0;
   border-radius: 999px;
@@ -4440,7 +4442,7 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
   font-size: 13px;
   font-weight: 650;
 }
-.room-leave svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+.room-leave svg { width: 20px; height: 20px; flex: none; fill: currentColor; display: block; }
 .room-leave:hover { background: #c5221f; }
 .room-chat {
   position: static;
