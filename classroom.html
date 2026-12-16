@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=236">
+<link rel="stylesheet" href="app.css?v=237">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -1307,8 +1307,10 @@
     else document.documentElement.requestFullscreen().catch(function () {});
   });
   document.addEventListener("fullscreenchange", function () {
+    var stage = document.getElementById("stage");
     var on = !!document.fullscreenElement;
     document.getElementById("full").setAttribute("aria-pressed", on ? "true" : "false");
+    stage.classList.toggle("is-stage-full", document.fullscreenElement === stage);
   });
 
   document.getElementById("leave").addEventListener("click", function () { openDialog("leave-dialog"); });

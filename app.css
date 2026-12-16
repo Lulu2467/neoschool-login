@@ -4198,6 +4198,19 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   overflow: hidden;
   background: #f4f6f8;
 }
+.room-stage.is-stage-full {
+  height: 100%;
+  min-height: 100%;
+  max-height: none;
+}
+.room-stage.is-stage-full .room-canvas,
+.room-stage.is-stage-full .room-slide,
+.room-stage.is-stage-full .room-share {
+  flex: 1 1 auto;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+}
 .room-canvas {
   flex: 1 1 auto;
   display: flex;
