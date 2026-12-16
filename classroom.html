@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=267">
+<link rel="stylesheet" href="app.css?v=268">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -189,16 +189,6 @@
       </div>
     </section>
     <aside class="room-side" id="room-side">
-      <div class="room-lecturer" id="lecturer">
-        <div class="room-lecturer-card">
-          <div class="lecturer-motion" id="lecturer-motion" role="img"></div>
-          <img class="lecturer-still" id="lecturer-still" alt="" src="roland.png?v=2" hidden>
-          <div class="room-lecturer-label">
-            <p class="room-lecturer-status"><span class="room-dot" aria-hidden="true"></span><span id="lecturer-status">Speaking</span></p>
-            <strong id="lecturer-name">Prof. Roland</strong>
-          </div>
-        </div>
-      </div>
       <aside class="room-chat" id="chat">
         <ul class="room-chat-log" id="chat-log"></ul>
         <form class="room-chat-form" id="chat-form">
@@ -744,8 +734,6 @@
   var isTeacher = params.get("role") === "teacher" && inClass;
   var isAvatar = mode === "avatar";
   var lecturerName = isAvatar ? "Avatar" : "Prof. Roland";
-  document.getElementById("lecturer-name").textContent = lecturerName;
-  document.getElementById("lecturer-motion").setAttribute("aria-label", lecturerName);
   var meName = isTeacher ? lecturerName : "张3";
   var records = [];
   var allowStage = true;
@@ -1027,13 +1015,15 @@
     clearTimeout(answerTimer);
     answering = true;
     setSpeaking(false);
-    document.getElementById("lecturer-status").textContent = "Listening";
+    var statusNode = document.getElementById("lecturer-status");
+    if (statusNode) statusNode.textContent = "Listening";
     sayLine({ en: "Let me stop there.", zh: "我先停一下。" });
   }
   function resumeLecture() {
     if (scriptPlaying) return;
     answering = false;
-    document.getElementById("lecturer-status").textContent = "Speaking";
+    var statusNode = document.getElementById("lecturer-status");
+    if (statusNode) statusNode.textContent = "Speaking";
     setSpeaking(true);
     paintCaption();
   }
@@ -1042,7 +1032,8 @@
     answering = true;
     scriptPlaying = true;
     setSpeaking(true);
-    document.getElementById("lecturer-status").textContent = "Answering";
+    var statusNode = document.getElementById("lecturer-status");
+    if (statusNode) statusNode.textContent = "Answering";
     var short = text.length > 72 ? text.slice(0, 72) + "…" : text;
     var script = [
       short,
@@ -1054,7 +1045,8 @@
       if (step >= script.length) {
         scriptPlaying = false;
         answering = false;
-        document.getElementById("lecturer-status").textContent = "Speaking";
+        var statusNode = document.getElementById("lecturer-status");
+        if (statusNode) statusNode.textContent = "Speaking";
         setSpeaking(true);
         paintCaption();
         return;
