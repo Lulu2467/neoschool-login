@@ -1018,7 +1018,7 @@
   }
   function sayLine(line) {
     setCaptions(true);
-    captionText.textContent = lineText(line);
+    captionText.textContent = typeof line === "string" ? line : lineText(line);
   }
   function holdLecture() {
     if (scriptPlaying) return;
@@ -1043,7 +1043,7 @@
     document.getElementById("lecturer-status").textContent = "Answering";
     var short = text.length > 72 ? text.slice(0, 72) + "…" : text;
     var script = [
-      { en: "You asked: " + short, zh: "你问的是：" + short },
+      short,
       { en: "Keep the assumption visible. The formula only holds while that assumption is still true.", zh: "假设要留在看得见的地方。公式成立，是因为这个假设还在。" },
       { en: "That is the check against the data. We can go back to the slide.", zh: "这就是拿数据做的核对。我们回到这一页。" }
     ];
