@@ -690,7 +690,8 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
       current: true,
       date: "Dec 12",
       items: [
-        { type: "classroom", name: "Live Class · Week 9", meta: "Dec 12 · 10:00 – 12:15 (UTC+8)", live: true, lecture: "Week 9" },
+        { type: "classroom", name: "Live Class · Week 9", meta: "Dec 12 · 10:00 – 12:15 (UTC+8)", live: true, lecture: "Week 9", mode: "live" },
+        { type: "classroom", name: "Avatar lecture", meta: "Dec 12 · 10:00 – 12:15 (UTC+8)", lecture: "Week 9", mode: "avatar" },
         { type: "slides", name: "L9_PreRead_Classification.pdf", meta: "Courseware · 2.9 MB", action: "View" },
         { type: "assignment", name: "Problem Set 2: Classification Models", meta: "Assignment · 5% weight", due: "Due Dec 15", submit: true }
       ]
@@ -946,13 +947,15 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
   }
   function showRecording(session, name) {
     var room = recordingRoom(session, name);
-    var mode = room.kind === "Professor class" ? "avatar" : "replay";
-    var next = "classroom.html?course=" + encodeURIComponent(COURSE_ID) + "&lecture=" + encodeURIComponent(room.title) + "&mode=" + mode + "&from=pods";
+    var next = "classroom.html?course=" + encodeURIComponent(COURSE_ID) + "&lecture=" + encodeURIComponent(room.title || name) + "&mode=replay&from=pods";
     if (room.start) next += "&when=" + encodeURIComponent(room.start);
     location.href = next;
   }
-  function showClassroom(lecture) {
-    location.href = "classroom.html?course=" + encodeURIComponent(COURSE_ID) + "&lecture=" + encodeURIComponent(lecture) + "&mode=live&from=pods";
+  function showClassroom(lecture, mode, role) {
+    if (mode !== "live" && mode !== "avatar" && mode !== "replay") mode = "live";
+    var next = "classroom.html?course=" + encodeURIComponent(COURSE_ID) + "&lecture=" + encodeURIComponent(lecture) + "&mode=" + mode + "&from=pods";
+    if (role) next += "&role=" + encodeURIComponent(role);
+    location.href = next;
   }
   function showExam(fromHistory) {
     function render() {
@@ -1450,7 +1453,7 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
     openedHere = false;
     if (state.pods === "file") showFile(state.session || "", state.name || "", true);
     else if (state.pods === "recording") showRecording(state.session || "", state.name || "", true);
-    else if (state.pods === "classroom") showClassroom(state.lecture || "Classroom", true);
+    else if (state.pods === "classroom") showClassroom(state.lecture || "Classroom", state.mode || "live", state.role || "");
     else if (state.pods === "exam") showExam(true);
     else if (state.pods === "result") showQuizResult(true);
     else showHome(true);
@@ -1536,7 +1539,7 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
               right.appendChild(download);
             }
 
-            if (item.live) {
+            if (item.live || item.mode === "avatar") {
               var enter = document.createElement("button");
               enter.type = "button";
               enter.className = "open small-btn";
@@ -1544,16 +1547,27 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
               enter.setAttribute("data-open", "classroom");
               enter.addEventListener("click", function (ev) {
                 ev.stopPropagation();
-                showClassroom(item.lecture);
+                showClassroom(item.lecture || lec.num, item.mode || "live");
               });
-              var leaveBtn = document.createElement("button");
-              leaveBtn.type = "button";
-              leaveBtn.className = "live-btn";
-              leaveBtn.textContent = leaveSet[item.lecture] ? "Leave requested" : "Request leave";
-              leaveBtn.disabled = !!leaveSet[item.lecture];
-              leaveBtn.addEventListener("click", function (ev) { ev.stopPropagation(); openLeaveModal(item.lecture, item.meta); });
+              var teacherBtn = document.createElement("button");
+              teacherBtn.type = "button";
+              teacherBtn.className = "item-primary";
+              teacherBtn.textContent = "Teacher room";
+              teacherBtn.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                showClassroom(item.lecture || lec.num, item.mode || "live", "teacher");
+              });
               right.appendChild(enter);
-              right.appendChild(leaveBtn);
+              right.appendChild(teacherBtn);
+              if (item.live) {
+                var leaveBtn = document.createElement("button");
+                leaveBtn.type = "button";
+                leaveBtn.className = "live-btn";
+                leaveBtn.textContent = leaveSet[item.lecture] ? "Leave requested" : "Request leave";
+                leaveBtn.disabled = !!leaveSet[item.lecture];
+                leaveBtn.addEventListener("click", function (ev) { ev.stopPropagation(); openLeaveModal(item.lecture, item.meta); });
+                right.appendChild(leaveBtn);
+              }
             } else if (item.upcoming) {
               var upStatus = document.createElement("span");
               upStatus.className = "item-status";
@@ -1759,8 +1773,10 @@ dialog.pod-dialog .icon:hover { background: #f4f5f6; color: var(--ink); }
       history.replaceState({ pods: "recording", session: params.get("session") || "", name: params.get("name") }, "", location.pathname + location.search);
       showRecording(params.get("session") || "", params.get("name"), true);
     } else if (view === "classroom" && params.get("lecture")) {
-      history.replaceState({ pods: "classroom", lecture: params.get("lecture") }, "", location.pathname + location.search);
-      showClassroom(params.get("lecture"), true);
+      var classMode = params.get("mode");
+      if (classMode !== "live" && classMode !== "avatar" && classMode !== "replay") classMode = "live";
+      history.replaceState({ pods: "classroom", lecture: params.get("lecture"), mode: classMode, role: params.get("role") || "" }, "", location.pathname + location.search);
+      showClassroom(params.get("lecture"), classMode, params.get("role") || "");
     } else if (view === "exam") {
       history.replaceState({ pods: "exam" }, "", location.pathname + location.search);
       showExam(true);

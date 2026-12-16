@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=203">
+<link rel="stylesheet" href="app.css?v=232">
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var mode = p.get("mode");
+  if ((mode === "live" || mode === "avatar") && (p.get("from") || "content") === "pods") {
+    document.documentElement.classList.add("is-session");
+  }
+})();
+</script>
 </head>
 <body class="course board room">
 <a class="skip" href="#stage">Skip to lecture</a>
@@ -27,25 +36,26 @@
     </div>
   </div>
 </header>
+<div id="simple-root">
 <div class="course-shell">
   <div class="room-head">
     <div>
-      <div class="title-line"><h1 id="title">Classroom</h1><span class="code-badge" id="code"></span></div>
-      <p class="page-sub" id="sub"></p>
+      <div class="title-line"><h1 id="simple-title">Classroom</h1><span class="code-badge" id="simple-code"></span></div>
+      <p class="page-sub" id="simple-sub"></p>
     </div>
-    <p class="room-state" id="state"><span class="room-dot" aria-hidden="true"></span><span id="state-label">Live</span></p>
+    <p class="room-state" id="simple-state"><span class="room-dot" aria-hidden="true"></span><span id="simple-state-label">Live</span></p>
   </div>
-  <section class="room-stage" id="stage" aria-label="Lecture">
+  <section class="room-stage" id="simple-stage" aria-label="Lecture">
     <div class="room-slide">
-      <p class="room-kicker" id="kicker">Lecture</p>
-      <h2 id="slide-title"></h2>
-      <p class="room-line" id="slide-line"></p>
+      <p class="room-kicker" id="simple-kicker">Lecture</p>
+      <h2 id="simple-slide-title"></h2>
+      <p class="room-line" id="simple-slide-line"></p>
       <ol class="room-points">
         <li>The question this session answers</li>
         <li>The assumption behind the formula</li>
         <li>The check against the data</li>
       </ol>
-      <p class="room-caption" id="caption" hidden></p>
+      <p class="room-caption" id="simple-caption" hidden></p>
     </div>
     <aside class="room-person">
       <img src="roland.png?v=2" alt="">
@@ -53,28 +63,521 @@
       <span>This course</span>
     </aside>
     <div class="room-controls">
-      <button class="room-play" id="play" type="button" aria-pressed="false" aria-label="Play">
+      <button class="room-play" id="simple-play" type="button" aria-pressed="false" aria-label="Play">
         <svg class="icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5.2 3.4c-.6-.4-1.4 0-1.4.8v7.6c0 .8.8 1.2 1.4.8l6.4-3.8c.6-.3.6-1.2 0-1.6L5.2 3.4Z"/></svg>
         <svg class="icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4.2 3.2h2.2v9.6H4.2V3.2Zm5.4 0h2.2v9.6H9.6V3.2Z"/></svg>
       </button>
-      <span class="room-time" id="time">00:00 / 02:15</span>
-      <input class="room-scrub" id="scrub" type="range" min="0" max="135" value="0" step="1" aria-label="Lecture position" aria-valuemin="0" aria-valuemax="135" aria-valuenow="0">
-      <button class="room-cc" id="captions" type="button" aria-pressed="false" aria-controls="caption" aria-label="Captions">CC</button>
+      <span class="room-time" id="simple-time">00:00 / 02:15</span>
+      <input class="room-scrub" id="simple-scrub" type="range" min="0" max="135" value="0" step="1" aria-label="Lecture position" aria-valuemin="0" aria-valuemax="135" aria-valuenow="0">
+      <button class="room-cc" id="simple-captions" type="button" aria-pressed="false" aria-controls="simple-caption" aria-label="Captions">CC</button>
     </div>
   </section>
-  <form class="room-ask" id="ask-form">
-    <label for="ask">Question</label>
+  <form class="room-ask" id="simple-ask-form">
+    <label for="simple-ask">Question</label>
     <div class="room-ask-row">
-      <input id="ask" type="text" maxlength="500" placeholder="Ask about this lecture" autocomplete="off">
-      <button class="open" id="ask-send" type="submit" disabled>Send</button>
+      <input id="simple-ask" type="text" maxlength="500" placeholder="Ask about this lecture" autocomplete="off">
+      <button class="open" id="simple-ask-send" type="submit" disabled>Send</button>
     </div>
-    <ul class="room-q" id="questions"></ul>
-    <p class="room-note" id="ask-note" hidden>Saved on this page.</p>
+    <ul class="room-q" id="simple-questions"></ul>
+    <p class="room-note" id="simple-ask-note" hidden>Saved on this page.</p>
   </form>
+</div>
+</div>
+<div id="session-root">
+<div class="course-shell" id="room">
+  <div class="room-head">
+    <div class="room-identity">
+      <div class="title-line"><h1 id="title">Classroom</h1><span class="code-badge" id="code"></span></div>
+      <p class="page-sub" id="sub" hidden></p>
+    </div>
+    <div class="room-facts">
+      <div class="room-meta">
+        <p class="room-fact" id="attendance" hidden>Attendance <b>Normal</b></p>
+        <p class="room-fact">Online users <b id="online-count">5</b></p>
+        <p class="room-fact" id="clock">00:00:00</p>
+      </div>
+      <p class="room-state"><span class="room-dot" aria-hidden="true"></span><span id="state-label">Live</span></p>
+    </div>
+    <p class="room-banner" id="banner">The online course is currently in progress. Please pay attention to your appearance and avoid uncivilized behavior.<span id="permit-note" hidden> Student audio and video are closed.</span></p>
+  </div>
+  <div class="room-body" id="room-body">
+    <aside class="room-people" aria-label="People">
+      <p class="room-people-label">People in list <span id="people-count">5</span></p>
+      <ul id="people"></ul>
+    </aside>
+    <section class="room-stage" id="stage" aria-label="Lecture">
+      <div class="room-canvas">
+      <div class="room-slide" id="slide">
+        <h2 id="slide-title"></h2>
+        <ol class="room-points" id="slide-points">
+          <li>The question this session answers</li>
+          <li>The assumption behind the formula</li>
+          <li>The check against the data</li>
+        </ol>
+        <div class="room-poll-live" id="poll-live" hidden></div>
+      </div>
+      <div class="room-share" id="share-view" hidden>
+        <strong>Sharing this window</strong>
+        <p>Others in the room can see your screen.</p>
+      </div>
+      <p class="room-toast" id="room-toast" hidden>Done</p>
+      <div class="room-ware is-teacher-only" id="ware" hidden>
+        <p class="room-ware-note" id="ware-note" hidden></p>
+        <p class="room-ware-count" id="ware-count" hidden>05:00</p>
+        <p class="room-page-no" id="ware-no" hidden>1 / 3</p>
+        <canvas id="ware-ink" aria-hidden="true"></canvas>
+        <span class="room-laser" id="laser" hidden></span>
+        <div class="room-ware-bar">
+          <button class="room-tool" type="button" id="ware-laser" aria-pressed="false" aria-label="Laser pointer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L14.5 9H22L16 13.5L18.5 21L12 16.5L5.5 21L8 13.5L2 9H9.5L12 2Z"/></svg>
+          </button>
+          <button class="room-tool" type="button" id="ware-pen" aria-pressed="false" aria-label="Pen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.7279 9.57627L14.3137 8.16206L5 17.4758V18.89H6.41421L15.7279 9.57627ZM17.1421 8.16206L18.5563 6.74785L17.1421 5.33363L15.7279 6.74785L17.1421 8.16206ZM7.24264 20.89H3V16.6473L16.435 3.21231C16.8256 2.82179 17.4587 2.82179 17.8492 3.21231L20.6777 6.04074C21.0682 6.43126 21.0682 7.06443 20.6777 7.45495L7.24264 20.89Z"/></svg>
+          </button>
+          <button class="room-tool" type="button" id="ware-present" aria-pressed="false" aria-label="Presenter view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3H20C20.5523 3 21 3.44772 21 4V16C21 16.5523 20.4477 17 20 17H13V19H16V21H8V19H11V17H4C3.44772 17 3 16.5523 3 16V4C3 3.44772 3.44772 3 4 3ZM5 5V15H19V5H5Z"/></svg>
+          </button>
+          <button class="room-tool" type="button" id="ware-prev" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"/></svg>
+          </button>
+          <button class="room-tool" type="button" id="ware-next" aria-label="Next page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></svg>
+          </button>
+          <button class="room-tool" type="button" id="ware-more" aria-expanded="false" aria-label="More">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C10.9 3 10 3.9 10 5C10 6.1 10.9 7 12 7C13.1 7 14 6.1 14 5C14 3.9 13.1 3 12 3ZM12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10ZM12 17C10.9 17 10 17.9 10 19C10 20.1 10.9 21 12 21C13.1 21 14 20.1 14 19C14 17.9 13.1 17 12 17Z"/></svg>
+          </button>
+          <button class="room-tool" type="button" id="ware-full" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3V5H4V9H2V3H8ZM2 21V15H4V19H8V21H2ZM22 21H16V19H20V15H22V21ZM22 9H20V5H16V3H22V9Z"/></svg>
+          </button>
+          <button class="room-tool" type="button" id="ware-exit" aria-label="Exit slideshow">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+          </button>
+          <div class="room-pop" id="ware-menu" hidden>
+            <button type="button" data-ware="timer" aria-pressed="false">Countdown</button>
+            <button type="button" data-ware="auto" aria-pressed="false">Auto play</button>
+            <button type="button" data-ware="ink" aria-pressed="true">Show ink</button>
+            <button type="button" data-ware="pages" aria-pressed="false">Show page number</button>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="room-live" id="bubbles" hidden></div>
+      <div class="room-caption is-h6" id="caption" hidden>
+        <p id="caption-text"></p>
+        <div class="room-caption-tools">
+          <button class="room-tool" type="button" id="font-open" aria-expanded="false" aria-label="Caption size">H</button>
+          <button class="room-tool" type="button" id="cap-history" aria-label="Caption history">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12H4C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C9.25022 4 6.82447 5.38734 5.38451 7.50024L8 7.5V9.5H2V3.5H4L3.99989 5.99918C5.82434 3.57075 8.72873 2 12 2ZM13 7L12.9998 11.585L16.2426 14.8284L14.8284 16.2426L10.9998 12.413L11 7H13Z"/></svg>
+          </button>
+          <button class="room-tool" type="button" id="sub-open" aria-label="Subtitle settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L21.5 6.5V17.5L12 23L2.5 17.5V6.5L12 1ZM12 3.311L4.5 7.65311V16.3469L12 20.689L19.5 16.3469V7.65311L12 3.311ZM12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12C16 14.2091 14.2091 16 12 16ZM12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z"/></svg>
+          </button>
+          <button class="room-tool" type="button" id="caption-close" aria-label="Hide captions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="room-tabs" id="font-menu" hidden>
+        <button type="button" data-size="h4">H4</button>
+        <button type="button" data-size="h5">H5</button>
+        <button type="button" data-size="h6" aria-pressed="true">H6</button>
+        <button type="button" data-size="h7">H7</button>
+      </div>
+      <div class="room-playbar" id="playbar" hidden>
+        <button class="room-play" id="play" type="button" aria-pressed="false" aria-label="Play">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.376 12.4161L8.77735 19.4818C8.54759 19.635 8.23715 19.5729 8.08397 19.3432C8.02922 19.261 8 19.1645 8 19.0658V4.93433C8 4.65818 8.22386 4.43433 8.5 4.43433C8.59871 4.43433 8.69522 4.46355 8.77735 4.5183L19.376 11.584C19.6057 11.7372 19.6678 12.0477 19.5146 12.2774C19.478 12.3323 19.4309 12.3795 19.376 12.4161Z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5H8V19H6V5ZM16 5H18V19H16V5Z"/></svg>
+        </button>
+        <span class="room-time" id="play-time">00:00 / 02:15</span>
+        <input class="room-scrub" id="scrub" type="range" min="0" max="135" value="0" step="1" aria-label="Lecture position">
+      </div>
+    </section>
+    <aside class="room-chat" id="chat" hidden>
+      <div class="room-tabs" id="chat-tabs" role="group" aria-label="Chat">
+        <button type="button" data-tab="group" aria-pressed="true">Group chat</button>
+        <button type="button" data-tab="translation" aria-pressed="false">Translation</button>
+        <button type="button" data-tab="records" aria-pressed="false">Records</button>
+      </div>
+      <ul class="room-chat-log" id="chat-log"></ul>
+      <form class="room-chat-form" id="chat-form">
+        <input id="chat-input" type="text" maxlength="2500" placeholder="Say something (Maximum 500 words)" autocomplete="off" aria-label="Message">
+        <button class="open" type="submit" id="chat-send" disabled>Send</button>
+      </form>
+    </aside>
+  </div>
+  <div class="room-bar">
+    <div class="room-bar-main">
+      <button class="room-tool is-muted" id="mic" type="button" aria-pressed="false" aria-label="Microphone off">
+        <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9998 3C10.3429 3 8.99976 4.34315 8.99976 6V10C8.99976 11.6569 10.3429 13 11.9998 13C13.6566 13 14.9998 11.6569 14.9998 10V6C14.9998 4.34315 13.6566 3 11.9998 3ZM11.9998 1C14.7612 1 16.9998 3.23858 16.9998 6V10C16.9998 12.7614 14.7612 15 11.9998 15C9.23833 15 6.99976 12.7614 6.99976 10V6C6.99976 3.23858 9.23833 1 11.9998 1ZM3.05469 11H5.07065C5.55588 14.3923 8.47329 17 11.9998 17C15.5262 17 18.4436 14.3923 18.9289 11H20.9448C20.4837 15.1716 17.1714 18.4839 12.9998 18.9451V23H10.9998V18.9451C6.82814 18.4839 3.51584 15.1716 3.05469 11Z"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4249 17.839L21.1925 22.6066L22.6068 21.1924L2.80777 1.3934L1.39355 2.80761L7.00016 8.41421V10C7.00016 12.7614 9.23873 15 12.0002 15C12.4825 15 12.9489 14.9317 13.3902 14.8042L14.9404 16.3544C14.0464 16.7688 13.0503 17 12.0002 17C8.47368 17 5.55627 14.3923 5.07105 11H3.05509C3.51623 15.1716 6.82854 18.4839 11.0002 18.9451V23H13.0002V18.9451C14.2341 18.8087 15.3929 18.4228 16.4249 17.839ZM11.5528 12.9669C10.2541 12.7727 9.22745 11.7461 9.03328 10.4473L11.5528 12.9669ZM19.3747 15.1604L17.9323 13.7179C18.4407 12.9084 18.788 11.9874 18.9293 11H20.9452C20.7754 12.5366 20.2187 13.9565 19.3747 15.1604ZM16.4658 12.2514L14.9173 10.703C14.9715 10.4775 15.0002 10.2421 15.0002 10V6C15.0002 4.34315 13.657 3 12.0002 3C10.7059 3 9.6031 3.81956 9.18237 4.96802L7.68575 3.47139C8.55427 1.99268 10.1613 1 12.0002 1C14.7616 1 17.0002 3.23858 17.0002 6V10C17.0002 10.8099 16.8076 11.5748 16.4658 12.2514Z"/></svg>
+      </button>
+      <button class="room-tool is-teacher-only" id="ware-btn" type="button" aria-pressed="false" aria-label="Courseware">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3H16L20 7V21H4V3ZM15 4.5V8H18.5L15 4.5ZM6 10H18V12H6V10ZM6 14H14V16H6V14Z"/></svg>
+      </button>
+      <button class="room-tool is-muted" id="cam" type="button" aria-pressed="false" aria-label="Camera off">
+        <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9.2L22.2133 5.55071C22.4395 5.39235 22.7513 5.44737 22.9096 5.6736C22.9684 5.75764 23 5.85774 23 5.96033V18.0397C23 18.3158 22.7761 18.5397 22.5 18.5397C22.3974 18.5397 22.2973 18.5081 22.2133 18.4493L17 14.8V19C17 19.5523 16.5523 20 16 20H2C1.44772 20 1 19.5523 1 19V5C1 4.44772 1.44772 4 2 4H16C16.5523 4 17 4.44772 17 5V9.2ZM17 12.3587L21 15.1587V8.84131L17 11.6413V12.3587ZM3 6V18H15V6H3ZM5 8H7V10H5V8Z"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 18.4142L21.1925 22.6067L22.6067 21.1925L2.80769 1.39349L1.39348 2.80771L2.58579 4.00001H2C1.44772 4.00001 1 4.44773 1 5.00001V19C1 19.5523 1.44772 20 2 20H16C16.5523 20 17 19.5523 17 19V18.4142ZM15 16.4142V18H3V6.00001H4.58579L15 16.4142ZM23 18.0397C23 18.2517 22.875 18.4176 22.7083 18.4943L21 16.786V8.84133L17 11.6413V12.786L15 10.786V6.00001H10.214L8.21402 4.00001H16C16.5523 4.00001 17 4.44773 17 5.00001V9.20001L22.2133 5.55073C22.5447 5.31876 23 5.55583 23 5.96034V18.0397Z"/></svg>
+      </button>
+      <button class="room-tool" id="share-btn" type="button" aria-pressed="false" aria-label="Share screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 9H21L12 0V8C12 8.55228 12.4477 9 13 9ZM4 2H11V4H5V20H19V10H21V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V3C3 2.44772 3.44772 2 4 2ZM15 16H7V14H15V16ZM17 12H7V10H17V12Z"/></svg>
+      </button>
+      <button class="room-tool" id="break-btn" type="button" aria-label="Breakout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H10V10H3V3ZM14 3H21V10H14V3ZM3 14H10V21H3V14ZM14 14H21V21H14V14Z"/></svg>
+      </button>
+      <button class="room-tool is-student-only" id="hand-btn" type="button" aria-label="Raise hand and ask">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5002 2C12.2241 2 12.0002 2.22386 12.0002 2.5V12H10.0002V4.5C10.0002 4.22386 9.77634 4 9.5002 4C9.22405 4 9.0002 4.22386 9.0002 4.5V14C8.64653 14 7.00024 14 7.00024 14C6.61911 12.3792 5.64236 11.4407 4.5954 11.3216C4.87926 12.0664 5.36117 13.2592 6.16634 15.0995C7.02511 17.0622 7.89128 18.5218 9.00374 19.4986C10.0783 20.442 11.4586 21 13.5002 21C16.5378 21 19.0002 18.5377 19.0002 15.5002V7C19.0002 6.72386 18.7763 6.5 18.5002 6.5C18.2241 6.5 18.0002 6.72386 18.0002 7V12H16.0002V4C16.0002 3.72386 15.7763 3.5 15.5002 3.5C15.2241 3.5 15.0002 3.72386 15.0002 4V12H13.0002V2.5C13.0002 2.22386 12.7763 2 12.5002 2ZM21.0002 15.5002C21.0002 19.6424 17.6423 23 13.5002 23C11.0417 23 9.17214 22.308 7.68416 21.0015C6.23411 19.7283 5.22528 17.9381 4.33405 15.9012C3.40393 13.7753 2.89004 12.4804 2.60991 11.7235C2.25318 10.7597 2.74616 9.41212 4.08583 9.31846C5.24076 9.23771 6.22061 9.61249 7.0002 10.2587V4.5C7.0002 3.11929 8.11949 2 9.5002 2C9.68522 2 9.86554 2.0201 10.0391 2.05823C10.2477 0.888227 11.2702 0 12.5002 0C13.5602 0 14.4661 0.659694 14.8298 1.59091C15.0431 1.53167 15.268 1.5 15.5002 1.5C16.8809 1.5 18.0002 2.61929 18.0002 4V4.55001C18.1618 4.51722 18.329 4.5 18.5002 4.5C19.8809 4.5 21.0002 5.61929 21.0002 7V15.5002Z"/></svg>
+      </button>
+      <button class="room-tool" id="members-btn" type="button" aria-label="Members">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22C2 17.5817 5.58172 14 10 14C14.4183 14 18 17.5817 18 22H16C16 18.6863 13.3137 16 10 16C6.68629 16 4 18.6863 4 22H2ZM10 13C6.685 13 4 10.315 4 7C4 3.685 6.685 1 10 1C13.315 1 16 3.685 16 7C16 10.315 13.315 13 10 13ZM10 11C12.21 11 14 9.21 14 7C14 4.79 12.21 3 10 3C7.79 3 6 4.79 6 7C6 9.21 7.79 11 10 11ZM18.2837 14.7028C21.0644 15.9561 23 18.752 23 22H21C21 19.564 19.5483 17.4671 17.4628 16.5271L18.2837 14.7028ZM17.5962 3.41321C19.5944 4.23703 21 6.20361 21 8.5C21 11.3702 18.8042 13.7252 16 13.9776V11.9646C17.6967 11.7222 19 10.264 19 8.5C19 7.11935 18.2016 5.92603 17.041 5.35635L17.5962 3.41321Z"/></svg>
+      </button>
+      <button class="room-tool" id="cc" type="button" aria-pressed="false" aria-label="Captions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H21ZM20 5H4V19H20V5ZM9 8C10.1045 8 11.1049 8.44841 11.829 9.173L10.4153 10.5866C10.0534 10.2241 9.55299 10 9 10C7.895 10 7 10.895 7 12C7 13.105 7.895 14 9 14C9.5525 14 10.0525 13.7762 10.4144 13.4144L11.828 14.828C11.104 15.552 10.104 16 9 16C6.792 16 5 14.208 5 12C5 9.792 6.792 8 9 8ZM16 8C17.1045 8 18.1049 8.44841 18.829 9.173L17.4153 10.5866C17.0534 10.2241 16.553 10 16 10C14.895 10 14 10.895 14 12C14 13.105 14.895 14 16 14C16.5525 14 17.0525 13.7762 17.4144 13.4144L18.828 14.828C18.104 15.552 17.104 16 16 16C13.792 16 12 14.208 12 12C12 9.792 13.792 8 16 8Z"/></svg>
+      </button>
+      <button class="room-tool is-teacher-only" id="questions-btn" type="button" aria-label="Student questions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5002 2C12.2241 2 12.0002 2.22386 12.0002 2.5V12H10.0002V4.5C10.0002 4.22386 9.77634 4 9.5002 4C9.22405 4 9.0002 4.22386 9.0002 4.5V14H7.0002V8.5C7.0002 8.22386 6.77634 8 6.5002 8C6.22406 8 6.0002 8.22386 6.0002 8.5V15.5C6.0002 19.0899 8.91015 22 12.5 22C16.0899 22 19 19.0899 19 15.5V8.5C19 8.22386 18.7763 8 18.5002 8C18.2241 8 18.0002 8.22386 18.0002 8.5V12H16.0002V4C16.0002 3.72386 15.7763 3.5 15.5002 3.5C15.2241 3.5 15.0002 3.72386 15.0002 4V12H13.0002V2.5C13.0002 2.22386 12.7763 2 12.5002 2Z"/></svg>
+      </button>
+      <button class="room-tool is-teacher-only" id="poll-btn" type="button" aria-label="Poll">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H5V21H3V12ZM10 8H12V21H10V8ZM17 4H19V21H17V4Z"/></svg>
+      </button>
+      <button class="room-tool is-teacher-only" id="more-btn" type="button" aria-expanded="false" aria-label="More">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C10.9 3 10 3.9 10 5C10 6.1 10.9 7 12 7C13.1 7 14 6.1 14 5C14 3.9 13.1 3 12 3ZM12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10ZM12 17C10.9 17 10 17.9 10 19C10 20.1 10.9 21 12 21C13.1 21 14 20.1 14 19C14 17.9 13.1 17 12 17Z"/></svg>
+      </button>
+      <div class="room-pop room-more-pop is-teacher-only" id="more-menu" hidden>
+        <button type="button" id="attend-open">Sign-in</button>
+        <button type="button" id="allow-stage" aria-pressed="true">Allow students on stage</button>
+      </div>
+      <button class="room-leave" id="leave" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.36556 10.6821C10.302 12.3288 11.6712 13.698 13.3179 14.6344L14.2024 13.3961C14.4965 12.9845 15.0516 12.8573 15.4956 13.0998C16.9024 13.8683 18.4571 14.3353 20.0789 14.4637C20.599 14.5049 21 14.9389 21 15.4606V19.9234C21 20.4361 20.6122 20.8657 20.1022 20.9181C19.5723 20.9726 19.0377 21 18.5 21C9.93959 21 3 14.0604 3 5.5C3 4.96227 3.02742 4.42771 3.08189 3.89776C3.1343 3.38775 3.56394 3 4.07665 3H8.53942C9.0611 3 9.49513 3.40104 9.5363 3.92109C9.66467 5.54288 10.1317 7.09764 10.9002 8.50444C11.1427 8.9484 11.0155 9.50354 10.6039 9.79757L9.36556 10.6821ZM6.84425 10.0252L8.7442 8.66809C8.20547 7.50514 7.83628 6.27183 7.64727 5H5.00907C5.00303 5.16632 5 5.333 5 5.5C5 12.9558 11.0442 19 18.5 19C18.667 19 18.8337 18.997 19 18.9909V16.3527C17.7282 16.1637 16.4949 15.7945 15.3319 15.2558L13.9748 17.1558C13.4258 16.9425 12.8956 16.6915 12.3874 16.4061L12.3293 16.373C10.3697 15.2587 8.74134 13.6303 7.627 11.6707L7.59394 11.6126C7.30849 11.1044 7.05754 10.5742 6.84425 10.0252Z"/></svg>Leave</button>
+    </div>
+    <div class="room-bar-side">
+      <button class="room-tool" id="chat-btn" type="button" aria-expanded="false" aria-controls="chat" aria-label="Chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H14C18.4183 3 22 6.58172 22 11C22 15.4183 18.4183 19 14 19V22.5C9 20.5 2 17.5 2 11C2 6.58172 5.58172 3 10 3ZM12 17H14C17.3137 17 20 14.3137 20 11C20 7.68629 17.3137 5 14 5H10C6.68629 5 4 7.68629 4 11C4 14.61 6.46208 16.9656 12 19.4798V17Z"/></svg>
+      </button>
+      <button class="room-tool is-student-only" id="feedback-btn" type="button" aria-label="Classroom feedback">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.45455 19L2 22.5V4C2 3.44772 2.44772 3 3 3H21C21.5523 3 22 3.44772 22 4V18C22 18.5523 21.5523 19 21 19H6.45455ZM4 18.3851L5.76282 17H20V5H4V18.3851ZM11 13H13V15H11V13ZM11 7H13V12H11V7Z"/></svg>
+      </button>
+      <button class="room-tool" id="full" type="button" aria-pressed="false" aria-label="Full screen">
+        <svg class="icon-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3V5H4V9H2V3H8ZM2 21V15H4V19H8V21H2ZM22 21H16V19H20V15H22V21ZM22 9H20V5H16V3H22V9Z"/></svg>
+        <svg class="icon-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7H22V9H16V3H18V7ZM8 9H2V7H6V3H8V9ZM18 17V21H16V15H22V17H18ZM8 15V21H6V17H2V15H8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<dialog class="room-dialog" id="sign-dialog" aria-labelledby="sign-title">
+  <header>
+    <h2 id="sign-title">Sign in</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <div id="sign-ask">
+    <div class="room-sign-body">
+      <p class="room-count" id="sign-clock">10:00</p>
+      <p class="room-note" id="sign-course"></p>
+    </div>
+    <div class="room-actions"><button class="open" type="button" id="sign-now">Sign in now</button></div>
+  </div>
+  <div class="room-sign" id="sign-done" hidden>
+    <div class="room-check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 12.5 10 16.5 18 8"/></svg>
+    </div>
+    <strong>Signed in</strong>
+    <p id="sign-when"></p>
+  </div>
+</dialog>
+
+<dialog class="room-dialog" id="hand-dialog" aria-labelledby="hand-title">
+  <header>
+    <h2 id="hand-title">Raise hands &amp; ask questions</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <div id="hand-form">
+    <p class="room-note">Ask about the class. A TA may invite you to speak if the question is selected. Private questions stay out of this list.</p>
+    <div class="room-field">
+      <label for="hand-text">Question</label>
+      <textarea id="hand-text" maxlength="1000" placeholder="Describe the question"></textarea>
+      <p class="room-count" id="hand-count">0 / 1000</p>
+    </div>
+    <div class="room-actions">
+      <button class="ghost" type="button" id="hand-list">My questions</button>
+      <button class="ghost" type="button" id="hand-tutor">AI Tutor</button>
+      <button class="ghost" type="button" data-close>Cancel</button>
+      <button class="open" type="button" id="hand-send" disabled>Submit</button>
+    </div>
+  </div>
+  <div id="hand-questions" hidden>
+    <ul class="room-q-list" id="question-list"></ul>
+    <p class="room-note" id="question-empty">No questions yet</p>
+    <div class="room-actions"><button class="open" type="button" id="hand-back">Ask a question</button></div>
+  </div>
+  <div id="hand-ai" hidden>
+    <div class="room-field">
+      <label for="tutor-text">Ask the tutor</label>
+      <textarea id="tutor-text" maxlength="1000" placeholder="Ask about this lecture"></textarea>
+    </div>
+    <p class="room-note" id="tutor-reply" hidden></p>
+    <div class="room-actions">
+      <button class="ghost" type="button" id="tutor-back">Back</button>
+      <button class="open" type="button" id="tutor-send" disabled>Ask</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="room-dialog room-wide" id="members-dialog" aria-labelledby="members-title">
+  <header>
+    <h2 id="members-title">Members</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <div class="room-chat-form">
+    <input id="member-search" type="search" placeholder="Search by name" aria-label="Search by name">
+  </div>
+  <div class="room-member-grid">
+    <div class="room-groups" id="group-list" role="group" aria-label="Groups"></div>
+    <div class="room-member-pane">
+      <div class="room-tabs" id="presence-tabs">
+        <button type="button" data-presence="online" aria-pressed="true">Online</button>
+        <button type="button" data-presence="offline" aria-pressed="false">Offline</button>
+      </div>
+      <div class="room-member-body">
+        <ul class="room-member-rows" id="member-rows"></ul>
+        <p class="room-note" id="member-empty" hidden>No one in this list.</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="room-dialog" id="sub-dialog" aria-labelledby="sub-title">
+  <header>
+    <h2 id="sub-title">Subtitle settings</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <div class="room-field">
+    <label for="spoken">Spoken language</label>
+    <select id="spoken"><option>English</option><option>中文</option></select>
+  </div>
+  <div class="room-field">
+    <label>Caption language</label>
+    <div class="room-tabs" id="lang-tabs">
+      <button type="button" data-lang="both" aria-pressed="true">Bilingual</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+  <div class="room-field">
+    <label>Lines</label>
+    <div class="room-tabs" id="line-tabs">
+      <button type="button" data-lines="1" aria-pressed="true">1</button>
+      <button type="button" data-lines="2" aria-pressed="false">2</button>
+      <button type="button" data-lines="3" aria-pressed="false">3</button>
+    </div>
+  </div>
+  <div class="room-field">
+    <label>Size</label>
+    <div class="room-tabs" id="size-tabs">
+      <button type="button" data-size="h4">H4</button>
+      <button type="button" data-size="h5">H5</button>
+      <button type="button" data-size="h6" aria-pressed="true">H6</button>
+      <button type="button" data-size="h7">H7</button>
+    </div>
+  </div>
+  <div class="room-field">
+    <label>Color</label>
+    <div class="room-swatches" id="color-tabs">
+      <button type="button" data-color="ink" aria-pressed="true" aria-label="Ink" style="background:#09090b"></button>
+      <button type="button" data-color="blue" aria-label="Blue" style="background:#24556b"></button>
+      <button type="button" data-color="green" aria-label="Green" style="background:#0f6b4c"></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="room-dialog" id="feedback-dialog" aria-labelledby="feedback-title">
+  <header>
+    <h2 id="feedback-title">Classroom feedback</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <div id="feedback-form">
+    <div class="room-field">
+      <label for="feedback-type">Feedback type</label>
+      <select id="feedback-type">
+        <option>Teaching effectiveness</option>
+        <option>System usage</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <label for="feedback-body">Feedback content</label>
+      <div class="room-format">
+        <button class="room-tool" type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>
+        <button class="room-tool" type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button>
+        <button class="room-tool" type="button" data-cmd="underline" aria-label="Underline"><u>U</u></button>
+        <button class="room-tool" type="button" data-cmd="insertUnorderedList" aria-label="List">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H21V6H8V4ZM4.5 6.5C3.67157 6.5 3 5.82843 3 5C3 4.17157 3.67157 3.5 4.5 3.5C5.32843 3.5 6 4.17157 6 5C6 5.82843 5.32843 6.5 4.5 6.5ZM4.5 13.5C3.67157 13.5 3 12.8284 3 12C3 11.1716 3.67157 10.5 4.5 10.5C5.32843 10.5 6 11.1716 6 12C6 12.8284 5.32843 13.5 4.5 13.5ZM4.5 20.4C3.67157 20.4 3 19.7284 3 18.9C3 18.0716 3.67157 17.4 4.5 17.4C5.32843 17.4 6 18.0716 6 18.9C6 19.7284 5.32843 20.4 4.5 20.4ZM8 11H21V13H8V11ZM8 18H21V20H8V18Z"/></svg>
+        </button>
+        <button class="room-tool" type="button" id="feedback-emoji" aria-expanded="false" aria-label="Emoji">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM8.5 9.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm7 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zM7.2 13.4a6 6 0 0 0 9.6 0l1.5 1.2a8 8 0 0 1-12.6 0l1.5-1.2z"/></svg>
+        </button>
+        <button class="room-tool" type="button" id="feedback-image" aria-label="Image">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v8.2l3.2-3.2 2.6 2.6 3.8-3.8L19 13.2V6H5zm0 12h14v-2.4l-4.2-4.2-3.8 3.8-2.6-2.6L5 16.2V18zm3.2-8.2a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8z"/></svg>
+        </button>
+        <div class="room-emoji" id="emoji-pop" hidden>
+          <button type="button">👍</button>
+          <button type="button">👏</button>
+          <button type="button">🙂</button>
+          <button type="button">❓</button>
+          <button type="button">✅</button>
+        </div>
+        <input id="feedback-file" type="file" accept="image/*" hidden>
+      </div>
+      <div class="room-editor" id="feedback-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Feedback"></div>
+    </div>
+    <div class="room-actions">
+      <button class="ghost" type="button" id="feedback-records">My feedback record</button>
+      <button class="ghost" type="button" data-close>Cancel</button>
+      <button class="open" type="button" id="feedback-send" disabled>Submit</button>
+    </div>
+  </div>
+  <div id="feedback-list" hidden>
+    <ul class="room-q-list" id="feedback-items"></ul>
+    <p class="room-note" id="feedback-empty">No feedback yet.</p>
+    <div class="room-actions"><button class="open" type="button" id="feedback-back">Write feedback</button></div>
+  </div>
+</dialog>
+
+<dialog class="room-dialog" id="poll-dialog" aria-labelledby="poll-title">
+  <header>
+    <h2 id="poll-title">Poll</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <p class="room-note">Single choice</p>
+  <p><strong>Which split comes first in a decision tree?</strong></p>
+  <div class="room-choice" id="poll-options">
+    <button type="button" data-option="A" aria-pressed="false"><b>A</b><span>One feature at a time</span></button>
+    <button type="button" data-option="B" aria-pressed="false"><b>B</b><span>Every feature at once</span></button>
+    <button type="button" data-option="C" aria-pressed="false"><b>C</b><span>A random label</span></button>
+  </div>
+  <div class="room-actions"><button class="open" type="button" id="poll-send" disabled>Confirm</button></div>
+</dialog>
+
+<dialog class="room-dialog" id="breakout-dialog" aria-labelledby="break-title">
+  <header>
+    <h2 id="break-title">Breakout rooms</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <p class="room-note" id="break-state">Not started</p>
+  <ul class="room-break-list" id="break-list"></ul>
+  <div class="room-actions" id="break-actions"></div>
+</dialog>
+
+<dialog class="room-dialog" id="history-dialog" aria-labelledby="history-title">
+  <header>
+    <h2 id="history-title">Caption history</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <ul class="room-q-list" id="history-list"></ul>
+  <p class="room-note" id="history-empty">No captions yet.</p>
+</dialog>
+
+<dialog class="room-dialog" id="poll-manage" aria-labelledby="poll-manage-title">
+  <header>
+    <h2 id="poll-manage-title">Poll</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <div class="room-tabs" id="poll-tabs">
+    <button type="button" data-pane="make" aria-pressed="true">Launch</button>
+    <button type="button" data-pane="stats" aria-pressed="false">Live stats</button>
+  </div>
+  <div id="poll-make">
+    <div class="room-field">
+      <label for="poll-q">Question</label>
+      <textarea id="poll-q" maxlength="200" rows="2"></textarea>
+    </div>
+    <div class="room-tabs" id="poll-type">
+    <button type="button" data-type="single" aria-pressed="true">Single</button>
+    <button type="button" data-type="multi" aria-pressed="false">Multiple</button>
+    </div>
+    <div id="poll-fields"></div>
+    <div class="room-actions">
+      <button class="ghost" type="button" id="poll-add">Add option</button>
+      <button class="open" type="button" id="poll-launch" disabled>Confirm</button>
+    </div>
+  </div>
+  <div id="poll-stats" hidden></div>
+</dialog>
+
+<dialog class="room-dialog room-wide" id="attend-dialog" aria-labelledby="attend-title">
+  <header>
+    <h2 id="attend-title">Sign-in</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <div class="room-attend-filters">
+    <input id="attend-name" type="search" placeholder="Name" aria-label="Name">
+    <select id="attend-group" aria-label="Group">
+      <option value="">All groups</option>
+      <option>Group A</option>
+      <option>Ungrouped</option>
+    </select>
+    <select id="attend-status" aria-label="Status">
+      <option value="">All statuses</option>
+      <option>Normal</option>
+      <option>Late</option>
+      <option>Absence</option>
+      <option>Leave</option>
+      <option>Pending</option>
+    </select>
+  </div>
+  <div class="room-attend-scroll">
+    <table class="room-attend">
+      <thead><tr><th>Name</th><th>Group</th><th>Status</th></tr></thead>
+      <tbody id="attend-rows"></tbody>
+    </table>
+  </div>
+</dialog>
+
+<dialog class="room-dialog" id="leave-dialog" aria-labelledby="leave-title">
+  <header>
+    <h2 id="leave-title">Leave this class?</h2>
+    <button class="room-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <p class="room-note">You can re-enter from the course page.</p>
+  <div class="room-actions">
+    <button class="ghost" type="button" data-close>Stay</button>
+    <button class="room-leave" type="button" id="leave-now">Leave</button>
+  </div>
+</dialog>
+
 </div>
 <script src="courses-data.js"></script>
 <script>
 (function () {
+  var params = new URLSearchParams(location.search);
+  var from = params.get("from") || "content";
+  var mode = params.get("mode");
+  var isSession = (mode === "live" || mode === "avatar") && from === "pods";
+  if (isSession) {
+    document.getElementById("simple-root").remove();
+    return;
+  }
+  document.getElementById("session-root").remove();
   if (!sessionStorage.getItem("neoschool-session")) {
     location.replace("index.html");
     return;
@@ -83,45 +586,38 @@
     location.replace("instructor.html");
     return;
   }
-
-  var params = new URLSearchParams(location.search);
-  var course = COURSES.filter(function (item) { return item.id === params.get("course"); })[0] || COURSES[0];
+  var course = (typeof COURSES !== "undefined" && COURSES.filter(function (item) { return item.id === params.get("course"); })[0]) || (typeof COURSES !== "undefined" ? COURSES[0] : null);
+  if (!course) return;
   var lecture = params.get("lecture") || "Classroom";
-  var from = params.get("from") || "content";
-  var mode = params.get("mode");
   if (mode !== "live" && mode !== "avatar" && mode !== "replay") {
     var today = new Date();
     var todayKey = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-    var upcoming = (LIVE[course.id] || []).some(function (room) {
+    var upcoming = (typeof LIVE !== "undefined" ? (LIVE[course.id] || []) : []).some(function (room) {
       return room.lecture === lecture && String(room.time || "").slice(0, 10) >= todayKey;
     });
     mode = upcoming ? "live" : "replay";
   }
   var labels = { live: "Live", avatar: "Avatar lecture", replay: "Replay" };
-  var cleanTitle = course.heading.indexOf(course.code + " · ") === 0
-    ? course.heading.slice((course.code + " · ").length)
-    : course.heading;
+  var cleanTitle = course.heading.indexOf(course.code + " · ") === 0 ? course.heading.slice((course.code + " · ").length) : course.heading;
   var when = params.get("when") || "";
-  var listed = (LIVE[course.id] || []).filter(function (room) { return room.lecture === lecture; })[0];
+  var listed = (typeof LIVE !== "undefined" ? (LIVE[course.id] || []) : []).filter(function (room) { return room.lecture === lecture; })[0];
   if (!when && listed) when = listed.time.slice(0, 16) + " · Beijing time";
-
   document.body.setAttribute("data-mode", mode);
   document.title = lecture + " · Classroom · NeoSchool";
-  document.getElementById("title").textContent = lecture;
+  document.getElementById("simple-title").textContent = lecture;
   document.getElementById("bar-title").textContent = lecture;
-  document.getElementById("code").textContent = course.code;
-  document.getElementById("kicker").textContent = course.code;
-  document.getElementById("slide-title").textContent = lecture;
-  document.getElementById("slide-line").textContent = cleanTitle;
-  document.getElementById("state-label").textContent = labels[mode];
-  document.getElementById("sub").textContent = when ? cleanTitle + " · " + when : cleanTitle;
-
+  document.getElementById("simple-code").textContent = course.code;
+  document.getElementById("simple-kicker").textContent = course.code;
+  document.getElementById("simple-slide-title").textContent = lecture;
+  document.getElementById("simple-slide-line").textContent = cleanTitle;
+  document.getElementById("simple-state-label").textContent = labels[mode];
+  document.getElementById("simple-sub").textContent = when ? cleanTitle + " · " + when : cleanTitle;
+  document.querySelector(".skip").setAttribute("href", "#simple-stage");
   var back = document.getElementById("course-link");
   back.textContent = course.code;
   if (from === "pods") back.href = "course-pods.html";
   else if (from === "live") back.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=live";
   else back.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
-
   var button = document.getElementById("account");
   var menu = document.getElementById("account-menu");
   button.addEventListener("click", function () {
@@ -138,26 +634,23 @@
     sessionStorage.removeItem("neoschool-role");
     location.href = "index.html";
   });
-
   var DURATION = 135;
   var lines = [
     "Follow the slide, then the example.",
     "Write down the assumption before the formula.",
     "The question at the end is the one to keep."
   ];
-  var play = document.getElementById("play");
-  var time = document.getElementById("time");
-  var scrub = document.getElementById("scrub");
-  var caption = document.getElementById("caption");
-  var captions = document.getElementById("captions");
+  var play = document.getElementById("simple-play");
+  var time = document.getElementById("simple-time");
+  var scrub = document.getElementById("simple-scrub");
+  var caption = document.getElementById("simple-caption");
+  var captions = document.getElementById("simple-captions");
   var at = 0;
   var playing = false;
   var timer = 0;
-
   function pad(n) { return n < 10 ? "0" + n : String(n); }
   function paint() {
-    var whole = Math.floor(at);
-    var shown = Math.min(DURATION, whole);
+    var shown = Math.min(DURATION, Math.floor(at));
     time.textContent = pad(Math.floor(shown / 60)) + ":" + pad(shown % 60) + " / 02:15";
     scrub.value = String(shown);
     scrub.setAttribute("aria-valuenow", String(shown));
@@ -195,15 +688,14 @@
     setPlaying(!playing);
   });
   paint();
-
   var store = "neoschool-room-q:" + course.id + ":" + lecture;
   var questions = [];
   try { questions = JSON.parse(localStorage.getItem(store)) || []; } catch (error) { questions = []; }
   if (!Array.isArray(questions)) questions = [];
-  var list = document.getElementById("questions");
-  var note = document.getElementById("ask-note");
-  var field = document.getElementById("ask");
-  var send = document.getElementById("ask-send");
+  var list = document.getElementById("simple-questions");
+  var note = document.getElementById("simple-ask-note");
+  var field = document.getElementById("simple-ask");
+  var send = document.getElementById("simple-ask-send");
   function paintQuestions() {
     list.replaceChildren();
     questions.forEach(function (item) {
@@ -216,10 +708,8 @@
     });
     note.hidden = !questions.length;
   }
-  field.addEventListener("input", function () {
-    send.disabled = !field.value.trim();
-  });
-  document.getElementById("ask-form").addEventListener("submit", function (event) {
+  field.addEventListener("input", function () { send.disabled = !field.value.trim(); });
+  document.getElementById("simple-ask-form").addEventListener("submit", function (event) {
     event.preventDefault();
     var text = field.value.trim();
     if (!text) return;
@@ -230,6 +720,1259 @@
     paintQuestions();
   });
   paintQuestions();
+})();
+(function () {
+  if (!document.documentElement.classList.contains("is-session")) return;
+  var params = new URLSearchParams(location.search);
+  var course = (typeof COURSES !== "undefined" && COURSES.filter(function (item) { return item.id === params.get("course"); })[0]) || (typeof COURSES !== "undefined" ? COURSES[0] : { id: "course", code: "CO006017", heading: "CO006017 · Data Analysis and Machine Learning" });
+  var lecture = params.get("lecture") || "Classroom";
+  var from = params.get("from") || "content";
+  var mode = params.get("mode");
+  if (mode !== "live" && mode !== "avatar" && mode !== "replay") mode = "live";
+  var labels = { live: "Live", avatar: "Avatar lecture", replay: "Replay" };
+  var cleanTitle = course.heading.indexOf(course.code + " · ") === 0 ? course.heading.slice((course.code + " · ").length) : course.heading;
+  var when = params.get("when") || "";
+  var topic = params.get("topic") || lecture;
+  var inClass = mode !== "replay";
+  var isTeacher = params.get("role") === "teacher" && inClass;
+  var meName = isTeacher ? "Prof. Roland" : "张3";
+  var records = [];
+  var allowStage = true;
+  function addRecord(text) {
+    var node = document.getElementById("clock");
+    records.unshift({ when: node ? node.textContent : "00:00:00", text: text });
+    if (typeof chatTab !== "undefined" && chatTab === "records") paintChat();
+  }
+  document.body.classList.toggle("is-teacher", isTeacher);
+  document.getElementById("room").classList.toggle("is-live", inClass);
+  if (inClass) addRecord(labels[mode] + " started");
+  if (!inClass) {
+    document.getElementById("share-btn").hidden = true;
+    document.getElementById("break-btn").hidden = true;
+  }
+  if (isTeacher) {
+    document.querySelector("#account .avatar").textContent = "R";
+    document.getElementById("account").setAttribute("aria-label", "Account menu for Prof. Roland");
+    document.querySelector("#account-menu .who strong").textContent = "Prof. Roland";
+  }
+
+  document.title = lecture + " · Classroom · NeoSchool";
+  document.getElementById("title").textContent = lecture;
+  document.getElementById("bar-title").textContent = lecture;
+  document.getElementById("code").textContent = course.code;
+  document.getElementById("slide-title").textContent = topic;
+  document.getElementById("state-label").textContent = labels[mode];
+  document.getElementById("sub").textContent = when ? cleanTitle + " · " + when : cleanTitle;
+  document.getElementById("sub").hidden = inClass;
+  document.getElementById("banner").hidden = !inClass;
+  document.getElementById("playbar").hidden = inClass;
+
+  var back = document.getElementById("course-link");
+  back.textContent = course.code;
+  if (from === "pods") back.href = "course-pods.html";
+  else if (from === "live") back.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=live";
+  else back.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
+
+  var account = document.getElementById("account");
+  var menu = document.getElementById("account-menu");
+  account.addEventListener("click", function () {
+    menu.hidden = !menu.hidden;
+    account.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+  });
+  document.addEventListener("click", function (event) {
+    if (menu.hidden || account.parentNode.contains(event.target)) return;
+    menu.hidden = true;
+    account.setAttribute("aria-expanded", "false");
+  });
+  document.getElementById("signout").addEventListener("click", function () {
+    sessionStorage.removeItem("neoschool-session");
+    sessionStorage.removeItem("neoschool-role");
+    location.href = "index.html";
+  });
+
+  function openDialog(id) { document.getElementById(id).showModal(); }
+  function closeDialog(dialog) { if (dialog.open) dialog.close(); }
+  document.addEventListener("click", function (event) {
+    var closer = event.target.closest("[data-close]");
+    if (closer) closeDialog(closer.closest("dialog"));
+    else if (event.target.tagName === "DIALOG") closeDialog(event.target);
+  });
+
+  var PEOPLE = [
+    { name: "Prof. Roland", role: "Lecturer", group: "Teaching team", stage: "On stage", mic: true, online: true, img: "roland.png?v=2" },
+    { name: "Lin Wei", role: "Teaching assistant", group: "Teaching team", stage: "On stage", mic: true, online: true },
+    { name: "张3", role: "You", group: "Group A", stage: "Off stage", mic: false, online: true, me: true },
+    { name: "Chen Yu", role: "Student", group: "Group A", stage: "Off stage", mic: false, online: true },
+    { name: "Hao Ming", role: "Student", group: "Group A", stage: "Off stage", mic: false, online: true },
+    { name: "Aisha Khan", role: "Student", group: "Ungrouped", stage: "Off stage", mic: false, online: false }
+  ];
+  PEOPLE[0].host = true;
+  if (isTeacher) {
+    PEOPLE[0].me = true;
+    PEOPLE[0].role = "You";
+    PEOPLE[2].me = false;
+    PEOPLE[2].role = "Student";
+  }
+  var online = PEOPLE.filter(function (person) { return person.online; });
+  document.getElementById("online-count").textContent = String(online.length);
+  document.getElementById("people-count").textContent = String(online.length);
+
+  function initial(name) { return name.slice(0, 1); }
+  var MIC_ON = "M11.9998 3C10.3429 3 8.99976 4.34315 8.99976 6V10C8.99976 11.6569 10.3429 13 11.9998 13C13.6566 13 14.9998 11.6569 14.9998 10V6C14.9998 4.34315 13.6566 3 11.9998 3ZM11.9998 1C14.7612 1 16.9998 3.23858 16.9998 6V10C16.9998 12.7614 14.7612 15 11.9998 15C9.23833 15 6.99976 12.7614 6.99976 10V6C6.99976 3.23858 9.23833 1 11.9998 1ZM3.05469 11H5.07065C5.55588 14.3923 8.47329 17 11.9998 17C15.5262 17 18.4436 14.3923 18.9289 11H20.9448C20.4837 15.1716 17.1714 18.4839 12.9998 18.9451V23H10.9998V18.9451C6.82814 18.4839 3.51584 15.1716 3.05469 11Z";
+  var MIC_OFF = "M16.4249 17.839L21.1925 22.6066L22.6068 21.1924L2.80777 1.3934L1.39355 2.80761L7.00016 8.41421V10C7.00016 12.7614 9.23873 15 12.0002 15C12.4825 15 12.9489 14.9317 13.3902 14.8042L14.9404 16.3544C14.0464 16.7688 13.0503 17 12.0002 17C8.47368 17 5.55627 14.3923 5.07105 11H3.05509C3.51623 15.1716 6.82854 18.4839 11.0002 18.9451V23H13.0002V18.9451C14.2341 18.8087 15.3929 18.4228 16.4249 17.839ZM11.5528 12.9669C10.2541 12.7727 9.22745 11.7461 9.03328 10.4473L11.5528 12.9669ZM19.3747 15.1604L17.9323 13.7179C18.4407 12.9084 18.788 11.9874 18.9293 11H20.9452C20.7754 12.5366 20.2187 13.9565 19.3747 15.1604ZM16.4658 12.2514L14.9173 10.703C14.9715 10.4775 15.0002 10.2421 15.0002 10V6C15.0002 4.34315 13.657 3 12.0002 3C10.7059 3 9.6031 3.81956 9.18237 4.96802L7.68575 3.47139C8.55427 1.99268 10.1613 1 12.0002 1C14.7616 1 17.0002 3.23858 17.0002 6V10C17.0002 10.8099 16.8076 11.5748 16.4658 12.2514Z";
+  function micMark(on) {
+    return "<svg class='room-mic " + (on ? "is-live" : "is-off") + "' viewBox='0 0 24 24' aria-label='" + (on ? "Microphone on" : "Microphone off") + "'><path d='" + (on ? MIC_ON : MIC_OFF) + "'/></svg>";
+  }
+  var peopleList = document.getElementById("people");
+  function paintPeople() {
+    peopleList.innerHTML = "";
+    online.forEach(function (person) {
+      var item = document.createElement("li");
+      item.className = "room-card" + (person.me ? " is-me" : "");
+      var face = person.img ? "<img src='" + person.img + "' alt=''>" : "<span class='room-av'>" + initial(person.name) + "</span>";
+      item.innerHTML = face + "<span><strong></strong><span></span></span>" + micMark(person.mic);
+      item.querySelector("strong").textContent = person.name;
+      item.querySelector("span span").textContent = person.stage;
+      item.querySelector("span span").className = person.stage === "On stage" ? "is-on" : "is-off";
+      peopleList.appendChild(item);
+    });
+  }
+  function paintMyMic(on) {
+    var me = PEOPLE.filter(function (person) { return person.me; })[0];
+    if (me) me.mic = on;
+    paintPeople();
+  }
+  paintPeople();
+
+  var elapsed = 0;
+  var clock = document.getElementById("clock");
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function paintClock(total) {
+    clock.textContent = pad(Math.floor(total / 3600)) + ":" + pad(Math.floor(total / 60) % 60) + ":" + pad(total % 60);
+  }
+  if (inClass) {
+    setInterval(function () { elapsed += 1; paintClock(elapsed); }, 1000);
+    var signKey = "neoschool-signin:" + course.id + ":" + lecture;
+    var signEndKey = "neoschool-signin-ended:" + course.id + ":" + lecture;
+    var attendance = document.getElementById("attendance");
+    function showSigned(stamp) {
+      document.getElementById("sign-ask").hidden = true;
+      document.getElementById("sign-done").hidden = false;
+      document.getElementById("sign-when").textContent = stamp;
+      attendance.hidden = false;
+    }
+    if (!isTeacher) {
+      document.getElementById("sign-course").textContent = topic;
+      var signed = sessionStorage.getItem(signKey) || localStorage.getItem(signKey);
+      if (signed) showSigned(signed);
+      else openDialog("sign-dialog");
+      var signClock = document.getElementById("sign-clock");
+      var signEnded = false;
+      signClock.dataset.left = "600";
+      function endSign() {
+        signEnded = true;
+        signClock.dataset.left = "0";
+        signClock.textContent = "00:00";
+        var nowBtn = document.getElementById("sign-now");
+        nowBtn.disabled = true;
+        nowBtn.textContent = "Sign-in ended";
+        try { localStorage.setItem(signEndKey, "1"); } catch (error) {}
+        if (!document.getElementById("sign-done").hidden) return;
+        document.getElementById("sign-title").textContent = "Sign-in ended";
+      }
+      var signTimer = setInterval(function () {
+        var left = Number(signClock.dataset.left);
+        if (left <= 0) { clearInterval(signTimer); endSign(); return; }
+        left -= 1;
+        signClock.dataset.left = String(left);
+        signClock.textContent = pad(Math.floor(left / 60)) + ":" + pad(left % 60);
+      }, 1000);
+      document.getElementById("sign-now").addEventListener("click", function () {
+        if (this.disabled || signEnded || Number(signClock.dataset.left) <= 0) { endSign(); return; }
+        var now = new Date();
+        var stamp = pad(now.getHours()) + ":" + pad(now.getMinutes());
+        sessionStorage.setItem(signKey, stamp);
+        try { localStorage.setItem(signKey, stamp); } catch (error) {}
+        addRecord("Signed in");
+        showSigned(stamp);
+      });
+    }
+  }
+
+  function tool(button, on, onLabel, offLabel) {
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+    button.setAttribute("aria-label", on ? onLabel : offLabel);
+    button.title = on ? onLabel : offLabel;
+    button.classList.toggle("is-muted", !on);
+  }
+  document.querySelectorAll(".room-tool").forEach(function (button) {
+    if (!button.title) button.title = button.getAttribute("aria-label") || "";
+  });
+  document.getElementById("mic").addEventListener("click", function () {
+    if (!allowStage && !isTeacher) return;
+    var on = this.getAttribute("aria-pressed") !== "true";
+    tool(this, on, "Microphone on", "Microphone off");
+    paintMyMic(on);
+  });
+  document.getElementById("cam").addEventListener("click", function () {
+    if (!allowStage && !isTeacher) return;
+    var on = this.getAttribute("aria-pressed") !== "true";
+    tool(this, on, "Camera on", "Camera off");
+    var me = PEOPLE.filter(function (person) { return person.me; })[0];
+    if (me) me.cam = on;
+  });
+
+  var LINES = [
+    { en: "Follow the slide, then the example.", zh: "先看这一页，再看例子。" },
+    { en: "Write down the assumption before the formula.", zh: "先写下假设，再写公式。" },
+    { en: "The question at the end is the one to keep.", zh: "最后那个问题值得留下来。" }
+  ];
+  var caption = document.getElementById("caption");
+  var captionText = document.getElementById("caption-text");
+  var cc = document.getElementById("cc");
+  var lang = "both";
+  var lineCount = 1;
+  var lineAt = 0;
+  var captionHistory = [];
+  function lineText(line) {
+    if (lang === "en") return line.en;
+    if (lang === "zh") return line.zh;
+    return line.en + "  " + line.zh;
+  }
+  function paintCaption() {
+    if (captionHistory[captionHistory.length - 1] !== lineAt) captionHistory.push(lineAt);
+    var parts = [];
+    for (var i = 0; i < lineCount; i += 1) parts.push(lineText(LINES[(lineAt + i) % LINES.length]));
+    captionText.textContent = parts.join("\n");
+    var log = document.getElementById("translation-log");
+    if (log) log.textContent = parts.join(" · ");
+    paintHistory();
+  }
+  function paintHistory() {
+    var list = document.getElementById("history-list");
+    if (!list) return;
+    list.innerHTML = "";
+    captionHistory.forEach(function (index) {
+      var li = document.createElement("li");
+      li.className = "room-history-line";
+      li.textContent = lineText(LINES[index % LINES.length]);
+      list.appendChild(li);
+    });
+    document.getElementById("history-empty").hidden = captionHistory.length > 0;
+  }
+  function setCaptions(on) {
+    caption.hidden = !on;
+    cc.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) paintCaption();
+  }
+  cc.addEventListener("click", function () { setCaptions(caption.hidden); });
+  document.getElementById("caption-close").addEventListener("click", function () { setCaptions(false); });
+  if (inClass) {
+    setInterval(function () {
+      lineAt = (lineAt + 1) % LINES.length;
+      if (!caption.hidden) paintCaption();
+    }, 8000);
+  }
+  function pressGroup(group, attr, value) {
+    group.querySelectorAll("button").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute(attr) === value ? "true" : "false");
+    });
+  }
+  var fontMenu = document.getElementById("font-menu");
+  function setSize(size) {
+    caption.className = "room-caption is-" + size + " is-" + color;
+    pressGroup(document.getElementById("size-tabs"), "data-size", size);
+    pressGroup(fontMenu, "data-size", size);
+  }
+  var color = "ink";
+  document.getElementById("font-open").addEventListener("click", function () {
+    fontMenu.hidden = !fontMenu.hidden;
+    this.setAttribute("aria-expanded", fontMenu.hidden ? "false" : "true");
+  });
+  fontMenu.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-size]");
+    if (!button) return;
+    setSize(button.getAttribute("data-size"));
+  });
+  document.getElementById("size-tabs").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-size]");
+    if (!button) return;
+    setSize(button.getAttribute("data-size"));
+  });
+  document.getElementById("lang-tabs").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-lang]");
+    if (!button) return;
+    lang = button.getAttribute("data-lang");
+    pressGroup(this, "data-lang", lang);
+    paintCaption();
+  });
+  document.getElementById("line-tabs").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-lines]");
+    if (!button) return;
+    lineCount = Number(button.getAttribute("data-lines"));
+    pressGroup(this, "data-lines", String(lineCount));
+    paintCaption();
+  });
+  document.getElementById("color-tabs").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-color]");
+    if (!button) return;
+    color = button.getAttribute("data-color");
+    pressGroup(this, "data-color", color);
+    setSize((caption.className.match(/is-h[4-7]/) || ["is-h6"])[0].slice(3));
+  });
+  document.getElementById("sub-open").addEventListener("click", function () { openDialog("sub-dialog"); });
+  document.getElementById("spoken").addEventListener("change", function () {
+    lang = this.value === "中文" ? "zh" : "en";
+    pressGroup(document.getElementById("lang-tabs"), "data-lang", lang);
+    paintCaption();
+  });
+  document.getElementById("cap-history").addEventListener("click", function () {
+    paintHistory();
+    openDialog("history-dialog");
+  });
+  caption.classList.add("is-ink");
+
+  var qKey = "neoschool-room-q:" + course.id + ":" + lecture;
+  var questions = [];
+  try { questions = JSON.parse(localStorage.getItem(qKey)) || []; } catch (error) { questions = []; }
+  var handText = document.getElementById("hand-text");
+  var handSend = document.getElementById("hand-send");
+  function showHand(which) {
+    document.getElementById("hand-form").hidden = which !== "form";
+    document.getElementById("hand-questions").hidden = which !== "list";
+    document.getElementById("hand-ai").hidden = which !== "ai";
+    document.getElementById("hand-title").textContent = isTeacher ? "Student questions" : which === "list" ? "My questions" : which === "ai" ? "AI Tutor" : "Raise hands & ask questions";
+    if (isTeacher) {
+      document.getElementById("hand-form").hidden = true;
+      document.getElementById("hand-questions").hidden = false;
+      document.getElementById("hand-ai").hidden = true;
+      document.getElementById("hand-back").parentNode.hidden = true;
+    }
+  }
+  function paintQuestions() {
+    var list = document.getElementById("question-list");
+    list.innerHTML = "";
+    questions.forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = "room-card";
+      li.innerHTML = "<span class='room-av'>问</span><span><strong></strong><span></span></span>";
+      li.querySelector("strong").textContent = item.text;
+      li.querySelector("span span").textContent = item.when;
+      list.appendChild(li);
+    });
+    document.getElementById("question-empty").hidden = questions.length > 0;
+  }
+  handText.addEventListener("input", function () {
+    document.getElementById("hand-count").textContent = handText.value.length + " / 1000";
+    handSend.disabled = !handText.value.trim();
+  });
+  handSend.addEventListener("click", function () {
+    var text = handText.value.trim();
+    if (!text) return;
+    var now = new Date();
+    questions.unshift({ text: text, when: pad(now.getHours()) + ":" + pad(now.getMinutes()) });
+    localStorage.setItem(qKey, JSON.stringify(questions));
+    addRecord("Question submitted");
+    handText.value = "";
+    handSend.disabled = true;
+    document.getElementById("hand-count").textContent = "0 / 1000";
+    paintQuestions();
+    showHand("list");
+  });
+  document.getElementById("hand-btn").addEventListener("click", function () { showHand("form"); openDialog("hand-dialog"); });
+  document.getElementById("hand-list").addEventListener("click", function () { paintQuestions(); showHand("list"); });
+  document.getElementById("hand-back").addEventListener("click", function () { showHand("form"); });
+  document.getElementById("hand-tutor").addEventListener("click", function () { showHand("ai"); });
+  document.getElementById("tutor-back").addEventListener("click", function () { showHand("form"); });
+  var tutorText = document.getElementById("tutor-text");
+  var tutorSend = document.getElementById("tutor-send");
+  tutorText.addEventListener("input", function () { tutorSend.disabled = !tutorText.value.trim(); });
+  tutorSend.addEventListener("click", function () {
+    var reply = document.getElementById("tutor-reply");
+    reply.hidden = false;
+    reply.textContent = "From this lecture: " + topic + ". " + tutorText.value.trim();
+    tutorText.value = "";
+    tutorSend.disabled = true;
+  });
+
+  var group = "Teaching team";
+  var presence = "online";
+  var groupList = document.getElementById("group-list");
+  ["Teaching team", "Group A", "Ungrouped"].forEach(function (name) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-pressed", name === group ? "true" : "false");
+    button.innerHTML = "<span></span><span></span>";
+    button.querySelector("span").textContent = name;
+    button.querySelectorAll("span")[1].textContent = "0";
+    button.addEventListener("click", function () {
+      group = name;
+      groupList.querySelectorAll("button").forEach(function (item) { item.setAttribute("aria-pressed", "false"); });
+      button.setAttribute("aria-pressed", "true");
+      paintMembers();
+    });
+    groupList.appendChild(button);
+  });
+  function paintMembers() {
+    var query = document.getElementById("member-search").value.trim().toLowerCase();
+    var rows = document.getElementById("member-rows");
+    rows.innerHTML = "";
+    var shown = PEOPLE.filter(function (person) {
+      if (person.group !== group) return false;
+      if (presence === "online" && !person.online) return false;
+      if (presence === "offline" && person.online) return false;
+      if (query && person.name.toLowerCase().indexOf(query) < 0) return false;
+      return true;
+    });
+    var onlineInGroup = PEOPLE.filter(function (person) { return person.group === group && person.online; }).length;
+    var offlineInGroup = PEOPLE.filter(function (person) { return person.group === group && !person.online; }).length;
+    document.querySelector("#presence-tabs [data-presence='online']").textContent = "Online " + onlineInGroup;
+    document.querySelector("#presence-tabs [data-presence='offline']").textContent = "Offline " + offlineInGroup;
+    document.getElementById("members-title").textContent = "Members (" + online.length + "/" + PEOPLE.length + ")";
+    groupList.querySelectorAll("button").forEach(function (button) {
+      var name = button.querySelector("span").textContent;
+      var total = PEOPLE.filter(function (person) { return person.group === name; }).length;
+      var liveCount = PEOPLE.filter(function (person) { return person.group === name && person.online; }).length;
+      button.querySelectorAll("span")[1].textContent = liveCount + "/" + total;
+    });
+    shown.forEach(function (person) {
+      var li = document.createElement("li");
+      li.className = "room-member-row";
+      li.innerHTML = "<span class='room-av'></span><span><strong></strong><span class='meta'></span></span>";
+      li.querySelector(".room-av").textContent = initial(person.name);
+      li.querySelector("strong").textContent = person.name + (person.me ? " (me)" : "");
+      li.querySelector(".meta").textContent = person.role + " · " + (person.online ? "Online" : "Offline");
+      if (isTeacher && !person.host) {
+        var tools = document.createElement("span");
+        tools.className = "room-member-tools";
+        var micOn = !!person.mic && allowStage;
+        var camOn = person.cam === true && allowStage;
+        tools.innerHTML = micMark(micOn) + "<svg class='" + (camOn ? "is-live" : "is-off") + "' viewBox='0 0 24 24' aria-label='" + (camOn ? "Camera on" : "Camera off") + "'><path d='M4 6h10v12H4zM15 10l5-3v10l-5-3z'/></svg><span class='room-net'>Good</span>";
+        var stageBtn = document.createElement("button");
+        stageBtn.type = "button";
+        stageBtn.className = "room-stage-btn";
+        stageBtn.textContent = person.stage === "On stage" ? "Off stage" : "On stage";
+        stageBtn.disabled = !allowStage;
+        stageBtn.addEventListener("click", function () {
+          person.stage = person.stage === "On stage" ? "Off stage" : "On stage";
+          if (person.stage === "Off stage") person.mic = false;
+          paintPeople();
+          paintMembers();
+          addRecord(person.name + (person.stage === "On stage" ? " on stage" : " off stage"));
+        });
+        tools.appendChild(stageBtn);
+        li.appendChild(tools);
+      }
+      rows.appendChild(li);
+    });
+    document.getElementById("member-empty").hidden = shown.length > 0;
+  }
+  document.getElementById("presence-tabs").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-presence]");
+    if (!button) return;
+    presence = button.getAttribute("data-presence");
+    pressGroup(this, "data-presence", presence);
+    paintMembers();
+  });
+  document.getElementById("member-search").addEventListener("input", paintMembers);
+  document.getElementById("members-btn").addEventListener("click", function () { paintMembers(); openDialog("members-dialog"); });
+
+  var chat = document.getElementById("chat");
+  var chatBtn = document.getElementById("chat-btn");
+  var chatTab = "group";
+  var messages = [
+    { who: "Lin Wei", text: "We start with the decision boundary." },
+    { who: "Prof. Roland", text: "Keep the assumption visible while you fit the model." }
+  ];
+  var chatInput = document.getElementById("chat-input");
+  var chatSend = document.getElementById("chat-send");
+  function paintChat() {
+    var log = document.getElementById("chat-log");
+    log.innerHTML = "";
+    document.getElementById("chat-form").hidden = chatTab !== "group";
+    var rows = [];
+    if (chatTab === "group") rows = messages.map(function (item) { return { who: item.who, text: item.text }; });
+    else if (chatTab === "translation") rows = LINES.map(function (item) { return { who: "Caption", text: lineText(item) }; });
+    else rows = records.map(function (item) { return { who: item.when, text: item.text }; });
+    rows.forEach(function (item) {
+      var li = document.createElement("li");
+      var who = document.createElement("span");
+      who.textContent = item.who;
+      li.appendChild(who);
+      li.appendChild(document.createTextNode(item.text));
+      log.appendChild(li);
+    });
+    paintBubbles();
+  }
+  function paintBubbles() {
+    var box = document.getElementById("bubbles");
+    var recent = messages.slice(-2);
+    box.hidden = !inClass || !chat.hidden || !recent.length;
+    box.replaceChildren();
+    recent.forEach(function (item) {
+      var row = document.createElement("p");
+      var who = document.createElement("strong");
+      who.textContent = item.who;
+      row.appendChild(who);
+      row.appendChild(document.createTextNode(item.text));
+      box.appendChild(row);
+    });
+  }
+  document.getElementById("chat-tabs").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-tab]");
+    if (!button) return;
+    chatTab = button.getAttribute("data-tab");
+    pressGroup(this, "data-tab", chatTab);
+    paintChat();
+  });
+  chatBtn.addEventListener("click", function () {
+    chat.hidden = !chat.hidden;
+    document.getElementById("room-body").classList.toggle("has-chat", !chat.hidden);
+    chatBtn.setAttribute("aria-expanded", chat.hidden ? "false" : "true");
+    paintBubbles();
+    if (!chat.hidden) { paintChat(); chatInput.focus(); }
+  });
+  chatInput.addEventListener("input", function () { chatSend.disabled = !chatInput.value.trim(); });
+  document.getElementById("chat-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var text = chatInput.value.trim();
+    if (!text) return;
+    messages.push({ who: meName, text: text });
+    addRecord(meName + " sent a message");
+    chatInput.value = "";
+    chatSend.disabled = true;
+    paintChat();
+  });
+  paintBubbles();
+
+  var feedbackKey = "neoschool-feedback:" + course.id + ":" + lecture;
+  var feedback = [];
+  try { feedback = JSON.parse(localStorage.getItem(feedbackKey)) || []; } catch (error) { feedback = []; }
+  var editor = document.getElementById("feedback-body");
+  var feedbackSend = document.getElementById("feedback-send");
+  function feedbackPlain() { return (editor.textContent || "").trim(); }
+  editor.addEventListener("input", function () { feedbackSend.disabled = !feedbackPlain(); });
+  document.querySelector(".room-format").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-cmd]");
+    if (!button) return;
+    editor.focus();
+    document.execCommand(button.getAttribute("data-cmd"), false, null);
+  });
+  function cleanFeedback(root) {
+    var box = document.createElement("div");
+    function walk(node, parent) {
+      Array.prototype.forEach.call(node.childNodes, function (child) {
+        if (child.nodeType === 3) { parent.appendChild(document.createTextNode(child.textContent)); return; }
+        if (child.nodeType !== 1) return;
+        if (child.tagName === "IMG") {
+          var src = child.getAttribute("src") || "";
+          if (src.indexOf("data:image/") === 0) {
+            var img = document.createElement("img");
+            img.alt = "";
+            img.src = src;
+            parent.appendChild(img);
+          }
+          return;
+        }
+        var tag = child.tagName;
+        if (tag === "UL" || tag === "OL" || tag === "LI" || tag === "B" || tag === "STRONG" || tag === "I" || tag === "EM" || tag === "U" || tag === "BR" || tag === "P") {
+          var el = document.createElement(tag);
+          walk(child, el);
+          parent.appendChild(el);
+        } else walk(child, parent);
+      });
+    }
+    walk(root, box);
+    return box.innerHTML;
+  }
+  function paintFeedback() {
+    var list = document.getElementById("feedback-items");
+    list.innerHTML = "";
+    feedback.forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = "room-card";
+      li.innerHTML = "<span class='room-av'>记</span><span><span class='meta'></span><span class='room-feedback-rich'></span></span>";
+      li.querySelector(".meta").textContent = item.type + " · " + item.when;
+      if (item.html) li.querySelector(".room-feedback-rich").innerHTML = item.html;
+      else li.querySelector(".room-feedback-rich").textContent = item.text;
+      list.appendChild(li);
+    });
+    document.getElementById("feedback-empty").hidden = feedback.length > 0;
+  }
+  function showFeedback(list) {
+    document.getElementById("feedback-form").hidden = list;
+    document.getElementById("feedback-list").hidden = !list;
+    document.getElementById("feedback-title").textContent = list ? "My feedback" : "Classroom feedback";
+  }
+  feedbackSend.addEventListener("click", function () {
+    if (!feedbackPlain()) return;
+    var now = new Date();
+    feedback.unshift({ type: document.getElementById("feedback-type").value, text: feedbackPlain(), html: cleanFeedback(editor), when: pad(now.getHours()) + ":" + pad(now.getMinutes()) });
+    addRecord("Feedback submitted");
+    localStorage.setItem(feedbackKey, JSON.stringify(feedback));
+    editor.innerHTML = "";
+    feedbackSend.disabled = true;
+    paintFeedback();
+    showFeedback(true);
+  });
+  document.getElementById("feedback-btn").addEventListener("click", function () { showFeedback(false); openDialog("feedback-dialog"); });
+  document.getElementById("feedback-records").addEventListener("click", function () { paintFeedback(); showFeedback(true); });
+  document.getElementById("feedback-back").addEventListener("click", function () { showFeedback(false); });
+
+  document.getElementById("full").addEventListener("click", function () {
+    var on = !!document.fullscreenElement;
+    if (on) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(function () {});
+  });
+  document.addEventListener("fullscreenchange", function () {
+    var on = !!document.fullscreenElement;
+    document.getElementById("full").setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  document.getElementById("leave").addEventListener("click", function () { openDialog("leave-dialog"); });
+  document.getElementById("leave-now").addEventListener("click", function () { location.href = back.href; });
+
+  if (!inClass) {
+    var DURATION = 135;
+    var at = 0;
+    var playing = false;
+    var timer = 0;
+    var play = document.getElementById("play");
+    var scrub = document.getElementById("scrub");
+    var playTime = document.getElementById("play-time");
+    function paintPlay() {
+      var shown = Math.min(DURATION, Math.floor(at));
+      playTime.textContent = pad(Math.floor(shown / 60)) + ":" + pad(shown % 60) + " / 02:15";
+      scrub.value = String(shown);
+      paintClock(shown);
+      lineAt = Math.floor(shown / 45) % LINES.length;
+      if (!caption.hidden) paintCaption();
+    }
+    function setPlaying(on) {
+      playing = on && at < DURATION;
+      play.setAttribute("aria-pressed", playing ? "true" : "false");
+      play.setAttribute("aria-label", playing ? "Pause" : "Play");
+      clearInterval(timer);
+      if (!playing) return;
+      timer = setInterval(function () {
+        at = Math.min(DURATION, at + 0.25);
+        if (at >= DURATION) setPlaying(false);
+        paintPlay();
+      }, 250);
+    }
+    play.addEventListener("click", function () {
+      if (at >= DURATION) at = 0;
+      setPlaying(!playing);
+    });
+    scrub.addEventListener("input", function () { at = Number(scrub.value); paintPlay(); });
+    paintPlay();
+  }
+
+  caption.className = "room-caption is-h6 is-ink";
+
+  var roomKey = course.id + ":" + lecture;
+  var pollKey = "neoschool-room-poll:" + roomKey;
+  var breakKey = "neoschool-room-break:" + roomKey;
+  var allowKey = "neoschool-allow-stage:" + roomKey;
+  var signStore = "neoschool-signin:" + roomKey;
+  var signEndStore = "neoschool-signin-ended:" + roomKey;
+  var dismissedPoll = "";
+  var pageAt = 0;
+  var wareTimer = 0;
+  var wareLeft = 300;
+  var autoTimer = 0;
+  var PAGES = [
+    { title: topic, points: ["The question this session answers", "The assumption behind the formula", "The check against the data"], note: "Open with the question. Leave the formula until the assumption is on the board." },
+    { title: "The split", points: ["One feature at a time", "The gain has to beat the parent node", "Stop when the leaf is pure enough"], note: "Ask which split comes first, then wait." },
+    { title: "The check", points: ["Hold out a set the tree has not seen", "Compare each leaf with that set", "Write down where the tree fails"], note: "Keep the last question on the slide." }
+  ];
+
+  function readJSON(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (error) { return null; }
+  }
+  function toast(text) {
+    var node = document.getElementById("room-toast");
+    node.textContent = text;
+    node.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { node.hidden = true; }, 1600);
+  }
+  function reloadQuestions() {
+    try { questions = JSON.parse(localStorage.getItem(qKey)) || []; } catch (error) { questions = []; }
+    paintQuestions();
+  }
+
+  document.getElementById("share-btn").addEventListener("click", function () {
+    var on = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+    this.setAttribute("aria-label", on ? "Stop sharing" : "Share screen");
+    this.title = this.getAttribute("aria-label");
+    document.getElementById("share-view").hidden = !on;
+    document.getElementById("slide").hidden = on;
+    if (on) closeWare();
+    addRecord(on ? "Screen share started" : "Screen share stopped");
+  });
+
+  function showPage(index) {
+    pageAt = (index + PAGES.length) % PAGES.length;
+    var page = PAGES[pageAt];
+    document.getElementById("slide-title").textContent = page.title;
+    var list = document.getElementById("slide-points");
+    list.innerHTML = "";
+    page.points.forEach(function (point) {
+      var li = document.createElement("li");
+      li.textContent = point;
+      list.appendChild(li);
+    });
+    document.getElementById("ware-note").textContent = page.note;
+    document.getElementById("ware-no").textContent = (pageAt + 1) + " / " + PAGES.length;
+  }
+  function closeWare() {
+    document.getElementById("ware").hidden = true;
+    document.getElementById("ware-btn").setAttribute("aria-pressed", "false");
+    document.getElementById("ware-btn").setAttribute("aria-label", "Courseware");
+    document.getElementById("ware-btn").title = "Courseware";
+    clearInterval(wareTimer);
+    clearInterval(autoTimer);
+    wareTimer = 0;
+    autoTimer = 0;
+  }
+  function openWare() {
+    if (document.getElementById("share-btn").getAttribute("aria-pressed") === "true") document.getElementById("share-btn").click();
+    showPage(pageAt);
+    var ink = document.getElementById("ware-ink");
+    var rect = document.querySelector(".room-canvas").getBoundingClientRect();
+    ink.width = Math.max(1, Math.round(rect.width));
+    ink.height = Math.max(1, Math.round(rect.height));
+    document.getElementById("ware").hidden = false;
+    document.getElementById("ware-btn").setAttribute("aria-pressed", "true");
+    document.getElementById("ware-btn").setAttribute("aria-label", "Close courseware");
+    document.getElementById("ware-btn").title = "Close courseware";
+  }
+  document.getElementById("ware-btn").addEventListener("click", function () {
+    if (document.getElementById("ware").hidden) openWare();
+    else closeWare();
+  });
+  document.getElementById("ware-exit").addEventListener("click", closeWare);
+  document.getElementById("ware-prev").addEventListener("click", function () { showPage(pageAt - 1); });
+  document.getElementById("ware-next").addEventListener("click", function () { showPage(pageAt + 1); });
+  document.getElementById("ware-laser").addEventListener("click", function () {
+    var on = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+    document.getElementById("laser").hidden = !on;
+    if (on) {
+      document.getElementById("ware-pen").setAttribute("aria-pressed", "false");
+      document.getElementById("ware-ink").classList.remove("is-on");
+    }
+  });
+  document.getElementById("ware-pen").addEventListener("click", function () {
+    var on = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+    document.getElementById("ware-ink").classList.toggle("is-on", on);
+    if (on) {
+      document.getElementById("ware-laser").setAttribute("aria-pressed", "false");
+      document.getElementById("laser").hidden = true;
+    }
+  });
+  document.getElementById("ware-present").addEventListener("click", function () {
+    var on = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+    document.getElementById("ware-note").hidden = !on;
+  });
+  document.querySelector(".room-canvas").addEventListener("pointermove", function (event) {
+    var laser = document.getElementById("laser");
+    if (laser.hidden) return;
+    var rect = this.getBoundingClientRect();
+    laser.style.left = (event.clientX - rect.left) + "px";
+    laser.style.top = (event.clientY - rect.top) + "px";
+  });
+  (function () {
+    var ink = document.getElementById("ware-ink");
+    var ctx = ink.getContext("2d");
+    var drawing = false;
+    function point(event) {
+      var rect = ink.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    }
+    ink.addEventListener("pointerdown", function (event) {
+      if (!ink.classList.contains("is-on")) return;
+      drawing = true;
+      ink.setPointerCapture(event.pointerId);
+      var at = point(event);
+      ctx.strokeStyle = "#09090b";
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(at.x, at.y);
+    });
+    ink.addEventListener("pointermove", function (event) {
+      if (!drawing) return;
+      var at = point(event);
+      ctx.lineTo(at.x, at.y);
+      ctx.stroke();
+    });
+    ink.addEventListener("pointerup", function () { drawing = false; });
+  })();
+  document.getElementById("ware-more").addEventListener("click", function () {
+    var menu = document.getElementById("ware-menu");
+    menu.hidden = !menu.hidden;
+    this.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+  });
+  document.getElementById("ware-menu").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-ware]");
+    if (!button) return;
+    var on = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+    var kind = button.getAttribute("data-ware");
+    if (kind === "timer") {
+      clearInterval(wareTimer);
+      wareTimer = 0;
+      document.getElementById("ware-count").hidden = !on;
+      if (on) {
+        wareLeft = 300;
+        wareTimer = setInterval(function () {
+          wareLeft = Math.max(0, wareLeft - 1);
+          document.getElementById("ware-count").textContent = pad(Math.floor(wareLeft / 60)) + ":" + pad(wareLeft % 60);
+          if (wareLeft <= 0) clearInterval(wareTimer);
+        }, 1000);
+      }
+    }
+    if (kind === "auto") {
+      clearInterval(autoTimer);
+      autoTimer = 0;
+      if (on) autoTimer = setInterval(function () { showPage(pageAt + 1); }, 5000);
+    }
+    if (kind === "ink") document.getElementById("ware-ink").hidden = !on;
+    if (kind === "pages") document.getElementById("ware-no").hidden = !on;
+  });
+  document.getElementById("ware-full").addEventListener("click", function () {
+    var stage = document.getElementById("stage");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else stage.requestFullscreen().catch(function () {});
+  });
+
+  function renderBreak() {
+    var data = readJSON(breakKey) || { started: false, here: "", broadcast: "" };
+    var state = document.getElementById("break-state");
+    var list = document.getElementById("break-list");
+    var actions = document.getElementById("break-actions");
+    list.innerHTML = "";
+    actions.innerHTML = "";
+    var names = ["Group A", "Ungrouped"];
+    function act(label, primary, run) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = primary ? "open" : "ghost";
+      button.textContent = label;
+      button.addEventListener("click", run);
+      actions.appendChild(button);
+    }
+    function membersOf(name) {
+      return PEOPLE.filter(function (person) { return person.group === name; });
+    }
+    if (!isTeacher) {
+      state.textContent = data.started ? "In progress · Group A" : "Not started";
+      membersOf("Group A").forEach(function (person) {
+        var li = document.createElement("li");
+        li.textContent = person.name;
+        list.appendChild(li);
+      });
+      if (data.broadcast) {
+        var note = document.createElement("li");
+        note.textContent = "Broadcast: " + data.broadcast;
+        list.appendChild(note);
+      }
+      return;
+    }
+    if (data.here) {
+      state.textContent = data.here;
+      membersOf(data.here).forEach(function (person) {
+        var li = document.createElement("li");
+        li.textContent = person.name;
+        list.appendChild(li);
+      });
+      names.forEach(function (name) {
+        if (name === data.here) return;
+        act("Switch to " + name, false, function () {
+          data.here = name;
+          localStorage.setItem(breakKey, JSON.stringify(data));
+          renderBreak();
+        });
+      });
+      act("Return to main hall", true, function () {
+        data.here = "";
+        localStorage.setItem(breakKey, JSON.stringify(data));
+        addRecord("Returned to the main hall");
+        renderBreak();
+      });
+      return;
+    }
+    state.textContent = data.started ? "In progress" : "Not started";
+    names.forEach(function (name) {
+      var members = membersOf(name);
+      var li = document.createElement("li");
+      var title = document.createElement("strong");
+      title.textContent = name + " · " + members.length;
+      var who = document.createElement("span");
+      who.textContent = members.map(function (person) { return person.name; }).join(", ");
+      li.appendChild(title);
+      li.appendChild(who);
+      if (data.started) {
+        var join = document.createElement("button");
+        join.type = "button";
+        join.className = "ghost";
+        join.textContent = "Join";
+        join.addEventListener("click", function () {
+          data.here = name;
+          localStorage.setItem(breakKey, JSON.stringify(data));
+          addRecord("Joined " + name);
+          renderBreak();
+        });
+        li.appendChild(join);
+      }
+      list.appendChild(li);
+    });
+    if (!data.started) {
+      act("Start", true, function () {
+        data.started = true;
+        localStorage.setItem(breakKey, JSON.stringify(data));
+        addRecord("Breakout started");
+        toast("Done");
+        renderBreak();
+      });
+    } else {
+      act("Broadcast", false, function () {
+        data.broadcast = "Come back to the question on the slide.";
+        localStorage.setItem(breakKey, JSON.stringify(data));
+        addRecord("Broadcast sent");
+        toast("Done");
+        renderBreak();
+      });
+      act("End", true, function () {
+        data = { started: false, here: "", broadcast: "" };
+        localStorage.setItem(breakKey, JSON.stringify(data));
+        addRecord("Breakout ended");
+        renderBreak();
+      });
+    }
+  }
+  document.getElementById("break-btn").addEventListener("click", function () {
+    renderBreak();
+    openDialog("breakout-dialog");
+  });
+
+  var pollType = "single";
+  function addPollField() {
+    if (document.querySelectorAll("#poll-fields input").length >= 6) return;
+    var input = document.createElement("input");
+    input.type = "text";
+    input.maxLength = 80;
+    input.placeholder = "Option";
+    input.setAttribute("aria-label", "Option");
+    input.addEventListener("input", paintLaunchState);
+    document.getElementById("poll-fields").appendChild(input);
+  }
+  function paintLaunchState() {
+    var question = document.getElementById("poll-q").value.trim();
+    var filled = Array.prototype.filter.call(document.querySelectorAll("#poll-fields input"), function (input) { return input.value.trim(); });
+    document.getElementById("poll-launch").disabled = !question || filled.length < 2;
+  }
+  function paintPollStats(target) {
+    var poll = readJSON(pollKey);
+    target.innerHTML = "";
+    if (!poll) {
+      var empty = document.createElement("p");
+      empty.className = "room-note";
+      empty.textContent = "No poll yet.";
+      target.appendChild(empty);
+      return;
+    }
+    var total = Object.keys(poll.answers || {}).length;
+    var head = document.createElement("p");
+    head.className = "room-note";
+    head.textContent = poll.question + " · " + total + " answered";
+    target.appendChild(head);
+    poll.options.forEach(function (option, index) {
+      var letter = String.fromCharCode(65 + index);
+      var count = (poll.votes && poll.votes[letter]) || 0;
+      var row = document.createElement("p");
+      row.className = "room-bar-stat";
+      var pct = total ? Math.round(count / total * 100) : 0;
+      row.innerHTML = "<span></span><span class='room-bar-track'><span></span></span><b></b>";
+      row.querySelector("span").textContent = letter + "  " + option;
+      row.querySelector(".room-bar-track span").style.width = pct + "%";
+      row.querySelector("b").textContent = String(count);
+      target.appendChild(row);
+    });
+  }
+  addPollField();
+  addPollField();
+  document.getElementById("poll-q").addEventListener("input", paintLaunchState);
+  document.getElementById("poll-add").addEventListener("click", addPollField);
+  document.getElementById("poll-type").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-type]");
+    if (!button) return;
+    pollType = button.getAttribute("data-type");
+    pressGroup(this, "data-type", pollType);
+  });
+  document.getElementById("poll-tabs").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-pane]");
+    if (!button) return;
+    var pane = button.getAttribute("data-pane");
+    pressGroup(this, "data-pane", pane);
+    document.getElementById("poll-make").hidden = pane !== "make";
+    document.getElementById("poll-stats").hidden = pane !== "stats";
+    if (pane === "stats") paintPollStats(document.getElementById("poll-stats"));
+  });
+  document.getElementById("poll-launch").addEventListener("click", function () {
+    var options = Array.prototype.map.call(document.querySelectorAll("#poll-fields input"), function (input) { return input.value.trim(); }).filter(Boolean);
+    var question = document.getElementById("poll-q").value.trim();
+    if (!question || options.length < 2) return;
+    var poll = { id: String(Date.now()), question: question, type: pollType, options: options, votes: {}, answers: {}, open: true };
+    localStorage.setItem(pollKey, JSON.stringify(poll));
+    addRecord("Poll launched");
+    toast("Done");
+    document.getElementById("poll-stats").hidden = false;
+    document.getElementById("poll-make").hidden = true;
+    pressGroup(document.getElementById("poll-tabs"), "data-pane", "stats");
+    paintPollStats(document.getElementById("poll-stats"));
+    paintPollStats(document.getElementById("poll-live"));
+    document.getElementById("poll-live").hidden = true;
+  });
+  document.getElementById("poll-btn").addEventListener("click", function () {
+    paintLaunchState();
+    openDialog("poll-manage");
+  });
+  function fillStudentPoll(poll) {
+    document.querySelector("#poll-dialog .room-note").textContent = poll.type === "multi" ? "Multiple choice" : "Single choice";
+    document.querySelector("#poll-dialog p strong").textContent = poll.question;
+    var box = document.getElementById("poll-options");
+    box.innerHTML = "";
+    poll.options.forEach(function (option, index) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-pressed", "false");
+      button.innerHTML = "<b></b><span></span>";
+      button.querySelector("b").textContent = String.fromCharCode(65 + index);
+      button.querySelector("span").textContent = option;
+      button.addEventListener("click", function () {
+        if (poll.type !== "multi") box.querySelectorAll("button").forEach(function (item) { item.setAttribute("aria-pressed", "false"); });
+        var on = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", on ? "true" : "false");
+        document.getElementById("poll-send").disabled = !box.querySelector("[aria-pressed='true']");
+      });
+      box.appendChild(button);
+    });
+    var send = document.getElementById("poll-send");
+    send.disabled = true;
+    send.onclick = function () {
+      var choice = [];
+      box.querySelectorAll("[aria-pressed='true']").forEach(function (button) { choice.push(button.querySelector("b").textContent); });
+      if (!choice.length) return;
+      var live = readJSON(pollKey) || poll;
+      live.answers = live.answers || {};
+      live.votes = live.votes || {};
+      if (live.answers[meName]) { closeDialog(document.getElementById("poll-dialog")); return; }
+      live.answers[meName] = choice;
+      choice.forEach(function (letter) { live.votes[letter] = (live.votes[letter] || 0) + 1; });
+      localStorage.setItem(pollKey, JSON.stringify(live));
+      addRecord("Poll answered");
+      closeDialog(document.getElementById("poll-dialog"));
+    };
+    openDialog("poll-dialog");
+  }
+  document.getElementById("poll-dialog").addEventListener("close", function () {
+    var poll = readJSON(pollKey);
+    if (poll) dismissedPoll = poll.id;
+  });
+
+  function paintAttend() {
+    var stamp = "";
+    var ended = false;
+    try {
+      stamp = localStorage.getItem(signStore) || "";
+      ended = localStorage.getItem(signEndStore) === "1";
+    } catch (error) {}
+    var rows = [
+      { name: "张3", group: "Group A", status: stamp ? "Normal" : ended ? "Absence" : "Pending" },
+      { name: "Chen Yu", group: "Group A", status: "Normal" },
+      { name: "Hao Ming", group: "Group A", status: "Late" },
+      { name: "Aisha Khan", group: "Ungrouped", status: "Absence" }
+    ];
+    var name = document.getElementById("attend-name").value.trim().toLowerCase();
+    var groupName = document.getElementById("attend-group").value;
+    var status = document.getElementById("attend-status").value;
+    var body = document.getElementById("attend-rows");
+    body.innerHTML = "";
+    rows.filter(function (row) {
+      if (name && row.name.toLowerCase().indexOf(name) < 0) return false;
+      if (groupName && row.group !== groupName) return false;
+      if (status && row.status !== status) return false;
+      return true;
+    }).forEach(function (row) {
+      var tr = document.createElement("tr");
+      [row.name, row.group, row.status].forEach(function (value) {
+        var td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+  }
+  document.getElementById("attend-open").addEventListener("click", function () {
+    document.getElementById("more-menu").hidden = true;
+    document.getElementById("room").classList.remove("is-menu");
+    paintAttend();
+    openDialog("attend-dialog");
+  });
+  ["attend-name", "attend-group", "attend-status"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", paintAttend);
+    document.getElementById(id).addEventListener("change", paintAttend);
+  });
+
+  function applyAllow() {
+    var allowed = true;
+    try { allowed = localStorage.getItem(allowKey) !== "0"; } catch (error) {}
+    allowStage = allowed;
+    document.getElementById("permit-note").hidden = allowed || !isTeacher;
+    var allowBtn = document.getElementById("allow-stage");
+    allowBtn.setAttribute("aria-pressed", allowed ? "true" : "false");
+    if (isTeacher) return;
+    var mic = document.getElementById("mic");
+    var cam = document.getElementById("cam");
+    mic.disabled = !allowed;
+    cam.disabled = !allowed;
+    if (!allowed && (mic.getAttribute("aria-pressed") === "true" || cam.getAttribute("aria-pressed") === "true")) {
+      tool(mic, false, "Microphone on", "Microphone off");
+      tool(cam, false, "Camera on", "Camera off");
+      paintMyMic(false);
+    }
+  }
+  document.getElementById("allow-stage").addEventListener("click", function () {
+    var allowed = this.getAttribute("aria-pressed") !== "true";
+    try { localStorage.setItem(allowKey, allowed ? "1" : "0"); } catch (error) {}
+    if (!allowed) {
+      PEOPLE.forEach(function (person) {
+        if (person.host || person.group === "Teaching team") return;
+        person.stage = "Off stage";
+        person.mic = false;
+        person.cam = false;
+      });
+      paintPeople();
+      addRecord("Student audio and video closed");
+    } else addRecord("Students can go on stage");
+    if (document.getElementById("members-dialog").open) paintMembers();
+    applyAllow();
+    this.setAttribute("aria-pressed", allowed ? "true" : "false");
+  });
+  document.getElementById("more-btn").addEventListener("click", function () {
+    var menu = document.getElementById("more-menu");
+    menu.hidden = !menu.hidden;
+    this.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+    document.getElementById("room").classList.toggle("is-menu", !menu.hidden);
+    if (!menu.hidden) menu.style.left = this.offsetLeft + "px";
+  });
+  document.getElementById("questions-btn").addEventListener("click", function () {
+    reloadQuestions();
+    showHand("list");
+    openDialog("hand-dialog");
+  });
+
+  var emojiPop = document.getElementById("emoji-pop");
+  var emojiBtn = document.getElementById("feedback-emoji");
+  emojiBtn.addEventListener("click", function (event) {
+    event.stopPropagation();
+    emojiPop.hidden = !emojiPop.hidden;
+    emojiBtn.setAttribute("aria-expanded", emojiPop.hidden ? "false" : "true");
+  });
+  emojiPop.addEventListener("click", function (event) {
+    var button = event.target.closest("button");
+    if (!button) return;
+    editor.focus();
+    document.execCommand("insertText", false, button.textContent);
+    emojiPop.hidden = true;
+    emojiBtn.setAttribute("aria-expanded", "false");
+    feedbackSend.disabled = !feedbackPlain();
+  });
+  document.getElementById("feedback-image").addEventListener("click", function () {
+    document.getElementById("feedback-file").click();
+  });
+  document.getElementById("feedback-file").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var image = new Image();
+      image.onload = function () {
+        var scale = Math.min(1, 480 / Math.max(image.width, image.height));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(image.width * scale));
+        canvas.height = Math.max(1, Math.round(image.height * scale));
+        canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+        editor.focus();
+        document.execCommand("insertHTML", false, "<img src='" + canvas.toDataURL("image/jpeg", 0.72) + "' alt=''>");
+        feedbackSend.disabled = !feedbackPlain();
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  document.addEventListener("click", function (event) {
+    var more = document.getElementById("more-menu");
+    var moreBtn = document.getElementById("more-btn");
+    if (more && !more.hidden && !more.contains(event.target) && !moreBtn.contains(event.target)) {
+      more.hidden = true;
+      moreBtn.setAttribute("aria-expanded", "false");
+      document.getElementById("room").classList.remove("is-menu");
+    }
+    var wareMenu = document.getElementById("ware-menu");
+    if (wareMenu && !wareMenu.hidden && !wareMenu.contains(event.target) && !document.getElementById("ware-more").contains(event.target)) {
+      wareMenu.hidden = true;
+    }
+    if (emojiPop && !emojiPop.hidden && !emojiPop.contains(event.target) && !emojiBtn.contains(event.target)) {
+      emojiPop.hidden = true;
+      emojiBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  function syncRoom() {
+    applyAllow();
+    var deviceKey = "neoschool-device:" + roomKey;
+    if (!isTeacher) {
+      try {
+        localStorage.setItem(deviceKey, JSON.stringify({
+          mic: document.getElementById("mic").getAttribute("aria-pressed") === "true",
+          cam: document.getElementById("cam").getAttribute("aria-pressed") === "true"
+        }));
+      } catch (error) {}
+    } else {
+      var device = readJSON(deviceKey);
+      var student = PEOPLE.filter(function (person) { return person.name === "张3"; })[0];
+      if (device && student && (student.mic !== !!device.mic || student.cam !== !!device.cam)) {
+        student.mic = !!device.mic;
+        student.cam = !!device.cam;
+        paintPeople();
+        if (document.getElementById("members-dialog").open) paintMembers();
+      }
+    }
+    if (isTeacher) {
+      var poll = readJSON(pollKey);
+      document.getElementById("poll-live").hidden = !poll || document.getElementById("poll-manage").open;
+      if (poll) paintPollStats(document.getElementById("poll-live"));
+      if (document.getElementById("hand-dialog").open) reloadQuestions();
+      if (document.getElementById("poll-manage").open && !document.getElementById("poll-stats").hidden) paintPollStats(document.getElementById("poll-stats"));
+      if (document.getElementById("attend-dialog").open) paintAttend();
+    } else {
+      var livePoll = readJSON(pollKey);
+      var signOpen = document.getElementById("sign-dialog").open;
+      if (livePoll && livePoll.open && !(livePoll.answers || {})[meName] && livePoll.id !== dismissedPoll && !signOpen && !document.getElementById("poll-dialog").open) fillStudentPoll(livePoll);
+    }
+    if (document.getElementById("breakout-dialog").open) renderBreak();
+  }
+  applyAllow();
+  if (inClass) setInterval(syncRoom, 1500);
+  window.addEventListener("storage", syncRoom);
 })();
 </script>
 </body>

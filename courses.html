@@ -73,7 +73,9 @@
     var item = document.createElement("li");
     var link = document.createElement("a");
     link.className = "course-row";
-    link.href = "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
+    link.href = course.id === "symbion_7df8110335d8eaca7bb27886"
+      ? "course-pods.html"
+      : "course.html?course=" + encodeURIComponent(course.id) + "&tab=content";
     link.setAttribute("aria-label", "Open course: " + course.heading);
     link.innerHTML =
       '<div class="course-row-main">' +
