@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=261">
+<link rel="stylesheet" href="app.css?v=262">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -582,6 +582,25 @@
     <button class="room-leave" type="button" id="leave-now">Leave</button>
   </div>
 </dialog>
+
+<aside class="ask-dock" id="ask-dock" hidden>
+  <header>
+    <img src="roland.png?v=2" alt="">
+    <strong>Ask</strong>
+    <button type="button" id="ask-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>
+    </button>
+  </header>
+  <p class="ask-empty" id="ask-empty">Ask about this lecture.</p>
+  <ul class="ask-log" id="ask-log"></ul>
+  <form class="ask-form" id="ask-form">
+    <input id="ask-input" type="text" maxlength="1000" placeholder="Ask about this lecture" autocomplete="off" aria-label="Question">
+    <button class="open" type="submit" id="ask-send" disabled>Send</button>
+  </form>
+</aside>
+<button class="ask-float" id="ask-float" type="button" aria-expanded="false" aria-controls="ask-dock" aria-label="Ask">
+  <img src="roland.png?v=2" alt="">
+</button>
 
 </div>
 <script src="courses-data.js"></script>
@@ -2306,6 +2325,40 @@
   applyAllow();
   if (inClass) setInterval(syncRoom, 1500);
   window.addEventListener("storage", syncRoom);
+
+  var askDock = document.getElementById("ask-dock");
+  var askFloat = document.getElementById("ask-float");
+  var askLog = document.getElementById("ask-log");
+  var askEmpty = document.getElementById("ask-empty");
+  var askInput = document.getElementById("ask-input");
+  var askSend = document.getElementById("ask-send");
+  function setAsk(open) {
+    askDock.hidden = !open;
+    askFloat.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) askInput.focus();
+  }
+  function paintAskLine(who, text) {
+    askEmpty.hidden = true;
+    var li = document.createElement("li");
+    var name = document.createElement("span");
+    name.textContent = who;
+    li.appendChild(name);
+    li.appendChild(document.createTextNode(text));
+    askLog.appendChild(li);
+    askLog.scrollTop = askLog.scrollHeight;
+  }
+  askFloat.addEventListener("click", function () { setAsk(askDock.hidden); });
+  document.getElementById("ask-close").addEventListener("click", function () { setAsk(false); });
+  askInput.addEventListener("input", function () { askSend.disabled = !askInput.value.trim(); });
+  document.getElementById("ask-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var text = askInput.value.trim();
+    if (!text) return;
+    paintAskLine(meName, text);
+    paintAskLine("Roland", "Keep the assumption visible. The formula only holds while that assumption is still true.");
+    askInput.value = "";
+    askSend.disabled = true;
+  });
 })();
 </script>
 </body>
