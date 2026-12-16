@@ -4521,8 +4521,8 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
   overflow: hidden;
   border-radius: 14px;
 }
-.room-side .room-tabs { gap: 4px; padding: 3px; }
-.room-side .room-tabs button { height: 28px; padding: 0 6px; font-size: 12px; white-space: nowrap; }
+.room-side .room-tabs { gap: 4px; padding: 2px; border-radius: 8px; }
+.room-side .room-tabs button { height: 22px; padding: 0 4px; border-radius: 6px; font-size: 11px; white-space: nowrap; }
 .room-side .room-chat-form input { min-width: 0; padding: 0 8px; font-size: 12px; }
 .room-side .room-chat-form .open { flex: none; padding: 0 10px; }
 .room-tabs { display: flex; gap: 8px; padding: 4px; border-radius: 10px; background: #f4f5f6; }
