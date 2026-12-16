@@ -4897,9 +4897,13 @@ body.room.is-teacher .is-student-only { display: none !important; }
 .room-tabs button:focus-visible,
 .room-groups button:focus-visible,
 .room-choice button:focus-visible,
+.room-x:focus,
 .room-x:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: none;
+}
+.room-x:focus-visible {
+  background: #f4f5f6;
+  color: var(--ink);
 }
 @media (max-width: 860px) {
   body.room .course-shell { width: min(1180px, calc(100% - 32px)); }
