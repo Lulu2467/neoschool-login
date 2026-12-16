@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=265">
+<link rel="stylesheet" href="app.css?v=266">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -92,7 +92,6 @@
     </div>
     <div class="room-facts">
       <div class="room-meta">
-        <p class="room-fact" id="attendance" hidden>Attendance <b>Normal</b></p>
         <p class="room-fact">Online users <b id="online-count">5</b></p>
         <p class="room-fact" id="clock">00:00:00</p>
       </div>
@@ -100,7 +99,7 @@
   </div>
   <div class="room-body" id="room-body">
     <aside class="room-people" aria-label="People">
-      <p class="room-people-label">People in list <span id="people-count">5</span></p>
+      <p class="room-fact room-people-attendance" id="attendance">Attendance <b>Normal</b></p>
       <ul id="people"></ul>
     </aside>
     <section class="room-stage" id="stage" aria-label="Lecture">
@@ -830,7 +829,6 @@
   }
   var online = PEOPLE.filter(function (person) { return person.online; });
   document.getElementById("online-count").textContent = String(online.length);
-  document.getElementById("people-count").textContent = String(online.length);
 
   function initial(name) { return name.slice(0, 1); }
   var MIC_ON = "M11.9998 3C10.3429 3 8.99976 4.34315 8.99976 6V10C8.99976 11.6569 10.3429 13 11.9998 13C13.6566 13 14.9998 11.6569 14.9998 10V6C14.9998 4.34315 13.6566 3 11.9998 3ZM11.9998 1C14.7612 1 16.9998 3.23858 16.9998 6V10C16.9998 12.7614 14.7612 15 11.9998 15C9.23833 15 6.99976 12.7614 6.99976 10V6C6.99976 3.23858 9.23833 1 11.9998 1ZM3.05469 11H5.07065C5.55588 14.3923 8.47329 17 11.9998 17C15.5262 17 18.4436 14.3923 18.9289 11H20.9448C20.4837 15.1716 17.1714 18.4839 12.9998 18.9451V23H10.9998V18.9451C6.82814 18.4839 3.51584 15.1716 3.05469 11Z";
@@ -842,7 +840,6 @@
   function paintPeople() {
     peopleList.innerHTML = "";
     var shown = online.slice();
-    document.getElementById("people-count").textContent = String(shown.length);
     shown.forEach(function (person) {
       var item = document.createElement("li");
       item.className = "room-card" + (person.me ? " is-me" : "");
