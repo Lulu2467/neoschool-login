@@ -4221,6 +4221,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   text-align: center;
 }
 .room-lecturer-card {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
@@ -4229,6 +4230,21 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   border: 1px solid #e6ecf1;
   border-radius: 14px;
   background: #f3f5f7;
+}
+.room-lecturer-label {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: calc(100% - 16px);
+  padding: 4px 8px 5px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 .room-lecturer-card img {
   width: 100%;
@@ -4253,7 +4269,7 @@ dialog .room-member-row .meta { display: block; margin: 2px 0 0; color: var(--se
   background: #0f6b4c;
 }
 .room-lecturer strong {
-  margin: 1px 0 8px;
+  margin: 1px 0 0;
   font-size: 12px;
   font-weight: 650;
   line-height: 1.2;

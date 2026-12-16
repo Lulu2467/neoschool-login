@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=255">
+<link rel="stylesheet" href="app.css?v=256">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -192,10 +192,12 @@
     </section>
     <aside class="room-side" id="room-side">
       <div class="room-lecturer" id="lecturer">
-        <p class="room-lecturer-status"><span class="room-dot" aria-hidden="true"></span><span id="lecturer-status">Speaking</span></p>
-        <strong id="lecturer-name">Prof. Roland</strong>
         <div class="room-lecturer-card">
           <img id="lecturer-photo" alt="" src="roland.png?v=2">
+          <div class="room-lecturer-label">
+            <p class="room-lecturer-status"><span class="room-dot" aria-hidden="true"></span><span id="lecturer-status">Speaking</span></p>
+            <strong id="lecturer-name">Prof. Roland</strong>
+          </div>
         </div>
       </div>
       <aside class="room-chat" id="chat">
