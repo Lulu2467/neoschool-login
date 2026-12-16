@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=246">
+<link rel="stylesheet" href="app.css?v=247">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -160,6 +160,13 @@
         </div>
       </div>
       </div>
+      <aside class="room-lecturer" id="lecturer">
+        <div class="room-lecturer-card">
+          <img id="lecturer-photo" alt="" src="roland.png?v=2">
+        </div>
+        <p class="room-lecturer-status"><span class="room-dot" aria-hidden="true"></span><span id="lecturer-status">Speaking</span></p>
+        <strong id="lecturer-name">Prof. Roland</strong>
+      </aside>
       <div class="room-caption is-h6" id="caption" hidden>
         <p id="caption-text"></p>
         <div class="room-caption-tools">
@@ -761,6 +768,9 @@
   var isTeacher = params.get("role") === "teacher" && inClass;
   var isAvatar = mode === "avatar";
   var lecturerName = isAvatar ? "Avatar" : "Prof. Roland";
+  document.getElementById("lecturer-name").textContent = lecturerName;
+  var lecturerPhoto = document.getElementById("lecturer-photo");
+  lecturerPhoto.alt = lecturerName;
   var meName = isTeacher ? lecturerName : "张3";
   var records = [];
   var allowStage = true;
@@ -825,7 +835,7 @@
   });
 
   var PEOPLE = [
-    { name: lecturerName, role: "Lecturer", group: "Teaching team", stage: "On stage", mic: true, online: true, img: isAvatar ? "" : "roland.png?v=2" },
+    { name: lecturerName, role: "Lecturer", group: "Teaching team", stage: "On stage", mic: true, online: true, img: "roland.png?v=2" },
     { name: "Lin Wei", role: "Teaching assistant", group: "Teaching team", stage: "On stage", mic: true, online: true },
     { name: "张3", role: "You", group: "Group A", stage: "Off stage", mic: false, online: true, me: true },
     { name: "Chen Yu", role: "Student", group: "Group A", stage: "Off stage", mic: false, online: true },
