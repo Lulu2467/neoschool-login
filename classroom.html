@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=277">
+<link rel="stylesheet" href="app.css?v=285">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -200,6 +200,13 @@
     </aside>
   </div>
   <div class="room-bar">
+    <div class="hand-capsule" id="hand-capsule" hidden role="status">
+      <span class="hand-capsule-copy">
+        <span id="hand-capsule-text">你可以先开麦克风，然后就可以说出问题。<br>说完后关闭麦克风，avatar 就会回答你的问题。</span>
+        <span id="hand-heard" hidden></span>
+      </span>
+      <button type="button" id="hand-capsule-close" aria-label="关闭提示">×</button>
+    </div>
     <div class="room-bar-main">
       <button class="room-tool is-muted" id="mic" type="button" aria-pressed="false" aria-label="Microphone off">
         <svg class="icon-on" viewBox="0.12 0.12 23.76 23.76" aria-hidden="true"><path d="M11.9998 3C10.3429 3 8.99976 4.34315 8.99976 6V10C8.99976 11.6569 10.3429 13 11.9998 13C13.6566 13 14.9998 11.6569 14.9998 10V6C14.9998 4.34315 13.6566 3 11.9998 3ZM11.9998 1C14.7612 1 16.9998 3.23858 16.9998 6V10C16.9998 12.7614 14.7612 15 11.9998 15C9.23833 15 6.99976 12.7614 6.99976 10V6C6.99976 3.23858 9.23833 1 11.9998 1ZM3.05469 11H5.07065C5.55588 14.3923 8.47329 17 11.9998 17C15.5262 17 18.4436 14.3923 18.9289 11H20.9448C20.4837 15.1716 17.1714 18.4839 12.9998 18.9451V23H10.9998V18.9451C6.82814 18.4839 3.51584 15.1716 3.05469 11Z"/></svg>
@@ -277,7 +284,7 @@
     <button type="button" class="hand-mic" id="hand-mic" aria-pressed="false" aria-label="打开麦克风">
       <svg viewBox="0.12 0.12 23.76 23.76" aria-hidden="true"><path d="M11.9998 3C10.3429 3 8.99976 4.34315 8.99976 6V10C8.99976 11.6569 10.3429 13 11.9998 13C13.6566 13 14.9998 11.6569 14.9998 10V6C14.9998 4.34315 13.6566 3 11.9998 3ZM11.9998 1C14.7612 1 16.9998 3.23858 16.9998 6V10C16.9998 12.7614 14.7612 15 11.9998 15C9.23833 15 6.99976 12.7614 6.99976 10V6C6.99976 3.23858 9.23833 1 11.9998 1ZM3.05469 11H5.07065C5.55588 14.3923 8.47329 17 11.9998 17C15.5262 17 18.4436 14.3923 18.9289 11H20.9448C20.4837 15.1716 17.1714 18.4839 12.9998 18.9451V23H10.9998V18.9451C6.82814 18.4839 3.51584 15.1716 3.05469 11Z"/></svg>
     </button>
-    <p class="hand-heard" id="hand-heard"></p>
+    <p class="hand-heard"></p>
     <div class="room-actions">
       <button class="ghost" type="button" id="hand-list">My questions</button>
       <button class="ghost" type="button" data-close>Cancel</button>
@@ -839,8 +846,12 @@
         }
         var name = document.createElement("strong");
         name.textContent = person.name;
+        var mic = document.createElement("span");
+        mic.className = "people-mic";
+        mic.innerHTML = micMark(!!person.mic);
         item.appendChild(frame);
         item.appendChild(name);
+        item.appendChild(mic);
       }
       peopleList.appendChild(item);
     });
@@ -1167,6 +1178,19 @@
     rec.onerror = null;
     try { rec.stop(); } catch (error) {}
   }
+  function setHeard(text) {
+    handHeard.textContent = text || "";
+    handHeard.hidden = !text;
+  }
+  function showHandCapsule() {
+    setHeard("");
+    document.getElementById("hand-capsule").hidden = false;
+    document.getElementById("hand-btn").setAttribute("aria-expanded", "true");
+  }
+  function hideHandCapsule() {
+    document.getElementById("hand-capsule").hidden = true;
+    document.getElementById("hand-btn").setAttribute("aria-expanded", "false");
+  }
   function askFromVoice(text) {
     text = (text || "").trim();
     if (!text || handAsked) return;
@@ -1178,12 +1202,14 @@
     addRecord("Question submitted");
     answerQuestion(text);
     paintQuestions();
-    closeDialog(document.getElementById("hand-dialog"));
+    var dialog = document.getElementById("hand-dialog");
+    if (dialog.open) closeDialog(dialog);
+    else endAskMic();
   }
   function listenOnce() {
     var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Rec) {
-      handHeard.textContent = "This browser can't hear the microphone.";
+      setHeard("This browser can't hear the microphone.");
       return;
     }
     var rec = new Rec();
@@ -1196,13 +1222,13 @@
       var text = "";
       for (var i = 0; i < event.results.length; i += 1) text += event.results[i][0].transcript;
       handDraft = (base + " " + text).trim();
-      if (handDraft) handHeard.textContent = handDraft;
+      if (handDraft) setHeard(handDraft);
     };
     rec.onerror = function (event) {
       if (!handListen || handRec !== rec) return;
       if (event.error === "not-allowed" || event.error === "service-not-allowed") {
         handListen = false;
-        handHeard.textContent = "请允许使用麦克风，然后再举手。";
+        setHeard("请允许使用麦克风，然后再举手。");
       }
     };
     rec.onend = function () {
@@ -1210,7 +1236,7 @@
       listenOnce();
     };
     try { rec.start(); } catch (error) {
-      handHeard.textContent = "Couldn't start the microphone.";
+      setHeard("Couldn't start the microphone.");
     }
   }
   function startHearing() {
@@ -1218,7 +1244,7 @@
     handAsked = false;
     handListen = true;
     handDraft = "";
-    handHeard.textContent = "";
+    setHeard("");
     paintHandMic(true);
     listenOnce();
   }
@@ -1232,7 +1258,7 @@
     handAsked = false;
     handListen = false;
     handDraft = "";
-    handHeard.textContent = "";
+    setHeard("");
     paintHandMic(false);
     var micBtn = document.getElementById("mic");
     if (!micBtn) return;
@@ -1242,6 +1268,7 @@
   function endAskMic() {
     handAsking = false;
     stopHearing();
+    hideHandCapsule();
     paintHandMic(false);
     if (allowStage || isTeacher) return;
     var micBtn = document.getElementById("mic");
@@ -1276,12 +1303,17 @@
   handMicMark.addEventListener("click", function () {
     document.getElementById("mic").click();
   });
+  function cancelAsk() {
+    endAskMic();
+    if (!scriptPlaying) resumeLecture();
+  }
   document.getElementById("hand-btn").addEventListener("click", function () {
+    if (handAsking) { cancelAsk(); return; }
     holdLecture();
-    showHand("form");
-    openDialog("hand-dialog");
     beginAsk();
+    showHandCapsule();
   });
+  document.getElementById("hand-capsule-close").addEventListener("click", cancelAsk);
   document.getElementById("hand-dialog").addEventListener("close", function () {
     endAskMic();
     if (!scriptPlaying) resumeLecture();
