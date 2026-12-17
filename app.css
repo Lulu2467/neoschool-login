@@ -4646,7 +4646,7 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 .room-side .room-tabs { gap: 4px; padding: 2px; border-radius: 8px; }
 .room-side .room-tabs button { height: 22px; padding: 0 4px; border-radius: 6px; font-size: 11px; white-space: nowrap; }
 .room-side .room-chat-log { margin-top: 0; }
-.room-side .room-chat-form { align-items: center; gap: 6px; }
+.room-side .room-chat-form { align-items: flex-end; gap: 6px; }
 .room-side .room-chat-form .chat-plus {
   display: grid;
   place-items: center;
@@ -4664,13 +4664,59 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 .room-side .room-chat-form .chat-plus:hover { background: #f4f5f6; }
 .room-side .room-chat-form .chat-plus:active { transform: none; }
 .room-side .room-chat-form input[type="file"] { display: none; }
-.room-side .room-chat-form input {
-  height: 32px;
+.room-side .room-chat-form .chat-field {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #e6ecf1;
+  border-radius: 10px;
+  background: #fff;
+}
+.room-side .room-chat-form .chat-pending {
+  min-width: 0;
+  padding: 4px 4px 0;
+}
+.room-side .room-chat-form .chat-pending .file-chip {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+}
+.room-side .room-chat-form .chat-file-name {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.room-side .room-chat-form .chat-file-base {
+  min-width: 0;
+}
+.room-side .room-chat-form .chat-file-ext {
+  flex: none;
+  overflow: visible;
+  text-overflow: clip;
+}
+.room-side .room-chat-form .chat-field input {
+  height: 30px;
   min-width: 0;
   padding: 0 10px;
-  border-radius: 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   font-size: 12px;
-  line-height: 32px;
+  line-height: 30px;
+  box-shadow: none;
+}
+.room-side .room-chat-form .chat-field input:focus,
+.room-side .room-chat-form .chat-field input:focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+.room-chat-log .chat-sent-file {
+  display: block;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 400;
 }
 .room-side .room-chat-form .open {
   height: 32px;
@@ -5472,9 +5518,9 @@ body.room.is-teacher .is-student-only { display: none !important; }
 #hand-form .room-note {
   margin: 2px 0 0;
   color: #09090b;
-  font-size: 16px;
-  font-weight: 650;
-  line-height: 1.4;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
   text-align: center;
 }
 .hand-mic {
@@ -5483,12 +5529,21 @@ body.room.is-teacher .is-student-only { display: none !important; }
   width: 72px;
   height: 72px;
   margin: 18px auto 0;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: #f4f5f6;
+  color: #09090b;
+}
+.hand-mic:hover { background: #e7e8ea; }
+.hand-mic:active { transform: none; }
+.hand-mic svg { width: 28px; height: 28px; fill: currentColor; }
+#hand-form:not([hidden]) .hand-mic.is-live {
   background: #09090b;
   color: #fff;
+  animation: hand-listen 1.4s ease-in-out infinite;
 }
-.hand-mic svg { width: 28px; height: 28px; fill: currentColor; }
-#hand-form:not([hidden]) .hand-mic { animation: hand-listen 1.4s ease-in-out infinite; }
+#hand-form:not([hidden]) .hand-mic.is-live:hover { background: #27272a; }
 .hand-heard {
   min-height: 44px;
   margin: 14px 0 0;

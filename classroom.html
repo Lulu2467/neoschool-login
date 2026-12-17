@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=275">
+<link rel="stylesheet" href="app.css?v=277">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -190,7 +190,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
           </button>
           <input id="chat-file" type="file" hidden>
-          <input id="chat-input" type="text" maxlength="2500" placeholder="Say something" autocomplete="off" aria-label="Message">
+          <div class="chat-field">
+            <div class="attachments" id="chat-pending" hidden></div>
+            <input id="chat-input" type="text" maxlength="2500" placeholder="Say something" autocomplete="off" aria-label="Message">
+          </div>
           <button class="open" type="submit" id="chat-send" disabled>Send</button>
         </form>
       </aside>
@@ -270,10 +273,10 @@
     </button>
   </header>
   <div id="hand-form">
-    <p class="room-note">你可以说话提问</p>
-    <div class="hand-mic" id="hand-mic" aria-hidden="true">
-      <svg viewBox="0.12 0.12 23.76 23.76"><path d="M11.9998 3C10.3429 3 8.99976 4.34315 8.99976 6V10C8.99976 11.6569 10.3429 13 11.9998 13C13.6566 13 14.9998 11.6569 14.9998 10V6C14.9998 4.34315 13.6566 3 11.9998 3ZM11.9998 1C14.7612 1 16.9998 3.23858 16.9998 6V10C16.9998 12.7614 14.7612 15 11.9998 15C9.23833 15 6.99976 12.7614 6.99976 10V6C6.99976 3.23858 9.23833 1 11.9998 1ZM3.05469 11H5.07065C5.55588 14.3923 8.47329 17 11.9998 17C15.5262 17 18.4436 14.3923 18.9289 11H20.9448C20.4837 15.1716 17.1714 18.4839 12.9998 18.9451V23H10.9998V18.9451C6.82814 18.4839 3.51584 15.1716 3.05469 11Z"/></svg>
-    </div>
+    <p class="room-note" id="hand-hint">你可以先开麦克风，然后就可以说出问题。说完后关闭麦克风，avatar 就会回答你的问题。</p>
+    <button type="button" class="hand-mic" id="hand-mic" aria-pressed="false" aria-label="打开麦克风">
+      <svg viewBox="0.12 0.12 23.76 23.76" aria-hidden="true"><path d="M11.9998 3C10.3429 3 8.99976 4.34315 8.99976 6V10C8.99976 11.6569 10.3429 13 11.9998 13C13.6566 13 14.9998 11.6569 14.9998 10V6C14.9998 4.34315 13.6566 3 11.9998 3ZM11.9998 1C14.7612 1 16.9998 3.23858 16.9998 6V10C16.9998 12.7614 14.7612 15 11.9998 15C9.23833 15 6.99976 12.7614 6.99976 10V6C6.99976 3.23858 9.23833 1 11.9998 1ZM3.05469 11H5.07065C5.55588 14.3923 8.47329 17 11.9998 17C15.5262 17 18.4436 14.3923 18.9289 11H20.9448C20.4837 15.1716 17.1714 18.4839 12.9998 18.9451V23H10.9998V18.9451C6.82814 18.4839 3.51584 15.1716 3.05469 11Z"/></svg>
+    </button>
     <p class="hand-heard" id="hand-heard"></p>
     <div class="room-actions">
       <button class="ghost" type="button" id="hand-list">My questions</button>
@@ -920,10 +923,13 @@
     if (!button.title) button.title = button.getAttribute("aria-label") || "";
   });
   document.getElementById("mic").addEventListener("click", function () {
-    if (!allowStage && !isTeacher) return;
+    if (!allowStage && !isTeacher && !handAsking) return;
     var on = this.getAttribute("aria-pressed") !== "true";
     tool(this, on, "Microphone on", "Microphone off");
     paintMyMic(on);
+    if (!handAsking) return;
+    if (on) startHearing();
+    else finishQuestion();
   });
   document.getElementById("cam").addEventListener("click", function () {
     if (!allowStage && !isTeacher) return;
@@ -1010,7 +1016,6 @@
     setSpeaking(false);
     var statusNode = document.getElementById("lecturer-status");
     if (statusNode) statusNode.textContent = "Listening";
-    sayLine({ en: "You can speak your question.", zh: "你可以说话提问。" });
   }
   function resumeLecture() {
     if (scriptPlaying) return;
@@ -1121,8 +1126,10 @@
   var questions = [];
   try { questions = JSON.parse(localStorage.getItem(qKey)) || []; } catch (error) { questions = []; }
   var handHeard = document.getElementById("hand-heard");
+  var handMicMark = document.getElementById("hand-mic");
   var handRec = null;
   var handAsked = false;
+  var handAsking = false;
   var handListen = false;
   var handDraft = "";
   var handMicHeld = false;
@@ -1143,8 +1150,14 @@
     tool(micBtn, true, "Microphone on", "Microphone off");
     paintMyMic(true);
   }
+  function paintHandMic(on) {
+    handMicMark.classList.toggle("is-live", !!on);
+    handMicMark.setAttribute("aria-pressed", on ? "true" : "false");
+    handMicMark.setAttribute("aria-label", on ? "关闭麦克风" : "打开麦克风");
+  }
   function stopHearing() {
     handListen = false;
+    paintHandMic(false);
     var rec = handRec;
     handRec = null;
     releaseQuestionMic();
@@ -1206,8 +1219,36 @@
     handListen = true;
     handDraft = "";
     handHeard.textContent = "";
-    holdQuestionMic();
+    paintHandMic(true);
     listenOnce();
+  }
+  function finishQuestion() {
+    var text = handDraft.trim();
+    stopHearing();
+    if (text) askFromVoice(text);
+  }
+  function beginAsk() {
+    handAsking = true;
+    handAsked = false;
+    handListen = false;
+    handDraft = "";
+    handHeard.textContent = "";
+    paintHandMic(false);
+    var micBtn = document.getElementById("mic");
+    if (!micBtn) return;
+    micBtn.disabled = false;
+    if (micBtn.getAttribute("aria-pressed") === "true") startHearing();
+  }
+  function endAskMic() {
+    handAsking = false;
+    stopHearing();
+    paintHandMic(false);
+    if (allowStage || isTeacher) return;
+    var micBtn = document.getElementById("mic");
+    if (!micBtn) return;
+    tool(micBtn, false, "Microphone on", "Microphone off");
+    micBtn.disabled = true;
+    paintMyMic(false);
   }
   function showHand(which) {
     document.getElementById("hand-form").hidden = which !== "form";
@@ -1232,14 +1273,17 @@
     });
     document.getElementById("question-empty").hidden = questions.length > 0;
   }
+  handMicMark.addEventListener("click", function () {
+    document.getElementById("mic").click();
+  });
   document.getElementById("hand-btn").addEventListener("click", function () {
     holdLecture();
     showHand("form");
     openDialog("hand-dialog");
-    startHearing();
+    beginAsk();
   });
   document.getElementById("hand-dialog").addEventListener("close", function () {
-    stopHearing();
+    endAskMic();
     if (!scriptPlaying) resumeLecture();
   });
   document.getElementById("hand-list").addEventListener("click", function () {
@@ -1249,7 +1293,8 @@
   });
   document.getElementById("hand-back").addEventListener("click", function () {
     showHand("form");
-    startHearing();
+    var micBtn = document.getElementById("mic");
+    if (micBtn && micBtn.getAttribute("aria-pressed") === "true") startHearing();
   });
   document.getElementById("hand-end").addEventListener("click", function () {
     var text = handDraft.trim();
@@ -1349,6 +1394,8 @@
   ];
   var chatInput = document.getElementById("chat-input");
   var chatSend = document.getElementById("chat-send");
+  var chatPending = document.getElementById("chat-pending");
+  var pendingFile = null;
   function paintChat() {
     var log = document.getElementById("chat-log");
     log.innerHTML = "";
@@ -1357,9 +1404,54 @@
       var who = document.createElement("span");
       who.textContent = item.who;
       li.appendChild(who);
-      li.appendChild(document.createTextNode(item.text));
+      if (item.text) li.appendChild(document.createTextNode(item.text));
+      if (item.file) {
+        var sent = document.createElement("span");
+        sent.className = "chat-sent-file";
+        sent.textContent = item.file;
+        li.appendChild(sent);
+      }
       log.appendChild(li);
     });
+  }
+  function syncSend() {
+    chatSend.disabled = !chatInput.value.trim() && !pendingFile;
+  }
+  function paintPending() {
+    chatPending.replaceChildren();
+    chatPending.hidden = !pendingFile;
+    if (!pendingFile) return;
+    var chip = document.createElement("span");
+    chip.className = "file-chip";
+    var name = document.createElement("span");
+    name.className = "chat-file-name";
+    name.title = pendingFile.name;
+    var dot = pendingFile.name.lastIndexOf(".");
+    var base = document.createElement("span");
+    base.className = "chat-file-base";
+    var ext = document.createElement("span");
+    ext.className = "chat-file-ext";
+    if (dot > 0) {
+      base.textContent = pendingFile.name.slice(0, dot);
+      ext.textContent = pendingFile.name.slice(dot);
+    } else {
+      base.textContent = pendingFile.name;
+    }
+    name.appendChild(base);
+    name.appendChild(ext);
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.setAttribute("aria-label", "Remove " + pendingFile.name);
+    remove.textContent = "×";
+    remove.addEventListener("click", function () {
+      pendingFile = null;
+      paintPending();
+      syncSend();
+      chatInput.focus({ preventScroll: true });
+    });
+    chip.appendChild(name);
+    chip.appendChild(remove);
+    chatPending.appendChild(chip);
   }
   paintChat();
   document.getElementById("chat-plus").addEventListener("click", function () {
@@ -1369,20 +1461,24 @@
     var file = this.files && this.files[0];
     this.value = "";
     if (!file) return;
-    messages.push({ who: meName, text: file.name });
-    addRecord(meName + " sent a file");
-    paintChat();
+    pendingFile = file;
+    paintPending();
+    syncSend();
+    chatInput.focus({ preventScroll: true });
   });
-  chatInput.addEventListener("input", function () { chatSend.disabled = !chatInput.value.trim(); });
+  chatInput.addEventListener("input", syncSend);
   document.getElementById("chat-form").addEventListener("submit", function (event) {
     event.preventDefault();
     var text = chatInput.value.trim();
-    if (!text) return;
-    messages.push({ who: meName, text: text });
-    addRecord(meName + " sent a message");
+    if (!text && !pendingFile) return;
+    messages.push({ who: meName, text: text, file: pendingFile ? pendingFile.name : "" });
+    addRecord(pendingFile && !text ? meName + " sent a file" : meName + " sent a message");
     chatInput.value = "";
-    chatSend.disabled = true;
+    pendingFile = null;
+    paintPending();
+    syncSend();
     paintChat();
+    document.getElementById("chat-log").scrollTop = document.getElementById("chat-log").scrollHeight;
   });
 
   var feedbackKey = "neoschool-feedback:" + course.id + ":" + lecture;
@@ -2032,12 +2128,17 @@
       return;
     }
     share.disabled = true;
-    mic.disabled = true;
     cam.disabled = true;
-    if (mic.getAttribute("aria-pressed") === "true" || cam.getAttribute("aria-pressed") === "true") {
-      tool(mic, false, "Microphone on", "Microphone off");
+    if (handAsking) mic.disabled = false;
+    else {
+      mic.disabled = true;
+      if (mic.getAttribute("aria-pressed") === "true") {
+        tool(mic, false, "Microphone on", "Microphone off");
+        paintMyMic(false);
+      }
+    }
+    if (cam.getAttribute("aria-pressed") === "true") {
       tool(cam, false, "Camera on", "Camera off");
-      paintMyMic(false);
     }
   }
   document.getElementById("allow-stage").addEventListener("click", function () {
