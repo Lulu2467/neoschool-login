@@ -4697,7 +4697,26 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 .room-side .room-tabs { gap: 4px; padding: 2px; border-radius: 8px; }
 .room-side .room-tabs button { height: 22px; padding: 0 4px; border-radius: 6px; font-size: 11px; white-space: nowrap; }
 .room-side .room-chat-log { margin-top: 0; }
-.room-side .room-chat-form { align-items: flex-end; gap: 6px; }
+.room-side .room-chat-form {
+  flex: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #e6ecf1;
+  border-radius: 18px;
+  background: #fff;
+}
+.room-side .room-chat-form:focus-within {
+  border-color: #e6ecf1;
+  box-shadow: none;
+}
+.room-side .room-chat-form .chat-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 .room-side .room-chat-form .chat-plus {
   display: grid;
   place-items: center;
@@ -4715,16 +4734,46 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 .room-side .room-chat-form .chat-plus:hover { background: #f4f5f6; }
 .room-side .room-chat-form .chat-plus:active { transform: none; }
 .room-side .room-chat-form input[type="file"] { display: none; }
-.room-side .room-chat-form .chat-field {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: stretch;
+.room-side .room-chat-form textarea {
+  display: block;
+  width: 100%;
   min-width: 0;
-  min-height: 32px;
-  border: 1px solid #e6ecf1;
-  border-radius: 10px;
-  background: #fff;
+  height: calc(1.45em);
+  min-height: calc(1.45em);
+  max-height: 120px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  resize: none;
+  overflow: hidden;
+  box-shadow: none;
+  scrollbar-width: none;
+}
+.room-side .room-chat-form textarea::-webkit-scrollbar { display: none; }
+.room-side .room-chat-form textarea::placeholder { color: var(--secondary); }
+.room-side .room-chat-form textarea:focus,
+.room-side .room-chat-form textarea:focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+.room-side .room-chat-form textarea.is-fade-top {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12px);
+  mask-image: linear-gradient(to bottom, transparent, #000 12px);
+}
+.room-side .room-chat-form textarea.is-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 12px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 12px), transparent);
+}
+.room-side .room-chat-form textarea.is-fade-top.is-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
 }
 .room-side .room-chat-form #chat-pending {
   display: flex;
@@ -4733,7 +4782,7 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
   min-width: 0;
   width: 100%;
   max-width: 100%;
-  padding: 4px 4px 0;
+  padding: 0;
 }
 .room-side .room-chat-form #chat-pending[hidden] { display: none; }
 .room-side .room-chat-form #chat-pending .file-chip {
@@ -4762,25 +4811,7 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
   overflow: visible;
   text-overflow: clip;
 }
-.room-side .room-chat-form .chat-field input {
-  width: 100%;
-  flex: none;
-  height: 30px;
-  min-width: 0;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  font-size: 12px;
-  line-height: 30px;
-  box-shadow: none;
-}
-.room-side .room-chat-form .chat-field input:focus,
-.room-side .room-chat-form .chat-field input:focus-visible {
-  border: 0;
-  outline: none;
-  box-shadow: none;
-}
+.room-chat-log li { white-space: pre-wrap; overflow-wrap: anywhere; }
 .room-chat-log .chat-sent-file {
   display: block;
   color: var(--ink);
