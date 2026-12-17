@@ -4751,11 +4751,17 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
   font-size: 13px;
   line-height: 1.45;
   resize: none;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   box-shadow: none;
   scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-.room-side .room-chat-form textarea::-webkit-scrollbar { display: none; }
+.room-side .room-chat-form textarea::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
 .room-side .room-chat-form textarea::placeholder { color: var(--secondary); }
 .room-side .room-chat-form textarea:focus,
 .room-side .room-chat-form textarea:focus-visible {
@@ -4777,7 +4783,10 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
 }
 .room-side .room-chat-form #chat-pending {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  align-content: flex-start;
+  gap: 6px;
   flex: none;
   min-width: 0;
   width: 100%;

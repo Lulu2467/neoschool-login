@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=286">
+<link rel="stylesheet" href="app.css?v=288">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -186,7 +186,7 @@
       <aside class="room-chat" id="chat">
         <ul class="room-chat-log" id="chat-log"></ul>
         <form class="room-chat-form" id="chat-form">
-          <input id="chat-file" type="file" hidden>
+          <input id="chat-file" type="file" multiple hidden>
           <div class="attachments" id="chat-pending" hidden></div>
           <textarea id="chat-input" rows="1" maxlength="2500" placeholder="Say something" autocomplete="off" aria-label="Message"></textarea>
           <div class="chat-actions">
@@ -1437,7 +1437,7 @@
   var chatInput = document.getElementById("chat-input");
   var chatSend = document.getElementById("chat-send");
   var chatPending = document.getElementById("chat-pending");
-  var pendingFile = null;
+  var pendingFiles = [];
   function paintChat() {
     var log = document.getElementById("chat-log");
     log.innerHTML = "";
@@ -1447,17 +1447,18 @@
       who.textContent = item.who;
       li.appendChild(who);
       if (item.text) li.appendChild(document.createTextNode(item.text));
-      if (item.file) {
+      var names = item.files || (item.file ? [item.file] : []);
+      names.forEach(function (name) {
         var sent = document.createElement("span");
         sent.className = "chat-sent-file";
-        sent.textContent = item.file;
+        sent.textContent = name;
         li.appendChild(sent);
-      }
+      });
       log.appendChild(li);
     });
   }
   function syncSend() {
-    chatSend.disabled = !chatInput.value.trim() && !pendingFile;
+    chatSend.disabled = !chatInput.value.trim() && !pendingFiles.length;
   }
   function resizeChat() {
     var style = window.getComputedStyle(chatInput);
@@ -1467,55 +1468,62 @@
     var full = chatInput.scrollHeight;
     chatInput.style.height = (cap && full > cap ? cap : full) + "px";
     if (stick) chatInput.scrollTop = chatInput.scrollHeight;
-    var overflow = cap && full - chatInput.clientHeight > 2;
+    paintChatFade();
+  }
+  function paintChatFade() {
+    var style = window.getComputedStyle(chatInput);
+    var cap = style.maxHeight.indexOf("px") === style.maxHeight.length - 2 ? parseFloat(style.maxHeight) : 0;
+    var overflow = cap && chatInput.scrollHeight - chatInput.clientHeight > 2;
     chatInput.classList.toggle("is-fade-top", overflow && chatInput.scrollTop > 2);
-    chatInput.classList.toggle("is-fade-bottom", overflow && full - chatInput.scrollTop - chatInput.clientHeight > 2);
+    chatInput.classList.toggle("is-fade-bottom", overflow && chatInput.scrollHeight - chatInput.scrollTop - chatInput.clientHeight > 2);
   }
   function paintPending() {
     chatPending.replaceChildren();
-    chatPending.hidden = !pendingFile;
-    if (!pendingFile) return;
-    var chip = document.createElement("span");
-    chip.className = "file-chip";
-    var name = document.createElement("span");
-    name.className = "chat-file-name";
-    name.title = pendingFile.name;
-    var dot = pendingFile.name.lastIndexOf(".");
-    var base = document.createElement("span");
-    base.className = "chat-file-base";
-    var ext = document.createElement("span");
-    ext.className = "chat-file-ext";
-    if (dot > 0) {
-      base.textContent = pendingFile.name.slice(0, dot);
-      ext.textContent = pendingFile.name.slice(dot);
-    } else {
-      base.textContent = pendingFile.name;
-    }
-    name.appendChild(base);
-    name.appendChild(ext);
-    var remove = document.createElement("button");
-    remove.type = "button";
-    remove.setAttribute("aria-label", "Remove " + pendingFile.name);
-    remove.textContent = "×";
-    remove.addEventListener("click", function () {
-      pendingFile = null;
-      paintPending();
-      syncSend();
-      chatInput.focus({ preventScroll: true });
+    chatPending.hidden = !pendingFiles.length;
+    pendingFiles.forEach(function (file, index) {
+      var chip = document.createElement("span");
+      chip.className = "file-chip";
+      var name = document.createElement("span");
+      name.className = "chat-file-name";
+      name.title = file.name;
+      var dot = file.name.lastIndexOf(".");
+      var base = document.createElement("span");
+      base.className = "chat-file-base";
+      var ext = document.createElement("span");
+      ext.className = "chat-file-ext";
+      if (dot > 0) {
+        base.textContent = file.name.slice(0, dot);
+        ext.textContent = file.name.slice(dot);
+      } else {
+        base.textContent = file.name;
+      }
+      name.appendChild(base);
+      name.appendChild(ext);
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Remove " + file.name);
+      remove.textContent = "×";
+      remove.addEventListener("click", function () {
+        pendingFiles.splice(index, 1);
+        paintPending();
+        syncSend();
+        chatInput.focus({ preventScroll: true });
+      });
+      chip.appendChild(name);
+      chip.appendChild(remove);
+      chatPending.appendChild(chip);
     });
-    chip.appendChild(name);
-    chip.appendChild(remove);
-    chatPending.appendChild(chip);
   }
   paintChat();
   document.getElementById("chat-plus").addEventListener("click", function () {
     document.getElementById("chat-file").click();
   });
   document.getElementById("chat-file").addEventListener("change", function () {
-    var file = this.files && this.files[0];
+    Array.prototype.forEach.call(this.files, function (file) {
+      pendingFiles.push(file);
+    });
     this.value = "";
-    if (!file) return;
-    pendingFile = file;
+    if (!pendingFiles.length) return;
     paintPending();
     syncSend();
     chatInput.focus({ preventScroll: true });
@@ -1524,7 +1532,7 @@
     resizeChat();
     syncSend();
   });
-  chatInput.addEventListener("scroll", resizeChat);
+  chatInput.addEventListener("scroll", paintChatFade);
   chatInput.addEventListener("keydown", function (event) {
     if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
     event.preventDefault();
@@ -1533,11 +1541,15 @@
   document.getElementById("chat-form").addEventListener("submit", function (event) {
     event.preventDefault();
     var text = chatInput.value.trim();
-    if (!text && !pendingFile) return;
-    messages.push({ who: meName, text: text, file: pendingFile ? pendingFile.name : "" });
-    addRecord(pendingFile && !text ? meName + " sent a file" : meName + " sent a message");
+    if (!text && !pendingFiles.length) return;
+    messages.push({
+      who: meName,
+      text: text,
+      files: pendingFiles.map(function (file) { return file.name; })
+    });
+    addRecord(!text ? meName + (pendingFiles.length > 1 ? " sent files" : " sent a file") : meName + " sent a message");
     chatInput.value = "";
-    pendingFile = null;
+    pendingFiles = [];
     paintPending();
     resizeChat();
     syncSend();
