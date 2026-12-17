@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=288">
+<link rel="stylesheet" href="app.css?v=289">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -1438,6 +1438,44 @@
   var chatSend = document.getElementById("chat-send");
   var chatPending = document.getElementById("chat-pending");
   var pendingFiles = [];
+  function appendFileName(parent, filename) {
+    var name = document.createElement("span");
+    name.className = "chat-file-name";
+    var dot = filename.lastIndexOf(".");
+    var base = document.createElement("span");
+    base.className = "chat-file-base";
+    var ext = document.createElement("span");
+    ext.className = "chat-file-ext";
+    if (dot > 0) {
+      base.textContent = filename.slice(0, dot);
+      ext.textContent = filename.slice(dot);
+    } else {
+      base.textContent = filename;
+    }
+    name.appendChild(base);
+    name.appendChild(ext);
+    name.title = filename;
+    parent.appendChild(name);
+    return name;
+  }
+  function showSentFile(button, file) {
+    var image = /^image\//.test(file.type || "") || /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(file.name);
+    var next = button.nextElementSibling;
+    var open = next && (next.classList.contains("chat-sent-preview") || next.classList.contains("chat-sent-frame"));
+    if (open && next.getAttribute("src") === file.url) {
+      next.hidden = !next.hidden;
+      button.setAttribute("aria-expanded", next.hidden ? "false" : "true");
+      return;
+    }
+    if (open) next.remove();
+    var view = image ? document.createElement("img") : document.createElement("iframe");
+    view.className = image ? "chat-sent-preview" : "chat-sent-frame";
+    view.alt = file.name;
+    view.title = file.name;
+    view.src = file.url;
+    button.after(view);
+    button.setAttribute("aria-expanded", "true");
+  }
   function paintChat() {
     var log = document.getElementById("chat-log");
     log.innerHTML = "";
@@ -1447,11 +1485,17 @@
       who.textContent = item.who;
       li.appendChild(who);
       if (item.text) li.appendChild(document.createTextNode(item.text));
-      var names = item.files || (item.file ? [item.file] : []);
-      names.forEach(function (name) {
-        var sent = document.createElement("span");
+      var files = item.files || (item.file ? [item.file] : []);
+      files.forEach(function (file) {
+        var meta = typeof file === "string" ? { name: file } : file;
+        var sent = document.createElement("button");
+        sent.type = "button";
         sent.className = "chat-sent-file";
-        sent.textContent = name;
+        sent.setAttribute("aria-expanded", "false");
+        appendFileName(sent, meta.name);
+        if (meta.url) {
+          sent.addEventListener("click", function () { showSentFile(sent, meta); });
+        }
         li.appendChild(sent);
       });
       log.appendChild(li);
@@ -1483,22 +1527,7 @@
     pendingFiles.forEach(function (file, index) {
       var chip = document.createElement("span");
       chip.className = "file-chip";
-      var name = document.createElement("span");
-      name.className = "chat-file-name";
-      name.title = file.name;
-      var dot = file.name.lastIndexOf(".");
-      var base = document.createElement("span");
-      base.className = "chat-file-base";
-      var ext = document.createElement("span");
-      ext.className = "chat-file-ext";
-      if (dot > 0) {
-        base.textContent = file.name.slice(0, dot);
-        ext.textContent = file.name.slice(dot);
-      } else {
-        base.textContent = file.name;
-      }
-      name.appendChild(base);
-      name.appendChild(ext);
+      appendFileName(chip, file.name);
       var remove = document.createElement("button");
       remove.type = "button";
       remove.setAttribute("aria-label", "Remove " + file.name);
@@ -1509,7 +1538,6 @@
         syncSend();
         chatInput.focus({ preventScroll: true });
       });
-      chip.appendChild(name);
       chip.appendChild(remove);
       chatPending.appendChild(chip);
     });
@@ -1545,7 +1573,9 @@
     messages.push({
       who: meName,
       text: text,
-      files: pendingFiles.map(function (file) { return file.name; })
+      files: pendingFiles.map(function (file) {
+        return { name: file.name, type: file.type || "", url: URL.createObjectURL(file) };
+      })
     });
     addRecord(!text ? meName + (pendingFiles.length > 1 ? " sent files" : " sent a file") : meName + " sent a message");
     chatInput.value = "";
