@@ -4725,7 +4725,7 @@ dialog.room-dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02
   flex: none;
   padding: 0;
   border: 1px solid #e6ecf1;
-  border-radius: 10px;
+  border-radius: 50%;
   background: #fff;
   color: var(--ink);
   cursor: pointer;
