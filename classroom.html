@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classroom · NeoSchool</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=290">
+<link rel="stylesheet" href="app.css?v=291">
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -819,9 +819,39 @@
   }
   var peopleList = document.getElementById("people");
   var speakingOn = true;
+  var thinking = false;
+  var thinkVideo = document.createElement("video");
+  thinkVideo.className = "lecturer-think";
+  thinkVideo.src = "roland-think.mp4";
+  thinkVideo.muted = true;
+  thinkVideo.loop = true;
+  thinkVideo.playsInline = true;
+  thinkVideo.setAttribute("playsinline", "");
+  thinkVideo.preload = "auto";
+  thinkVideo.hidden = true;
   function applyTalkFaces() {
+    if (thinking) {
+      paintThink();
+      return;
+    }
     document.querySelectorAll(".lecturer-motion").forEach(function (el) { el.hidden = !speakingOn; });
     document.querySelectorAll(".lecturer-still").forEach(function (el) { el.hidden = speakingOn; });
+    thinkVideo.hidden = true;
+  }
+  function paintThink() {
+    var frame = document.querySelector(".people-host-frame");
+    if (frame && thinkVideo.parentNode !== frame) frame.appendChild(thinkVideo);
+    if (!thinking) {
+      thinkVideo.pause();
+      thinkVideo.hidden = true;
+      document.querySelectorAll(".lecturer-motion").forEach(function (el) { el.hidden = !speakingOn; });
+      document.querySelectorAll(".lecturer-still").forEach(function (el) { el.hidden = speakingOn; });
+      return;
+    }
+    document.querySelectorAll(".lecturer-motion, .lecturer-still").forEach(function (el) { el.hidden = true; });
+    thinkVideo.hidden = false;
+    var play = thinkVideo.play();
+    if (play && play.catch) play.catch(function () {});
   }
   function paintPeople() {
     peopleList.innerHTML = "";
@@ -856,6 +886,7 @@
       peopleList.appendChild(item);
     });
     applyTalkFaces();
+    if (thinking) paintThink();
   }
   function paintMyMic(on) {
     var me = PEOPLE.filter(function (person) { return person.me; })[0];
@@ -1264,6 +1295,8 @@
     else cancelAsk();
   }
   function beginAsk() {
+    thinking = true;
+    paintThink();
     handAsking = true;
     handAsked = false;
     handListen = false;
@@ -1276,6 +1309,8 @@
     if (micBtn.getAttribute("aria-pressed") === "true") startHearing();
   }
   function endAskMic() {
+    thinking = false;
+    paintThink();
     handAsking = false;
     stopHearing();
     hideHandCapsule();
