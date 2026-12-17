@@ -1797,6 +1797,26 @@ body .account > button.avatar-btn .avatar {
   font-weight: 650;
   line-height: 1;
 }
+body.course .account { display: flex; align-items: center; gap: 8px; }
+body.course .account > button.token-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+body.course .account > button.token-btn:hover {
+  background: #f6f9fb;
+  border-color: transparent;
+  box-shadow: none;
+}
+body.course .account > button.token-btn:active { background: #eef3f6; }
+body.course .account > button.token-btn:focus-visible { outline: none; }
+body.course .account > button.token-btn svg { width: 22px; height: 22px; display: block; }
 body.home main { margin: 28px 0 0; padding: 0; background: transparent; box-shadow: none; }
 body.home .home-split {
   display: grid;
